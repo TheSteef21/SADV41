@@ -12,6 +12,7 @@
             --gold-light: #f3e5ab;
             --panama-blue: #003893;
             --panama-red: #d21034;
+            --wa-green: #25d366;
             --text-main: #f1f5f9;
             --text-muted: #94a3b8;
         }
@@ -92,6 +93,16 @@
             color: #070b14;
             font-weight: 600;
         }
+        nav.links-bar a.wa-link {
+            border-color: var(--wa-green);
+            background: rgba(37, 211, 102, 0.12);
+            color: #bbf7d0;
+            font-weight: 600;
+        }
+        nav.links-bar a.wa-link:hover {
+            background: var(--wa-green);
+            color: #052e16;
+        }
         main {
             max-width: 960px;
             margin: 0 auto;
@@ -146,6 +157,39 @@
             color: var(--text-muted);
             text-align: left;
             margin: 0;
+        }
+        .wa-banner {
+            background: linear-gradient(135deg, rgba(37, 211, 102, 0.14), rgba(7, 11, 20, 0.92));
+            border: 1px solid var(--wa-green);
+            border-radius: 14px;
+            padding: 1.75rem;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.12);
+        }
+        .wa-banner h2 {
+            color: #4ade80;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        .wa-banner p {
+            color: #e2e8f0;
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+        }
+        .wa-cta-btn {
+            display: inline-block;
+            background: var(--wa-green);
+            color: #052e16;
+            text-decoration: none;
+            font-weight: 700;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            transition: transform 0.15s ease, background 0.2s ease;
+        }
+        .wa-cta-btn:hover {
+            background: #4ade80;
+            transform: translateY(-2px);
         }
         .crypto-box {
             background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(0, 56, 147, 0.18));
@@ -213,6 +257,16 @@
             font-weight: 700;
             letter-spacing: 1px;
         }
+        footer a.footer-wa {
+            display: inline-block;
+            margin-top: 0.6rem;
+            color: #4ade80;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        footer a.footer-wa:hover {
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body>
@@ -227,10 +281,17 @@
             <a href="https://thesteef21.github.io/SADV41/EVENTOS/LA_GRAN_CHORRERA/DESFILE" target="_blank" rel="noopener">📍 Evento La Gran Chorrera</a>
             <a href="https://thesteef21.github.io/SADV41/Artist/Bandas/Música" target="_blank" rel="noopener">🎺 Artist / Bandas / Música</a>
             <a href="https://thesteef21.github.io/SADV41/Artist/Bandas/Música/Panamá" target="_blank" rel="noopener">🇵🇦 Bandas de Música Panamá</a>
+            <a href="https://whatsapp.com/channel/0029VbE8EoZ9Gv7Y9zw06n2Z" class="wa-link" target="_blank" rel="noopener">💬 Canal Oficial WhatsApp</a>
         </nav>
     </header>
 
     <main>
+        <section class="wa-banner">
+            <h2>📲 Sigue el Canal de Desfiles Patrios en WhatsApp</h2>
+            <p>Recibe actualizaciones directas, galerías fotográficas, coberturas nocturnas y novedades de las bandas y delegaciones de El West.</p>
+            <a href="https://whatsapp.com/channel/0029VbE8EoZ9Gv7Y9zw06n2Z" class="wa-cta-btn" target="_blank" rel="noopener">Unirme al Canal en WhatsApp</a>
+        </section>
+
         <section class="card">
             <h2>🎺 Crónica Nocturna: Ritmo, Gala y Raíz Típica</h2>
             <p>Cada imagen compartida sigue ampliando ese testimonio vivo de identidad, disciplina y alegría comunitaria en La Chorrera. En esta secuencia nocturna se aprecia la fuerza musical y ceremonial de los desfiles patrios: primero, la banda de música del <strong>Centro Educativo Reina Torres de Araúz ("BMRTA – Golden Warriors")</strong> marcando el compás con sus saxofones, trompetas, trombones y su sousafón al frente bajo el lema <em>Cultura, Paz y Superación</em>; luego, una delegación en uniforme de gala negro con detalles blancos y rojos rindiendo saludo frente a la sucursal del <strong>Banco Nacional de Panamá</strong> entre los aplausos de las familias; y finalmente, el conjunto folclórico luciendo polleras blancas adornadas con cintas de colores, sombreros pintados, camisillas blancas y cutarras, manteniendo viva la raíz típica panameña.</p>
@@ -275,6 +336,7 @@
     <footer>
         <p><span class="brand">SADV41 • by StevenDior</span></p>
         <p>La Gran Chorrera, Panamá Oeste — Siempre Seremos SADV41</p>
+        <a href="https://whatsapp.com/channel/0029VbE8EoZ9Gv7Y9zw06n2Z" class="footer-wa" target="_blank" rel="noopener">Sigue el canal de Desfiles Patrios en WhatsApp →</a>
     </footer>
 
     <script>
