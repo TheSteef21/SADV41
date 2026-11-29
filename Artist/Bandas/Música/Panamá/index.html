@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bandas de Música — SADV41 | El West & Panamá</title>
+    <style>
+        :root {
+            --bg-dark: #070b14;
+            --bg-card: #0e1628;
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --panama-blue: #003893;
+            --panama-red: #d21034;
+            --wa-green: #25d366;
+            --wolf-blue: #38bdf8;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.65;
+            background-image: radial-gradient(circle at top center, #13203c 0%, #070b14 70%);
+        }
+        .tricolor-bar {
+            height: 6px; width: 100%;
+            background: linear-gradient(90deg, var(--panama-blue) 0%, var(--panama-blue) 33%, #ffffff 33%, #ffffff 66%, var(--panama-red) 66%, var(--panama-red) 100%);
+            position: fixed; top: 0; left: 0; z-index: 100;
+        }
+        header {
+            text-align: center;
+            padding: 3.5rem 1.5rem 2.2rem;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+        }
+        .badge {
+            display: inline-block; padding: 0.35rem 1rem;
+            border: 1px solid var(--gold); border-radius: 50px;
+            color: var(--gold-light); font-size: 0.8rem;
+            letter-spacing: 2px; text-transform: uppercase;
+            margin-bottom: 1rem; background: rgba(212, 175, 55, 0.08);
+        }
+        h1 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            color: var(--gold); text-transform: uppercase;
+            letter-spacing: 1.5px; margin-bottom: 0.4rem;
+        }
+        .subtitle { color: var(--text-muted); font-size: 1.05rem; }
+        .subtitle strong { color: var(--gold-light); }
+        nav.links-bar {
+            display: flex; flex-wrap: wrap; justify-content: center;
+            gap: 0.8rem; margin-top: 1.6rem;
+        }
+        nav.links-bar a {
+            text-decoration: none; color: var(--text-main);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            padding: 0.55rem 1.1rem; border-radius: 8px;
+            font-size: 0.85rem; transition: all 0.25s ease;
+        }
+        nav.links-bar a:hover { background: var(--gold); color: #070b14; font-weight: 600; }
+        nav.links-bar a.wa-link {
+            border-color: var(--wa-green); background: rgba(37, 211, 102, 0.12);
+            color: #bbf7d0; font-weight: 600;
+        }
+        nav.links-bar a.wa-link:hover { background: var(--wa-green); color: #052e16; }
+        main { max-width: 960px; margin: 0 auto; padding: 2.2rem 1.25rem; display: grid; gap: 1.8rem; }
+        .grid-bandas {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+        }
+        .banda-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 14px; padding: 1.5rem;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+        }
+        .banda-card.featured {
+            border-color: var(--wolf-blue);
+            background: linear-gradient(160deg, #0e1628 0%, #0b1b36 100%);
+        }
+        .tag {
+            display: inline-block; font-size: 0.72rem; text-transform: uppercase;
+            letter-spacing: 1px; padding: 0.2rem 0.6rem; border-radius: 4px;
+            background: rgba(212, 175, 55, 0.15); color: var(--gold-light);
+            margin-bottom: 0.6rem;
+        }
+        .banda-card.featured .tag { background: rgba(56, 189, 248, 0.18); color: var(--wolf-blue); }
+        .banda-card h3 { color: var(--gold); font-size: 1.15rem; margin-bottom: 0.4rem; }
+        .banda-card.featured h3 { color: var(--wolf-blue); }
+        .banda-card p { font-size: 0.9rem; color: #cbd5e1; }
+        .crypto-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(0, 56, 147, 0.18));
+            border: 1px solid var(--gold); border-radius: 14px;
+            padding: 1.6rem; text-align: center;
+        }
+        .crypto-box h2 { color: var(--gold); font-size: 1.2rem; margin-bottom: 0.4rem; }
+        .crypto-box p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem; }
+        .wallet-container {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+            gap: 0.75rem; background: #05080f; padding: 0.8rem 1rem;
+            border-radius: 10px; border: 1px dashed rgba(212, 175, 55, 0.5);
+        }
+        .wallet-address { font-family: 'Courier New', monospace; font-size: 0.88rem; color: var(--gold-light); word-break: break-all; }
+        .copy-btn {
+            background: var(--gold); color: #070b14; border: none;
+            padding: 0.45rem 0.95rem; border-radius: 6px; font-weight: 700;
+            font-size: 0.8rem; cursor: pointer;
+        }
+        footer {
+            text-align: center; padding: 2.2rem 1rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            color: var(--text-muted); font-size: 0.85rem;
+        }
+        footer .brand { color: var(--gold); font-weight: 700; }
+    </style>
+</head>
+<body>
+    <div class="tricolor-bar"></div>
+    <header>
+        <div class="badge">SADV41 Artist • Directorio Musical</div>
+        <h1>Bandas de Música — El West</h1>
+        <p class="subtitle">Registro Oficial de Agrupaciones Estudiantiles <strong>by StevenDior</strong></p>
+        <nav class="links-bar">
+            <a href="https://thesteef21.github.io/SADV41/EVENTOS/LA_GRAN_CHORRERA/DESFILE">📍 Crónica Desfile La Chorrera</a>
+            <a href="https://thesteef21.github.io/SADV41/Artist/Bandas/Música/Panamá">🇵🇦 Capítulo Panamá</a>
+            <a href="https://whatsapp.com/channel/0029VbE8EoZ9Gv7Y9zw06n2Z" class="wa-link" target="_blank" rel="noopener">💬 Canal Oficial WhatsApp</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="grid-bandas">
+            <article class="banda-card featured">
+                <span class="tag">Arraiján • Panamá Oeste • 1999</span>
+                <h3>C.E. Stella Sierra — Blue Wolves</h3>
+                <p>Marching Band en azul marino, celeste y blanco. Destacada sección de clarinetes, saxofones, percusión y sousafón liderando la noche en El West.</p>
+            </article>
+
+            <article class="banda-card">
+                <span class="tag">Cultura, Paz y Superación</span>
+                <h3>C.E. Reina Torres de Araúz (BMRTA)</h3>
+                <p>Golden Warriors: potencia en metales, saxofones, trompetas y sousafón marcando el paso frente al Banco Nacional.</p>
+            </article>
+
+            <article class="banda-card">
+                <span class="tag">La Chorrera • El West</span>
+                <h3>C.E. Altos de San Francisco</h3>
+                <p>Estandartes, escolta de bandera, vientos y conjunto folclórico con polleras blancas y sombreros pintados.</p>
+            </article>
+
+            <article class="banda-card">
+                <span class="tag">Gala Ancestral Verde y Blanco</span>
+                <h3>Delegación Esmeralda (En Registro)</h3>
+                <p>Formación cerrada con tocados verde esmeralda, grabados geométricos ancestrales, liras, clarinetes y saxofón barítono.</p>
+            </article>
+
+            <article class="banda-card">
+                <span class="tag">Hermandad Estudiantil</span>
+                <h3>Instituto Técnico Don Bosco</h3>
+                <p>Presencia institucional y gala típica en blanco con detalles fucsia y negro sumando prestigio a la ruta.</p>
+            </article>
+        </section>
+
+        <section class="crypto-box">
+            <h2>🔗 Conexión de Emprendimiento • Respaldo Web3</h2>
+            <p>Dirección cripto oficial complementaria a <strong>StevenDior</strong> y la misión <strong>SADV41</strong>:</p>
+            <div class="wallet-container">
+                <span class="wallet-address" id="walletAddr">0x4cBf2DB3838341BeCB185892C3af576Dc04e2498</span>
+                <button class="copy-btn" onclick="copyWallet()">Copiar Dirección</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p><span class="brand">SADV41 • by StevenDior</span></p>
+        <p>La Gran Chorrera & Arraiján, Panamá Oeste — Siempre Seremos SADV41</p>
+    </footer>
+
+    <script>
+        function copyWallet() {
+            const addr = document.getElementById('walletAddr').innerText;
+            navigator.clipboard.writeText(addr).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.innerText = '¡Copiado!';
+                setTimeout(() => btn.innerText = 'Copiar Dirección', 2000);
+            });
+        }
+    </script>
+</body>
+</html>
