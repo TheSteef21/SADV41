@@ -13,6 +13,7 @@
             --panama-blue: #003893;
             --panama-red: #d21034;
             --wa-green: #25d366;
+            --wolf-blue: #38bdf8;
             --text-main: #f1f5f9;
             --text-muted: #94a3b8;
         }
@@ -117,6 +118,10 @@
             padding: 2rem;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
         }
+        .card.stella-card {
+            border-color: rgba(56, 189, 248, 0.45);
+            background: linear-gradient(165deg, #0e1628 0%, #0b1b36 100%);
+        }
         .card h2 {
             color: var(--gold);
             font-size: 1.35rem;
@@ -126,6 +131,9 @@
             gap: 0.6rem;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             padding-bottom: 0.75rem;
+        }
+        .card.stella-card h2 {
+            color: var(--wolf-blue);
         }
         .card p {
             margin-bottom: 1.1rem;
@@ -139,7 +147,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 1rem;
-            margin-top: 1rem;
+            margin-top: 1.2rem;
         }
         .highlight-item {
             background: rgba(7, 11, 20, 0.6);
@@ -147,10 +155,16 @@
             padding: 1rem;
             border-radius: 0 10px 10px 0;
         }
+        .highlight-item.wolf {
+            border-left-color: var(--wolf-blue);
+        }
         .highlight-item h3 {
             font-size: 0.95rem;
             color: var(--gold-light);
             margin-bottom: 0.35rem;
+        }
+        .highlight-item.wolf h3 {
+            color: var(--wolf-blue);
         }
         .highlight-item p {
             font-size: 0.88rem;
@@ -290,6 +304,29 @@
             <h2>📲 Sigue el Canal de Desfiles Patrios en WhatsApp</h2>
             <p>Recibe actualizaciones directas, galerías fotográficas, coberturas nocturnas y novedades de las bandas y delegaciones de El West.</p>
             <a href="https://whatsapp.com/channel/0029VbE8EoZ9Gv7Y9zw06n2Z" class="wa-cta-btn" target="_blank" rel="noopener">Unirme al Canal en WhatsApp</a>
+        </section>
+
+        <section class="card stella-card">
+            <h2>🐺 Blue Wolves en Acción: Orgullo del Stella Sierra y El West</h2>
+            <p>Esa noche en La Chorrera, la calle se convirtió en un escenario vivo donde la música, la disciplina y la identidad de <strong>El West</strong> brillaron con fuerza propia.</p>
+            <p>Abriendo paso en esta secuencia nocturna, aparece una delegación imponente vestida de blanco con grabados geométricos ancestrales y tocados verde esmeralda con ribetes dorados. Sus saxofones, clarinetes, trompetas, liras y redoblantes avanzan en formación cerrada, marcando el pulso de la noche mientras la multitud observa admirada desde las aceras. En medio del recorrido se suma también el timbre profundo de un saxofón barítono en uniforme gris con charreteras doradas, aportando ese grave que hace vibrar el asfalto.</p>
+            <p>Y entonces llega el momento esperado: el estandarte azul y blanco con flecos dorados anuncia con orgullo al <strong>Centro Educativo Stella Sierra — Banda de Música Blue Wolves (Arraiján, Panamá Oeste, 1999)</strong>. La manada avanza con sus uniformes azul marino, celeste y blanco, guiada por la señal firme de su batutero con guante blanco en alto. Detrás, los clarinetes y saxofones marcan la melodía con precisión, mientras los platillos, cajas y el sousafón —llevando el emblema del lobo azul al frente— sostienen la potencia sonora que hace latir a todo El West. Cerrando la estampa, el paso elegante del <strong>Instituto Técnico Don Bosco</strong>, portando su estandarte con blusa blanca de vuelos fucsia y negro, completa una noche donde distintas escuelas se unen bajo el mismo amor a la patria.</p>
+            <p>Ver a los <strong>Blue Wolves</strong> del Stella Sierra marchando así es recordar que detrás de cada nota hay meses de ensayo bajo el sol, compañerismo y un sentido de pertenencia que une a toda una generación. Es el mismo espíritu de servicio y unidad que inspira la misión <strong>SADV41</strong>: rescatar estos instantes de entrega juvenil y convertirlos en memoria viva para honrar a nuestra gente. Que esa pasión por la música y ese orgullo por nuestras raíces sigan iluminando cada paso.</p>
+
+            <div class="highlights">
+                <div class="highlight-item wolf">
+                    <h3>C.E. Stella Sierra — Blue Wolves</h3>
+                    <p>Arraiján, Panamá Oeste (1999): clarinetes, saxofones, percusión y sousafón guiando a la manada en azul y blanco.</p>
+                </div>
+                <div class="highlight-item">
+                    <h3>Gala Ancestral Verde y Blanco</h3>
+                    <p>Grabados geométricos, tocados esmeralda con ribetes dorados, liras y vientos en formación cerrada.</p>
+                </div>
+                <div class="highlight-item">
+                    <h3>Instituto Técnico Don Bosco</h3>
+                    <p>Elegancia típica en blanco con vuelos fucsia y negro sumando hermandad estudiantil en la ruta.</p>
+                </div>
+            </div>
         </section>
 
         <section class="card">
