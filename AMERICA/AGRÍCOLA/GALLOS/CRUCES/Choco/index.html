@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ésto es Gallística Pura 🇵🇦 - Calculadora Genética de Cría</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Oswald para títulos con carácter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Oswald', 'sans-serif'],
+          },
+          colors: {
+            panamaNavy: '#071b36',
+            panamaNavyDark: '#041022',
+            panamaRed: '#d21034',
+            panamaRedDark: '#9e0b26',
+            panamaGold: '#eab308',
+            panamaGoldLight: '#fde047',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-panamaRed selection:text-white">
+
+  <!-- Notificación Toast Flotante (Reemplaza cualquier alert/confirm) -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+    <div class="bg-panamaNavy border-2 border-panamaGold text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3">
+      <span id="toastIcon" class="text-xl">🇵🇦</span>
+      <p id="toastMessage" class="text-sm font-semibold"></p>
+    </div>
+  </div>
+
+  <!-- Cabecera Principal con Emblema Tipográfico y Escudo SVG -->
+  <header class="bg-gradient-to-r from-panamaNavyDark via-panamaNavy to-panamaNavyDark border-b-4 border-panamaRed shadow-xl sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 sm:py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3 sm:gap-4">
+        <!-- Logo SVG Integrado -->
+        <div class="w-14 h-14 sm:w-16 sm:h-16 flex-shrink-0 rounded-full border-2 border-panamaGold shadow-lg overflow-hidden bg-panamaNavyDark">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" class="w-full h-full">
+            <defs>
+              <linearGradient id="hdrBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#072146" />
+                <stop offset="100%" stop-color="#020d1f" />
+              </linearGradient>
+              <linearGradient id="hdrRed" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#da121a" />
+                <stop offset="100%" stop-color="#8a080e" />
+              </linearGradient>
+              <linearGradient id="hdrGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fde047" />
+                <stop offset="50%" stop-color="#eab308" />
+                <stop offset="100%" stop-color="#a16207" />
+              </linearGradient>
+            </defs>
+            <circle cx="250" cy="250" r="240" fill="url(#hdrBlue)" />
+            <g opacity="0.25">
+              <rect x="10" y="10" width="240" height="240" fill="#ffffff" />
+              <rect x="250" y="10" width="240" height="240" fill="#da121a" />
+              <rect x="10" y="250" width="240" height="240" fill="#072146" />
+              <rect x="250" y="250" width="240" height="240" fill="#ffffff" />
+            </g>
+            <polygon points="105,195 112,216 134,216 116,229 123,250 105,237 87,250 94,229 76,216 98,216" fill="#2563eb" />
+            <polygon points="395,195 402,216 424,216 406,229 413,250 395,237 377,250 384,229 366,216 388,216" fill="#da121a" />
+            <g transform="translate(145, 85) scale(1.05)">
+              <path d="M95,195 C65,190 35,165 20,120 C38,125 52,135 60,148 C45,115 48,80 72,58 C72,78 78,95 88,108 C88,75 105,48 132,38 C126,55 126,72 132,85 C142,65 156,55 168,52 C164,65 166,76 175,82 L195,88 L175,98 C178,110 172,122 162,128 C168,148 162,175 142,195 L155,228 L142,228 L130,202 L115,228 L102,228 L112,198 Z" fill="url(#hdrGold)" />
+              <path d="M132,38 C138,24 150,22 155,30 C162,22 172,26 170,38 C176,36 180,44 172,52 L162,54 C155,46 144,44 132,38 Z" fill="url(#hdrRed)" />
+            </g>
+            <path d="M40,340 Q250,370 460,340 L440,420 Q250,445 60,420 Z" fill="url(#hdrRed)" />
+            <text x="250" y="395" fill="#ffffff" font-family="Arial Black, sans-serif" font-size="38" font-weight="900" text-anchor="middle">GALLÍSTICA</text>
+          </svg>
+        </div>
+
+        <!-- Emblema Tipográfico -->
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="bg-panamaRed text-white text-[10px] sm:text-xs font-extrabold uppercase tracking-widest px-2 py-0.5 rounded">Panamá • 507</span>
+            <span class="text-panamaGold text-xs font-bold tracking-wider uppercase">Genética de Patio</span>
+          </div>
+          <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-wide text-white uppercase leading-tight">
+            Ésto es <span class="text-panamaGold">Gallística Pura</span> 🇵🇦
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300">Calculadora Genética de Cría &amp; Bitácora de Reproductores</p>
+        </div>
+      </div>
+
+      <!-- Barra de Navegación / Pestañas para móvil y escritorio -->
+      <nav class="flex w-full sm:w-auto bg-slate-900/90 p-1 rounded-xl border border-slate-700/80">
+        <button id="tabSimuladorBtn" onclick="switchTab('simulador')" class="flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-panamaRed text-white shadow">
+          🧬 Simulador
+        </button>
+        <button id="tabBitacoraBtn" onclick="switchTab('bitacora')" class="flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white">
+          📋 Mi Patio (<span id="countBitacoraBadge">0</span>)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenedor Principal -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 space-y-8">
+
+    <!-- SECCIÓN 1: SIMULADOR INTERACTIVO DE CRUCES -->
+    <section id="sectionSimulador" class="space-y-6">
+
+      <!-- Accesos Rápidos (Fórmulas Clave) -->
+      <div class="bg-gradient-to-r from-panamaNavy to-slate-900 border border-panamaGold/40 rounded-2xl p-4 sm:p-5 shadow-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-panamaGold uppercase tracking-wider flex items-center gap-2">
+              <span>⚡</span> Atajos de Cría Probados
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Selecciona un escenario rápido para ver cómo fijar el color Choco o entender qué pasó en tu patio.</p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <button onclick="applyPreset('dobo_blanco', 'negro_puro')" class="flex-1 sm:flex-initial bg-panamaGold hover:bg-panamaGoldLight text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-md transition active:scale-95 flex items-center justify-center gap-2">
+              <span>🏆</span> Fórmula 100% Chocos
+            </button>
+            <button onclick="applyPreset('choco', 'choco')" class="flex-1 sm:flex-initial bg-panamaRed hover:bg-panamaRedDark text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-md transition active:scale-95 flex items-center justify-center gap-2 border border-white/20">
+              <span>🗿</span> Cruce de Tu Patio (Choco × Choco)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selectores de Reproductores (Gallo Padre vs Gallina Madre) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        
+        <!-- Panel Selección Gallo y Gallina -->
+        <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between space-y-6">
+          <div>
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+              <h2 class="font-display text-xl uppercase tracking-wide text-white flex items-center gap-2">
+                <span class="w-2.5 h-6 bg-panamaRed rounded-full inline-block"></span>
+                1. Elige los Reproductores
+              </h2>
+              <button onclick="swapParents()" title="Invertir sexos" class="text-xs bg-slate-800 hover:bg-slate-700 text-panamaGold px-3 py-1.5 rounded-lg border border-slate-700 font-semibold transition active:scale-95">
+                ⇄ Invertir Sexos
+              </button>
+            </div>
+
+            <!-- Selector Gallo (Padre) -->
+            <div class="space-y-2 mb-5">
+              <label for="sireSelect" class="block text-xs font-extrabold uppercase tracking-wider text-blue-400">
+                🐓 Gallo Reproductor (Padre • ZZ)
+              </label>
+              <select id="sireSelect" onchange="calculateCross()" class="w-full bg-slate-950 border-2 border-slate-700 focus:border-panamaGold text-white text-sm sm:text-base font-semibold rounded-xl p-3.5 outline-none transition cursor-pointer">
+                <option value="choco">Choco (Heterocigoto / Portador)</option>
+                <option value="dobo_blanco">Dobo Blanco (Doble Dilución)</option>
+                <option value="piru">Piru (Rojo / Dorado Encendido)</option>
+                <option value="negro_puro">Negro / Oscuro Puro (Base Sólida)</option>
+                <option value="giro_oscuro">Giro Oscuro (Plateado / Barrado Base)</option>
+              </select>
+              <p id="sireDesc" class="text-xs text-slate-400 bg-slate-950/60 p-2.5 rounded-lg border border-slate-800/80"></p>
+            </div>
+
+            <!-- Selector Gallina (Madre) -->
+            <div class="space-y-2">
+              <label for="damSelect" class="block text-xs font-extrabold uppercase tracking-wider text-rose-400">
+                🐔 Gallina Reproductora (Madre • ZW)
+              </label>
+              <select id="damSelect" onchange="calculateCross()" class="w-full bg-slate-950 border-2 border-slate-700 focus:border-panamaGold text-white text-sm sm:text-base font-semibold rounded-xl p-3.5 outline-none transition cursor-pointer">
+                <option value="choco">Choco (Heterocigoto / Portadora)</option>
+                <option value="dobo_blanco">Dobo Blanco (Doble Dilución)</option>
+                <option value="piru">Piru (Rojo / Dorado Encendido)</option>
+                <option value="negro_puro">Negro / Oscuro Puro (Base Sólida)</option>
+                <option value="giro_oscuro">Giro Oscuro (Plateado / Barrado Base)</option>
+              </select>
+              <p id="damDesc" class="text-xs text-slate-400 bg-slate-950/60 p-2.5 rounded-lg border border-slate-800/80"></p>
+            </div>
+          </div>
+
+          <!-- Botón para mandar directo a la bitácora -->
+          <div class="pt-2 border-t border-slate-800">
+            <button onclick="sendCurrentCrossToLog()" class="w-full bg-panamaNavy hover:bg-blue-950 text-white border border-panamaGold/50 font-bold text-sm py-3 px-4 rounded-xl transition flex items-center justify-center gap-2 shadow">
+              <span>📝</span> Guardar esta pareja en Mi Patio
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel Resultados Genéticos en Tiempo Real -->
+        <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between space-y-5">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3 mb-4">
+              <h2 class="font-display text-xl uppercase tracking-wide text-white flex items-center gap-2">
+                <span class="w-2.5 h-6 bg-panamaGold rounded-full inline-block"></span>
+                2. Resultado Esperado de la Camada
+              </h2>
+              <span id="badgeEstabilidad" class="text-xs font-extrabold uppercase px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                Segregación Mixta
+              </span>
+            </div>
+
+            <!-- Barras de Porcentajes -->
+            <div id="resultsBarsContainer" class="space-y-4">
+              <!-- Generado dinámicamente por JS -->
+            </div>
+          </div>
+
+          <!-- Explicación Mendeliana y Ligada al Sexo -->
+          <div class="bg-gradient-to-br from-panamaNavyDark to-slate-950 border-l-4 border-panamaRed rounded-xl p-4 space-y-2">
+            <div class="flex items-center gap-2 text-panamaGold font-bold text-xs uppercase tracking-wider">
+              <span>🔬</span> Análisis Genético (Mendeliano &amp; Ligado al Sexo)
+            </div>
+            <p id="geneticExplanationText" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+            <div id="sexLinkedNote" class="text-xs text-blue-300 bg-blue-950/40 border border-blue-800/40 rounded-lg p-2.5 mt-2 hidden"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Guía Visual de Fenotipos (Leyenda rápida para el gallinero) -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5">
+        <h3 class="font-display text-lg uppercase text-slate-200 mb-3 tracking-wide">📖 Guía Rápida de Plumas en el Patio</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="bg-slate-950 border border-amber-900/60 p-3 rounded-xl">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="w-3.5 h-3.5 rounded-full bg-amber-700 inline-block border border-white/40"></span>
+              <span class="font-bold text-sm text-amber-400">Choco (Dd)</span>
+            </div>
+            <p class="text-xs text-slate-400">Heterocigoto intermedio. Tono chocolate/acanelado. Si cruzas dos entre sí, abren cartas.</p>
+          </div>
+          <div class="bg-slate-950 border border-slate-600/60 p-3 rounded-xl">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="w-3.5 h-3.5 rounded-full bg-slate-100 inline-block border border-slate-400"></span>
+              <span class="font-bold text-sm text-white">Dobo Blanco (DD)</span>
+            </div>
+            <p class="text-xs text-slate-400">Doble factor de dilución/lavado. Clave para cruzar con negro puro y sacar 100% Chocos.</p>
+          </div>
+          <div class="bg-slate-950 border border-red-800/60 p-3 rounded-xl">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="w-3.5 h-3.5 rounded-full bg-red-600 inline-block border border-amber-300"></span>
+              <span class="font-bold text-sm text-red-400">Piru (s⁺ / Rojo)</span>
+            </div>
+            <p class="text-xs text-slate-400">Colorado encendido ligado al sexo dorado. Salta cuando ambos padres portan factor rojo oculto.</p>
+          </div>
+          <div class="bg-slate-950 border border-slate-700 p-3 rounded-xl">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="w-3.5 h-3.5 rounded-full bg-neutral-900 inline-block border border-slate-500"></span>
+              <span class="font-bold text-sm text-slate-200">Negro Puro (dd)</span>
+            </div>
+            <p class="text-xs text-slate-400">Base sólida sin dilución ni rojo. El molde perfecto para fijar Chocos parejos con el Dobo.</p>
+          </div>
+          <div class="bg-slate-950 border border-cyan-900/60 p-3 rounded-xl">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="w-3.5 h-3.5 rounded-full bg-slate-400 inline-block border border-white"></span>
+              <span class="font-bold text-sm text-cyan-300">Giro Oscuro (S)</span>
+            </div>
+            <p class="text-xs text-slate-400">Base plateada/barrada limpia. Aporta estructura, brillo y pluma fuerte sin lavado extremo.</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- SECCIÓN 2: REGISTRO / BITÁCORA DE CRÍA EN EL PATIO -->
+    <section id="sectionBitacora" class="hidden space-y-6">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Formulario de Nueva Nidada / Pareja -->
+        <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
+          <h2 class="font-display text-xl uppercase tracking-wide text-white border-b border-slate-800 pb-3 mb-4 flex items-center gap-2">
+            <span class="w-2.5 h-6 bg-panamaRed rounded-full inline-block"></span>
+            Registrar Nidada / Lote
+          </h2>
+
+          <form id="breedingLogForm" onsubmit="saveBreedingRecord(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Placa / Anillo Gallo</label>
+                <input type="text" id="logSireId" required placeholder="Ej: PA-104 (Choco)" class="w-full bg-slate-950 border border-slate-700 focus:border-panamaGold rounded-xl px-3 py-2.5 text-sm text-white outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Placa / Anillo Gallina</label>
+                <input type="text" id="logDamId" required placeholder="Ej: PA-209 (Negra)" class="w-full bg-slate-950 border border-slate-700 focus:border-panamaGold rounded-xl px-3 py-2.5 text-sm text-white outline-none" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold uppercase text-blue-400 mb-1">Color Gallo</label>
+                <select id="logSireColor" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white outline-none">
+                  <option value="Choco">Choco</option>
+                  <option value="Dobo Blanco">Dobo Blanco</option>
+                  <option value="Piru">Piru</option>
+                  <option value="Negro Puro">Negro Puro</option>
+                  <option value="Giro Oscuro">Giro Oscuro</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-rose-400 mb-1">Color Gallina</label>
+                <select id="logDamColor" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white outline-none">
+                  <option value="Choco">Choco</option>
+                  <option value="Dobo Blanco">Dobo Blanco</option>
+                  <option value="Piru">Piru</option>
+                  <option value="Negro Puro">Negro Puro</option>
+                  <option value="Giro Oscuro">Giro Oscuro</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Fecha de Nacimiento / Eclosión</label>
+              <input type="date" id="logDate" required class="w-full bg-slate-950 border border-slate-700 focus:border-panamaGold rounded-xl px-3 py-2.5 text-sm text-white outline-none" />
+            </div>
+
+            <!-- Conteo de Pollos Nacidos por Fenotipo -->
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-3">
+              <p class="text-xs font-extrabold uppercase text-panamaGold tracking-wider">Pollos Nacidos por Pluma:</p>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs text-amber-400 font-semibold mb-1">🤎 Chocos</label>
+                  <input type="number" id="countChoco" min="0" value="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white font-bold" />
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-200 font-semibold mb-1">🤍 Dobo Blancos</label>
+                  <input type="number" id="countDobo" min="0" value="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white font-bold" />
+                </div>
+                <div>
+                  <label class="block text-xs text-red-400 font-semibold mb-1">❤️ Pirus</label>
+                  <input type="number" id="countPiru" min="0" value="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white font-bold" />
+                </div>
+                <div>
+                  <label class="block text-xs text-cyan-300 font-semibold mb-1">🖤 Oscuros / Giros</label>
+                  <input type="number" id="countOscuro" min="0" value="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white font-bold" />
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Notas de Campo (Línea, casta, observaciones)</label>
+              <textarea id="logNotes" rows="2" placeholder="Ej: Lote parejo, buen hueso y pluma sedosa..." class="w-full bg-slate-950 border border-slate-700 focus:border-panamaGold rounded-xl px-3 py-2 text-sm text-white outline-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full bg-panamaRed hover:bg-panamaRedDark text-white font-extrabold text-sm py-3.5 px-4 rounded-xl shadow-lg transition active:scale-95 flex items-center justify-center gap-2">
+              <span>💾</span> Guardar Camada en Bitácora
+            </button>
+          </form>
+        </div>
+
+        <!-- Listado de Camadas Guardadas y Estadísticas Globales del Patio -->
+        <div class="lg:col-span-7 space-y-4">
+          <!-- Resumen Acumulado del Patio -->
+          <div class="bg-gradient-to-r from-panamaNavy to-slate-900 border border-slate-700 rounded-2xl p-4 shadow-lg">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-display text-lg uppercase text-white tracking-wide">📊 Estadística Real de Tu Patio</h3>
+              <button onclick="clearAllRecordsPrompt()" id="btnClearAll" class="text-xs text-rose-400 hover:text-rose-300 underline hidden">
+                Borrar historial
+              </button>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+              <div class="bg-slate-950/80 border border-amber-700/40 rounded-xl p-2.5">
+                <div id="statTotalChoco" class="text-xl sm:text-2xl font-extrabold text-amber-400">0</div>
+                <div class="text-[11px] uppercase font-bold text-slate-400">Chocos</div>
+              </div>
+              <div class="bg-slate-950/80 border border-slate-600/40 rounded-xl p-2.5">
+                <div id="statTotalDobo" class="text-xl sm:text-2xl font-extrabold text-white">0</div>
+                <div class="text-[11px] uppercase font-bold text-slate-400">Dobo Blancos</div>
+              </div>
+              <div class="bg-slate-950/80 border border-red-700/40 rounded-xl p-2.5">
+                <div id="statTotalPiru" class="text-xl sm:text-2xl font-extrabold text-red-400">0</div>
+                <div class="text-[11px] uppercase font-bold text-slate-400">Pirus</div>
+              </div>
+              <div class="bg-slate-950/80 border border-cyan-700/40 rounded-xl p-2.5">
+                <div id="statTotalOscuro" class="text-xl sm:text-2xl font-extrabold text-cyan-300">0</div>
+                <div class="text-[11px] uppercase font-bold text-slate-400">Oscuros/Giros</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Confirmación inline para borrar historial (sin usar confirm()) -->
+          <div id="confirmClearBox" class="hidden bg-rose-950/90 border border-rose-500 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p class="text-xs sm:text-sm font-semibold text-rose-100">¿Seguro que deseas borrar todas las camadas guardadas de tu patio?</p>
+            <div class="flex gap-2">
+              <button onclick="executeClearAll()" class="bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold px-3 py-2 rounded-lg">Sí, borrar todo</button>
+              <button onclick="cancelClearAll()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-3 py-2 rounded-lg">Cancelar</button>
+            </div>
+          </div>
+
+          <!-- Lista de Tarjetas de Nidadas -->
+          <div id="breedingListContainer" class="space-y-3">
+            <!-- Renderizado dinámicamente desde localStorage -->
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="bg-panamaNavyDark border-t border-slate-800 py-5 px-4 mt-10">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <div class="font-bold text-slate-200">
+        Ésto es Gallística Pura 🇵🇦 — Herramienta de Selección y Cría
+      </div>
+      <div>
+        Casta, pluma y genética bien llevada • Panamá
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lógica JavaScript Autocontenida -->
+  <script>
+    /**
+     * Definición de fenotipos y descripciones genéticas
+     */
+    const PHENOTYPES = {
+      choco: {
+        name: 'Choco',
+        label: 'Choco (Heterocigoto)',
+        colorClass: 'bg-amber-600',
+        textClass: 'text-amber-400',
+        desc: 'Genotipo Dd (una copia de dilución). Porta el gen lavado y con frecuencia el factor dorado/rojo recesivo oculto.'
+      },
+      dobo_blanco: {
+        name: 'Dobo Blanco',
+        label: 'Dobo Blanco (Doble Dilución)',
+        colorClass: 'bg-slate-100',
+        textClass: 'text-white',
+        desc: 'Genotipo DD (doble dosis de dilución/lavado). Limpia el plumaje al máximo; ideal como molde para sacar Chocos.'
+      },
+      piru: {
+        name: 'Piru',
+        label: 'Piru (Rojo / Dorado)',
+        colorClass: 'bg-red-600',
+        textClass: 'text-red-400',
+        desc: 'Base roja encendida ligada al cromosoma sexual Z (gen dorado s⁺) sin dilución.'
+      },
+      negro_puro: {
+        name: 'Negro / Oscuro Puro',
+        label: 'Negro / Oscuro Puro',
+        colorClass: 'bg-neutral-800 border border-slate-500',
+        textClass: 'text-slate-200',
+        desc: 'Genotipo dd homocigoto sólido. Aporta pigmentación profunda sin genes blancos ni rojos recesivos.'
+      },
+      giro_oscuro: {
+        name: 'Giro Oscuro',
+        label: 'Giro Oscuro (Plateado Base)',
+        colorClass: 'bg-cyan-700',
+        textClass: 'text-cyan-300',
+        desc: 'Genotipo dd con factor plateado (S) dominante ligado al sexo. Aporta brillo metálico y pluma resistente.'
+      }
+    };
+
+    /**
+     * Matriz completa de cruces gallísticos (Gallo x Gallina)
+     * Modela dominancia incompleta (D/d) + herencia ligada al sexo (Z^S / Z^s+)
+     */
+    function getCrossOutcome(sire, dam) {
+      const key = `${sire}__${dam}`;
+
+      const matrix = {
+        // 1. CHOCO x CHOCO (El cruce del patio del usuario)
+        'choco__choco': {
+          badge: 'Segregación Abierta (F2)',
+          badgeStyle: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+          results: [
+            { id: 'choco', pct: 50, note: 'Heterocigotos Dd (Mismo tono que los padres)' },
+            { id: 'dobo_blanco', pct: 25, note: 'Homocigotos DD (Doble dilución / lavado)' },
+            { id: 'piru', pct: 15, note: 'Segregación recesiva del gen rojo/dorado (s⁺)' },
+            { id: 'oscuro', pct: 10, note: 'Base oscura sólida (dd) sin dilución' }
+          ],
+          explanation: 'Al cruzar dos Chocos (Dd × Dd), las cartas se vuelven a barajar. El 50% mantiene el punto medio Choco, un 25% junta doble dosis de lavado saltando a Dobo Blanco, y el 25% restante pierde la dilución (dd), permitiendo que aflore el gen rojo oculto (Piru) o el fondo oscuro.',
+          sexLinked: '💡 Nota de sexo: Si el gallo Choco porta el gen dorado (Z^S Z^s⁺), las pollitas hembras (Z^s⁺ W) tienen mayor probabilidad de saltar a Piru o Choco rojizo.'
+        },
+
+        // 2. DOBO BLANCO x NEGRO PURO (La fórmula 100% Chocos)
+        'dobo_blanco__negro_puro': {
+          badge: '🏆 FÓRMULA 100% PAREJA',
+          badgeStyle: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50',
+          results: [
+            { id: 'choco', pct: 100, note: 'Camada 100% Choco parejo (Dd) sin saltos' }
+          ],
+          explanation: 'Cruce maestro de dos opuestos puros: el Dobo Blanco (DD) entrega exactamente una copia del gen aclarador a cada pollo, y la gallina Negra Pura (dd) aporta la base sólida limpia. Toda la nidada cae en el punto medio exacto (Dd = Choco).',
+          sexLinked: '✅ Cero riesgo de Dobo Blancos y cero Pirus siempre que la gallina negra venga de línea cerrada limpia.'
+        },
+        'negro_puro__dobo_blanco': {
+          badge: '🏆 FÓRMULA 100% PAREJA',
+          badgeStyle: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50',
+          results: [
+            { id: 'choco', pct: 100, note: 'Camada 100% Choco parejo (Dd) sin saltos' }
+          ],
+          explanation: 'Al invertir los sexos (Gallo Negro Puro dd × Gallina Dobo Blanca DD), la genética mendeliana es idéntica: cada cría recibe un alelo D de la madre y un alelo d del padre, produciendo el 100% de hijos Chocos.',
+          sexLinked: '✅ Excelente opción si tu Dobo Blanco es hembra y tienes un padrote negro fino cerrado.'
+        },
+
+        // 3. DOBO BLANCO x DOBO BLANCO
+        'dobo_blanco__dobo_blanco': {
+          badge: 'Línea Lavada Pura (DD)',
+          badgeStyle: 'bg-slate-500/20 text-slate-200 border-slate-400/40',
+          results: [
+            { id: 'dobo_blanco', pct: 100, note: 'Todos homocigotos DD (Dobo Blancos)' }
+          ],
+          explanation: 'Ambos padres tienen doble dosis de dilución (DD × DD). No hay pigmento oscuro disponible para formar Chocos; el 100% saldrá Dobo Blanco, útiles como banco genético para cruzar luego con oscuros.',
+          sexLinked: null
+        },
+
+        // 4. DOBO BLANCO x PIRU
+        'dobo_blanco__piru': {
+          badge: 'Chocos Acanelados / Rojizos',
+          badgeStyle: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+          results: [
+            { id: 'choco', pct: 85, note: 'Chocos de tono cálido / acanelado (Dd)' },
+            { id: 'piru', pct: 15, note: 'Chocos muy rojizos o Piru lavado' }
+          ],
+          explanation: 'El Dobo Blanco aporta la dilución necesaria para convertir el rojo intenso de la gallina Piru en un Choco encendido con mucho brillo. Se elimina por completo el nacimiento de pollos blancos.',
+          sexLinked: '🧬 Ligado al sexo: Si el Dobo Blanco trae base plateada (Z^S Z^S), todos los pollos (machos y hembras) heredan brillo plateado equilibrando el rojo de la madre.'
+        },
+        'piru__dobo_blanco': {
+          badge: 'Dimorfismo Ligado al Sexo',
+          badgeStyle: 'bg-blue-500/20 text-blue-300 border-blue-500/40',
+          results: [
+            { id: 'choco', pct: 60, note: 'Principalmente los machos (Z^S Z^s⁺) en tono Choco' },
+            { id: 'piru', pct: 40, note: 'Pollitas hembras (Z^s⁺ W) en tono Choco rojizo / Piru claro' }
+          ],
+          explanation: 'El gallo Piru transmite su gen dorado/rojo (Z^s⁺) a toda su descendencia. Al juntarse con el factor de dilución de la gallina Dobo Blanca, los machos salen Chocos clásicos y las hembras tiran a un tono más encendido.',
+          sexLinked: '🐓/🐔 Sexaje por color: En este cruce las pollitas suelen nacer más rojizas que los pollos machos.'
+        },
+
+        // 5. DOBO BLANCO x GIRO OSCURO
+        'dobo_blanco__giro_oscuro': {
+          badge: 'Chocos Giros / Plateados',
+          badgeStyle: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40',
+          results: [
+            { id: 'choco', pct: 80, note: 'Chocos con golilla clara / plateada (Dd)' },
+            { id: 'oscuro', pct: 20, note: 'Giros claros / ahumados' }
+          ],
+          explanation: 'La gallina Giro Oscuro aporta el gen plateado dominante (S) y base oscura (dd). Al cruzarse con el Dobo Blanco (DD), toda la camada toma el tono Choco con golilla vistosa y pluma muy fuerte.',
+          sexLinked: null
+        },
+        'giro_oscuro__dobo_blanco': {
+          badge: 'Chocos Giros / Plateados',
+          badgeStyle: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40',
+          results: [
+            { id: 'choco', pct: 80, note: 'Chocos con golilla plateada (Dd)' },
+            { id: 'oscuro', pct: 20, note: 'Giros ahumados' }
+          ],
+          explanation: 'Cruce muy estable que evita el blanco puro y produce Chocos de excelente estampa y golilla marcada.',
+          sexLinked: null
+        },
+
+        // 6. CHOCO x NEGRO PURO
+        'choco__negro_puro': {
+          badge: 'Mitad Chocos • Cero Blancos',
+          badgeStyle: 'bg-blue-500/20 text-blue-300 border-blue-500/40',
+          results: [
+            { id: 'choco', pct: 50, note: 'Hijos Chocos (Dd) limpios' },
+            { id: 'oscuro', pct: 50, note: 'Negros / Oscuros sólidos (dd)' }
+          ],
+          explanation: 'Cruzar tu Choco (Dd) con un ejemplar Negro Puro (dd) elimina al 100% la posibilidad de que salgan Dobo Blancos. La mitad de la camada sale Choco y la otra mitad sale oscura sólida.',
+          sexLinked: '🛡️ Ideal para refrescar sangre y oscurecer una línea de Chocos que se está lavando demasiado.'
+        },
+        'negro_puro__choco': {
+          badge: 'Mitad Chocos • Cero Blancos',
+          badgeStyle: 'bg-blue-500/20 text-blue-300 border-blue-500/40',
+          results: [
+            { id: 'choco', pct: 50, note: 'Hijos Chocos (Dd) limpios' },
+            { id: 'oscuro', pct: 50, note: 'Negros / Oscuros sólidos (dd)' }
+          ],
+          explanation: 'Elimina por completo el gen doble blanco (DD). Obtienes 50% Chocos de tono intenso y 50% oscuros portadores de buena estructura.',
+          sexLinked: null
+        },
+
+        // 7. CHOCO x PIRU
+        'choco__piru': {
+          badge: 'Refuerzo de Color y Brillo',
+          badgeStyle: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+          results: [
+            { id: 'choco', pct: 50, note: 'Chocos encendidos (Dd)' },
+            { id: 'piru', pct: 40, note: 'Pirus colorados limpios (dd)' },
+            { id: 'oscuro', pct: 10, note: 'Colorados oscuros / retintos' }
+          ],
+          explanation: 'No salen Dobo Blancos porque la gallina Piru no porta el gen de dilución. La mitad de los pollos heredan el factor aclarador del padre Choco y el resto sale rojo encendido.',
+          sexLinked: null
+        },
+        'piru__choco': {
+          badge: 'Refuerzo de Color y Brillo',
+          badgeStyle: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+          results: [
+            { id: 'choco', pct: 50, note: 'Chocos encendidos (Dd)' },
+            { id: 'piru', pct: 40, note: 'Pirus colorados limpios (dd)' },
+            { id: 'oscuro', pct: 10, note: 'Colorados retintos' }
+          ],
+          explanation: 'Excelente cruce para darle vigor y rojo vivo a la pluma sin riesgo de blancos.',
+          sexLinked: '🐓/🐔 Si el gallo Piru es dorado puro, las pollitas hembras tenderán más al Piru y los machos al Choco.'
+        },
+
+        // 8. CHOCO x GIRO OSCURO
+        'choco__giro_oscuro': {
+          badge: 'Chocos y Giros Equilibrados',
+          badgeStyle: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40',
+          results: [
+            { id: 'choco', pct: 50, note: 'Chocos con golilla clara (Dd)' },
+            { id: 'oscuro', pct: 50, note: 'Giros oscuros / plateados (dd)' }
+          ],
+          explanation: 'Cruce muy balanceado: elimina los Dobo Blancos y reparte la camada mitad Choco y mitad Giro Oscuro.',
+          sexLinked: null
+        },
+        'giro_oscuro__choco': {
+          badge: 'Chocos y Giros Equilibrados',
+          badgeStyle: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40',
+          results: [
+            { id: 'choco', pct: 50, note: 'Chocos con golilla clara (Dd)' },
+            { id: 'oscuro', pct: 50, note: 'Giros oscuros / plateados (dd)' }
+          ],
+          explanation: 'El gallo Giro Oscuro fija la base plateada (S) en toda la camada, evitando que salten Pirus rojos.',
+          sexLinked: '✅ El gallo Giro Oscuro bloquea el rojo en primera generación.'
+        }
+      };
+
+      if (matrix[key]) {
+        return matrix[key];
+      }
+
+      // Cruces entre bases sólidas (Piru, Negro Puro, Giro Oscuro) sin factor Choco/Dobo
+      if (sire === 'piru' && dam === 'piru') {
+        return {
+          badge: 'Línea Piru Pura (s⁺)',
+          badgeStyle: 'bg-red-500/20 text-red-300 border-red-500/40',
+          results: [
+            { id: 'piru', pct: 100, note: '100% Pirus colorados encendidos' }
+          ],
+          explanation: 'Ambos padres carecen del gen de dilución (dd) y comparten el gen rojo/dorado. Toda la camada sale Piru parejo.',
+          sexLinked: null
+        };
+      }
+
+      if (sire === 'negro_puro' && dam === 'negro_puro') {
+        return {
+          badge: 'Base Oscura Cerrada (dd)',
+          badgeStyle: 'bg-slate-600/30 text-slate-200 border-slate-500/40',
+          results: [
+            { id: 'oscuro', pct: 100, note: '100% Negros / Oscuros sólidos' }
+          ],
+          explanation: 'Línea pura sin dilución. Útil para producir reproductores oscuros limpios que luego al cruzarse con Dobo Blanco darán 100% Chocos.',
+          sexLinked: null
+        };
+      }
+
+      if (sire === 'giro_oscuro' && dam === 'giro_oscuro') {
+        return {
+          badge: 'Línea Giro Cerrada (S)',
+          badgeStyle: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40',
+          results: [
+            { id: 'oscuro', pct: 100, note: '100% Giros Oscuros / Plateados' }
+          ],
+          explanation: 'Ambos padres aportan base plateada sin factor de dilución blanco. No salen Chocos ni Dobo Blancos.',
+          sexLinked: null
+        };
+      }
+
+      // Combinaciones cruzadas entre Piru, Negro y Giro Oscuro
+      if (sire === 'piru' && dam === 'giro_oscuro') {
+        return {
+          badge: 'Cruce Ligado al Sexo Clásico',
+          badgeStyle: 'bg-purple-500/20 text-purple-300 border-purple-500/40',
+          results: [
+            { id: 'oscuro', pct: 50, note: 'Pollos machos salen Giros (Z^S Z^s⁺)' },
+            { id: 'piru', pct: 50, note: 'Pollitas hembras salen Pirus / Coloradas (Z^s⁺ W)' }
+          ],
+          explanation: 'Al no haber gen de dilución en ninguno de los dos, no salen Chocos ni Dobos. La herencia ligada al sexo separa los colores: los machos heredan el plateado de la madre y las hembras el rojo del padre.',
+          sexLinked: '🐓 Machos = Giros | 🐔 Hembras = Pirus (Sexaje automático al nacer).'
+        };
+      }
+
+      if (sire === 'giro_oscuro' && dam === 'piru') {
+        return {
+          badge: 'Dominancia Plateada (S)',
+          badgeStyle: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40',
+          results: [
+            { id: 'oscuro', pct: 85, note: 'Giros oscuros / plateados en ambos sexos' },
+            { id: 'piru', pct: 15, note: 'Algunos con pecho o golilla rojiza' }
+          ],
+          explanation: 'El gallo Giro Oscuro transmite su cromosoma plateado dominante (Z^S) tanto a hijos como a hijas. Sin factor Dobo, no se producen Chocos.',
+          sexLinked: null
+        };
+      }
+
+      // Negro x Piru o Negro x Giro
+      return {
+        badge: 'Base Sólida Sin Dilución (dd)',
+        badgeStyle: 'bg-slate-600/30 text-slate-200 border-slate-500/40',
+        results: [
+          { id: 'oscuro', pct: 70, note: 'Oscuros / Giros con reflejos en golilla' },
+          { id: 'piru', pct: 30, note: 'Colorados oscuros / retintos' }
+        ],
+        explanation: 'Ninguno de los dos reproductores posee el gen de dilución (D) necesario para crear el fenotipo Choco o Dobo Blanco. Todos los pollos nacen con pigmentación intensa.',
+        sexLinked: '💡 Para sacar Chocos a partir de estas crías, necesitarás cruzarlas luego con un Dobo Blanco o un Choco.'
+      };
+    }
+
+    /**
+     * Renderiza los resultados del simulador en pantalla
+     */
+    function calculateCross() {
+      const sireVal = document.getElementById('sireSelect').value;
+      const damVal = document.getElementById('damSelect').value;
+
+      // Actualizar descripciones bajo cada selector
+      document.getElementById('sireDesc').textContent = PHENOTYPES[sireVal].desc;
+      document.getElementById('damDesc').textContent = PHENOTYPES[damVal].desc;
+
+      const outcome = getCrossOutcome(sireVal, damVal);
+
+      // Badge de estabilidad
+      const badgeEl = document.getElementById('badgeEstabilidad');
+      badgeEl.textContent = outcome.badge;
+      badgeEl.className = `text-xs font-extrabold uppercase px-3 py-1 rounded-full border ${outcome.badgeStyle}`;
+
+      // Mapear estilos visuales para cada barra de resultado
+      const barStyles = {
+        choco: { label: 'Choco (Pluma Objetivo)', bar: 'bg-gradient-to-r from-amber-700 to-amber-500', text: 'text-amber-400', icon: '🤎' },
+        dobo_blanco: { label: 'Dobo Blanco (Doble Dilución)', bar: 'bg-gradient-to-r from-slate-300 to-white', text: 'text-white', icon: '🤍' },
+        piru: { label: 'Piru (Rojo / Dorado)', bar: 'bg-gradient-to-r from-red-700 to-red-500', text: 'text-red-400', icon: '❤️' },
+        oscuro: { label: 'Negro / Giro Oscuro', bar: 'bg-gradient-to-r from-slate-700 to-cyan-700', text: 'text-cyan-300', icon: '🖤' }
+      };
+
+      const container = document.getElementById('resultsBarsContainer');
+      container.innerHTML = '';
+
+      outcome.results.forEach(item => {
+        const style = barStyles[item.id];
+        const row = document.createElement('div');
+        row.className = 'bg-slate-950 border border-slate-800/90 rounded-xl p-3.5 space-y-2';
+        row.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-base">${style.icon}</span>
+              <span class="font-bold text-sm sm:text-base ${style.text}">${style.label}</span>
+            </div>
+            <span class="font-display text-xl sm:text-2xl font-bold ${style.text}">${item.pct}%</span>
+          </div>
+          <div class="w-full bg-slate-800 rounded-full h-3 overflow-hidden">
+            <div class="${style.bar} h-3 rounded-full transition-all duration-500" style="width: ${item.pct}%"></div>
+          </div>
+          <p class="text-xs text-slate-400">${item.note}</p>
+        `;
+        container.appendChild(row);
+      });
+
+      // Explicación científica y nota ligada al sexo
+      document.getElementById('geneticExplanationText').textContent = outcome.explanation;
+      const sexNoteEl = document.getElementById('sexLinkedNote');
+      if (outcome.sexLinked) {
+        sexNoteEl.textContent = outcome.sexLinked;
+        sexNoteEl.classList.remove('hidden');
+      } else {
+        sexNoteEl.classList.add('hidden');
+      }
+    }
+
+    /**
+     * Aplica un preset rápido (Fórmula 100% Chocos o Cruce del Patio)
+     */
+    function applyPreset(sire, dam) {
+      document.getElementById('sireSelect').value = sire;
+      document.getElementById('damSelect').value = dam;
+      calculateCross();
+      showToast(sire === 'dobo_blanco' ? '🏆 Fórmula 100% Chocos cargada' : '🗿 Cruce Choco × Choco cargado');
+    }
+
+    /**
+     * Invierte el sexo entre padre y madre
+     */
+    function swapParents() {
+      const sireEl = document.getElementById('sireSelect');
+      const damEl = document.getElementById('damSelect');
+      const temp = sireEl.value;
+      sireEl.value = damEl.value;
+      damEl.value = temp;
+      calculateCross();
+      showToast('⇄ Sexos de reproductores invertidos');
+    }
+
+    /**
+     * Cambio de pestañas entre Simulador y Bitácora
+     */
+    function switchTab(tabName) {
+      const simSection = document.getElementById('sectionSimulador');
+      const bitSection = document.getElementById('sectionBitacora');
+      const simBtn = document.getElementById('tabSimuladorBtn');
+      const bitBtn = document.getElementById('tabBitacoraBtn');
+
+      if (tabName === 'simulador') {
+        simSection.classList.remove('hidden');
+        bitSection.classList.add('hidden');
+        simBtn.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-panamaRed text-white shadow';
+        bitBtn.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white';
+      } else {
+        simSection.classList.add('hidden');
+        bitSection.classList.remove('hidden');
+        bitBtn.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-panamaRed text-white shadow';
+        simBtn.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white';
+        renderBreedingRecords();
+      }
+    }
+
+    /**
+     * Envía la pareja seleccionada en el simulador directamente al formulario de bitácora
+     */
+    function sendCurrentCrossToLog() {
+      const mapToSelect = {
+        choco: 'Choco',
+        dobo_blanco: 'Dobo Blanco',
+        piru: 'Piru',
+        negro_puro: 'Negro Puro',
+        giro_oscuro: 'Giro Oscuro'
+      };
+      const sireVal = document.getElementById('sireSelect').value;
+      const damVal = document.getElementById('damSelect').value;
+
+      document.getElementById('logSireColor').value = mapToSelect[sireVal];
+      document.getElementById('logDamColor').value = mapToSelect[damVal];
+      switchTab('bitacora');
+      showToast('📋 Pareja transferida al formulario de registro');
+    }
+
+    /**
+     * GESTIÓN DE BITÁCORA LOCAL (localStorage)
+     */
+    const STORAGE_KEY = 'gallistica_pura_panama_records_v1';
+
+    function getRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveRecordsToStorage(records) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      } catch (e) {
+        showToast('⚠️ No se pudo guardar en el almacenamiento local');
+      }
+    }
+
+    function saveBreedingRecord(event) {
+      event.preventDefault();
+
+      const sireId = document.getElementById('logSireId').value.trim();
+      const damId = document.getElementById('logDamId').value.trim();
+      const sireColor = document.getElementById('logSireColor').value;
+      const damColor = document.getElementById('logDamColor').value;
+      const date = document.getElementById('logDate').value;
+      const countChoco = parseInt(document.getElementById('countChoco').value, 10) || 0;
+      const countDobo = parseInt(document.getElementById('countDobo').value, 10) || 0;
+      const countPiru = parseInt(document.getElementById('countPiru').value, 10) || 0;
+      const countOscuro = parseInt(document.getElementById('countOscuro').value, 10) || 0;
+      const notes = document.getElementById('logNotes').value.trim();
+
+      const newRecord = {
+        id: Date.now().toString(),
+        sireId,
+        damId,
+        sireColor,
+        damColor,
+        date,
+        counts: {
+          choco: countChoco,
+          dobo: countDobo,
+          piru: countPiru,
+          oscuro: countOscuro
+        },
+        notes
+      };
+
+      const records = getRecords();
+      records.unshift(newRecord);
+      saveRecordsToStorage(records);
+
+      // Limpiar contadores y notas manteniendo fecha
+      document.getElementById('logSireId').value = '';
+      document.getElementById('logDamId').value = '';
+      document.getElementById('countChoco').value = '0';
+      document.getElementById('countDobo').value = '0';
+      document.getElementById('countPiru').value = '0';
+      document.getElementById('countOscuro').value = '0';
+      document.getElementById('logNotes').value = '';
+
+      renderBreedingRecords();
+      showToast('✅ Camada guardada en la bitácora del patio');
+    }
+
+    function deleteRecord(id) {
+      const records = getRecords().filter(r => r.id !== id);
+      saveRecordsToStorage(records);
+      renderBreedingRecords();
+      showToast('🗑️ Registro eliminado');
+    }
+
+    function clearAllRecordsPrompt() {
+      document.getElementById('confirmClearBox').classList.remove('hidden');
+    }
+
+    function cancelClearAll() {
+      document.getElementById('confirmClearBox').classList.add('hidden');
+    }
+
+    function executeClearAll() {
+      saveRecordsToStorage([]);
+      document.getElementById('confirmClearBox').classList.add('hidden');
+      renderBreedingRecords();
+      showToast('🧹 Historial del patio limpiado');
+    }
+
+    function renderBreedingRecords() {
+      const records = getRecords();
+      document.getElementById('countBitacoraBadge').textContent = records.length;
+
+      // Actualizar estadísticas globales
+      let totalChoco = 0, totalDobo = 0, totalPiru = 0, totalOscuro = 0;
+      records.forEach(r => {
+        totalChoco += r.counts.choco;
+        totalDobo += r.counts.dobo;
+        totalPiru += r.counts.piru;
+        totalOscuro += r.counts.oscuro;
+      });
+
+      document.getElementById('statTotalChoco').textContent = totalChoco;
+      document.getElementById('statTotalDobo').textContent = totalDobo;
+      document.getElementById('statTotalPiru').textContent = totalPiru;
+      document.getElementById('statTotalOscuro').textContent = totalOscuro;
+
+      const btnClearAll = document.getElementById('btnClearAll');
+      if (records.length > 0) {
+        btnClearAll.classList.remove('hidden');
+      } else {
+        btnClearAll.classList.add('hidden');
+      }
+
+      const listContainer = document.getElementById('breedingListContainer');
+      if (records.length === 0) {
+        listContainer.innerHTML = `
+          <div class="bg-slate-900/70 border border-dashed border-slate-700 rounded-2xl p-8 text-center space-y-2">
+            <div class="text-3xl">🐓🇵🇦</div>
+            <p class="font-bold text-slate-300 text-sm">Aún no tienes camadas registradas en tu patio</p>
+            <p class="text-xs text-slate-500">Usa el formulario de la izquierda para anotar tus placas, cruces y cuántos pollos salieron de cada pluma.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listContainer.innerHTML = '';
+      records.forEach(rec => {
+        const totalPollo = rec.counts.choco + rec.counts.dobo + rec.counts.piru + rec.counts.oscuro;
+        const card = document.createElement('div');
+        card.className = 'bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-2xl p-4 shadow-md transition space-y-3';
+        card.innerHTML = `
+          <div class="flex flex-wrap items-start justify-between gap-2 border-b border-slate-800 pb-2.5">
+            <div>
+              <div class="flex items-center gap-2 text-xs text-slate-400 font-semibold">
+                <span>📅 ${rec.date || 'Sin fecha'}</span>
+                <span>•</span>
+                <span class="text-panamaGold font-bold">${totalPollo} pollos nacidos</span>
+              </div>
+              <h4 class="font-display text-base sm:text-lg text-white mt-0.5">
+                <span class="text-blue-400">🐓 ${escapeHtml(rec.sireId)}</span> (${rec.sireColor}) 
+                <span class="text-slate-500 mx-1">×</span> 
+                <span class="text-rose-400">🐔 ${escapeHtml(rec.damId)}</span> (${rec.damColor})
+              </h4>
+            </div>
+            <button onclick="deleteRecord('${rec.id}')" class="text-xs bg-slate-950 hover:bg-rose-950 text-slate-400 hover:text-rose-300 border border-slate-800 px-2.5 py-1.5 rounded-lg transition" title="Eliminar camada">
+              Eliminar
+            </button>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2 text-center text-xs">
+            <div class="bg-slate-950 rounded-lg p-2 border border-amber-800/30">
+              <span class="block font-extrabold text-amber-400 text-sm">${rec.counts.choco}</span>
+              <span class="text-slate-400 text-[11px]">Chocos</span>
+            </div>
+            <div class="bg-slate-950 rounded-lg p-2 border border-slate-700/40">
+              <span class="block font-extrabold text-white text-sm">${rec.counts.dobo}</span>
+              <span class="text-slate-400 text-[11px]">Dobos</span>
+            </div>
+            <div class="bg-slate-950 rounded-lg p-2 border border-red-800/30">
+              <span class="block font-extrabold text-red-400 text-sm">${rec.counts.piru}</span>
+              <span class="text-slate-400 text-[11px]">Pirus</span>
+            </div>
+            <div class="bg-slate-950 rounded-lg p-2 border border-cyan-800/30">
+              <span class="block font-extrabold text-cyan-300 text-sm">${rec.counts.oscuro}</span>
+              <span class="text-slate-400 text-[11px]">Oscuros</span>
+            </div>
+          </div>
+
+          ${rec.notes ? `<p class="text-xs text-slate-300 bg-slate-950/70 px-3 py-2 rounded-lg border border-slate-800/80 italic">"${escapeHtml(rec.notes)}"</p>` : ''}
+        `;
+        listContainer.appendChild(card);
+      });
+    }
+
+    /**
+     * Escapa caracteres HTML para evitar inyecciones en notas de usuario
+     */
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, function (m) {
+        return ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        })[m];
+      });
+    }
+
+    /**
+     * Muestra mensaje Toast elegante
+     */
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      const msgEl = document.getElementById('toastMessage');
+      msgEl.textContent = msg;
+
+      toast.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      });
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 2800);
+    }
+
+    // Inicialización al cargar la página
+    window.addEventListener('DOMContentLoaded', () => {
+      // Establecer fecha de hoy por defecto en el formulario
+      const today = new Date().toISOString().split('T')[0];
+      const dateInput = document.getElementById('logDate');
+      if (dateInput) dateInput.value = today;
+
+      calculateCross();
+      renderBreedingRecords();
+    });
+  </script>
+</body>
+</html>
