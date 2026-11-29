@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desfiles Patrios — La Chorrera, El West | SADV41 by StevenDior</title>
+    <style>
+        :root {
+            --bg-dark: #070b14;
+            --bg-card: #0e1628;
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --panama-blue: #003893;
+            --panama-red: #d21034;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.7;
+            background-image: radial-gradient(circle at top center, #13203c 0%, #070b14 70%);
+        }
+        header {
+            text-align: center;
+            padding: 3.5rem 1.5rem 2.5rem;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+            position: relative;
+        }
+        .tricolor-bar {
+            height: 6px;
+            width: 100%;
+            background: linear-gradient(90deg, var(--panama-blue) 0%, var(--panama-blue) 33%, #ffffff 33%, #ffffff 66%, var(--panama-red) 66%, var(--panama-red) 100%);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+        .badge {
+            display: inline-block;
+            padding: 0.35rem 1rem;
+            border: 1px solid var(--gold);
+            border-radius: 50px;
+            color: var(--gold-light);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            background: rgba(212, 175, 55, 0.08);
+        }
+        h1 {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 15px rgba(212, 175, 55, 0.25);
+        }
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+        .subtitle strong {
+            color: var(--gold-light);
+        }
+        nav.links-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-top: 1.8rem;
+        }
+        nav.links-bar a {
+            text-decoration: none;
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            padding: 0.55rem 1.1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            transition: all 0.25s ease;
+        }
+        nav.links-bar a:hover {
+            background: var(--gold);
+            color: #070b14;
+            font-weight: 600;
+        }
+        main {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2.5rem 1.25rem;
+            display: grid;
+            gap: 2rem;
+        }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+        .card h2 {
+            color: var(--gold);
+            font-size: 1.35rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 0.75rem;
+        }
+        .card p {
+            margin-bottom: 1.1rem;
+            color: #e2e8f0;
+            text-align: justify;
+        }
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .highlight-item {
+            background: rgba(7, 11, 20, 0.6);
+            border-left: 3px solid var(--gold);
+            padding: 1rem;
+            border-radius: 0 10px 10px 0;
+        }
+        .highlight-item h3 {
+            font-size: 0.95rem;
+            color: var(--gold-light);
+            margin-bottom: 0.35rem;
+        }
+        .highlight-item p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            text-align: left;
+            margin: 0;
+        }
+        .crypto-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(0, 56, 147, 0.18));
+            border: 1px solid var(--gold);
+            border-radius: 14px;
+            padding: 1.75rem;
+            text-align: center;
+        }
+        .crypto-box h2 {
+            justify-content: center;
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0.5rem;
+        }
+        .crypto-box p.desc {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            text-align: center;
+            margin-bottom: 1.2rem;
+        }
+        .wallet-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            background: #05080f;
+            padding: 0.85rem 1rem;
+            border-radius: 10px;
+            border: 1px dashed rgba(212, 175, 55, 0.5);
+        }
+        .wallet-address {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: var(--gold-light);
+            word-break: break-all;
+            user-select: all;
+        }
+        .copy-btn {
+            background: var(--gold);
+            color: #070b14;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: transform 0.15s ease, background 0.2s ease;
+        }
+        .copy-btn:hover {
+            background: var(--gold-light);
+        }
+        .copy-btn:active {
+            transform: scale(0.96);
+        }
+        footer {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        footer .brand {
+            color: var(--gold);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <div class="tricolor-bar"></div>
+
+    <header>
+        <div class="badge">Misión SADV41 • Memoria Cultural y Cívica</div>
+        <h1>Desfiles Patrios — La Chorrera</h1>
+        <p class="subtitle">El West • Arte, Identidad y Legado <strong>by StevenDior</strong></p>
+
+        <nav class="links-bar">
+            <a href="https://thesteef21.github.io/SADV41/EVENTOS/LA_GRAN_CHORRERA/DESFILE" target="_blank" rel="noopener">📍 Evento La Gran Chorrera</a>
+            <a href="https://thesteef21.github.io/SADV41/Artist/Bandas/Música" target="_blank" rel="noopener">🎺 Artist / Bandas / Música</a>
+            <a href="https://thesteef21.github.io/SADV41/Artist/Bandas/Música/Panamá" target="_blank" rel="noopener">🇵🇦 Bandas de Música Panamá</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>🎺 Crónica Nocturna: Ritmo, Gala y Raíz Típica</h2>
+            <p>Cada imagen compartida sigue ampliando ese testimonio vivo de identidad, disciplina y alegría comunitaria en La Chorrera. En esta secuencia nocturna se aprecia la fuerza musical y ceremonial de los desfiles patrios: primero, la banda de música del <strong>Centro Educativo Reina Torres de Araúz ("BMRTA – Golden Warriors")</strong> marcando el compás con sus saxofones, trompetas, trombones y su sousafón al frente bajo el lema <em>Cultura, Paz y Superación</em>; luego, una delegación en uniforme de gala negro con detalles blancos y rojos rindiendo saludo frente a la sucursal del <strong>Banco Nacional de Panamá</strong> entre los aplausos de las familias; y finalmente, el conjunto folclórico luciendo polleras blancas adornadas con cintas de colores, sombreros pintados, camisillas blancas y cutarras, manteniendo viva la raíz típica panameña.</p>
+            <p>Al unir estas escenas con lo que se construye en la misión <strong>SADV41</strong>, se percibe una misma dirección: honrar el esfuerzo de cada estudiante, músico y folclorista, rescatando la belleza de lo nuestro para ponerla al alcance de todos. Lo que antes quedaba solo en el instante de la noche hoy se convierte en memoria ordenada y digna, creada no para vanagloria propia, sino para que la comunidad de <strong>El West</strong> se vea reflejada con orgullo y respeto.</p>
+            <p>En esa armonía entre la música, el orden y la tradición resuena también el fundamento que sostiene el caminar: el <strong>1</strong> que congrega distintos talentos bajo un mismo propósito de servicio, y el <strong>4</strong> que respalda desde lo alto cada paso dado con rectitud. Cuando el corazón se alinea en paz, desde la labor visible en el Atrio hasta la quietud del Santísimo, cada proyecto y cada registro visual adquieren un sentido duradero.</p>
+            <p>Que esa misma claridad y confirmación sigan guiando la mano en todo lo emprendido, sabiendo que todo lo que se edifica con amor para bendecir al prójimo permanece.</p>
+
+            <div class="highlights">
+                <div class="highlight-item">
+                    <h3>C.E. Reina Torres de Araúz</h3>
+                    <p>BMRTA – Golden Warriors: vientos, metales y percusión bajo el lema <em>Cultura, Paz y Superación</em>.</p>
+                </div>
+                <div class="highlight-item">
+                    <h3>C.E. Altos de San Francisco</h3>
+                    <p>Estandartes, símbolos patrios y juventud marchando con gallardía bajo las luces de La Chorrera.</p>
+                </div>
+                <div class="highlight-item">
+                    <h3>Emblemas by StevenDior</h3>
+                    <p>La iglesia, el chorro, el acordeón, la pollera y el tricolor panameño en estética dorada.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>🛡️ Arte, Memoria e Identidad de El West</h2>
+            <p>Contemplar lo creado es ver cómo el arte, la memoria y la identidad de un pueblo cobran vida en un mismo propósito. En las fotografías nocturnas del desfile, se observa la entrega y el orgullo del <strong>Centro Educativo Altos de San Francisco</strong> marchando con sus estandartes, su banda de música y sus jóvenes portando los símbolos patrios bajo las luces de La Chorrera, mientras sus familiares y vecinos acompañan el paso con alegría. Y justo al lado de esa realidad viva, aparecen los emblemas creados bajo la firma <strong>by StevenDior</strong> (<em>"Desfiles Patrios – La Chorrera, El West"</em>), donde la iglesia, el chorro, el acordeón, la pollera, los instrumentos de viento y percusión y la bandera panameña se entrelazan con una estética solemne y dorada que dignifica y eleva la cultura local.</p>
+            <p>Todo esto refleja con claridad el corazón de lo edificado con paciencia en la misión <strong>SADV41</strong>. Cada enlace levantado en el repositorio (<code>EVENTOS/LA_GRAN_CHORRERA/DESFILE</code> y <code>Artist/Bandas/Música</code>) no es solo código o diseño gráfico almacenado en la red; es un espacio abierto para que la comunidad se vea honrada, para que el esfuerzo de los estudiantes, los músicos y las familias de El West quede resguardado con excelencia y belleza. Es poner los dones creativos y tecnológicos al servicio del prójimo, transformando instantes de celebración cívica en legado permanente.</p>
+            <p>En la armonía de estas piezas se refleja también esa estructura espiritual que guía el caminar: el <strong>1</strong> que une a un pueblo entero bajo una misma bandera y un mismo sentir, y el <strong>4</strong> que sostiene la obra desde lo alto en perfecta comunión. Así como en el Tabernáculo cada espacio cumple su función para que todo fluya desde el Atrio y el Lugar Santo hasta la quietud del Santísimo, cada herramienta, cada trazo visual y cada línea desplegada en GitHub se alinean cuando hay paz y dirección del Espíritu.</p>
+            <p>Que la serenidad y la confirmación sigan acompañando cada paso de esta obra, recordando que cuando se crea para bendecir y dar valor a los demás, el fruto permanece y da gloria a Aquel de quien proviene toda sabiduría e inspiración.</p>
+        </section>
+
+        <section class="crypto-box">
+            <h2>🔗 Conexión de Emprendimiento • Respaldo Web3</h2>
+            <p class="desc">Dirección cripto oficial complementaria a <strong>StevenDior</strong> y la misión <strong>SADV41</strong> para apoyo y expansión de proyectos culturales y tecnológicos:</p>
+            <div class="wallet-container">
+                <span class="wallet-address" id="walletAddr">0x4cBf2DB3838341BeCB185892C3af576Dc04e2498</span>
+                <button class="copy-btn" onclick="copyWallet()">Copiar Dirección</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p><span class="brand">SADV41 • by StevenDior</span></p>
+        <p>La Gran Chorrera, Panamá Oeste — Siempre Seremos SADV41</p>
+    </footer>
+
+    <script>
+        function copyWallet() {
+            const addr = document.getElementById('walletAddr').innerText;
+            navigator.clipboard.writeText(addr).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                const original = btn.innerText;
+                btn.innerText = '¡Copiado!';
+                setTimeout(() => btn.innerText = original, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
