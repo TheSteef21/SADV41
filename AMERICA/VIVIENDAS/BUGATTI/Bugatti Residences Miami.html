@@ -1,0 +1,919 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Bugatti Residences Miami</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap">
+
+<style>
+/*
+  BUGATTI RESIDENCES MIAMI
+  Layout: editorial full-bleed hero con tabla de inventario y fichas de piso
+  Paleta: obsidiana profunda + platino + oro champagne + blanc
+*/
+:root {
+  --obsidian: #0a0a0c;
+  --noir: #111116;
+  --carbon: #1c1c22;
+  --steel: #2e2e38;
+  --platinum: #9a9aaa;
+  --blanc: #f0ede8;
+  --blanc-2: #d8d4cc;
+  --champagne: #c9a96e;
+  --champagne-lt: #e2c896;
+  --white: #ffffff;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --obsidian: #f0ede8;
+    --noir: #e8e4dc;
+    --carbon: #d8d4cc;
+    --steel: #bab6ae;
+    --platinum: #5a5a66;
+    --blanc: #111116;
+    --blanc-2: #2e2e38;
+    --champagne: #9a7340;
+    --champagne-lt: #7a5a28;
+    --white: #0a0a0c;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --obsidian: #f0ede8;
+  --noir: #e8e4dc;
+  --carbon: #d8d4cc;
+  --steel: #bab6ae;
+  --platinum: #5a5a66;
+  --blanc: #111116;
+  --blanc-2: #2e2e38;
+  --champagne: #9a7340;
+  --champagne-lt: #7a5a28;
+  --white: #0a0a0c;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--obsidian);
+  color: var(--blanc);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+
+/* ─── HERO ───────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 4rem;
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 3rem);
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 30%, #1a1420 0%, transparent 65%),
+    radial-gradient(ellipse 50% 80% at 10% 80%, #0d0d18 0%, transparent 60%),
+    linear-gradient(170deg, #0a0a0c 0%, #12101a 40%, #0c0c14 100%);
+  z-index: 0;
+}
+
+.hero-ornament {
+  position: absolute;
+  top: 0; right: 0;
+  width: min(600px, 65vw);
+  height: 100%;
+  z-index: 1;
+  opacity: 0.18;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 2px,
+      rgba(201,169,110,0.4) 2px,
+      rgba(201,169,110,0.4) 3px
+    );
+  -webkit-mask-image: radial-gradient(ellipse 80% 90% at 90% 20%, black 20%, transparent 70%);
+  mask-image: radial-gradient(ellipse 80% 90% at 90% 20%, black 20%, transparent 70%);
+}
+
+.hero-line {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--champagne) 30%, transparent);
+  opacity: 0.15;
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+}
+
+.hero-eyebrow {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 2.5rem;
+  height: 1px;
+  background: var(--champagne);
+  flex-shrink: 0;
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(3.2rem, 8vw, 6.5rem);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  color: var(--blanc);
+  text-wrap: balance;
+  margin-bottom: 0.4rem;
+}
+
+h1 em {
+  font-style: italic;
+  color: var(--champagne-lt);
+}
+
+.hero-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--platinum);
+  margin-bottom: 2.5rem;
+  line-height: 1.4;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--blanc);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--platinum);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2rem;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0.5;
+  writing-mode: vertical-rl;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--platinum);
+}
+
+.hero-scroll::after {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 3rem;
+  background: var(--platinum);
+  flex-shrink: 0;
+}
+
+/* ─── SECTION BASE ───────────────────────────────────────── */
+section {
+  padding-block: 5rem;
+}
+
+.section-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--blanc);
+  text-wrap: balance;
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--blanc);
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, var(--champagne) 0%, transparent 60%);
+  margin-bottom: 3rem;
+  opacity: 0.4;
+}
+
+/* ─── INTRO ──────────────────────────────────────────────── */
+.intro {
+  background: var(--noir);
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  padding-inline: max(16px, env(safe-area-inset-left, 0px));
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.intro-lead {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--blanc);
+}
+
+.intro-body {
+  font-size: 0.88rem;
+  line-height: 1.8;
+  color: var(--platinum);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.tag-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.tag {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: 1px solid var(--champagne);
+  color: var(--champagne);
+  padding: 0.3rem 0.8rem;
+  border-radius: 2px;
+}
+
+/* ─── AMENIDADES ─────────────────────────────────────────── */
+.amenities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1px;
+  background: var(--steel);
+  border: 1px solid var(--steel);
+}
+
+.amenity {
+  background: var(--noir);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.amenity-icon {
+  font-size: 1.3rem;
+  margin-bottom: 0.25rem;
+}
+
+.amenity-name {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--blanc);
+  letter-spacing: 0.03em;
+}
+
+.amenity-desc {
+  font-size: 0.75rem;
+  color: var(--platinum);
+  line-height: 1.5;
+}
+
+/* ─── INVENTARIO ─────────────────────────────────────────── */
+.inventory {
+  background: var(--obsidian);
+}
+
+.filter-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.filter-btn {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.4rem 1.1rem;
+  border: 1px solid var(--steel);
+  background: transparent;
+  color: var(--platinum);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover, .filter-btn.active {
+  border-color: var(--champagne);
+  color: var(--champagne);
+  background: rgba(201,169,110,0.06);
+}
+
+.filter-btn:focus-visible {
+  outline: 2px solid var(--champagne);
+  outline-offset: 2px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--steel);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  min-width: 720px;
+}
+
+thead th {
+  text-align: left;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--platinum);
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid var(--steel);
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+tbody tr {
+  border-bottom: 1px solid rgba(46,46,56,0.6);
+  transition: background 0.15s;
+  cursor: default;
+}
+
+tbody tr:hover {
+  background: rgba(201,169,110,0.04);
+}
+
+tbody tr.hidden-row { display: none; }
+
+td {
+  padding: 1.1rem 1.2rem;
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+  color: var(--blanc-2);
+}
+
+td.unit-id {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--blanc);
+}
+
+td.price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  color: var(--champagne-lt);
+  white-space: nowrap;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border-radius: 2px;
+  border: 1px solid var(--champagne);
+  color: var(--champagne);
+  white-space: nowrap;
+}
+
+.badge.preferred {
+  background: rgba(201,169,110,0.1);
+}
+
+/* ─── PRICING STRUCTURE ───────────────────────────────────── */
+.payment-plan {
+  background: var(--carbon);
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  padding-inline: max(16px, env(safe-area-inset-left, 0px));
+}
+
+.payment-steps {
+  display: flex;
+  gap: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+}
+
+.pay-step {
+  flex: 1;
+  min-width: 140px;
+  padding: 1.5rem 1.2rem;
+  position: relative;
+  border-left: 1px solid var(--steel);
+}
+
+.pay-step:first-child { border-left: none; }
+
+.pay-pct {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: var(--champagne);
+  line-height: 1;
+  margin-bottom: 0.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pay-label {
+  font-size: 0.72rem;
+  color: var(--platinum);
+  line-height: 1.4;
+}
+
+.pay-step-num {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: var(--steel);
+  text-transform: uppercase;
+}
+
+/* ─── VIEWS ──────────────────────────────────────────────── */
+.view-band {
+  background: var(--noir);
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  padding-inline: max(16px, env(safe-area-inset-left, 0px));
+}
+
+.view-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1px;
+  background: var(--steel);
+}
+
+.view-card {
+  background: var(--noir);
+  padding: 2rem;
+}
+
+.view-floors {
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  margin-bottom: 0.5rem;
+}
+
+.view-card h3 { margin-bottom: 0.5rem; }
+
+.view-desc {
+  font-size: 0.82rem;
+  color: var(--platinum);
+  line-height: 1.6;
+}
+
+.view-range {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.view-range-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--platinum);
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--steel);
+  font-variant-numeric: tabular-nums;
+}
+
+.view-range-line span:last-child {
+  color: var(--champagne-lt);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.9rem;
+}
+
+/* ─── FOOTER ─────────────────────────────────────────────── */
+footer {
+  border-top: 1px solid var(--steel);
+  padding-block: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  color: var(--platinum);
+}
+
+.footer-note {
+  font-size: 0.7rem;
+  color: var(--steel);
+  max-width: 400px;
+  line-height: 1.6;
+  text-align: right;
+}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .intro-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .hero-scroll { display: none; }
+  .payment-steps { flex-direction: column; }
+  .pay-step { border-left: none; border-top: 1px solid var(--steel); }
+  .pay-step:first-child { border-top: none; }
+  .footer-note { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-line"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Bugatti Residences · Miami, Florida</p>
+    <h1>Where the river<br>meets <em>the sky</em></h1>
+    <p class="hero-sub">Canal waterfront living, elevated to the Bugatti standard.<br>Levels 6–52 · Brickell, Miami</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">8</span>
+        <span class="stat-label">Unidades disponibles</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">$2.4M</span>
+        <span class="stat-label">Precio desde</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">52</span>
+        <span class="stat-label">Niveles</span>
+      </div>
+    </div>
+  </div>
+
+  <span class="hero-scroll" aria-hidden="true">Scroll</span>
+</div>
+
+<!-- INTRO -->
+<section class="intro">
+  <p class="section-label">La residencia</p>
+  <div class="divider"></div>
+  <div class="intro-grid">
+    <div class="intro-lead">
+      Cada residencia tiene vista completa al canal. Los pisos superiores dominan toda la Bahía de Biscayne y el horizonte del downtown.
+    </div>
+    <div class="intro-body">
+      <p>Bugatti Residences Miami representa la primera incursión de la marca en arquitectura residencial de este continente: un edificio de 52 niveles en Brickell diseñado bajo los mismos estándares de ingeniería y detalle de la casa automotriz francesa.</p>
+      <p>Valet, conserjería 24/7, butler y servicios de hotel cinco estrellas integrados en su propia vivienda privada con frente al agua.</p>
+      <div class="tag-row">
+        <span class="tag">Canal Water View</span>
+        <span class="tag">Biscayne Bay</span>
+        <span class="tag">Pre-launch pricing</span>
+        <span class="tag">Bugatti branded</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMENIDADES -->
+<section>
+  <p class="section-label">Amenidades exclusivas</p>
+  <div class="divider"></div>
+  <div class="amenities-grid">
+    <div class="amenity">
+      <div class="amenity-icon">▲</div>
+      <div class="amenity-name">Rooftop Pool & Deck</div>
+      <div class="amenity-desc">Piscina en azotea con vistas panorámicas al skyline de Miami</div>
+    </div>
+    <div class="amenity">
+      <div class="amenity-icon">◆</div>
+      <div class="amenity-name">Bugatti Spa</div>
+      <div class="amenity-desc">Spa de marca, saunas y salas de tratamiento de diseño exclusivo</div>
+    </div>
+    <div class="amenity">
+      <div class="amenity-icon">●</div>
+      <div class="amenity-name">Fitness & Wellness</div>
+      <div class="amenity-desc">Gimnasio world-class, cold plunge, yoga y Pilates</div>
+    </div>
+    <div class="amenity">
+      <div class="amenity-icon">◇</div>
+      <div class="amenity-name">Champagne Club</div>
+      <div class="amenity-desc">Bar y Champagne Club exclusivo para residentes</div>
+    </div>
+    <div class="amenity">
+      <div class="amenity-icon">▪</div>
+      <div class="amenity-name">Private Dining</div>
+      <div class="amenity-desc">Comedor privado y lounge de miembros para reuniones y entretenimiento</div>
+    </div>
+    <div class="amenity">
+      <div class="amenity-icon">▷</div>
+      <div class="amenity-name">Business Suites</div>
+      <div class="amenity-desc">Oficinas privadas con servicio completo para residentes</div>
+    </div>
+    <div class="amenity">
+      <div class="amenity-icon">⬡</div>
+      <div class="amenity-name">Yacht Privado</div>
+      <div class="amenity-desc">Yate exclusivo disponible para reserva de residentes (detalles a confirmar)</div>
+    </div>
+    <div class="amenity">
+      <div class="amenity-icon">★</div>
+      <div class="amenity-name">Butler & Valet</div>
+      <div class="amenity-desc">Servicios white-glove, valet y parqueo incluido para cada unidad</div>
+    </div>
+  </div>
+</section>
+
+<!-- VISTAS POR NIVEL -->
+<section class="view-band">
+  <p class="section-label">Distribución por niveles</p>
+  <div class="divider"></div>
+  <div class="view-cards">
+    <div class="view-card">
+      <p class="view-floors">Niveles 6–29</p>
+      <h3>1 y 2 Habitaciones</h3>
+      <p class="view-desc">5 residencias por piso. 3 de una habitación al centro, 2 de dos habitaciones en esquina. Vista canal garantizada.</p>
+      <div class="view-range">
+        <div class="view-range-line"><span>1 Hab · 873–1,000 SF</span><span>desde $2,261,070</span></div>
+        <div class="view-range-line"><span>2 Hab · 1,322–1,739 SF</span><span>desde $3,423,980</span></div>
+      </div>
+    </div>
+    <div class="view-card">
+      <p class="view-floors">Niveles 32–42</p>
+      <h3>2 Habitaciones Premium</h3>
+      <p class="view-desc">4 residencias por piso. Terrazas esquina de hasta 426 SF. Posición elevada sobre el punto medio de la torre con vista al mar y al skyline.</p>
+      <div class="view-range">
+        <div class="view-range-line"><span>2 Hab · 1,322–1,525 SF</span><span>desde $3,175,000</span></div>
+      </div>
+    </div>
+    <div class="view-card">
+      <p class="view-floors">Niveles 45–52</p>
+      <h3>3 Hab + Den · Half-Floor</h3>
+      <p class="view-desc">Solo 2 residencias exclusivas de medio piso por nivel. Terrazas privadas frente al agua de 614–720 SF. Vistas panorámicas al río, Brickell y el skyline completo.</p>
+      <div class="view-range">
+        <div class="view-range-line"><span>3 Hab + Den · 2,738–2,892 SF</span><span>desde $7,091,420</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INVENTARIO -->
+<section class="inventory">
+  <p class="section-label">Inventario disponible · 8 unidades</p>
+  <div class="divider"></div>
+
+  <div class="filter-row" role="group" aria-label="Filtrar por habitaciones">
+    <button class="filter-btn active" data-filter="all">Todos</button>
+    <button class="filter-btn" data-filter="1">1 Habitación</button>
+    <button class="filter-btn" data-filter="2">2 Habitaciones</button>
+    <button class="filter-btn" data-filter="3">3 Habitaciones</button>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Unidad</th>
+          <th>Tipología</th>
+          <th>Piso · Posición</th>
+          <th>Interior SF</th>
+          <th>Balcón / Terraza SF</th>
+          <th>Total SF</th>
+          <th>Precio USD</th>
+          <th>Reserva / Depósito</th>
+        </tr>
+      </thead>
+      <tbody id="inventory-body">
+        <tr data-beds="1">
+          <td class="unit-id">2602</td>
+          <td>1 Hab + Den / 1 Baño</td>
+          <td>Piso 26 · Central</td>
+          <td>1,018</td>
+          <td>156</td>
+          <td>1,174</td>
+          <td class="price">$2,375,000</td>
+          <td><span>$50K / $950K</span></td>
+        </tr>
+        <tr data-beds="2">
+          <td class="unit-id">2601</td>
+          <td>2 Hab / 2.5 Baños</td>
+          <td>Piso 26 · Esquina Oeste</td>
+          <td>1,313</td>
+          <td>400</td>
+          <td>1,713</td>
+          <td class="price">$3,125,000</td>
+          <td><span class="badge preferred">Preferencial</span></td>
+        </tr>
+        <tr data-beds="2">
+          <td class="unit-id">3202</td>
+          <td>2 Hab / 2.5 Baños</td>
+          <td>Piso 32 · Central-Oeste</td>
+          <td>1,419</td>
+          <td>214</td>
+          <td>1,633</td>
+          <td class="price">$3,175,000</td>
+          <td><span class="badge preferred">Preferencial</span></td>
+        </tr>
+        <tr data-beds="2">
+          <td class="unit-id">3301</td>
+          <td>2 Hab / 2.5 Baños</td>
+          <td>Piso 33 · Esquina Oeste</td>
+          <td>1,321</td>
+          <td>400</td>
+          <td>1,722</td>
+          <td class="price">$3,340,000</td>
+          <td><span class="badge preferred">Preferencial</span></td>
+        </tr>
+        <tr data-beds="2">
+          <td class="unit-id">1905</td>
+          <td>2 Hab + Den / 2.5 Baños</td>
+          <td>Piso 19 · Esquina Este</td>
+          <td>1,739</td>
+          <td>204</td>
+          <td>1,942</td>
+          <td class="price">$3,712,939</td>
+          <td><span>$50K / $1,485K</span></td>
+        </tr>
+        <tr data-beds="2">
+          <td class="unit-id">4204</td>
+          <td>2 Hab / 2.5 Baños</td>
+          <td>Piso 42 · Esquina Este</td>
+          <td>1,564</td>
+          <td>441</td>
+          <td>2,005</td>
+          <td class="price">$4,150,000</td>
+          <td><span>$75K / $1,660K</span></td>
+        </tr>
+        <tr data-beds="3">
+          <td class="unit-id">4501</td>
+          <td>3 Hab + Den / 3.5 Baños</td>
+          <td>Piso 45 · Half-Floor Oeste</td>
+          <td>2,784</td>
+          <td>596</td>
+          <td>3,380</td>
+          <td class="price">$6,550,000</td>
+          <td><span class="badge preferred">Preferencial</span></td>
+        </tr>
+        <tr data-beds="3">
+          <td class="unit-id">4602</td>
+          <td>3 Hab + Den / 3.5 Baños</td>
+          <td>Piso 46 · Half-Floor Este</td>
+          <td>2,914</td>
+          <td>703</td>
+          <td>3,617</td>
+          <td class="price">$7,150,200</td>
+          <td><span>$100K / $2,860K</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:0.7rem; color: var(--platinum); margin-top: 1rem;">
+    Precio total en SF es interior + balcón/terraza. Unidades marcadas <strong style="color:var(--champagne)">Preferencial</strong> mantienen valores por debajo del rango base del dosier comercial general.
+  </p>
+</section>
+
+<!-- ESTRUCTURA DE PAGO -->
+<section class="payment-plan">
+  <p class="section-label">Estructura financiera</p>
+  <div class="divider"></div>
+  <div class="payment-steps">
+    <div class="pay-step">
+      <span class="pay-step-num">01</span>
+      <div class="pay-pct">10%</div>
+      <div class="pay-label">Al contrato<br><span style="color:var(--steel);font-size:0.68rem;">(acreditando la reserva)</span></div>
+    </div>
+    <div class="pay-step">
+      <span class="pay-step-num">02</span>
+      <div class="pay-pct">10%</div>
+      <div class="pay-label">A los 75 días</div>
+    </div>
+    <div class="pay-step">
+      <span class="pay-step-num">03</span>
+      <div class="pay-pct">10%</div>
+      <div class="pay-label">Groundbreaking<br><span style="color:var(--steel);font-size:0.68rem;">(Inicio de obra)</span></div>
+    </div>
+    <div class="pay-step">
+      <span class="pay-step-num">04</span>
+      <div class="pay-pct">10%</div>
+      <div class="pay-label">Top-Off<br><span style="color:var(--steel);font-size:0.68rem;">(Coronar estructura)</span></div>
+    </div>
+    <div class="pay-step">
+      <span class="pay-step-num">05</span>
+      <div class="pay-pct">60%</div>
+      <div class="pay-label">Al cierre</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Bugatti Residences · Miami</div>
+  <div class="footer-note">Precios y disponibilidad sujetos a cambio sin previo aviso. Información con fines de referencia. Consulte al desarrollador para términos definitivos.</div>
+</footer>
+
+<script>
+  // Filter buttons
+  const btns = document.querySelectorAll('.filter-btn');
+  const rows = document.querySelectorAll('#inventory-body tr');
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      rows.forEach(row => {
+        if (f === 'all' || row.dataset.beds === f) {
+          row.classList.remove('hidden-row');
+        } else {
+          row.classList.add('hidden-row');
+        }
+      });
+    });
+  });
+</script>
+
+</body></html>
