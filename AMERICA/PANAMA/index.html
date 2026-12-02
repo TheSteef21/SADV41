@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SADV41 // Boletín América &amp; Panamá - Diciembre 2026</title>
+  <style>
+    :root {
+      --bg: #060b14;
+      --card: #0d1626;
+      --border: #1e2d4a;
+      --cyan: #00e5ff;
+      --gold: #d4af37;
+      --green: #00ff66;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      padding: 1rem;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    header {
+      border: 1px solid var(--cyan);
+      background: var(--card);
+      padding: 1.25rem;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 0 15px rgba(0, 229, 255, 0.12);
+    }
+    header h1 { color: var(--cyan); font-size: 1.35rem; letter-spacing: 0.5px; }
+    header p { color: var(--gold); font-size: 0.85rem; margin-top: 0.35rem; }
+    .section-title {
+      color: var(--gold);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.4rem;
+      margin: 1.5rem 0 1rem;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cyan);
+      border-radius: 6px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card.local { border-left-color: var(--green); }
+    .card.tech { border-left-color: var(--gold); }
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      background: rgba(0, 229, 255, 0.12);
+      color: var(--cyan);
+      margin-bottom: 0.5rem;
+      width: fit-content;
+    }
+    .card.local .tag { background: rgba(0, 255, 102, 0.12); color: var(--green); }
+    .card.tech .tag { background: rgba(212, 175, 55, 0.15); color: var(--gold); }
+    .card h2 { font-size: 1.02rem; margin-bottom: 0.5rem; color: #fff; }
+    .card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.75rem; }
+    .meta { font-size: 0.8rem; color: var(--text); border-top: 1px solid var(--border); padding-top: 0.5rem; }
+    a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      padding: 1rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>SADV41 // MONITOR AMÉRICA &amp; PANAMÁ</h1>
+      <p>Bitácora Consolidada &bull; Burunga, Panamá Oeste &bull; Diciembre 2026</p>
+    </header>
+
+    <h2 class="section-title">Panamá Oeste // Comunidad Burunga</h2>
+    <div class="grid">
+      <article class="card local">
+        <div>
+          <span class="tag">SALUD Y AMBIENTE</span>
+          <h2>Jornada de Chatarreo en Burunga</h2>
+          <p>Operativo interinstitucional de recolección de chatarra y prevención sanitaria convocado por el MINSA, Alcaldía de Arraiján, Junta Comunal de Burunga y Aseo Capital.</p>
+        </div>
+        <div class="meta"><strong>Lugar:</strong> Vía Principal de la Dos Mil &bull; <strong>Hora:</strong> Desde 8:00 a. m.</div>
+      </article>
+
+      <article class="card local">
+        <div>
+          <span class="tag">DEPORTE COMUNITARIO</span>
+          <h2>Convocatoria Sóftbol Femenino — Deportivo Burunga</h2>
+          <p>Invitación abierta a mujeres interesadas en integrar el equipo deportivo local. No se requiere experiencia previa para participar en las sesiones.</p>
+        </div>
+        <div class="meta"><strong>Lugar:</strong> Cuadro de las Torres &bull; <strong>Horario:</strong> 4:00 p. m. – 6:30 p. m. (Hoy, mañana y jueves)</div>
+      </article>
+
+      <article class="card local">
+        <div>
+          <span class="tag">EDUCACIÓN Y TERAPIA</span>
+          <h2>Curso de Verano 2027 — Burunga Crece</h2>
+          <p>Centro Terapéutico Comunal: refuerzo en lectura, escritura, matemáticas básicas, atención, memoria y recreación para niños de 4 a 10 años (2 semanas, 3 días/semana, 2h/día).</p>
+        </div>
+        <div class="meta"><strong>Inversión:</strong> B/. 50.00 (Reserva 50%: B/. 25.00) &bull; <strong>Info:</strong> 6345-5547</div>
+      </article>
+    </div>
+
+    <h2 class="section-title">Tecnología, Nube &amp; Gobernanza IA</h2>
+    <div class="grid">
+      <article class="card tech">
+        <div>
+          <span class="tag">FORMACIÓN CLOUD // PANAMÁ</span>
+          <h2>AWS Entrena LATAM: Discovery Day Cloud Practitioner</h2>
+          <p>Entrenamiento en vivo en español con expertos certificados de AWS sobre fundamentos de computación en la nube (duración 1h 30m).</p>
+        </div>
+        <div class="meta"><strong>Fecha:</strong> 10 Dic 2026, 5:00 p. m. &bull; <a href="https://panama.awsentrena.com/#/content-item?id=0c69a864-473e-425f-acff-e7ae6acff985&action=login" target="_blank" rel="noopener">Portal AWS Entrena</a></div>
+      </article>
+
+      <article class="card tech">
+        <div>
+          <span class="tag">SEGURIDAD IA</span>
+          <h2>Anthropic Impone Espera de 14 Días y Retrasa Modelo Frontera</h2>
+          <p>Dario Amodei anuncia un retraso de 6 semanas (hasta enero 2027) y una cuarentena de 14 días antes de que un modelo nuevo ayude a entrenar a su sucesor, mitigando riesgos de automejora recursiva.</p>
+        </div>
+        <div class="meta"><strong>Referencia:</strong> <em>We Must Pace the Frontier, Part 2</em> (30 Nov 2026)</div>
+      </article>
+
+      <article class="card tech">
+        <div>
+          <span class="tag">CRITERIO DE INGENIERÍA</span>
+          <h2>Regla de Estabilidad Previa a la Automatización</h2>
+          <p>No automatizar flujos administrativos cuyas tarifas o formularios mutan cada dos meses: el costo de mantenimiento anula el ahorro operativo. Primero estabilizar, luego automatizar.</p>
+        </div>
+        <div class="meta"><strong>Fuente:</strong> Nota técnica Nokodo Tech (01 Dic 2026)</div>
+      </article>
+    </div>
+
+    <h2 class="section-title">Actualidad Internacional</h2>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <span class="tag">ESTADOS UNIDOS</span>
+          <h2>EE. UU. Revoca Pasaportes por Deuda de Manutención de USD 10.000</h2>
+          <p>Desde el 30 de noviembre de 2026, el Departamento de Estado cancela pasaportes vigentes a deudores de manutención infantil que alcancen el nuevo umbral de USD 10.000.</p>
+        </div>
+        <div class="meta"><a href="https://www.infobae.com/estados-unidos/2026/11/29/estados-unidos-revocara-desde-el-30-de-noviembre-el-pasaporte-a-padres-que-deben-usd-10000-de-manutencion/" target="_blank" rel="noopener">Leer en Infobae &rarr;</a></div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">GEOPOLÍTICA // ASIA</span>
+          <h2>Kim Jong-un Llega a Beijing en Tren Blindado</h2>
+          <p>Primera visita de Estado oficial de un líder norcoreano a China desde 1982, con recepción protocolar en el Gran Salón del Pueblo junto a Xi Jinping.</p>
+        </div>
+        <div class="meta"><a href="https://www.clarin.com/mundo/kim-jong-llego-beijing-tren-blindado-primera-visita-estado-lider-norcoreano-viaja-china_0_dYMMV0K8jc.html" target="_blank" rel="noopener">Leer en Clarín &rarr;</a></div>
+      </article>
+    </div>
+
+    <footer>
+      [RSSSADV41 // RESERVA Y COMANDO UNIFICADO] &bull; SIEMPRE SEREMOS SADV41 &bull; PANAMÁ
+    </footer>
+  </div>
+</body>
+</html>
