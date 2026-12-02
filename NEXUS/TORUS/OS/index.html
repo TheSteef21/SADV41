@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SADV41 // NEXUS TORUS OS</title>
+  <!-- Tailwind CSS CDN para utilidades responsivas -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tipografías Google Fonts: Archivo Black & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       TOKENS DE DISEÑO Y PALETA CYBERPUNK / CARBON-FIBER
+       ========================================================================== */
+    :root {
+      --bg: #07090c;
+      --surface: #0d1116;
+      --surface2: #131a21;
+      --line: #23313d;
+      --text: #e8f6ff;
+      --muted: #8fa8b5;
+      --cyan: #00F0FF;
+      --magenta: #FF2EA6;
+      --yellow: #FFE600;
+      --green: #2bff88;
+      --header-bg: rgba(7, 9, 12, 0.92);
+    }
+
+    [data-theme="day"] {
+      --bg: #dfe7ea;
+      --surface: #f5f9fa;
+      --surface2: #ffffff;
+      --line: #b9cbd2;
+      --text: #0a1a22;
+      --muted: #526d78;
+      --cyan: #008ca6;
+      --magenta: #c9187d;
+      --yellow: #b59800;
+      --green: #078a49;
+      --header-bg: rgba(223, 231, 234, 0.92);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      overflow-x: clip;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Patrón Carbon-Fiber + Resplandores Neón */
+    .carbon {
+      background-color: var(--bg);
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 8px),
+        repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.28) 0 2px, transparent 2px 8px),
+        radial-gradient(900px 320px at 18% -5%, rgba(0, 240, 255, 0.13), transparent 60%),
+        radial-gradient(760px 360px at 88% 8%, rgba(255, 46, 166, 0.13), transparent 58%);
+    }
+
+    [data-theme="day"] .carbon {
+      background-image:
+        repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.025) 0 2px, transparent 2px 8px),
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.35) 0 2px, transparent 2px 8px),
+        radial-gradient(900px 320px at 18% -5%, rgba(0, 152, 179, 0.12), transparent 60%),
+        radial-gradient(760px 360px at 88% 8%, rgba(201, 24, 125, 0.10), transparent 58%);
+    }
+
+    /* Paneles Elevados */
+    .panel {
+      background: linear-gradient(180deg, var(--surface2), var(--surface));
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .display {
+      font-family: 'Archivo Black', 'JetBrains Mono', sans-serif;
+      letter-spacing: -0.035em;
+      line-height: 0.94;
+    }
+
+    /* Efectos Neón */
+    .neon-c {
+      color: var(--cyan);
+      text-shadow: 0 0 18px rgba(0, 240, 255, 0.55);
+    }
+    .neon-m {
+      color: var(--magenta);
+      text-shadow: 0 0 18px rgba(255, 46, 166, 0.50);
+    }
+    .neon-y {
+      color: var(--yellow);
+      text-shadow: 0 0 16px rgba(255, 230, 0, 0.45);
+    }
+    [data-theme="day"] .neon-c,
+    [data-theme="day"] .neon-m,
+    [data-theme="day"] .neon-y {
+      text-shadow: none;
+    }
+
+    .graffiti {
+      transform: rotate(-1.2deg);
+      display: inline-block;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      transition: all 0.18s ease;
+    }
+    [data-theme="day"] .chip {
+      background: rgba(10, 26, 34, 0.04);
+    }
+
+    /* Barras de progreso */
+    .bar {
+      height: 9px;
+      background: #101820;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    [data-theme="day"] .bar {
+      background: #dce7ea;
+    }
+    .bar > i {
+      display: block;
+      height: 100%;
+      transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Banner Táctico Inmobiliario Bugatti */
+    .bugatti-banner {
+      background:
+        linear-gradient(115deg, rgba(13, 17, 22, 0.96) 0%, rgba(24, 18, 12, 0.94) 55%, rgba(13, 17, 22, 0.97) 100%);
+      border: 1px solid var(--yellow);
+      box-shadow: 0 0 28px rgba(255, 230, 0, 0.14), inset 0 0 24px rgba(255, 230, 0, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+    [data-theme="day"] .bugatti-banner {
+      background: linear-gradient(115deg, #fffdf2 0%, #fff7d6 60%, #f5f9fa 100%);
+      box-shadow: 0 8px 24px rgba(181, 152, 0, 0.16);
+    }
+    .bugatti-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent 0 14px,
+        rgba(255, 230, 0, 0.035) 14px 16px
+      );
+      pointer-events: none;
+    }
+
+    /* Animaciones */
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker 38s linear infinite;
+    }
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.72); }
+    }
+    .pulse {
+      animation: pulseDot 1.15s ease-in-out infinite;
+    }
+
+    @keyframes scanline {
+      from { top: -12%; }
+      to { top: 112%; }
+    }
+    .scanline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 70px;
+      background: linear-gradient(180deg, transparent, rgba(0, 240, 255, 0.10), transparent);
+      animation: scanline 6s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 14px) scale(0.96); }
+      to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+    .toast-anim {
+      animation: toastIn 0.22s ease both;
+    }
+
+    /* Botones de Nodos */
+    .node-btn {
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .node-btn:hover {
+      transform: translateX(3px);
+    }
+    .node-btn.active {
+      border-color: var(--cyan);
+      background: rgba(0, 240, 255, 0.08);
+      box-shadow: inset 3px 0 0 var(--cyan);
+    }
+
+    /* Scrollbar personalizado */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-thumb { background: #293b48; border-radius: 99px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+
+    details > summary { list-style: none; cursor: pointer; }
+    details > summary::-webkit-details-marker { display: none; }
+    button:focus-visible, a:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body class="carbon min-h-[100dvh]">
+
+  <!-- ========================================================================
+       HEADER STICKY CON TELEMETRÍA EN VIVO Y CONTROLES GLOBALES
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 border-b border-[var(--line)] backdrop-blur-md" style="background: var(--header-bg);">
+    <div class="mx-auto max-w-[1500px] px-3 py-3 sm:px-5">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-3">
+        <!-- Identidad Principal -->
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="h-2.5 w-2.5 rounded-full bg-[var(--magenta)] pulse"></span>
+            <span class="text-[10px] tracking-[.25em] text-[var(--muted)]">SIGNAL SHELL // FIELD-P TORUS</span>
+          </div>
+          <h1 class="display mt-0.5 text-[clamp(1.5rem,4vw,2.75rem)]">
+            <span class="neon-c">SADV41</span>
+            <span class="text-[var(--text)]">//</span>
+            <span class="neon-m">NEXUS</span>
+            <span class="neon-y graffiti">TORUS OS</span>
+          </h1>
+        </div>
+
+        <!-- Reloj América/Panamá + Estado OMNI-CORE + Controles -->
+        <div class="ml-auto flex flex-wrap items-center gap-2">
+          <div class="chip rounded-lg px-3 py-2 text-center">
+            <div class="text-[9px] tracking-[.2em] text-[var(--muted)]">AMÉRICA / PANAMÁ</div>
+            <div id="pa-clock" class="text-xl font-extrabold tabular-nums leading-none">--:--:--</div>
+            <div id="pa-date" class="mt-0.5 text-[10px] capitalize text-[var(--muted)]">---</div>
+          </div>
+
+          <div class="chip rounded-lg px-3 py-2">
+            <div class="flex items-center gap-2 text-[11px] font-bold">
+              <span class="h-2 w-2 rounded-full bg-[var(--green)] pulse"></span>
+              <span>OMNI-CORE: ONLINE</span>
+            </div>
+            <div class="text-[10px] text-[var(--muted)]">
+              Latencia simulada · <span id="latency-val" class="font-bold text-[var(--text)]">24</span> ms
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            <button id="btn-pause" type="button" class="chip flex items-center gap-1.5 rounded-lg px-3 py-2 text-[11px] font-bold hover:border-[var(--cyan)]">
+              <svg id="icon-pause" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg>
+              <span id="txt-pause">PAUSAR ROTACIÓN</span>
+            </button>
+
+            <button id="btn-reset" type="button" class="chip flex items-center gap-1.5 rounded-lg px-3 py-2 text-[11px] font-bold hover:border-[var(--yellow)]">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+              <span>REINICIAR TELEMETRÍA</span>
+            </button>
+
+            <button id="btn-theme" type="button" class="chip flex items-center gap-1.5 rounded-lg px-3 py-2 text-[11px] font-bold hover:border-[var(--magenta)]">
+              <svg id="icon-theme" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+              <span id="txt-theme">MODO DÍA</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-[10px] tracking-[.18em] text-[var(--muted)]">
+        <span>● CONSOLA UNIFICADA · GITHUB PAGES &amp; TERMUX READY</span>
+        <span>● PERSISTENCIA LOCALSTORAGE ACTIVA</span>
+        <span>● 7 NODOS SINCRONIZADOS</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       CONTENIDO PRINCIPAL
+       ======================================================================== -->
+  <main class="mx-auto max-w-[1500px] px-3 pb-12 sm:px-5">
+
+    <!-- MÓDULO / BANNER TÁCTICO INMOBILIARIO DE LUJO (BUGATTI / VEYRON) -->
+    <section aria-label="Módulo Táctico Inmobiliario SADV41" class="bugatti-banner mt-4 rounded-xl p-4 sm:px-6 sm:py-4">
+      <div class="relative z-10 flex flex-col justify-between gap-4 md:flex-row md:items-center">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded bg-[var(--yellow)] px-2 py-0.5 text-[10px] font-extrabold tracking-[.18em] text-black">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              DIVISION LUXURY REAL ESTATE // SADV41-ESTATES
+            </span>
+            <span class="text-[10px] font-bold tracking-[.2em] text-[var(--cyan)]">● ACTIVO VERIFICADO · PANAMÁ &amp; AMÉRICA</span>
+          </div>
+          <h2 class="display pt-1 text-lg sm:text-2xl text-[var(--text)]">
+            “Compra tu casa aquí <span class="neon-y">si no te alcanza para el Veyron</span>”
+          </h2>
+          <p class="text-[12px] text-[var(--muted)]">
+            Arquitectura de alto calibre, residencias exclusivas y activos inmobiliarios curados por la red SADV41.
+          </p>
+        </div>
+
+        <div class="flex shrink-0 flex-wrap items-center gap-3">
+          <a
+            href="https://thesteef21.github.io/SADV41/AMERICA/VIVIENDAS/BUGATTI/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group inline-flex items-center gap-2.5 rounded-xl bg-[var(--yellow)] px-5 py-3.5 text-[12px] font-extrabold tracking-wider text-black shadow-[0_0_25px_rgba(255,230,0,0.35)] transition-all hover:scale-[1.03] hover:brightness-110"
+          >
+            <span>EXPLORAR VIVIENDAS BUGATTI</span>
+            <svg class="transition-transform group-hover:translate-x-1" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRID PRINCIPAL: MATRIZ DE NODOS (IZQ) + TOROIDE 3D (CENTRO) + INSPECTOR (DER) -->
+    <div class="mt-4 grid gap-4 lg:grid-cols-[300px_minmax(0,1fr)_360px]">
+
+      <!-- 1. MATRIZ DE LOS 7 NODOS -->
+      <section class="panel relative overflow-hidden rounded-xl p-3">
+        <div class="scanline"></div>
+        <div class="mb-3 flex items-center justify-between">
+          <h2 class="display text-lg">MATRIZ <span class="neon-c">DE NODOS</span></h2>
+          <span class="chip rounded px-2 py-1 text-[10px] font-bold">7 / 7 ACTIVOS</span>
+        </div>
+        <p class="mb-3 text-[11px] leading-relaxed text-[var(--muted)]">
+          Selecciona un nodo en la lista o haz clic directo sobre una esfera del toroide 3D.
+        </p>
+
+        <div id="node-list" class="space-y-2">
+          <!-- Renderizado dinámico por JS -->
+        </div>
+
+        <div class="mt-4 rounded-lg border border-dashed border-[var(--line)] p-3">
+          <p class="text-[10px] tracking-[.2em] text-[var(--muted)]">TOPOLOGÍA</p>
+          <p class="mt-1 text-[12px] leading-relaxed">
+            Núcleo central + periferia viva. Cada nodo aporta contexto al conjunto.
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. TOROIDE NEURONAL 3D INTERACTIVO -->
+      <section class="panel relative flex flex-col overflow-hidden rounded-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] px-3 py-2.5 sm:px-4">
+          <div>
+            <p class="text-[10px] tracking-[.22em] text-[var(--muted)]">SIGNAL SHELL // FIELD-P TORUS</p>
+            <h2 class="display text-xl sm:text-2xl">TOROIDE <span class="neon-m">NEURONAL 3D</span></h2>
+          </div>
+          <button id="btn-autorotate" type="button" class="chip rounded-lg px-3 py-2 text-[11px] font-bold hover:border-[var(--cyan)]">
+            ⏸ AUTO-ROTACIÓN: ON
+          </button>
+        </div>
+
+        <div class="relative flex-1">
+          <canvas
+            id="torus-canvas"
+            class="block h-[430px] w-full cursor-grab touch-none select-none sm:h-[540px]"
+            aria-label="Toroide 3D interactivo con los 7 nodos de SADV41"
+          ></canvas>
+
+          <!-- Tooltip flotante al pasar el cursor sobre un nodo en el Canvas -->
+          <div
+            id="canvas-tooltip"
+            class="pointer-events-none absolute z-10 hidden -translate-x-1/2 rounded-lg border border-[var(--cyan)] bg-[#071018]/95 px-3 py-2 text-center shadow-2xl"
+          >
+            <div id="tooltip-title" class="text-[11px] font-extrabold"></div>
+            <div id="tooltip-sub" class="text-[10px] text-white/80"></div>
+          </div>
+
+          <!-- Indicadores superiores -->
+          <div class="pointer-events-none absolute left-3 top-3 flex flex-wrap gap-1.5">
+            <span class="chip rounded px-2 py-1 text-[10px] backdrop-blur-sm">ARRASTRAR · ROTAR</span>
+            <span id="zoom-badge" class="chip rounded px-2 py-1 text-[10px] backdrop-blur-sm">SCROLL · ZOOM 100%</span>
+          </div>
+
+          <!-- Indicadores inferiores -->
+          <div class="pointer-events-none absolute bottom-3 left-3 right-3 flex flex-wrap items-end justify-between gap-2">
+            <div class="chip rounded-lg px-3 py-2 backdrop-blur-sm">
+              <span class="text-[10px] text-[var(--muted)]">NODO EN FOCO</span>
+              <div id="focus-node-label" class="text-sm font-extrabold" style="color: var(--cyan);">N-01 · Geoespacial &amp; Sismos</div>
+            </div>
+            <div class="chip rounded-lg px-3 py-2 text-[11px] backdrop-blur-sm">
+              <span class="neon-c">◉ NÚCLEO</span>
+              <span class="text-[var(--muted)]">SADV41 OMNI-CORE</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra inferior de estado del toroide -->
+        <div class="grid grid-cols-3 divide-x divide-[var(--line)] border-t border-[var(--line)] text-center">
+          <div class="p-3">
+            <div class="text-[10px] text-[var(--muted)]">PARTÍCULAS</div>
+            <div class="text-lg font-extrabold">820</div>
+          </div>
+          <div class="p-3">
+            <div class="text-[10px] text-[var(--muted)]">ROTACIÓN</div>
+            <div id="torus-rot-status" class="text-lg font-extrabold">ACTIVA</div>
+          </div>
+          <div class="p-3">
+            <div class="text-[10px] text-[var(--muted)]">SINCRONÍA</div>
+            <div class="text-lg font-extrabold text-[var(--green)]">99.2%</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PANEL INSPECTOR DINÁMICO -->
+      <section id="inspector-panel" class="panel rounded-xl p-4">
+        <div class="flex items-start justify-between gap-2">
+          <span id="insp-badge" class="chip rounded px-2.5 py-1 text-[10px] font-bold" style="color: var(--cyan); border-color: var(--cyan);">
+            N-01 · EN VIVO
+          </span>
+          <svg id="insp-sat-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--cyan);">
+            <path d="M13 7 9 3 5 7l4 4"/><path d="m17 11 4 4-4 4-4-4"/><path d="m8 12 4 4 6-6-4-4Z"/><path d="m16 8 3-3"/><path d="M9 21a6 6 0 0 0-6-6"/>
+          </svg>
+        </div>
+
+        <h2 id="insp-title" class="display mt-3 text-[clamp(1.55rem,3vw,2.25rem)] [overflow-wrap:anywhere]">
+          Geoespacial &amp; Sismos
+        </h2>
+
+        <p class="mt-2 text-[13px] leading-relaxed text-[var(--muted)] [overflow-wrap:anywhere]">
+          <strong class="text-[var(--text)]">Función en la red:</strong>
+          <span id="insp-role-detail"></span>
+        </p>
+
+        <p id="insp-telemetry" class="mt-2 text-[11px] tracking-wide text-[var(--muted)]"></p>
+
+        <!-- 4 Métricas Animadas -->
+        <div id="insp-metrics" class="mt-4 space-y-3"></div>
+
+        <!-- Sparkline en vivo -->
+        <div class="mt-5">
+          <div class="mb-1 flex justify-between text-[10px] tracking-[.16em] text-[var(--muted)]">
+            <span id="insp-spark-label">ACTIVIDAD SIMULADA · 24 H</span>
+            <span class="text-[var(--green)]">▲ EN VIVO</span>
+          </div>
+          <canvas id="sparkline-canvas" class="h-[72px] w-full rounded-lg border border-[var(--line)] bg-black/20"></canvas>
+        </div>
+
+        <!-- Bitácora persistente del nodo -->
+        <div class="mt-5">
+          <div class="mb-2 flex items-center justify-between">
+            <h3 class="flex items-center gap-2 text-[12px] font-extrabold tracking-[.16em]">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
+              <span>BITÁCORA PERSISTENTE</span>
+            </h3>
+            <button id="btn-clear-logs" type="button" class="text-[10px] text-[var(--muted)] underline hover:text-[var(--magenta)]" title="Borrar registros guardados en localStorage">
+              Limpiar historial
+            </button>
+          </div>
+          <ul id="insp-entries" class="space-y-2"></ul>
+        </div>
+
+        <!-- Botones de Acción Táctica -->
+        <div class="mt-5 grid gap-2">
+          <button id="btn-scan" type="button" class="flex items-center justify-center gap-1.5 rounded-lg bg-[var(--cyan)] px-3 py-3 text-[12px] font-extrabold text-[#04161b] transition hover:brightness-110">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/></svg>
+            <span>EJECUTAR SCAN</span>
+          </button>
+
+          <button id="btn-sync" type="button" class="flex items-center justify-center gap-1.5 rounded-lg border border-[var(--magenta)] px-3 py-3 text-[12px] font-extrabold text-[var(--magenta)] transition hover:bg-[var(--magenta)] hover:text-white">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+            <span>SINCRONIZAR</span>
+          </button>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btn-export-json" type="button" class="flex items-center justify-center gap-1.5 rounded-lg border border-[var(--yellow)] px-2.5 py-3 text-[11px] font-extrabold text-[var(--yellow)] transition hover:bg-[var(--yellow)] hover:text-black">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              <span>EXPORTAR JSON</span>
+            </button>
+            <button id="btn-export-txt" type="button" class="flex items-center justify-center gap-1.5 rounded-lg border border-[var(--yellow)] px-2.5 py-3 text-[11px] font-extrabold text-[var(--yellow)] transition hover:bg-[var(--yellow)] hover:text-black">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
+              <span>EXPORTAR TXT</span>
+            </button>
+          </div>
+
+          <p class="mt-1 text-center text-[10px] text-[var(--muted)]">
+            Almacenado en navegador (localStorage): <strong id="saved-count" class="text-[var(--text)]">0</strong> registros.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <!-- TICKER DE TELEMETRÍA EN VIVO -->
+    <section class="mt-4 overflow-hidden rounded-xl border border-[var(--line)] bg-black/40">
+      <div class="flex items-center gap-2 border-b border-[var(--line)] px-3 py-2">
+        <span class="h-2 w-2 rounded-full bg-[var(--magenta)] pulse"></span>
+        <strong class="text-[11px] tracking-[.2em]">TICKER DE TELEMETRÍA EN VIVO</strong>
+        <span class="ml-auto hidden text-[10px] text-[var(--muted)] sm:block">FLUJO CONTINUO · SIMULACIÓN DE RED</span>
+      </div>
+      <div class="overflow-hidden py-2.5">
+        <div id="ticker-track" class="ticker-track"></div>
+      </div>
+    </section>
+
+    <!-- FEED DE LOGS GLOBAL + FUENTES OFICIALES PRIMERO -->
+    <div class="mt-4 grid gap-4 lg:grid-cols-[1fr_360px]">
+      <section class="panel rounded-xl p-4">
+        <div class="mb-3 flex items-center justify-between">
+          <h2 class="flex items-center gap-2 text-sm font-extrabold tracking-[.16em]">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+            <span>FEED DE LOGS · <span id="feed-clock">--:--:--</span></span>
+          </h2>
+          <span class="text-[10px] text-[var(--muted)]">TIEMPO REAL</span>
+        </div>
+        <div id="global-feed" class="max-h-[260px] space-y-2 overflow-y-auto pr-1"></div>
+      </section>
+
+      <section class="panel rounded-xl p-4">
+        <h2 class="mb-3 flex items-center gap-2 text-sm font-extrabold tracking-[.16em]">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"/><path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"/><path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"/><circle cx="12" cy="12" r="10"/></svg>
+          <span>FUENTES OFICIALES PRIMERO</span>
+        </h2>
+        <ul class="space-y-2 text-[12px] leading-relaxed">
+          <li>
+            • <a class="font-bold text-[var(--cyan)] underline hover:brightness-110" href="https://earthquake.usgs.gov/" target="_blank" rel="noopener noreferrer">USGS — Earthquake Hazards Program</a>
+            <span class="text-[var(--muted)]"> · referencia sísmica oficial.</span>
+          </li>
+          <li>
+            • <a class="font-bold text-[var(--cyan)] underline hover:brightness-110" href="https://dgi.mef.gob.pa/" target="_blank" rel="noopener noreferrer">DGI Panamá — Ministerio de Economía y Finanzas</a>
+            <span class="text-[var(--muted)]"> · referencia fiscal oficial.</span>
+          </li>
+          <li>
+            • <a class="font-bold text-[var(--cyan)] underline hover:brightness-110" href="https://www.senacyt.gob.pa/" target="_blank" rel="noopener noreferrer">SENACYT Panamá</a>
+            <span class="text-[var(--muted)]"> · ciencia y tecnología.</span>
+          </li>
+          <li>
+            • <a class="font-bold text-[var(--cyan)] underline hover:brightness-110" href="https://www.minsa.gob.pa/" target="_blank" rel="noopener noreferrer">MINSA Panamá</a>
+            <span class="text-[var(--muted)]"> · salud y prevención.</span>
+          </li>
+        </ul>
+        <div class="mt-4 rounded-lg border border-[var(--line)] p-3 text-[11px] leading-relaxed text-[var(--muted)]">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mr-1 inline text-[var(--green)]"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+          Esta consola muestra telemetría simulada para diseño, ensayo y arquitectura creativa. Verifica cualquier decisión operativa en la fuente oficial correspondiente.
+        </div>
+      </section>
+    </div>
+
+    <!-- BAÚL CERRADO SIMBÓLICO SADV41 -->
+    <details class="panel mt-4 rounded-xl">
+      <summary class="flex items-center justify-between px-4 py-4">
+        <span class="display text-base sm:text-lg">BAÚL CERRADO <span class="neon-y">// SIMBÓLICO SADV41</span></span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="border-t border-[var(--line)] px-4 py-5">
+        <p class="max-w-3xl text-[14px] leading-relaxed">
+          Aquí no se guarda un archivo: se guarda una forma de mirar. El toroide recuerda que todo vuelve, que el centro sostiene la periferia y que cada cuaderno es una vuelta más del mismo camino. La disciplina es el hilo; la fe, el arte y el oficio son las manos que lo tensan. Cuando el ruido sube, vuelve al núcleo: respira, ordena, crea.
+        </p>
+        <div class="mt-4 grid gap-3 sm:grid-cols-3">
+          <div class="rounded-lg border border-[var(--cyan)] p-3">
+            <strong class="neon-c">ORDEN</strong>
+            <p class="mt-1 text-[12px] text-[var(--muted)]">Cada idea tiene un lugar, una fecha y una huella.</p>
+          </div>
+          <div class="rounded-lg border border-[var(--magenta)] p-3">
+            <strong class="neon-m">FUEGO</strong>
+            <p class="mt-1 text-[12px] text-[var(--muted)]">La creación no espera permiso: se ensaya, se corrige, se publica.</p>
+          </div>
+          <div class="rounded-lg border border-[var(--yellow)] p-3">
+            <strong class="neon-y">MEMORIA</strong>
+            <p class="mt-1 text-[12px] text-[var(--muted)]">Lo que se registra no se pierde; lo que se repite se vuelve método.</p>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- FOOTER -->
+    <footer class="mt-5 flex flex-wrap items-center justify-between gap-2 pb-12 text-[11px] text-[var(--muted)]">
+      <span>SADV41 // NEXUS TORUS OS · Consola de simulación creativa</span>
+      <span class="flex items-center gap-1.5">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
+        <span>OMNI-CORE ONLINE · <span id="footer-latency">24</span> ms</span>
+      </span>
+    </footer>
+  </main>
+
+  <!-- BOTÓN FLOTANTE AL CANAL SADV41 EN MESSENGER -->
+  <a
+    href="https://www.messenger.com/channel/61554018924556"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-full border border-[var(--cyan)] bg-[#071018] px-4 py-3 text-[12px] font-extrabold text-white shadow-[0_0_28px_rgba(0,240,255,0.35)] transition-transform hover:scale-[1.04]"
+  >
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#00F0FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+    <span>Canal SADV41</span>
+    <span class="hidden rounded-full bg-[var(--cyan)] px-2 py-0.5 text-[10px] font-extrabold text-black sm:inline">MESSENGER</span>
+  </a>
+
+  <!-- NOTIFICACIÓN TOAST FLOTANTE -->
+  <div
+    id="toast-box"
+    role="status"
+    class="toast-anim fixed bottom-5 left-1/2 z-[60] hidden max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-2 rounded-xl border border-[var(--cyan)] bg-[#071018] px-4 py-3 text-[12px] font-bold text-white shadow-2xl"
+  >
+    <span id="toast-icon" class="text-[var(--green)]">●</span>
+    <span id="toast-msg" class="[overflow-wrap:anywhere]"></span>
+  </div>
+
+  <!-- ========================================================================
+       LÓGICA JAVASCRIPT PURA (TOROIDE 3D + TELEMETRÍA + LOCALSTORAGE + EXPORT)
+       ======================================================================== -->
+  <script>
+    (() => {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. DEFINICIÓN DE LOS 7 NODOS DE SADV41
+         ---------------------------------------------------------------------- */
+      const NODES = [
+        {
+          id: "N-01",
+          short: "GEO",
+          name: "Geoespacial & Sismos",
+          color: "#00F0FF",
+          svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>`,
+          role: "Monitoreo sísmico y mapas de prevención",
+          telemetry: "Coordenadas · magnitud · alertas de zona",
+          status: "VIGILANCIA ACTIVA",
+          detail: "La red convierte señales y coordenadas simuladas en lectura territorial: qué zona observar, con qué intensidad relativa y qué patrón se repite en el historial.",
+          metrics: [
+            { label: "Cobertura de zona", unit: "%", base: 86, color: "#00F0FF" },
+            { label: "Índice sísmico simulado", unit: "pts", base: 42, color: "#FFE600" },
+            { label: "Alertas en revisión", unit: "n", base: 18, color: "#FF2EA6" },
+            { label: "Integridad del mapa", unit: "%", base: 94, color: "#2bff88" }
+          ],
+          entries: [
+            { time: "08:12", text: "Revisión simulada de enjambre: patrón estable en la ventana de 24 h." },
+            { time: "07:48", text: "Mapa de prevención actualizado con tres zonas de observación." },
+            { time: "07:05", text: "Coordenadas de referencia verificadas contra la bitácora interna." },
+            { time: "06:31", text: "Alerta de zona archivada sin escalamiento operativo." }
+          ],
+          sparkLabel: "ACTIVIDAD SIMULADA · 24 H"
+        },
+        {
+          id: "N-02",
+          short: "JAX",
+          name: "Llantería Jackson 4x4",
+          color: "#FFE600",
+          svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`,
+          role: "Logística automotriz y Proyecto Patrick",
+          telemetry: "Stock R13–R22 · flujo operativo",
+          status: "TALLER EN FLUJO",
+          detail: "El taller se lee como flujo: medidas que rotan, trabajos en curso y un proyecto que ordena prioridades sin convertir la consola en caja registradora.",
+          metrics: [
+            { label: "Rotación de stock", unit: "%", base: 72, color: "#FFE600" },
+            { label: "Medidas críticas", unit: "n", base: 24, color: "#FF2EA6" },
+            { label: "Trabajos en curso", unit: "n", base: 31, color: "#00F0FF" },
+            { label: "Avance Proyecto Patrick", unit: "%", base: 68, color: "#2bff88" }
+          ],
+          entries: [
+            { time: "08:20", text: "Inventario simulado: R15 y R17 con mayor movimiento de la jornada." },
+            { time: "07:57", text: "Proyecto Patrick: fase de montaje registrada en bitácora." },
+            { time: "07:22", text: "Revisión de flujo: entradas y salidas equilibradas." },
+            { time: "06:49", text: "Medida R22 marcada para reposición programada." }
+          ],
+          sparkLabel: "FLUJO OPERATIVO · JORNADA"
+        },
+        {
+          id: "N-03",
+          short: "TRX",
+          name: "Termux / Bachazo",
+          color: "#FF2EA6",
+          svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>`,
+          role: "Puentes locales y despliegue web",
+          telemetry: "Estado de despliegue · estado de build",
+          status: "PUENTE ESTABLE",
+          detail: "Este nodo vigila el camino entre el trabajo local y la publicación: builds simulados, despliegues y comprobaciones, sin exponer credenciales ni puertos reales.",
+          metrics: [
+            { label: "Salud del puente", unit: "%", base: 91, color: "#FF2EA6" },
+            { label: "Builds correctos", unit: "%", base: 88, color: "#00F0FF" },
+            { label: "Despliegues simulados", unit: "n", base: 27, color: "#FFE600" },
+            { label: "Comprobaciones OK", unit: "%", base: 96, color: "#2bff88" }
+          ],
+          entries: [
+            { time: "08:08", text: "Build simulado completado y verificado en entorno local." },
+            { time: "07:41", text: "Despliegue de prueba registrado sin errores visibles." },
+            { time: "07:10", text: "Puente local revisado: sincronización estable." },
+            { time: "06:28", text: "Caché simulada limpiada antes de la siguiente prueba." }
+          ],
+          sparkLabel: "BUILDS · ÚLTIMOS CICLOS"
+        },
+        {
+          id: "N-04",
+          short: "432",
+          name: "Fusión Sonora 432 Hz",
+          color: "#00F0FF",
+          svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="18" r="4"/><path d="M12 18V2l7 4"/></svg>`,
+          role: "Composición urbana, letra y exégesis",
+          telemetry: "Frecuencia base 432 Hz · líneas de tiempo",
+          status: "SESIÓN CREATIVA",
+          detail: "La música se organiza como línea de tiempo: frecuencia de referencia, estructura de la letra y exégesis que sostiene cada decisión creativa.",
+          metrics: [
+            { label: "Coherencia de mezcla", unit: "%", base: 79, color: "#00F0FF" },
+            { label: "Líneas de tiempo activas", unit: "n", base: 34, color: "#FFE600" },
+            { label: "Versos en revisión", unit: "n", base: 21, color: "#FF2EA6" },
+            { label: "Referencias cruzadas", unit: "n", base: 47, color: "#2bff88" }
+          ],
+          entries: [
+            { time: "08:25", text: "Sesión 432 Hz: estructura de coro cerrada en borrador." },
+            { time: "07:52", text: "Línea de tiempo 02 alineada con la exégesis central." },
+            { time: "07:18", text: "Verso en revisión: imagen y ritmo ajustados." },
+            { time: "06:44", text: "Referencia cruzada añadida a la bitácora creativa." }
+          ],
+          sparkLabel: "ENERGÍA CREATIVA · SESIÓN"
+        },
+        {
+          id: "N-05",
+          short: "FRN",
+          name: "Comando & Forense",
+          color: "#FFE600",
+          svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/><path d="m9 18-1.5-1.5"/><circle cx="5" cy="14" r="3"/></svg>`,
+          role: "Trazabilidad documental y análisis lógico",
+          telemetry: "Líneas cronológicas · integridad",
+          status: "CADENA VERIFICADA",
+          detail: "Cada documento deja huella: orden cronológico, procedencia y una comprobación de integridad que permite reconstruir el razonamiento sin adivinar.",
+          metrics: [
+            { label: "Integridad documental", unit: "%", base: 97, color: "#FFE600" },
+            { label: "Cadenas verificadas", unit: "n", base: 38, color: "#00F0FF" },
+            { label: "Líneas cronológicas", unit: "n", base: 29, color: "#FF2EA6" },
+            { label: "Hallazgos en revisión", unit: "n", base: 16, color: "#2bff88" }
+          ],
+          entries: [
+            { time: "08:14", text: "Cadena documental verificada: orden cronológico consistente." },
+            { time: "07:47", text: "Análisis lógico: hipótesis contrastada con tres fuentes internas." },
+            { time: "07:03", text: "Huella de integridad registrada para el lote revisado." },
+            { time: "06:36", text: "Documento duplicado detectado y clasificado." }
+          ],
+          sparkLabel: "TRAZABILIDAD · LOTE ACTUAL"
+        },
+        {
+          id: "N-06",
+          short: "DGI",
+          name: "Fiscal DGI Panamá",
+          color: "#FF2EA6",
+          svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>`,
+          role: "Auditoría CAFE/CUFE e ITBMS",
+          telemetry: "Control ingresos/egresos",
+          status: "AUDITORÍA EN CURSO",
+          detail: "La fiscalidad se lee como control: documentos clasificados, totales conciliados y un registro listo para revisión, sin datos tributarios reales en esta simulación.",
+          metrics: [
+            { label: "Documentos clasificados", unit: "%", base: 84, color: "#FF2EA6" },
+            { label: "Conciliación simulada", unit: "%", base: 77, color: "#00F0FF" },
+            { label: "Registros en revisión", unit: "n", base: 22, color: "#FFE600" },
+            { label: "Control de egresos", unit: "%", base: 89, color: "#2bff88" }
+          ],
+          entries: [
+            { time: "08:18", text: "Lote simulado CAFE/CUFE clasificado por periodo." },
+            { time: "07:55", text: "ITBMS: cálculo de prueba conciliado con el resumen." },
+            { time: "07:19", text: "Registro con dato incompleto marcado para revisión." },
+            { time: "06:51", text: "Resumen fiscal simulado archivado en bitácora." }
+          ],
+          sparkLabel: "CONCILIACIÓN · PERIODO SIMULADO"
+        },
+        {
+          id: "N-07",
+          short: "TEO",
+          name: "Teología & Simbolismo",
+          color: "#00F0FF",
+          svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>`,
+          role: "Estudio bíblico, arte y desmotivaciones",
+          telemetry: "Referencias cruzadas",
+          status: "ESTUDIO ABIERTO",
+          detail: "El estudio une texto, símbolo y creación: referencias cruzadas que dialogan, arte que interpreta y notas que conservan el sentido del proceso.",
+          metrics: [
+            { label: "Profundidad de estudio", unit: "%", base: 82, color: "#00F0FF" },
+            { label: "Referencias activas", unit: "n", base: 52, color: "#FFE600" },
+            { label: "Piezas en desarrollo", unit: "n", base: 19, color: "#FF2EA6" },
+            { label: "Coherencia simbólica", unit: "%", base: 90, color: "#2bff88" }
+          ],
+          entries: [
+            { time: "08:22", text: "Referencia cruzada: símbolo central conectado con tres pasajes." },
+            { time: "07:49", text: "Boceto artístico: composición ajustada al tema de estudio." },
+            { time: "07:12", text: "Nota de desmotivación transformada en pieza reflexiva." },
+            { time: "06:39", text: "Estructura creativa cerrada para la próxima sesión." }
+          ],
+          sparkLabel: "ESTUDIO · MAPA DE REFERENCIAS"
+        }
+      ];
+
+      const TICKER_MESSAGES = [
+        "N-01 · Patrón sísmico simulado estable en la ventana de 24 h",
+        "N-02 · Flujo del taller equilibrado · Proyecto Patrick en montaje",
+        "N-03 · Puente local estable · build simulado verificado",
+        "N-04 · Sesión 432 Hz · coro en borrador y línea de tiempo alineada",
+        "N-05 · Cadena documental verificada · integridad al 97%",
+        "N-06 · Lote fiscal simulado clasificado · conciliación en revisión",
+        "N-07 · Referencias cruzadas activas · estudio abierto",
+        "SADV41-ESTATES · Viviendas Bugatti · Compra tu casa aquí si no te alcanza para el Veyron"
+      ];
+
+      const STORAGE_KEY = "sadv41_nexus_bitacora_v1";
+      const THEME_KEY = "sadv41_nexus_theme_v1";
+
+      /* ----------------------------------------------------------------------
+         2. ESTADO DE LA APLICACIÓN
+         ---------------------------------------------------------------------- */
+      const state = {
+        selectedNode: NODES[0],
+        paused: false,
+        autoRotate: true,
+        dayMode: localStorage.getItem(THEME_KEY) === "day",
+        rotation: { x: 0.55, y: 0 },
+        zoom: 1,
+        metricValues: NODES[0].metrics.map(m => m.base),
+        sparkData: Array.from({ length: 28 }, (_, i) => 52 + Math.sin(i / 3) * 16 + ((i * 17) % 11)),
+        savedRecords: [],
+        globalLogs: [
+          { time: "08:26", node: "CORE", text: "Consola inicializada · núcleo OMNI-CORE en línea." },
+          { time: "08:24", node: "CORE", text: "Toroide sincronizado con la matriz de nodos." },
+          { time: "08:21", node: "CORE", text: "Telemetría simulada activada en los 7 nodos." }
+        ],
+        projectedNodes: [],
+        pointer: { down: false, startX: 0, startY: 0, lastX: 0, lastY: 0 }
+      };
+
+      /* ----------------------------------------------------------------------
+         3. UTILIDADES DE TIEMPO (AMÉRICA/PANAMÁ), TOAST Y LOCALSTORAGE
+         ---------------------------------------------------------------------- */
+      function formatPanamaTime(date = new Date(), withSeconds = false) {
+        return new Intl.DateTimeFormat("es-PA", {
+          timeZone: "America/Panama",
+          hour: "2-digit",
+          minute: "2-digit",
+          ...(withSeconds ? { second: "2-digit" } : {}),
+          hour12: false
+        }).format(date);
+      }
+
+      function formatPanamaDate(date = new Date()) {
+        return new Intl.DateTimeFormat("es-PA", {
+          timeZone: "America/Panama",
+          weekday: "short",
+          day: "2-digit",
+          month: "short",
+          year: "numeric"
+        }).format(date);
+      }
+
+      let toastTimer = null;
+      function showToast(message, isOk = true) {
+        const box = document.getElementById("toast-box");
+        const icon = document.getElementById("toast-icon");
+        const msg = document.getElementById("toast-msg");
+        if (!box || !icon || !msg) return;
+
+        icon.textContent = isOk ? "✔" : "⚠";
+        icon.style.color = isOk ? "var(--green)" : "var(--yellow)";
+        msg.textContent = message;
+
+        box.classList.remove("hidden");
+        box.classList.add("flex");
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          box.classList.add("hidden");
+          box.classList.remove("flex");
+        }, 3600);
+      }
+
+      function loadRecords() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          state.savedRecords = Array.isArray(parsed) ? parsed : [];
+        } catch {
+          state.savedRecords = [];
+        }
+        updateSavedCounter();
+      }
+
+      function saveRecord(nodeId, actionName) {
+        const now = new Date();
+        const record = {
+          id: `rec_${Date.now()}_${Math.floor(Math.random() * 9999)}`,
+          nodeId,
+          action: actionName,
+          time: formatPanamaTime(now, false),
+          iso: now.toISOString()
+        };
+        state.savedRecords.unshift(record);
+        if (state.savedRecords.length > 100) state.savedRecords.length = 100;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.savedRecords));
+        } catch (e) {
+          console.warn("No se pudo escribir en localStorage:", e);
+        }
+        updateSavedCounter();
+        return record;
+      }
+
+      function updateSavedCounter() {
+        const el = document.getElementById("saved-count");
+        if (el) el.textContent = String(state.savedRecords.length);
+      }
+
+      function addGlobalLog(nodeId, text) {
+        state.globalLogs.unshift({
+          time: formatPanamaTime(new Date(), false),
+          node: nodeId,
+          text
+        });
+        if (state.globalLogs.length > 28) state.globalLogs.length = 28;
+        renderGlobalFeed();
+      }
+
+      /* ----------------------------------------------------------------------
+         4. RENDERIZADO DE UI (MATRIZ, INSPECTOR, SPARKLINE, TICKER, FEED)
+         ---------------------------------------------------------------------- */
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", state.dayMode ? "day" : "dark");
+        const txt = document.getElementById("txt-theme");
+        const icon = document.getElementById("icon-theme");
+        if (txt) txt.textContent = state.dayMode ? "MODO NOCHE" : "MODO DÍA";
+        if (icon) {
+          icon.innerHTML = state.dayMode
+            ? `<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>`
+            : `<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>`;
+        }
+      }
+
+      function renderNodeMatrix() {
+        const container = document.getElementById("node-list");
+        if (!container) return;
+
+        container.innerHTML = NODES.map((node, idx) => {
+          const isActive = node.id === state.selectedNode.id;
+          const loadPct = 52 + ((idx * 19) % 43);
+          return `
+            <button
+              type="button"
+              data-node-id="${node.id}"
+              aria-pressed="${isActive}"
+              class="node-btn w-full rounded-lg border border-[var(--line)] p-3 text-left ${isActive ? "active" : ""}"
+            >
+              <div class="flex items-start gap-2.5">
+                <span class="mt-0.5 shrink-0" style="color:${node.color}">${node.svg}</span>
+                <span class="min-w-0 flex-1">
+                  <span class="flex items-center justify-between gap-2">
+                    <strong class="text-[13px] [overflow-wrap:anywhere]">${node.id} · ${node.name}</strong>
+                    <span class="shrink-0 text-[9px] font-bold" style="color:${node.color}">${node.short}</span>
+                  </span>
+                  <span class="mt-1 block text-[11px] leading-snug text-[var(--muted)] [overflow-wrap:anywhere]">${node.role}</span>
+                  <span class="mt-2 flex items-center gap-2">
+                    <span class="bar flex-1 rounded-full">
+                      <i style="width:${loadPct}%; background:${node.color}"></i>
+                    </span>
+                    <span class="text-[10px] font-bold tabular-nums">${loadPct}%</span>
+                  </span>
+                  <span class="mt-2 block text-[9px] tracking-[.16em]" style="color:${node.color}">● ${node.status}</span>
+                </span>
+              </div>
+            </button>
+          `;
+        }).join("");
+
+        container.querySelectorAll("button[data-node-id]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const found = NODES.find(n => n.id === btn.getAttribute("data-node-id"));
+            if (found) selectNode(found);
+          });
+        });
+      }
+
+      function renderInspector() {
+        const node = state.selectedNode;
+
+        const badge = document.getElementById("insp-badge");
+        const satIcon = document.getElementById("insp-sat-icon");
+        const title = document.getElementById("insp-title");
+        const roleDetail = document.getElementById("insp-role-detail");
+        const telemetry = document.getElementById("insp-telemetry");
+        const sparkLabel = document.getElementById("insp-spark-label");
+        const focusLabel = document.getElementById("focus-node-label");
+
+        if (badge) {
+          badge.textContent = `${node.id} · EN VIVO`;
+          badge.style.color = node.color;
+          badge.style.borderColor = node.color;
+        }
+        if (satIcon) satIcon.style.color = node.color;
+        if (title) title.textContent = node.name;
+        if (roleDetail) roleDetail.textContent = `${node.role}. ${node.detail}`;
+        if (telemetry) telemetry.textContent = `TELEMETRÍA · ${node.telemetry}`;
+        if (sparkLabel) sparkLabel.textContent = node.sparkLabel;
+        if (focusLabel) {
+          focusLabel.textContent = `${node.id} · ${node.name}`;
+          focusLabel.style.color = node.color;
+        }
+
+        renderMetrics();
+        renderNodeEntries();
+        drawSparkline();
+      }
+
+      function renderMetrics() {
+        const node = state.selectedNode;
+        const wrap = document.getElementById("insp-metrics");
+        if (!wrap) return;
+
+        wrap.innerHTML = node.metrics.map((m, idx) => {
+          const val = state.metricValues[idx] ?? m.base;
+          return `
+            <div>
+              <div class="mb-1 flex justify-between text-[11px]">
+                <span>${m.label}</span>
+                <strong class="tabular-nums">${val} ${m.unit}</strong>
+              </div>
+              <div class="bar rounded-full">
+                <i style="width:${val}%; background:${m.color}"></i>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderNodeEntries() {
+        const node = state.selectedNode;
+        const list = document.getElementById("insp-entries");
+        if (!list) return;
+
+        const userLogs = state.savedRecords
+          .filter(r => r.nodeId === node.id)
+          .slice(0, 4)
+          .map(r => ({
+            time: r.time,
+            text: `${r.action} — registrada y guardada en bitácora local.`
+          }));
+
+        const combined = [...userLogs, ...node.entries].slice(0, 4);
+
+        list.innerHTML = combined.map(entry => `
+          <li class="rounded border-l-2 bg-[var(--surface)] p-2.5 text-[12px] leading-relaxed [overflow-wrap:anywhere]" style="border-color:${node.color}">
+            <span class="mr-2 font-bold" style="color:${node.color}">${entry.time}</span>${entry.text}
+          </li>
+        `).join("");
+      }
+
+      function drawSparkline() {
+        const canvas = document.getElementById("sparkline-canvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        const w = canvas.clientWidth || 300;
+        const h = canvas.clientHeight || 72;
+        if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+        }
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        // Guías horizontales sutiles
+        ctx.strokeStyle = state.dayMode ? "rgba(10, 26, 34, 0.08)" : "rgba(255, 255, 255, 0.08)";
+        ctx.lineWidth = 1;
+        [0.25, 0.5, 0.75].forEach(ratio => {
+          ctx.beginPath();
+          ctx.moveTo(0, h * ratio);
+          ctx.lineTo(w, h * ratio);
+          ctx.stroke();
+        });
+
+        // Línea de datos
+        const color = state.selectedNode.color;
+        ctx.beginPath();
+        state.sparkData.forEach((val, idx) => {
+          const x = (idx / (state.sparkData.length - 1)) * (w - 6) + 3;
+          const y = h - 8 - (val / 100) * (h - 16);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.4;
+        ctx.shadowColor = color;
+        ctx.shadowBlur = state.dayMode ? 0 : 8;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        // Punto final activo
+        const lastVal = state.sparkData[state.sparkData.length - 1];
+        const endX = w - 3;
+        const endY = h - 8 - (lastVal / 100) * (h - 16);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(endX, endY, 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function renderTicker() {
+        const track = document.getElementById("ticker-track");
+        if (!track) return;
+        const items = [...TICKER_MESSAGES, ...TICKER_MESSAGES];
+        track.innerHTML = items.map(msg => `
+          <span class="whitespace-nowrap px-6 text-[12px]">
+            <span class="neon-c">▸</span> ${msg}
+          </span>
+        `).join("");
+      }
+
+      function renderGlobalFeed() {
+        const container = document.getElementById("global-feed");
+        if (!container) return;
+        container.innerHTML = state.globalLogs.map(log => `
+          <div class="flex gap-3 rounded bg-[var(--surface)] px-3 py-2 text-[12px] leading-relaxed [overflow-wrap:anywhere]">
+            <span class="shrink-0 font-bold text-[var(--cyan)]">${log.time}</span>
+            <span class="shrink-0 rounded bg-black/25 px-1.5 py-0.5 text-[10px] font-bold">${log.node}</span>
+            <span>${log.text}</span>
+          </div>
+        `).join("");
+      }
+
+      function selectNode(node) {
+        state.selectedNode = node;
+        state.metricValues = node.metrics.map(m => m.base);
+        renderNodeMatrix();
+        renderInspector();
+      }
+
+      /* ----------------------------------------------------------------------
+         5. EXPORTACIÓN DE RESUMEN (JSON Y TXT)
+         ---------------------------------------------------------------------- */
+      function downloadFile(filename, content, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function exportSummary(format) {
+        const node = state.selectedNode;
+        const now = new Date();
+        const stamp = now.toISOString().slice(0, 19).replace(/[:T]/g, "-");
+
+        saveRecord(node.id, `EXPORTAR RESUMEN (${format.toUpperCase()})`);
+        renderNodeEntries();
+        addGlobalLog(node.id, `${node.id} · Resumen exportado en formato ${format.toUpperCase()}.`);
+
+        if (format === "json") {
+          const payload = {
+            sistema: "SADV41 // NEXUS TORUS OS",
+            fecha_panama: `${formatPanamaDate(now)} ${formatPanamaTime(now, true)}`,
+            nodo_activo: {
+              id: node.id,
+              nombre: node.name,
+              rol: node.role,
+              estado: node.status,
+              metricas_actuales: node.metrics.map((m, i) => ({
+                indicador: m.label,
+                valor: state.metricValues[i],
+                unidad: m.unit
+              }))
+            },
+            bitacora_persistente_total: state.savedRecords.length,
+            ultimos_registros: state.savedRecords.slice(0, 15)
+          };
+          downloadFile(`SADV41_${node.id}_${stamp}.json`, JSON.stringify(payload, null, 2), "application/json");
+          showToast(`Resumen JSON descargado (${node.id}).`, true);
+        } else {
+          const lines = [
+            "==========================================================",
+            "SADV41 // NEXUS TORUS OS — REPORTE DE TELEMETRÍA Y BITÁCORA",
+            "==========================================================",
+            `Fecha/Hora (América/Panamá): ${formatPanamaDate(now)} · ${formatPanamaTime(now, true)}`,
+            `Nodo en Foco: ${node.id} — ${node.name} [${node.status}]`,
+            `Función: ${node.role}`,
+            `Detalle: ${node.detail}`,
+            "",
+            "--- MÉTRICAS EN VIVO ---",
+            ...node.metrics.map((m, i) => `• ${m.label}: ${state.metricValues[i]} ${m.unit}`),
+            "",
+            `--- BITÁCORA GUARDADA (${state.savedRecords.length} registros totales) ---`,
+            ...(state.savedRecords.length
+              ? state.savedRecords.slice(0, 15).map(r => `[${r.time}] (${r.nodeId}) ${r.action}`)
+              : ["(Sin acciones manuales registradas aún)"]),
+            "=========================================================="
+          ].join("\n");
+          downloadFile(`SADV41_${node.id}_${stamp}.txt`, lines, "text/plain;charset=utf-8");
+          showToast(`Resumen TXT descargado (${node.id}).`, true);
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         6. MOTOR 3D DEL TOROIDE NEURONAL EN CANVAS (820 PARTÍCULAS + 7 NODOS)
+         ---------------------------------------------------------------------- */
+      function initTorusEngine() {
+        const canvas = document.getElementById("torus-canvas");
+        const tooltip = document.getElementById("canvas-tooltip");
+        const tooltipTitle = document.getElementById("tooltip-title");
+        const tooltipSub = document.getElementById("tooltip-sub");
+        if (!canvas) return;
+
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        // Generar 820 partículas distribuidas sobre la superficie toroidal
+        const particles = Array.from({ length: 820 }, (_, idx) => ({
+          u: Math.random() * Math.PI * 2,
+          v: Math.random() * Math.PI * 2,
+          size: 0.75 + Math.random() * 1.75,
+          color: idx % 11 === 0 ? "#FFE600" : idx % 7 === 0 ? "#FF2EA6" : "#00F0FF",
+          twinkle: Math.random() * Math.PI * 2
+        }));
+
+        let lastFrameTime = performance.now();
+
+        function project3D(x, y, z, cx, cy, scale) {
+          const cosX = Math.cos(state.rotation.x);
+          const sinX = Math.sin(state.rotation.x);
+          const cosY = Math.cos(state.rotation.y);
+          const sinY = Math.sin(state.rotation.y);
+
+          const y1 = y * cosX - z * sinX;
+          const z1 = y * sinX + z * cosX;
+          const x2 = x * cosY + z1 * sinY;
+          const z2 = -x * sinY + z1 * cosY;
+
+          const perspective = 1 / (2.55 - z2 * 0.32);
+          return {
+            x: cx + x2 * scale * perspective * 1.55,
+            y: cy + y1 * scale * perspective * 1.55,
+            s: perspective,
+            z: z2
+          };
+        }
+
+        function renderFrame(now) {
+          const dt = Math.min(40, now - lastFrameTime);
+          lastFrameTime = now;
+
+          if (state.autoRotate && !state.paused && !state.pointer.down) {
+            state.rotation.y += dt * 0.00028;
+          }
+
+          const dpr = Math.min(2, window.devicePixelRatio || 1);
+          const rect = canvas.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+              canvas.width = Math.round(rect.width * dpr);
+              canvas.height = Math.round(rect.height * dpr);
+            }
+          }
+
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, rect.width, rect.height);
+
+          const cx = rect.width / 2;
+          const cy = rect.height / 2;
+          const baseRadius = Math.min(rect.width, rect.height) * 0.24 * state.zoom;
+
+          // Anillos orbitales centrales (Núcleo OMNI-CORE)
+          ctx.strokeStyle = state.dayMode ? "rgba(0, 140, 166, 0.22)" : "rgba(0, 240, 255, 0.14)";
+          ctx.lineWidth = 1;
+          for (let ring = 0; ring < 3; ring++) {
+            ctx.beginPath();
+            for (let step = 0; step <= 64; step++) {
+              const theta = (step / 64) * Math.PI * 2;
+              const p = project3D(
+                Math.cos(theta),
+                Math.sin(theta) * 0.28,
+                Math.sin(theta) * 0.12 + ring * 0.05,
+                cx,
+                cy,
+                baseRadius
+              );
+              if (step === 0) ctx.moveTo(p.x, p.y);
+              else ctx.lineTo(p.x, p.y);
+            }
+            ctx.stroke();
+          }
+
+          // Renderizado de las 820 partículas
+          for (let i = 0; i < particles.length; i++) {
+            const pt = particles[i];
+            const px = (1.25 + 0.48 * Math.cos(pt.v)) * Math.cos(pt.u);
+            const py = 0.48 * Math.sin(pt.v);
+            const pz = (1.25 + 0.48 * Math.cos(pt.v)) * Math.sin(pt.u);
+
+            const proj = project3D(px, py, pz, cx, cy, baseRadius);
+            const alpha = Math.max(0.1, 0.25 + proj.s * 0.55);
+
+            ctx.globalAlpha = state.dayMode ? Math.min(1, alpha * 1.25) : alpha;
+            ctx.fillStyle = pt.color;
+            ctx.beginPath();
+            ctx.arc(
+              proj.x,
+              proj.y,
+              pt.size * proj.s * (0.7 + Math.sin(now / 500 + pt.twinkle) * 0.25),
+              0,
+              Math.PI * 2
+            );
+            ctx.fill();
+          }
+
+          ctx.globalAlpha = 1;
+          state.projectedNodes = [];
+
+          // Renderizado de los 7 nodos interactivos orbitando
+          NODES.forEach((node, idx) => {
+            const angle = idx * ((Math.PI * 2) / 7) + now * 0.00013;
+            const nx = (1.25 + 0.48 * Math.cos(angle * 1.7)) * Math.cos(angle);
+            const ny = 0.48 * Math.sin(angle * 1.7);
+            const nz = (1.25 + 0.48 * Math.cos(angle * 1.7)) * Math.sin(angle);
+
+            const proj = project3D(nx, ny, nz, cx, cy, baseRadius);
+            state.projectedNodes.push({ node, x: proj.x, y: proj.y });
+
+            const isFocused = state.selectedNode.id === node.id;
+
+            // Línea sutil al centro si está en foco
+            if (isFocused) {
+              ctx.save();
+              ctx.strokeStyle = node.color;
+              ctx.globalAlpha = 0.35;
+              ctx.setLineDash([4, 4]);
+              ctx.beginPath();
+              ctx.moveTo(cx, cy);
+              ctx.lineTo(proj.x, proj.y);
+              ctx.stroke();
+              ctx.restore();
+            }
+
+            ctx.save();
+            ctx.shadowColor = node.color;
+            ctx.shadowBlur = isFocused ? 26 : 14;
+            ctx.fillStyle = node.color;
+            ctx.beginPath();
+            ctx.arc(proj.x, proj.y, isFocused ? 11 : 7.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = "#061014";
+            ctx.font = "800 9px 'JetBrains Mono', monospace";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(node.id, proj.x, proj.y);
+            ctx.restore();
+
+            ctx.fillStyle = state.dayMode ? "rgba(10, 26, 34, 0.92)" : "rgba(232, 246, 255, 0.92)";
+            ctx.font = "700 10px 'JetBrains Mono', monospace";
+            ctx.textAlign = "center";
+            ctx.fillText(node.short, proj.x, proj.y + (isFocused ? 24 : 20));
+          });
+
+          requestAnimationFrame(renderFrame);
+        }
+
+        requestAnimationFrame(renderFrame);
+
+        // Interacción Pointer (Arrastrar para rotar, Hover para tooltip, Clic para seleccionar)
+        canvas.addEventListener("pointerdown", e => {
+          state.pointer.down = true;
+          state.pointer.startX = e.clientX;
+          state.pointer.startY = e.clientY;
+          state.pointer.lastX = e.clientX;
+          state.pointer.lastY = e.clientY;
+          canvas.style.cursor = "grabbing";
+          if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+        });
+
+        canvas.addEventListener("pointermove", e => {
+          const rect = canvas.getBoundingClientRect();
+          const mx = e.clientX - rect.left;
+          const my = e.clientY - rect.top;
+
+          if (state.pointer.down) {
+            const dx = e.clientX - state.pointer.lastX;
+            const dy = e.clientY - state.pointer.lastY;
+            state.rotation.x = Math.max(-1.25, Math.min(1.25, state.rotation.x + dy * 0.008));
+            state.rotation.y += dx * 0.01;
+            state.pointer.lastX = e.clientX;
+            state.pointer.lastY = e.clientY;
+            if (tooltip) tooltip.classList.add("hidden");
+            return;
+          }
+
+          const hit = state.projectedNodes.find(item => Math.hypot(item.x - mx, item.y - my) < 24);
+          if (hit && tooltip && tooltipTitle && tooltipSub) {
+            canvas.style.cursor = "pointer";
+            tooltipTitle.textContent = `${hit.node.id} · ${hit.node.name}`;
+            tooltipTitle.style.color = hit.node.color;
+            tooltipSub.textContent = `${hit.node.status} · Clic para inspeccionar`;
+            tooltip.style.left = `${Math.max(85, Math.min(hit.x, rect.width - 85))}px`;
+            tooltip.style.top = `${Math.max(10, hit.y - 58)}px`;
+            tooltip.classList.remove("hidden");
+          } else {
+            canvas.style.cursor = "grab";
+            if (tooltip) tooltip.classList.add("hidden");
+          }
+        });
+
+        function handlePointerEnd(e, isUp) {
+          if (isUp && state.pointer.down) {
+            const moved = Math.hypot(e.clientX - state.pointer.startX, e.clientY - state.pointer.startY);
+            if (moved < 6) {
+              const rect = canvas.getBoundingClientRect();
+              const mx = e.clientX - rect.left;
+              const my = e.clientY - rect.top;
+              const hit = state.projectedNodes.find(item => Math.hypot(item.x - mx, item.y - my) < 26);
+              if (hit) {
+                selectNode(hit.node);
+                showToast(`Nodo enfocado: ${hit.node.id} · ${hit.node.name}`, true);
+              }
+            }
+          }
+          state.pointer.down = false;
+          canvas.style.cursor = "grab";
+          if (!isUp && tooltip) tooltip.classList.add("hidden");
+        }
+
+        canvas.addEventListener("pointerup", e => handlePointerEnd(e, true));
+        canvas.addEventListener("pointerleave", e => handlePointerEnd(e, false));
+
+        // Zoom con rueda del ratón
+        canvas.addEventListener("wheel", e => {
+          e.preventDefault();
+          const delta = e.deltaY < 0 ? 0.12 : -0.12;
+          state.zoom = Math.max(0.65, Math.min(2.15, state.zoom + delta));
+          const badge = document.getElementById("zoom-badge");
+          if (badge) badge.textContent = `SCROLL · ZOOM ${Math.round(state.zoom * 100)}%`;
+        }, { passive: false });
+      }
+
+      /* ----------------------------------------------------------------------
+         7. EVENTOS DE CONTROLES Y BUCLES DE TELEMETRÍA EN TIEMPO REAL
+         ---------------------------------------------------------------------- */
+      function bindEvents() {
+        // Pausar / Reanudar rotación
+        const btnPause = document.getElementById("btn-pause");
+        if (btnPause) {
+          btnPause.addEventListener("click", () => {
+            state.paused = !state.paused;
+            const txt = document.getElementById("txt-pause");
+            const icon = document.getElementById("icon-pause");
+            const rotStatus = document.getElementById("torus-rot-status");
+            if (txt) txt.textContent = state.paused ? "REANUDAR" : "PAUSAR ROTACIÓN";
+            if (rotStatus) rotStatus.textContent = state.paused ? "PAUSADA" : "ACTIVA";
+            if (icon) {
+              icon.innerHTML = state.paused
+                ? `<polygon points="6 3 20 12 6 21 6 3"/>`
+                : `<rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/>`;
+            }
+          });
+        }
+
+        // Toggle Auto-rotación en el panel del toroide
+        const btnAuto = document.getElementById("btn-autorotate");
+        if (btnAuto) {
+          btnAuto.addEventListener("click", () => {
+            state.autoRotate = !state.autoRotate;
+            btnAuto.textContent = state.autoRotate ? "⏸ AUTO-ROTACIÓN: ON" : "▶ AUTO-ROTACIÓN: OFF";
+          });
+        }
+
+        // Reiniciar telemetría
+        const btnReset = document.getElementById("btn-reset");
+        if (btnReset) {
+          btnReset.addEventListener("click", () => {
+            state.metricValues = state.selectedNode.metrics.map(m => m.base);
+            state.sparkData = Array.from({ length: 28 }, (_, i) => 52 + Math.sin(i / 3) * 16 + ((i * 17) % 11));
+            state.rotation = { x: 0.55, y: 0 };
+            state.zoom = 1;
+            state.paused = false;
+            state.autoRotate = true;
+
+            const zoomBadge = document.getElementById("zoom-badge");
+            if (zoomBadge) zoomBadge.textContent = "SCROLL · ZOOM 100%";
+            const txtPause = document.getElementById("txt-pause");
+            if (txtPause) txtPause.textContent = "PAUSAR ROTACIÓN";
+            const rotStatus = document.getElementById("torus-rot-status");
+            if (rotStatus) rotStatus.textContent = "ACTIVA";
+            if (btnAuto) btnAuto.textContent = "⏸ AUTO-ROTACIÓN: ON";
+
+            renderMetrics();
+            drawSparkline();
+            addGlobalLog("CORE", "Telemetría reiniciada · valores simulados restablecidos.");
+            showToast("Telemetría reiniciada · simulación restablecida.", true);
+          });
+        }
+
+        // Modo Día / Noche
+        const btnTheme = document.getElementById("btn-theme");
+        if (btnTheme) {
+          btnTheme.addEventListener("click", () => {
+            state.dayMode = !state.dayMode;
+            localStorage.setItem(THEME_KEY, state.dayMode ? "day" : "dark");
+            applyTheme();
+            drawSparkline();
+          });
+        }
+
+        // Acciones del Inspector: SCAN, SINCRONIZAR, EXPORTAR
+        const btnScan = document.getElementById("btn-scan");
+        if (btnScan) {
+          btnScan.addEventListener("click", () => {
+            const node = state.selectedNode;
+            saveRecord(node.id, "EJECUTAR SCAN");
+            // Impulso visual en métricas
+            state.metricValues = state.metricValues.map(v => Math.min(99, v + Math.floor(Math.random() * 5) + 1));
+            renderMetrics();
+            renderNodeEntries();
+            addGlobalLog(node.id, `${node.id} · EJECUTAR SCAN completado y guardado en bitácora.`);
+            showToast(`Scan ejecutado y guardado en bitácora · ${node.id}`, true);
+          });
+        }
+
+        const btnSync = document.getElementById("btn-sync");
+        if (btnSync) {
+          btnSync.addEventListener("click", () => {
+            const node = state.selectedNode;
+            saveRecord(node.id, "SINCRONIZAR");
+            renderNodeEntries();
+            addGlobalLog(node.id, `${node.id} · Sincronización con núcleo OMNI-CORE verificada.`);
+            showToast(`Nodo ${node.id} sincronizado con OMNI-CORE.`, true);
+          });
+        }
+
+        const btnJson = document.getElementById("btn-export-json");
+        if (btnJson) btnJson.addEventListener("click", () => exportSummary("json"));
+
+        const btnTxt = document.getElementById("btn-export-txt");
+        if (btnTxt) btnTxt.addEventListener("click", () => exportSummary("txt"));
+
+        // Limpiar historial de localStorage
+        const btnClear = document.getElementById("btn-clear-logs");
+        if (btnClear) {
+          btnClear.addEventListener("click", () => {
+            state.savedRecords = [];
+            localStorage.removeItem(STORAGE_KEY);
+            updateSavedCounter();
+            renderNodeEntries();
+            showToast("Historial local de bitácora limpiado.", true);
+          });
+        }
+
+        window.addEventListener("resize", drawSparkline);
+      }
+
+      function startClocksAndTelemetry() {
+        function updateClock() {
+          const now = new Date();
+          const timeStr = formatPanamaTime(now, true);
+          const dateStr = formatPanamaDate(now);
+          const latency = 18 + Math.floor(Math.random() * 24);
+
+          const clockEl = document.getElementById("pa-clock");
+          const dateEl = document.getElementById("pa-date");
+          const feedClockEl = document.getElementById("feed-clock");
+          const latEl = document.getElementById("latency-val");
+          const footLatEl = document.getElementById("footer-latency");
+
+          if (clockEl) clockEl.textContent = timeStr;
+          if (dateEl) dateEl.textContent = dateStr;
+          if (feedClockEl) feedClockEl.textContent = timeStr;
+          if (latEl) latEl.textContent = String(latency);
+          if (footLatEl) footLatEl.textContent = String(latency);
+        }
+
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        // Fluctuación suave de métricas y sparkline cada 2.2s
+        setInterval(() => {
+          const node = state.selectedNode;
+          state.metricValues = state.metricValues.map((val, idx) => {
+            const base = node.metrics[idx]?.base ?? 50;
+            const next = val + (Math.random() - 0.5) * 8 + (base - val) * 0.1;
+            return Math.max(5, Math.min(99, Math.round(next)));
+          });
+
+          const nextSpark = Math.max(
+            12,
+            Math.min(98, 58 + Math.sin(Date.now() / 9000) * 20 + Math.random() * 16)
+          );
+          state.sparkData = [...state.sparkData.slice(1), nextSpark];
+
+          renderMetrics();
+          drawSparkline();
+        }, 2200);
+
+        // Eventos automáticos en el feed global cada 9s
+        setInterval(() => {
+          const rndIdx = Math.floor(Math.random() * NODES.length);
+          const node = NODES[rndIdx];
+          const msg = TICKER_MESSAGES[rndIdx];
+          addGlobalLog(node.id, msg);
+        }, 9000);
+      }
+
+      /* ----------------------------------------------------------------------
+         8. INICIALIZACIÓN AL CARGAR EL DOCUMENTO
+         ---------------------------------------------------------------------- */
+      window.addEventListener("DOMContentLoaded", () => {
+        applyTheme();
+        loadRecords();
+        renderNodeMatrix();
+        renderInspector();
+        renderTicker();
+        renderGlobalFeed();
+        bindEvents();
+        initTorusEngine();
+        startClocksAndTelemetry();
+      });
+    })();
+  </script>
+</body>
+</html>
