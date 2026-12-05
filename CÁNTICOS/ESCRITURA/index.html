@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ESCRITURA | Las 26 Órdenes Divinas & Halo Cánticos • SADV41</title>
+  <style>
+    :root {
+      --bg-void: #030305;
+      --bg-panel: rgba(12, 15, 24, 0.84);
+      --gold: #FFD700;
+      --cyan: #00e5ff;
+      --sp-green: #1DB954;
+      --sp-neon: #1ed760;
+      --border-glass: rgba(255, 215, 0, 0.22);
+      --text-main: #f8fafc;
+      --text-muted: rgba(248, 250, 252, 0.78);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      padding-bottom: 110px;
+      background-image:
+        radial-gradient(circle at 20% 10%, rgba(255, 215, 0, 0.14), transparent 42%),
+        radial-gradient(circle at 85% 30%, rgba(0, 229, 255, 0.12), transparent 46%),
+        radial-gradient(circle at 50% 90%, rgba(255, 215, 0, 0.08), transparent 50%);
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    /* ENCABEZADO SADV41 */
+    .header-card {
+      background: linear-gradient(145deg, rgba(16, 19, 30, 0.92), rgba(6, 7, 12, 0.96));
+      border: 1.5px solid var(--border-glass);
+      border-radius: 24px;
+      padding: 30px 22px;
+      text-align: center;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      margin-bottom: 24px;
+    }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 215, 0, 0.12);
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      color: var(--gold);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .header-card h1 {
+      font-size: clamp(1.85rem, 5.5vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      background: linear-gradient(120deg, #ffffff 20%, var(--gold) 62%, var(--cyan) 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .header-card p {
+      max-width: 740px;
+      margin: 0 auto 20px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    /* BOTÓN HACIA CÁNTICOS (AL QUE ES DIGNO) */
+    .canticos-banner-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: #050508;
+      background: linear-gradient(90deg, #ff5e7e, #ffd700, #1ed760, #00e5ff, #c084fc);
+      background-size: 220% 220%;
+      animation: rainbowShift 5s ease infinite;
+      box-shadow: 0 8px 28px rgba(0, 229, 255, 0.35);
+      margin-bottom: 22px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    @keyframes rainbowShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* TRES EJES */
+    .axes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 640px) {
+      .axes-grid { grid-template-columns: 1fr; }
+    }
+
+    .axis-pill {
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .axis-pill strong {
+      display: block;
+      color: var(--cyan);
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .axis-pill span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* CONTROLES */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: var(--bg-panel);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-muted);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--gold);
+      color: #030305;
+      border-color: var(--gold);
+    }
+
+    .search-box {
+      background: var(--bg-panel);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      min-width: 240px;
+      outline: none;
+    }
+
+    /* TARJETAS DE MANDATOS */
+    .mandates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .mandate-card {
+      position: relative;
+      background: var(--bg-panel);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 20px;
+      backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .mandate-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    /* HALO ARCOÍRIS PARA ÓRDENES AFINES A LOS CÁNTICOS Y VESTIDURAS BLANCAS */
+    .mandate-card.rainbow-halo {
+      border: 2px solid transparent;
+      background:
+        linear-gradient(rgba(12, 15, 26, 0.94), rgba(12, 15, 26, 0.94)) padding-box,
+        linear-gradient(125deg, #ff3b7f, #ffae00, #f5ff00, #1ed760, #00e5ff, #a855f7, #ff3b7f) border-box;
+      background-size: 100% 100%, 300% 300%;
+      animation: haloBorder 4.5s linear infinite;
+      box-shadow:
+        0 0 22px rgba(0, 229, 255, 0.24),
+        0 0 34px rgba(255, 215, 0, 0.18),
+        0 0 44px rgba(168, 85, 247, 0.22);
+    }
+
+    @keyframes haloBorder {
+      0% { background-position: 0 0, 0% 50%; }
+      50% { background-position: 0 0, 100% 50%; }
+      100% { background-position: 0 0, 0% 50%; }
+    }
+
+    .rainbow-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #050508;
+      background: linear-gradient(90deg, #ff7eb3, #ffd700, #1ed760, #00e5ff);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .order-num {
+      font-weight: 900;
+      font-size: 0.78rem;
+      color: var(--gold);
+      background: rgba(255, 215, 0, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .testament-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--cyan);
+    }
+
+    .verse-ref {
+      font-size: 1.22rem;
+      font-weight: 900;
+      color: #fff;
+      margin: 6px 0 4px;
+    }
+
+    .speaker-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .mandate-summary {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.52;
+    }
+
+    .card-foot {
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.75rem;
+      color: var(--cyan);
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* MODAL AL HACER CLIC EN CADA ORDEN */
+    .verse-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(3, 4, 8, 0.9);
+      backdrop-filter: blur(18px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .verse-modal.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 620px;
+      background: rgba(14, 17, 28, 0.96);
+      border: 1.5px solid var(--gold);
+      border-radius: 24px;
+      padding: 26px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-box.rainbow-modal {
+      border: 2px solid transparent;
+      background:
+        linear-gradient(rgba(14, 17, 28, 0.97), rgba(14, 17, 28, 0.97)) padding-box,
+        linear-gradient(125deg, #ff3b7f, #ffd700, #1ed760, #00e5ff, #a855f7) border-box;
+    }
+
+    .modal-ref {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .modal-emitter {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
+    .modal-paraphrase {
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #fff;
+    }
+
+    .modal-contrast {
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .m-btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.84rem;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .m-btn.rainbow-cta {
+      background: linear-gradient(90deg, #ff7eb3, #ffd700, #1ed760, #00e5ff);
+      color: #050508;
+      border: none;
+    }
+
+    .m-btn.close-btn {
+      background: rgba(255, 59, 127, 0.2);
+      border-color: rgba(255, 59, 127, 0.5);
+      color: #ff9ec0;
+    }
+
+    /* BANNER FLOTANTE SPOTIFY */
+    .spotify-sticky-promo {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 820px;
+      z-index: 9999;
+      background: linear-gradient(100deg, rgba(10, 22, 15, 0.95), rgba(14, 16, 26, 0.96));
+      border: 1.5px solid var(--sp-neon);
+      border-radius: 18px;
+      padding: 10px 16px;
+      backdrop-filter: blur(16px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.8);
+    }
+
+    .spotify-sticky-promo strong {
+      font-size: 0.86rem;
+      color: var(--sp-neon);
+      display: block;
+    }
+
+    .spotify-sticky-promo span {
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .sp-btn {
+      background: linear-gradient(90deg, var(--sp-green), var(--sp-neon));
+      color: #031208;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 0.76rem;
+      padding: 9px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header class="header-card">
+      <div class="badge-top">🎚 SADV41 • BITÁCORA PROFÉTICA VERIFICABLE</div>
+      <h1>LAS 26 ÓRDENES DE ESCRITURA</h1>
+      <p>
+        Toca cualquier orden para abrir la lectura detallada del pasaje. Las tarjetas iluminadas con el
+        <strong>Halo Arcoíris</strong> marcan la tercera parte profética que conecta los hechos escritos con el
+        cántico de la multitud en vestiduras blancas.
+      </p>
+
+      <a class="canticos-banner-link" href="https://thesteef21.github.io/SADV41/CÁNTICOS/index.html">
+        🌈 Ir a Cánticos: Al Que Es Digno (+50 Canciones) →
+      </a>
+
+      <div class="axes-grid">
+        <div class="axis-pill">
+          <strong>Eje I • Hechos Escritos</strong>
+          <span>Lo que has visto (Memoria)</span>
+        </div>
+        <div class="axis-pill">
+          <strong>Eje II • Profecía Viva</strong>
+          <span>Lo que es (Testimonio actual)</span>
+        </div>
+        <div class="axis-pill">
+          <strong>Eje III • Halo Cánticos</strong>
+          <span>La multitud de vestiduras blancas</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="controls-bar">
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all">Todas (26)</button>
+        <button class="filter-btn" data-filter="halo">🌈 Halo Cánticos</button>
+        <button class="filter-btn" data-filter="AT">Antiguo Testamento (12)</button>
+        <button class="filter-btn" data-filter="NT">Nuevo Testamento (14)</button>
+      </div>
+      <input type="search" id="searchInput" class="search-box" placeholder="Buscar libro, pasaje o propósito..." />
+    </div>
+
+    <main class="mandates-grid" id="mandatesGrid"></main>
+  </div>
+
+  <!-- MODAL DE LECTURA DEL VERSÍCULO AL TOCAR -->
+  <div class="verse-modal" id="verseModal" role="dialog" aria-modal="true">
+    <div class="modal-box" id="modalBox">
+      <div class="modal-ref" id="mRef">Referencia</div>
+      <div class="modal-emitter" id="mEmitter">Emisor</div>
+      <div class="modal-paraphrase" id="mParaphrase">Contenido del pasaje</div>
+      <div class="modal-contrast" id="mContrast">Conexión profética</div>
+      <div class="modal-actions">
+        <a id="mCanticosBtn" class="m-btn rainbow-cta" href="https://thesteef21.github.io/SADV41/CÁNTICOS/index.html">
+          🌈 Abrir Cánticos (Al Que Es Digno)
+        </a>
+        <a id="mBibleLink" class="m-btn" href="#" target="_blank" rel="noopener noreferrer">
+          📖 Leer Capítulo Completo ↗
+        </a>
+        <button class="m-btn close-btn" id="mClose">✕ Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <aside class="spotify-sticky-promo">
+    <div>
+      <strong>De 2 a 3 meses de Spotify Premium GRATIS para ti</strong>
+      <span>Invitación oficial StevenDior • Misión SADV41</span>
+    </div>
+    <a class="sp-btn"
+       href="https://open.spotify.com/referral/003988e58c5d863711ce35278c66785f53a04d248c0fd8b116a577?si=fGM0R1MCT0me_qn5CtqVmg&utm_source=copy-link&locale=es&sci=spotify%3Acard-config%3A5IucLbrjbi1ulYi3cpFglY"
+       target="_blank" rel="noopener noreferrer">Activar ↗</a>
+  </aside>
+
+  <script>
+    const orders = [
+      // ANTIGUO TESTAMENTO (12)
+      {
+        num: 1, test: "AT", halo: false, ref: "Éxodo 17:14",
+        emitter: "Dios Padre (Jehová) → Moisés",
+        summary: "Mandato de registrar en un libro la victoria frente a Amalec para memoria histórica.",
+        paraphrase: "Dios instruye a Moisés a dejar constancia escrita en un rollo y repetirlo a oídos de Josué, asegurando que la memoria de la intervención divina permanezca tras la batalla.",
+        contrast: "Establece el fundamento de la memoria documental: los hechos ocurridos deben quedar escritos para testimonio futuro.",
+        url: "https://www.biblegateway.com/passage/?search=Exodo+17&version=RVR1960"
+      },
+      {
+        num: 2, test: "AT", halo: false, ref: "Éxodo 34:27",
+        emitter: "Dios Padre (Jehová) → Moisés",
+        summary: "Orden de dejar por escrito las palabras del pacto renovado con Israel en el Sinaí.",
+        paraphrase: "El Señor ordena poner por escrito las cláusulas de la alianza renovada, dejando un acuerdo firme y verificable entre el Creador y su pueblo.",
+        contrast: "Vincula la palabra escrita con la fidelidad de un pacto inmutable.",
+        url: "https://www.biblegateway.com/passage/?search=Exodo+34&version=RVR1960"
+      },
+      {
+        num: 3, test: "AT", halo: false, ref: "Números 33:2",
+        emitter: "Dios Padre (Jehová) → Moisés",
+        summary: "Registro detallado de cada jornada y campamento durante la travesía por el desierto.",
+        paraphrase: "Por mandato divino, Moisés anota cada punto de partida y cada etapa recorrida desde la salida de Egipto hasta los llanos de Moab.",
+        contrast: "Ejemplo directo de bitácora geográfica y cronológica ordenada desde lo alto.",
+        url: "https://www.biblegateway.com/passage/?search=Numeros+33&version=RVR1960"
+      },
+      {
+        num: 4, test: "AT", halo: true, ref: "Deuteronomio 31:19",
+        emitter: "Dios Padre (Jehová) → Moisés y Josué",
+        summary: "Instrucción de escribir y enseñar un cántico como testigo continuo para las generaciones.",
+        paraphrase: "Dios manda redactar un cántico profético y ponerlo en boca del pueblo para que la música y la letra sirvan como testigo vivo que nunca se olvide.",
+        contrast: "🌈 TERCERA PARTE (CÁNTICOS): Prefigura el cántico de Moisés y del Cordero entonado junto al mar de vidrio (Apocalipsis 15:3).",
+        url: "https://www.biblegateway.com/passage/?search=Deuteronomio+31&version=RVR1960"
+      },
+      {
+        num: 5, test: "AT", halo: false, ref: "Isaías 8:1",
+        emitter: "Dios Padre (Jehová) → Isaías",
+        summary: "Orden de grabar con caracteres claros y legibles en una tabla grande la señal profética.",
+        paraphrase: "El Señor pide tomar una tabla amplia y escribir con estilo común y comprensible un nombre profético que anunciaba acontecimientos inminentes.",
+        contrast: "La claridad visual del mensaje escrito permite que cualquier observador pueda verificar su cumplimiento.",
+        url: "https://www.biblegateway.com/passage/?search=Isaias+8&version=RVR1960"
+      },
+      {
+        num: 6, test: "AT", halo: false, ref: "Isaías 30:8",
+        emitter: "Dios Padre (Jehová) → Isaías",
+        summary: "Mandato de documentar la visión en tabla y libro para que permanezca hasta el tiempo final.",
+        paraphrase: "Dios ordena grabar la revelación en una tabla y registrarla en un libro para que sirva de testimonio permanente hasta los días venideros.",
+        contrast: "Conecta directamente el registro escrito del pasado con la validación en el tiempo postrero.",
+        url: "https://www.biblegateway.com/passage/?search=Isaias+30&version=RVR1960"
+      },
+      {
+        num: 7, test: "AT", halo: false, ref: "Jeremías 30:2",
+        emitter: "Dios Padre (Jehová) → Jeremías",
+        summary: "Instrucción directa de compilar en un rollo todas las palabras reveladas sobre restauración.",
+        paraphrase: "El Dios de Israel manda reunir en un libro todas las promesas de liberación y restauración anunciadas al profeta.",
+        contrast: "Consolida en un solo volumen la esperanza profética escrita.",
+        url: "https://www.biblegateway.com/passage/?search=Jeremias+30&version=RVR1960"
+      },
+      {
+        num: 8, test: "AT", halo: false, ref: "Jeremías 36:2",
+        emitter: "Dios Padre (Jehová) → Jeremías",
+        summary: "Orden de escribir en un rollo todo el mensaje advertido desde el inicio de su ministerio.",
+        paraphrase: "Se ordena tomar un rollo de pergamino y transcribir todas las advertencias pronunciadas sobre las naciones para llamar al arrepentimiento.",
+        contrast: "El documento escrito actúa como llamado público antes de que ocurran los sucesos.",
+        url: "https://www.biblegateway.com/passage/?search=Jeremias+36&version=RVR1960"
+      },
+      {
+        num: 9, test: "AT", halo: false, ref: "Jeremías 36:28",
+        emitter: "Dios Padre (Jehová) → Jeremías",
+        summary: "Tras ser destruido el primer manuscrito por el fuego, Dios ordena reescribirlo íntegramente.",
+        paraphrase: "Cuando el rey quema el primer rollo, Dios ordena tomar otro nuevo y volver a escribir exactamente las mismas palabras más otras adicionales.",
+        contrast: "Demuestra que ningún intento humano de borrar el registro puede detener la palabra ordenada.",
+        url: "https://www.biblegateway.com/passage/?search=Jeremias+36&version=RVR1960"
+      },
+      {
+        num: 10, test: "AT", halo: false, ref: "Jeremías 51:60",
+        emitter: "Mandato Divino → Jeremías",
+        summary: "Registro en un rollo específico de las sentencias proféticas anunciadas sobre Babilonia.",
+        paraphrase: "Jeremías deja escritas en un único libro todas las profecías sobre la caída de Babilonia y envía el manuscrito para ser leído en el lugar.",
+        contrast: "Sella por escrito el desenlace profético antes de que la historia lo ejecute.",
+        url: "https://www.biblegateway.com/passage/?search=Jeremias+51&version=RVR1960"
+      },
+      {
+        num: 11, test: "AT", halo: false, ref: "Ezequiel 24:2",
+        emitter: "Dios Padre (Jehová) → Ezequiel",
+        summary: "Orden precisa de anotar la fecha exacta del día en que comienza el asedio a Jerusalén.",
+        paraphrase: "Dios instruye al profeta desde el exilio a registrar el nombre y la fecha exacta de ese mismo día en que inicia el sitio de la ciudad.",
+        contrast: "Marca de tiempo cronológica exacta que prueba la sincronía entre la revelación y los hechos.",
+        url: "https://www.biblegateway.com/passage/?search=Ezequiel+24&version=RVR1960"
+      },
+      {
+        num: 12, test: "AT", halo: false, ref: "Habacuc 2:2",
+        emitter: "Dios Padre (Jehová) → Habacuc",
+        summary: "Mandato de grabar la visión con claridad en tablas para que quien la lea pueda correr con el mensaje.",
+        paraphrase: "El Señor responde ordenando escribir la visión y grabarla con nitidez sobre tablas para que pueda leerse de corrido y difundirse sin demora.",
+        contrast: "La visión escrita tiene un tiempo señalado y su claridad permite que el mensaje viaje rápido.",
+        url: "https://www.biblegateway.com/passage/?search=Habacuc+2&version=RVR1960"
+      },
+
+      // NUEVO TESTAMENTO — APOCALIPSIS (14)
+      {
+        num: 13, test: "NT", halo: true, ref: "Apocalipsis 1:11",
+        emitter: "Cristo Glorificado → Juan",
+        summary: "Primera orden en Patmos: escribir en un libro lo contemplado y enviarlo a las siete iglesias.",
+        paraphrase: "Una voz poderosa como de trompeta desde el Alfa y la Omega manda escribir en un libro toda la revelación contemplada y enviarla a las siete congregaciones.",
+        contrast: "🌈 TERCERA PARTE (CÁNTICOS): Abre la revelación donde los redimidos cantan 'Al que es digno' ante el Cordero.",
+        url: "https://www.biblegateway.com/passage/?search=Apocalipsis+1&version=RVR1960"
+      },
+      {
+        num: 14, test: "NT", halo: true, ref: "Apocalipsis 1:19",
+        emitter: "Cristo Glorificado → Juan",
+        summary: "Estructura maestra de los tres tiempos: lo visto, lo que ocurre ahora y lo que vendrá después.",
+        paraphrase: "Cristo entrega la llave estructural del libro: escribir las visiones pasadas, la realidad presente y los eventos futuros que sucederán después.",
+        contrast: "🌈 TERCERA PARTE (CÁNTICOS): Une hechos históricos, profecía presente y la adoración eterna en un solo eje.",
+        url: "https://www.biblegateway.com/passage/?search=Apocalipsis+1&version=RVR1960"
+      },
+      {
+        num: 15, test: "NT", halo: false, ref: "Apocalipsis 2:1",
+        emitter: "Cristo y el Espíritu → Éfeso",
+        summary: "Mensaje escrito al mensajero de Éfeso evaluando su perseverancia y llamado al primer amor.",
+        paraphrase: "Quien sostiene las siete estrellas ordena escribir a Éfeso reconociendo su esfuerzo doctrinal pero exhortándola a recuperar su amor inicial.",
+        contrast: "Diagnóstico espiritual escrito dirigido a la primera iglesia.",
+        url: "https://www.biblegateway.com/passage/?search=Apocalipsis+2&version=RVR1960"
+      },
+      {
+        num: 16, test: "NT", halo: false, ref: "Apocalipsis 2:8",
+        emitter: "Cristo y el Espíritu → Esmirna",
+        summary: "Mensaje escrito de fortaleza frente a la tribulación y promesa de la corona de vida.",
+        paraphrase: "El Primero y el Postrero manda escribir a Esmirna alentándola a permanecer fiel hasta la muerte ante la prueba para recibir la corona de vida.",
+        contrast: "Promesa escrita de victoria sobre la segunda muerte.",
+        url: "https://www.biblegateway.com/passage/?search=Apocalipsis+2&version=RVR1960"
+      },
+      {
+        num: 17, test: "NT", halo: false, ref: "Apocalipsis 2:12",
+        emitter: "Cristo y el Espíritu → Pérgamo",
+        summary: "Mensaje escrito exhortando a mantener firme la fe en medio de un entorno hostil.",
+        paraphrase: "Quien tiene la espada aguda de dos filos ordena escribir a Pérgamo llamando a retener su nombre y apartarse de toda concesión doctrinal.",
+        contrast: "Promesa escrita del maná escondido y la piedrecita blanca con un nombre nuevo.",
+        url: "https://www.biblegateway.com/passage/?search=Apocalipsis+2&version=RVR1960"
+      },
+      {
+        num: 18, test: "NT", halo: false, ref: "Apocalipsis 2:18",
+        emitter: "Cristo y el Espíritu → Tiatira",
+        summary: "Mensaje escrito llamando a la fidelidad doctrinal y prometiendo autoridad al vencedor.",
+        paraphrase: "El Hijo de Dios ordena escribir a Tiatira exhortando a retener lo recibido hasta su venida y prometiendo la estrella de la mañana.",
+        contrast: "Promesa escrita de firmeza hasta el desenlace final.",
+        url: "https://www.biblegateway.com/passage/?search=Apocalipsis+2&version=RVR1960"
+      },
+      {
+        num: 19, test: "NT", halo: true, ref: "Apocalipsis 3:1",
+        emitter: "Cristo y el Espíritu → Sardis",
+        summary: "Mensaje escrito llamando a despertar espiritualmente y promesa de vestiduras blancas.",
+        paraphrase: "Quien tiene los siete Espíritus de Dios manda escribir a Sardis llamando a velar y prometiendo que los vencedores caminarán vestidos de blanco.",
+        contrast: "🌈 TERCERA PARTE (CÁNTICOS): Conecta directamente con los miles de millones en vestiduras blancas de Apocalipsis 7:9.",
+        url: "https://www.biblegateway.com/passage/?search=Apocalipsis+3&version=RVR1960"
+      },
+      {
+        num: 20, test: "NT", halo: false, ref: "Apocalipsis 3:7",
+        emitter: "Cristo y el Espíritu → Filadelfia",
+        summary: "Mensaje escrito sobre la puerta abierta y la promesa de guarda en la hora de prueba.",
+        paraphrase: "El Santo y Verdadero ordena escribir a Filadelfia anunciando una puerta abierta que nadie puede cerrar y guardándola en el tiempo de prueba.",
+        contrast: "Promesa escrita de firmeza como columna en el templo de Dios.",
+        url: "https://www.biblegateway.com/passage/?search=Apocalipsis+3&version=RVR1960"
+      },
+      {
+        num: 21, test: "NT", halo: false, ref: "Apocalipsis 3:14",
+        emitter: "Cristo y el Espíritu → Laodicea",
+        summary: "Mensaje escrito de advertencia contra la tibieza espiritual y llamado a abrir la puerta.",
+        paraphrase: "El Amén y Testigo fiel manda escribir a Laodicea invitándola a adquirir vestiduras blancas y abrir la puerta para cenar juntos.",
+        contrast: "Último llamado escrito a las siete iglesias antes de abrirse la puerta del cielo en Apocalipsis 4.",
+        url: "https://www.biblegateway.com/passage/?search=Apocalipsis+3&version=RVR1960"
+      },
+      {
+        num: 22, test: "NT", halo: false, ref: "Apocalipsis 10:4",
+        emitter: "Voz del Cielo → Juan",
+        summary: "Control editorial celestial: orden de sellar y no escribir aún lo expresado por los siete truenos.",
+        paraphrase: "Cuando Juan se disponía a escribir lo que hablaron los siete truenos, una voz desde el cielo le ordena sellar esas palabras y no escribirlas.",
+        contrast: "Demuestra que tanto lo que se escribe como lo que se reserva está bajo estricto control divino.",
+        url: "https://www.biblegateway.com/passage/?search=Apocalipsis+10&version=RVR1960"
+      },
+      {
+        num: 23, test: "NT", halo: true, ref: "Apocalipsis 14:13",
+        emitter: "Voz Celestial y Espíritu Santo → Juan",
+        summary: "Confirmación escrita de la bienaventuranza y descanso de quienes mueren fieles en el Señor.",
+        paraphrase: "Una voz del cielo y el Espíritu Santo ordenan escribir la dicha de quienes parten en fidelidad, pues descansan de sus labores y sus obras los siguen.",
+        contrast: "🌈 TERCERA PARTE (CÁNTICOS): Precedido por el cántico nuevo de los redimidos ante el trono en Apocalipsis 14:3.",
+        url: "https://www.biblegateway.com/passage/?search=Apocalipsis+14&version=RVR1960"
+      },
+      {
+        num: 24, test: "NT", halo: true, ref: "Apocalipsis 19:9",
+        emitter: "Ángel Mensajero → Juan",
+        summary: "Orden angelical de registrar la dicha de los invitados a la cena de las bodas del Cordero.",
+        paraphrase: "El ángel ordena escribir la bienaventuranza de los llamados a las bodas del Cordero, revestidos de lino fino, limpio y resplandeciente.",
+        contrast: "🌈 TERCERA PARTE (CÁNTICOS): Culmina el aleluya de la gran multitud como estruendo de muchas aguas (Apocalipsis 19:6).",
+        url: "https://www.biblegateway.com/passage/?search=Apocalipsis+19&version=RVR1960"
+      },
+      {
+        num: 25, test: "NT", halo: true, ref: "Apocalipsis 21:5",
+        emitter: "El que está sentado en el Trono → Juan",
+        summary: "Mandato desde el Trono de escribir la renovación de todas las cosas por ser palabras fieles.",
+        paraphrase: "Quien está sentado en el trono declara que hace nuevas todas las cosas y ordena escribirlo porque estas palabras son fieles y verdaderas.",
+        contrast: "🌈 TERCERA PARTE (CÁNTICOS): Sella la armonía eterna donde toda la creación alaba Al Que Es Digno.",
+        url: "https://www.biblegateway.com/passage/?search=Apocalipsis+21&version=RVR1960"
+      },
+      {
+        num: 26, test: "NT", halo: true, ref: "Apocalipsis 22:16",
+        emitter: "Jesús envía su Ángel → Iglesias",
+        summary: "Cierre testimonial de Cristo como Alfa y Omega validando todo el registro enviado a las iglesias.",
+        paraphrase: "Jesús envía su ángel para dar testimonio de todas estas cosas a las iglesias, confirmándose como la raíz de David y la estrella resplandeciente de la mañana.",
+        contrast: "🌈 TERCERA PARTE (CÁNTICOS): Cierre final de la Escritura donde el Espíritu y la Esposa invitan a venir.",
+        url: "https://www.biblegateway.com/passage/?search=Apocalipsis+22&version=RVR1960"
+      }
+    ];
+
+    const grid = document.getElementById("mandatesGrid");
+    const searchInput = document.getElementById("searchInput");
+    const verseModal = document.getElementById("verseModal");
+    const modalBox = document.getElementById("modalBox");
+    let activeFilter = "all";
+
+    function openVerseModal(item) {
+      document.getElementById("mRef").textContent = `Orden #${String(item.num).padStart(2, "0")} • ${item.ref}`;
+      document.getElementById("mEmitter").textContent = item.emitter;
+      document.getElementById("mParaphrase").textContent = item.paraphrase;
+      document.getElementById("mContrast").textContent = item.contrast;
+      document.getElementById("mBibleLink").href = item.url;
+
+      modalBox.classList.toggle("rainbow-modal", item.halo);
+      document.getElementById("mCanticosBtn").style.display = item.halo ? "inline-block" : "none";
+
+      verseModal.classList.add("open");
+    }
+
+    document.getElementById("mClose").addEventListener("click", () => {
+      verseModal.classList.remove("open");
+    });
+
+    verseModal.addEventListener("click", (e) => {
+      if (e.target === verseModal) verseModal.classList.remove("open");
+    });
+
+    function render() {
+      const q = searchInput.value.toLowerCase().trim();
+      grid.innerHTML = "";
+
+      const filtered = orders.filter(item => {
+        const matchFilter =
+          activeFilter === "all" ||
+          (activeFilter === "halo" && item.halo) ||
+          item.test === activeFilter;
+
+        const matchText =
+          item.ref.toLowerCase().includes(q) ||
+          item.emitter.toLowerCase().includes(q) ||
+          item.summary.toLowerCase().includes(q) ||
+          item.paraphrase.toLowerCase().includes(q);
+
+        return matchFilter && matchText;
+      });
+
+      filtered.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "mandate-card" + (item.halo ? " rainbow-halo" : "");
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <span class="order-num">ORDEN #${String(item.num).padStart(2, "0")}</span>
+              <span class="testament-tag">${item.test === "AT" ? "Antiguo Testamento" : "Nuevo Testamento"}</span>
+            </div>
+            ${item.halo ? '<span class="rainbow-pill">🌈 Halo Cánticos • Vestiduras Blancas</span>' : ''}
+            <h2 class="verse-ref">${item.ref}</h2>
+            <div class="speaker-label">${item.emitter}</div>
+            <p class="mandate-summary">${item.summary}</p>
+          </div>
+          <div class="card-foot">
+            <span>Tocar para ver pasaje</span>
+            <span>↗</span>
+          </div>
+        `;
+        card.addEventListener("click", () => openVerseModal(item));
+        grid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    searchInput.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>
