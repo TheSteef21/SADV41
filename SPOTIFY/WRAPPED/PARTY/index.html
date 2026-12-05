@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Spotify Wrapped Party & Jam | SADV41 • StevenDior</title>
+  <style>
+    :root {
+      --bg-void: #030306;
+      --bg-panel: rgba(13, 16, 26, 0.86);
+      --sp-green: #1DB954;
+      --sp-neon: #1ed760;
+      --gold: #FFD700;
+      --cyan: #00e5ff;
+      --magenta: #ff2e93;
+      --border-glass: rgba(255, 255, 255, 0.14);
+      --text-main: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.78);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 112px;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(29, 185, 84, 0.2), transparent 44%),
+        radial-gradient(circle at 84% 22%, rgba(0, 229, 255, 0.16), transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(255, 215, 0, 0.12), transparent 52%);
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 22px 16px 40px;
+    }
+
+    /* HUD SUPERIOR CON TELEMETRÍA 57 / 41 */
+    .telemetry-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 18px;
+      background: var(--bg-panel);
+      border: 1px solid rgba(30, 215, 96, 0.35);
+      backdrop-filter: blur(16px);
+      margin-bottom: 24px;
+    }
+
+    .brand-signal {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 0.84rem;
+      letter-spacing: 1.4px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .live-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--sp-neon);
+      box-shadow: 0 0 12px var(--sp-neon);
+      animation: blink 1.4s infinite ease-in-out;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .signal-metrics {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .metric-chip {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--cyan);
+    }
+
+    .metric-chip.gold {
+      color: var(--gold);
+      border-color: rgba(255, 215, 0, 0.45);
+      background: rgba(255, 215, 0, 0.12);
+    }
+
+    /* HERO PRINCIPAL: SPOTIFY WRAPPED PARTY */
+    .party-hero {
+      position: relative;
+      border-radius: 28px;
+      padding: 38px 24px;
+      text-align: center;
+      border: 2px solid transparent;
+      background:
+        linear-gradient(145deg, rgba(13, 24, 18, 0.94), rgba(8, 10, 18, 0.97)) padding-box,
+        linear-gradient(125deg, #1ed760, #00e5ff, #ffd700, #ff2e93, #1ed760) border-box;
+      background-size: 100% 100%, 300% 300%;
+      animation: borderFlow 5s linear infinite;
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.8), 0 0 42px rgba(29, 185, 84, 0.25);
+      margin-bottom: 28px;
+    }
+
+    @keyframes borderFlow {
+      0% { background-position: 0 0, 0% 50%; }
+      50% { background-position: 0 0, 100% 50%; }
+      100% { background-position: 0 0, 0% 50%; }
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: rgba(29, 185, 84, 0.18);
+      border: 1px solid rgba(30, 215, 96, 0.55);
+      color: var(--sp-neon);
+      font-size: 0.75rem;
+      font-weight: 900;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .party-hero h1 {
+      font-size: clamp(2.1rem, 6.2vw, 4rem);
+      font-weight: 900;
+      line-height: 1.03;
+      letter-spacing: -0.02em;
+      background: linear-gradient(120deg, #ffffff 18%, #1ed760 55%, #00e5ff 92%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .party-hero p {
+      max-width: 710px;
+      margin: 0 auto 26px;
+      color: var(--text-muted);
+      font-size: clamp(0.95rem, 2.2vw, 1.12rem);
+      line-height: 1.58;
+    }
+
+    .cta-cluster {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-party-xl {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 17px 32px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--sp-green), var(--sp-neon));
+      color: #031208;
+      font-weight: 900;
+      font-size: 1.02rem;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 12px 34px rgba(29, 185, 84, 0.5);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-party-xl:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 16px 42px rgba(30, 215, 96, 0.72);
+    }
+
+    .btn-jam-live {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 17px 28px;
+      border-radius: 999px;
+      background: rgba(0, 229, 255, 0.14);
+      border: 1.5px solid var(--cyan);
+      color: var(--cyan);
+      font-weight: 900;
+      font-size: 0.96rem;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-jam-live:hover {
+      background: var(--cyan);
+      color: #030306;
+    }
+
+    /* BLOQUE DE SEÑAL: 57 CANCIONES & BATERÍA 41% */
+    .signal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .signal-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-glass);
+      border-radius: 22px;
+      padding: 22px;
+      backdrop-filter: blur(14px);
+    }
+
+    .signal-card.accent-gold {
+      border-color: rgba(255, 215, 0, 0.42);
+    }
+
+    .signal-card.accent-green {
+      border-color: rgba(30, 215, 96, 0.42);
+    }
+
+    .signal-num {
+      font-size: 2.3rem;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, var(--gold), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .signal-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .signal-card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.52;
+    }
+
+    /* SECCIÓN PLAYLIST MIXEADA + EMBED */
+    .mix-section {
+      background: var(--bg-panel);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      padding: 24px 20px;
+      margin-bottom: 28px;
+    }
+
+    .mix-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .mix-header h2 {
+      font-size: clamp(1.2rem, 3vw, 1.65rem);
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .mix-meta {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--sp-neon);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    /* ENLACES CRUZADOS DEL ECOSISTEMA */
+    .eco-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .eco-card {
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 16px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .eco-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--sp-neon);
+    }
+
+    .eco-card span {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .eco-card strong {
+      font-size: 0.96rem;
+    }
+
+    /* BANNER FLOTANTE PERMANENTE SPOTIFY GRATIS */
+    .spotify-sticky-promo {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 820px;
+      z-index: 9999;
+      background: linear-gradient(100deg, rgba(10, 22, 15, 0.95), rgba(14, 16, 26, 0.96));
+      border: 1.5px solid var(--sp-neon);
+      border-radius: 18px;
+      padding: 10px 16px;
+      backdrop-filter: blur(16px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.82);
+    }
+
+    .spotify-sticky-promo strong {
+      font-size: 0.86rem;
+      color: var(--sp-neon);
+      display: block;
+    }
+
+    .spotify-sticky-promo span {
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .sp-btn {
+      background: linear-gradient(90deg, var(--sp-green), var(--sp-neon));
+      color: #031208;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 0.76rem;
+      padding: 9px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- TELEMETRÍA SADV41 -->
+    <header class="telemetry-bar">
+      <div class="brand-signal">
+        <span class="live-dot"></span>
+        <span>SADV41 • SPOTIFY WRAPPED PARTY</span>
+      </div>
+      <div class="signal-metrics">
+        <span class="metric-chip gold">🔋 Señal 41% SADV41</span>
+        <span class="metric-chip">🎵 57 Canciones • 5h 36m</span>
+        <span class="metric-chip">🎚 Mix Steven507</span>
+      </div>
+    </header>
+
+    <!-- HERO PRINCIPAL: PARTY + JAM -->
+    <section class="party-hero">
+      <span class="hero-kicker">🎉 EXPERIENCIA OFICIAL EN VIVO • PRESENTS PARTY</span>
+      <h1>SPOTIFY WRAPPED PARTY 2026</h1>
+      <p>
+        Conéctate a la fiesta interactiva de <strong>Spotify Wrapped Party</strong> y únete a la sesión
+        <strong>Jam en tiempo real</strong> dirigida por <strong>Steven Dior Oficial (Steven507)</strong>.
+        57 canciones seleccionadas bajo una misma frecuencia de alabanza y unidad.
+      </p>
+
+      <div class="cta-cluster">
+        <a class="btn-party-xl"
+           href="https://open.spotify.com/presents/party/9-2eJDsGdNkGtg98nlBugs?si=5jVvswn9RC-ddvEnJTChaA&utm_source=copy-link&pi=Vt0kTuBRTCmio&sci=spotify%3Acard-config%3A5XSdqbBZLSxah8OizavS0v"
+           target="_blank" rel="noopener noreferrer">
+          🎉 Entrar al Spotify Party Ahora
+        </a>
+
+        <a class="btn-jam-live"
+           href="https://open.spotify.com/socialsession/0ihJdg8F8LgMfg9rwxbIjn?si=4Abh_z1RTbqJWe2ntU6W9g&utm_source=share-options-sheet&utm_medium=share-link&sci=spotify%3Acard-config%3A4s1mqdI1u1ZgYqsZlRpg6x"
+           target="_blank" rel="noopener noreferrer">
+          🎧 Unirse al Spotify Jam (Social Session)
+        </a>
+      </div>
+    </section>
+
+    <!-- SEÑAL 57 CANCIONES & 41% -->
+    <section class="signal-grid">
+      <article class="signal-card accent-gold">
+        <div class="signal-num">57</div>
+        <h3>Canciones Elegidas en Continuidad</h3>
+        <p>
+          5 horas y 36 minutos de mezcla armónica continua en <em>Al Que Es Digno (Está Sentado en el Trono Apocalipsis 3:21)</em>,
+          enlazando transiciones por BPM y tonalidad.
+        </p>
+      </article>
+
+      <article class="signal-card accent-green">
+        <div class="signal-num">41%</div>
+        <h3>La Señal SADV41 en Pantalla</h3>
+        <p>
+          Registro exacto al permanecer despierto en Él: la batería marcando el <strong>41%</strong> como firma de la misión
+          SADV41 en el instante de culminar la selección.
+        </p>
+      </article>
+
+      <article class="signal-card">
+        <div class="signal-num">JAM</div>
+        <h3>Sesión Sincronizada Global</h3>
+        <p>
+          Escucha en simultáneo desde cualquier parte del mundo a través del enlace de Social Session y comparte
+          la experiencia Wrapped Party en vivo.
+        </p>
+      </article>
+    </section>
+
+    <!-- REPRODUCTOR EMBEBIDO DE LA PLAYLIST -->
+    <section class="mix-section">
+      <div class="mix-header">
+        <div>
+          <h2>Al Que Es Digno (Está Sentado en el Trono Apocalipsis 3:21)</h2>
+          <div class="mix-meta">Mixeada por Steven Dior Oficial (Steven507) • 57 Pistas</div>
+        </div>
+      </div>
+
+      <iframe style="border-radius:16px"
+              src="https://open.spotify.com/embed/playlist/4xPFKkmBBtv4xPaDmphC4j?utm_source=generator&theme=0"
+              width="100%" height="420" frameBorder="0" allowfullscreen=""
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"></iframe>
+    </section>
+
+    <!-- CONEXIONES DIRECTAS DEL ECOSISTEMA -->
+    <section class="eco-links">
+      <a class="eco-card" href="https://thesteef21.github.io/SADV41/Artist/Spotify/Wrapped/2026/index.html">
+        <span>Hub Principal</span>
+        <strong>Spotify Wrapped 2026 Hub ↗</strong>
+      </a>
+      <a class="eco-card" href="https://thesteef21.github.io/SADV41/Artist/Spotify/Wrapped/2026/img/index.html">
+        <span>Inmersión Visual</span>
+        <strong>Galería & Video Wrapped ↗</strong>
+      </a>
+      <a class="eco-card" href="https://thesteef21.github.io/SADV41/CÁNTICOS/index.html">
+        <span>🌈 Tercera Parte</span>
+        <strong>Cánticos: Al Que Es Digno ↗</strong>
+      </a>
+      <a class="eco-card" href="https://thesteef21.github.io/SADV41/ESCRITURA/index.html">
+        <span>Bitácora Profética</span>
+        <strong>Las 26 Órdenes de Escritura ↗</strong>
+      </a>
+    </section>
+  </div>
+
+  <!-- BANNER FLOTANTE PERMANENTE DE SPOTIFY GRATIS -->
+  <aside class="spotify-sticky-promo">
+    <div>
+      <strong>De 2 a 3 meses de Spotify Premium GRATIS para ti</strong>
+      <span>Invitación oficial StevenDior • Misión SADV41</span>
+    </div>
+    <a class="sp-btn"
+       href="https://open.spotify.com/referral/003988e58c5d863711ce35278c66785f53a04d248c0fd8b116a577?si=fGM0R1MCT0me_qn5CtqVmg&utm_source=copy-link&locale=es&sci=spotify%3Acard-config%3A5IucLbrjbi1ulYi3cpFglY"
+       target="_blank" rel="noopener noreferrer">Activar ↗</a>
+  </aside>
+
+</body>
+</html>
