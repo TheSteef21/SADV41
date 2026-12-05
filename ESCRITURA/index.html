@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ESCRITURA | Las 26 Órdenes Divinas • SADV41</title>
+  <style>
+    :root {
+      --bg-void: #030305;
+      --bg-panel: rgba(12, 15, 24, 0.82);
+      --gold: #FFD700;
+      --cyan: #00e5ff;
+      --sp-green: #1DB954;
+      --sp-neon: #1ed760;
+      --border-glass: rgba(255, 215, 0, 0.22);
+      --text-main: #f8fafc;
+      --text-muted: rgba(248, 250, 252, 0.75);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      padding-bottom: 105px;
+      background-image:
+        radial-gradient(circle at 20% 10%, rgba(255, 215, 0, 0.14), transparent 42%),
+        radial-gradient(circle at 85% 30%, rgba(0, 229, 255, 0.12), transparent 46%),
+        radial-gradient(circle at 50% 90%, rgba(255, 215, 0, 0.08), transparent 50%);
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    /* ENCABEZADO SADV41 */
+    .header-card {
+      background: linear-gradient(145deg, rgba(16, 19, 30, 0.92), rgba(6, 7, 12, 0.96));
+      border: 1.5px solid var(--border-glass);
+      border-radius: 24px;
+      padding: 32px 22px;
+      text-align: center;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      margin-bottom: 26px;
+    }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 215, 0, 0.12);
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      color: var(--gold);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .header-card h1 {
+      font-size: clamp(1.9rem, 5.5vw, 3.3rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      background: linear-gradient(120deg, #ffffff 20%, var(--gold) 62%, var(--cyan) 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .header-card p {
+      max-width: 720px;
+      margin: 0 auto 22px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+
+    /* TRES EJES DE APOCALIPSIS 1:19 */
+    .axes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 640px) {
+      .axes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .axis-pill {
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .axis-pill strong {
+      display: block;
+      color: var(--cyan);
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .axis-pill span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* CONTROLES DE FILTRO Y BÚSQUEDA */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: var(--bg-panel);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-muted);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--gold);
+      color: #030305;
+      border-color: var(--gold);
+    }
+
+    .search-box {
+      background: var(--bg-panel);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      min-width: 240px;
+      outline: none;
+    }
+
+    /* TARJETAS DE MANDATOS */
+    .mandates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .mandate-card {
+      background: var(--bg-panel);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 20px;
+      backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .mandate-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .order-num {
+      font-weight: 900;
+      font-size: 0.78rem;
+      color: var(--gold);
+      background: rgba(255, 215, 0, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .testament-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--cyan);
+    }
+
+    .verse-ref {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #fff;
+      margin: 6px 0 4px;
+    }
+
+    .speaker-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .mandate-summary {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.52;
+    }
+
+    .card-foot {
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.75rem;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    /* BANNER FLOTANTE SPOTIFY */
+    .spotify-sticky-promo {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 820px;
+      z-index: 9999;
+      background: linear-gradient(100deg, rgba(10, 22, 15, 0.95), rgba(14, 16, 26, 0.96));
+      border: 1.5px solid var(--sp-neon);
+      border-radius: 18px;
+      padding: 10px 16px;
+      backdrop-filter: blur(16px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.8);
+    }
+
+    .spotify-sticky-promo strong {
+      font-size: 0.86rem;
+      color: var(--sp-neon);
+      display: block;
+    }
+
+    .spotify-sticky-promo span {
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .sp-btn {
+      background: linear-gradient(90deg, var(--sp-green), var(--sp-neon));
+      color: #031208;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 0.76rem;
+      padding: 9px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header class="header-card">
+      <div class="badge-top">🎚 SADV41 • BITÁCORA PROFÉTICA VERIFICABLE</div>
+      <h1>LAS 26 ÓRDENES DE ESCRITURA</h1>
+      <p>
+        Registro cronológico de las 26 ocasiones en que Dios Padre, Cristo Glorificado, el Espíritu Santo y los Ángeles
+        ordenaron poner por escrito los acontecimientos, visiones y pactos para memoria perpetua.
+      </p>
+
+      <div class="axes-grid">
+        <div class="axis-pill">
+          <strong>Eje I • Pasado</strong>
+          <span>Lo que has visto (Memoria)</span>
+        </div>
+        <div class="axis-pill">
+          <strong>Eje II • Presente</strong>
+          <span>Lo que es (Testimonio vivo)</span>
+        </div>
+        <div class="axis-pill">
+          <strong>Eje III • Futuro</strong>
+          <span>Lo que ha de ser después</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="controls-bar">
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all">Todas (26)</button>
+        <button class="filter-btn" data-filter="AT">Antiguo Testamento (12)</button>
+        <button class="filter-btn" data-filter="NT">Nuevo Testamento (14)</button>
+      </div>
+      <input type="search" id="searchInput" class="search-box" placeholder="Buscar libro, receptor o propósito..." />
+    </div>
+
+    <main class="mandates-grid" id="mandatesGrid"></main>
+  </div>
+
+  <aside class="spotify-sticky-promo">
+    <div>
+      <strong>De 2 a 3 meses de Spotify Premium GRATIS para ti</strong>
+      <span>Invitación oficial StevenDior • Misión SADV41</span>
+    </div>
+    <a class="sp-btn"
+       href="https://open.spotify.com/referral/003988e58c5d863711ce35278c66785f53a04d248c0fd8b116a577?si=fGM0R1MCT0me_qn5CtqVmg&utm_source=copy-link&locale=es&sci=spotify%3Acard-config%3A5IucLbrjbi1ulYi3cpFglY"
+       target="_blank" rel="noopener noreferrer">Activar ↗</a>
+  </aside>
+
+  <script>
+    const orders = [
+      // ANTIGUO TESTAMENTO (12)
+      { num: 1, test: "AT", ref: "Éxodo 17:14", emitter: "Dios Padre (Jehová) → Moisés", summary: "Mandato de registrar en un libro la victoria frente a Amalec para memoria histórica.", axis: "Memoria Perpetua" },
+      { num: 2, test: "AT", ref: "Éxodo 34:27", emitter: "Dios Padre (Jehová) → Moisés", summary: "Orden de dejar por escrito las palabras del pacto renovado con Israel en el Sinaí.", axis: "Pacto Divino" },
+      { num: 3, test: "AT", ref: "Números 33:2", emitter: "Dios Padre (Jehová) → Moisés", summary: "Registro detallado de cada jornada y campamento durante la travesía por el desierto.", axis: "Bitácora de Ruta" },
+      { num: 4, test: "AT", ref: "Deuteronomio 31:19", emitter: "Dios Padre (Jehová) → Moisés y Josué", summary: "Instrucción de escribir y enseñar un cántico como testigo continuo para las generaciones.", axis: "Testimonio Cantado" },
+      { num: 5, test: "AT", ref: "Isaías 8:1", emitter: "Dios Padre (Jehová) → Isaías", summary: "Orden de grabar con caracteres claros y legibles en una tabla grande la señal profética.", axis: "Señal Pública" },
+      { num: 6, test: "AT", ref: "Isaías 30:8", emitter: "Dios Padre (Jehová) → Isaías", summary: "Mandato de documentar la visión en tabla y libro para que permanezca hasta el tiempo final.", axis: "Archivo Postrero" },
+      { num: 7, test: "AT", ref: "Jeremías 30:2", emitter: "Dios Padre (Jehová) → Jeremías", summary: "Instrucción directa de compilar en un rollo todas las palabras reveladas sobre restauración.", axis: "Compilación Profética" },
+      { num: 8, test: "AT", ref: "Jeremías 36:2", emitter: "Dios Padre (Jehová) → Jeremías", summary: "Orden de escribir en un rollo todo el mensaje advertido desde el inicio de su ministerio.", axis: "Advertencia Escrita" },
+      { num: 9, test: "AT", ref: "Jeremías 36:28", emitter: "Dios Padre (Jehová) → Jeremías", summary: "Tras ser destruido el primer manuscrito por el fuego, Dios ordena reescribirlo íntegramente.", axis: "Respaldo Indestructible" },
+      { num: 10, test: "AT", ref: "Jeremías 51:60", emitter: "Mandato Divino → Jeremías", summary: "Registro en un rollo específico de las sentencias proféticas anunciadas sobre Babilonia.", axis: "Juicio Documentado" },
+      { num: 11, test: "AT", ref: "Ezequiel 24:2", emitter: "Dios Padre (Jehová) → Ezequiel", summary: "Orden precisa de anotar la fecha exacta del día en que comienza el asedio a Jerusalén.", axis: "Marca Cronológica" },
+      { num: 12, test: "AT", ref: "Habacuc 2:2", emitter: "Dios Padre (Jehová) → Habacuc", summary: "Mandato de grabar la visión con claridad en tablas para que quien la lea pueda correr con el mensaje.", axis: "Difusión Clara" },
+
+      // NUEVO TESTAMENTO — APOCALIPSIS (14)
+      { num: 13, test: "NT", ref: "Apocalipsis 1:11", emitter: "Cristo Glorificado → Juan", summary: "Primera orden en Patmos: escribir en un libro lo contemplado y enviarlo a las siete iglesias.", axis: "Envío a las Iglesias" },
+      { num: 14, test: "NT", ref: "Apocalipsis 1:19", emitter: "Cristo Glorificado → Juan", summary: "Estructura maestra de los tres tiempos: lo visto, lo que ocurre ahora y lo que vendrá después.", axis: "Regla de Tres Ejes" },
+      { num: 15, test: "NT", ref: "Apocalipsis 2:1", emitter: "Cristo y el Espíritu → Éfeso", summary: "Mensaje escrito al mensajero de Éfeso evaluando su perseverancia y llamado al primer amor.", axis: "Carta Iglesia #1" },
+      { num: 16, test: "NT", ref: "Apocalipsis 2:8", emitter: "Cristo y el Espíritu → Esmirna", summary: "Mensaje escrito de fortaleza frente a la tribulación y promesa de la corona de vida.", axis: "Carta Iglesia #2" },
+      { num: 17, test: "NT", ref: "Apocalipsis 2:12", emitter: "Cristo y el Espíritu → Pérgamo", summary: "Mensaje escrito exhortando a mantener firme la fe en medio de un entorno hostil.", axis: "Carta Iglesia #3" },
+      { num: 18, test: "NT", ref: "Apocalipsis 2:18", emitter: "Cristo y el Espíritu → Tiatira", summary: "Mensaje escrito llamando a la fidelidad doctrinal y prometiendo autoridad al vencedor.", axis: "Carta Iglesia #4" },
+      { num: 19, test: "NT", ref: "Apocalipsis 3:1", emitter: "Cristo y el Espíritu → Sardis", summary: "Mensaje escrito llamando a despertar espiritualmente y afirmar lo que está por morir.", axis: "Carta Iglesia #5" },
+      { num: 20, test: "NT", ref: "Apocalipsis 3:7", emitter: "Cristo y el Espíritu → Filadelfia", summary: "Mensaje escrito sobre la puerta abierta y la promesa de guarda en la hora de prueba.", axis: "Carta Iglesia #6" },
+      { num: 21, test: "NT", ref: "Apocalipsis 3:14", emitter: "Cristo y el Espíritu → Laodicea", summary: "Mensaje escrito de advertencia contra la tibieza espiritual y llamado a abrir la puerta.", axis: "Carta Iglesia #7" },
+      { num: 22, test: "NT", ref: "Apocalipsis 10:4", emitter: "Voz del Cielo → Juan", summary: "Control editorial celestial: orden de sellar y no escribir aún lo expresado por los siete truenos.", axis: "Control de Reserva" },
+      { num: 23, test: "NT", ref: "Apocalipsis 14:13", emitter: "Voz Celestial y Espíritu Santo → Juan", summary: "Confirmación escrita de la bienaventuranza y descanso de quienes mueren fieles en el Señor.", axis: "Sello del Espíritu" },
+      { num: 24, test: "NT", ref: "Apocalipsis 19:9", emitter: "Ángel Mensajero → Juan", summary: "Orden angelical de registrar la dicha de los invitados a la cena de las bodas del Cordero.", axis: "Testimonio Angelical" },
+      { num: 25, test: "NT", ref: "Apocalipsis 21:5", emitter: "El que está sentado en el Trono → Juan", summary: "Mandato desde el Trono de escribir la renovación de todas las cosas por ser palabras fieles.", axis: "Nueva Creación" },
+      { num: 26, test: "NT", ref: "Apocalipsis 22:16", emitter: "Jesús envía su Ángel → Iglesias", summary: "Cierre testimonial de Cristo como Alfa y Omega validando todo el registro enviado a las iglesias.", axis: "Validación Final" }
+    ];
+
+    const grid = document.getElementById("mandatesGrid");
+    const searchInput = document.getElementById("searchInput");
+    let activeFilter = "all";
+
+    function render() {
+      const q = searchInput.value.toLowerCase().trim();
+      grid.innerHTML = "";
+
+      const filtered = orders.filter(item => {
+        const matchTest = activeFilter === "all" || item.test === activeFilter;
+        const matchText =
+          item.ref.toLowerCase().includes(q) ||
+          item.emitter.toLowerCase().includes(q) ||
+          item.summary.toLowerCase().includes(q) ||
+          item.axis.toLowerCase().includes(q);
+        return matchTest && matchText;
+      });
+
+      filtered.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "mandate-card";
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <span class="order-num">ORDEN #${String(item.num).padStart(2, "0")}</span>
+              <span class="testament-tag">${item.test === "AT" ? "Antiguo Testamento" : "Nuevo Testamento"}</span>
+            </div>
+            <h2 class="verse-ref">${item.ref}</h2>
+            <div class="speaker-label">${item.emitter}</div>
+            <p class="mandate-summary">${item.summary}</p>
+          </div>
+          <div class="card-foot">Eje SADV41: ${item.axis}</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    searchInput.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>
