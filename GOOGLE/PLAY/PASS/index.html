@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Google Play Pass & Points Oro | SADV41 • StevenDior</title>
+  <style>
+    :root {
+      --bg-void: #060b14;
+      --bg-panel: rgba(13, 18, 30, 0.88);
+      --gold: #FFD700;
+      --gold-soft: rgba(255, 215, 0, 0.16);
+      --cyan: #00e5ff;
+      --green: #00ff66;
+      --play-blue: #4285F4;
+      --play-red: #EA4335;
+      --play-yellow: #FBBC05;
+      --play-green: #34A853;
+      --border-glass: rgba(255, 255, 255, 0.14);
+      --text-main: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.78);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 110px;
+      background-image:
+        radial-gradient(circle at 16% 14%, rgba(255, 215, 0, 0.18), transparent 45%),
+        radial-gradient(circle at 84% 20%, rgba(0, 229, 255, 0.15), transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(52, 168, 83, 0.14), transparent 52%);
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 22px 16px 40px;
+    }
+
+    /* HUD TELEMETRÍA SADV41 */
+    .telemetry-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 18px;
+      background: var(--bg-panel);
+      border: 1px solid rgba(255, 215, 0, 0.38);
+      backdrop-filter: blur(16px);
+      margin-bottom: 24px;
+    }
+
+    .brand-signal {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 0.84rem;
+      letter-spacing: 1.4px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .live-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+      animation: pulse 1.5s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .signal-metrics {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .metric-chip {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--cyan);
+    }
+
+    .metric-chip.gold {
+      color: var(--gold);
+      border-color: rgba(255, 215, 0, 0.45);
+      background: var(--gold-soft);
+    }
+
+    /* HERO PLAY PASS & ORO */
+    .hero-panel {
+      position: relative;
+      border-radius: 28px;
+      padding: 36px 24px;
+      text-align: center;
+      border: 2px solid transparent;
+      background:
+        linear-gradient(145deg, rgba(16, 20, 32, 0.95), rgba(6, 11, 20, 0.98)) padding-box,
+        linear-gradient(125deg, var(--play-blue), var(--play-red), var(--play-yellow), var(--play-green), var(--cyan)) border-box;
+      background-size: 100% 100%, 300% 300%;
+      animation: borderShift 6s linear infinite;
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.8), 0 0 38px rgba(255, 215, 0, 0.18);
+      margin-bottom: 28px;
+    }
+
+    @keyframes borderShift {
+      0% { background-position: 0 0, 0% 50%; }
+      50% { background-position: 0 0, 100% 50%; }
+      100% { background-position: 0 0, 0% 50%; }
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: rgba(255, 215, 0, 0.14);
+      border: 1px solid rgba(255, 215, 0, 0.48);
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero-panel h1 {
+      font-size: clamp(2rem, 5.8vw, 3.8rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      background: linear-gradient(120deg, #ffffff 15%, var(--gold) 55%, var(--cyan) 92%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .hero-panel p {
+      max-width: 720px;
+      margin: 0 auto 24px;
+      color: var(--text-muted);
+      font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+      line-height: 1.58;
+    }
+
+    /* BARRA DE PROGRESO HACIA PLATINO */
+    .tier-box {
+      max-width: 640px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      border-radius: 18px;
+      padding: 18px 20px;
+      text-align: left;
+    }
+
+    .tier-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .tier-top span:first-child {
+      color: var(--gold);
+    }
+
+    .tier-top span:last-child {
+      color: var(--cyan);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-fill {
+      width: 12.17%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--cyan));
+      border-radius: 999px;
+      box-shadow: 0 0 14px rgba(255, 215, 0, 0.65);
+    }
+
+    .tier-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* TARJETAS DE BONIFICACIONES Y ESTÍMULOS */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-glass);
+      border-radius: 22px;
+      padding: 22px;
+      backdrop-filter: blur(14px);
+    }
+
+    .card.gold {
+      border-color: rgba(255, 215, 0, 0.45);
+    }
+
+    .card.cyan {
+      border-color: rgba(0, 229, 255, 0.42);
+    }
+
+    .card.green {
+      border-color: rgba(0, 255, 102, 0.42);
+    }
+
+    .card-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--gold);
+    }
+
+    .card-stat {
+      font-size: 2.1rem;
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, var(--gold), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.52;
+    }
+
+    /* CALCULADORA INTERACTIVA DE PUNTOS */
+    .calc-panel {
+      background: var(--bg-panel);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 28px;
+    }
+
+    .calc-panel h2 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+
+    .calc-panel p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .calc-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(6, 11, 20, 0.9);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .calc-result {
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px solid rgba(255, 215, 0, 0.4);
+      border-radius: 14px;
+      padding: 12px 16px;
+      text-align: center;
+    }
+
+    .calc-result span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .calc-result strong {
+      font-size: 1.35rem;
+      color: var(--gold);
+    }
+
+    /* ENLACES CRUZADOS DEL ECOSISTEMA */
+    .eco-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .eco-card {
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 16px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .eco-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+    }
+
+    .eco-card span {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .eco-card strong {
+      font-size: 0.95rem;
+    }
+
+    /* BARRA INFERIOR */
+    .sticky-footer {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 820px;
+      z-index: 9999;
+      background: rgba(10, 15, 26, 0.96);
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 10px 16px;
+      backdrop-filter: blur(16px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.85);
+    }
+
+    .sticky-footer strong {
+      font-size: 0.86rem;
+      color: var(--gold);
+      display: block;
+    }
+
+    .sticky-footer span {
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .footer-btn {
+      background: linear-gradient(90deg, var(--gold), var(--cyan));
+      color: #060b14;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 0.76rem;
+      padding: 9px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- TELEMETRÍA SADV41 -->
+    <header class="telemetry-bar">
+      <div class="brand-signal">
+        <span class="live-dot"></span>
+        <span>SADV41 • GOOGLE PLAY PASS & POINTS</span>
+      </div>
+      <div class="signal-metrics">
+        <span class="metric-chip gold">🏆 Nivel Oro • 366 Pts</span>
+        <span class="metric-chip">⏰ Registro 3:20 PM</span>
+        <span class="metric-chip">🔋 Batería 18%</span>
+      </div>
+    </header>
+
+    <!-- HERO PRINCIPAL -->
+    <section class="hero-panel">
+      <span class="hero-kicker">🎟️ BENEFICIO EXCLUSIVO PLAY PASS • NIVEL ORO</span>
+      <h1>GOOGLE PLAY PASS &amp; PLAY POINTS ORO</h1>
+      <p>
+        Bitácora de recompensas y estímulos activos en Google Play bajo la señal <strong>Salmo 51</strong>.
+        Acceso desbloqueado al nivel <strong>Oro</strong> con multiplicadores semanales exclusivos para Play Pass.
+      </p>
+
+      <div class="tier-box">
+        <div class="tier-top">
+          <span>Nivel Actual: ORO (1.2 pts / $1)</span>
+          <span>366 / 3,008 pts</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill"></div>
+        </div>
+        <div class="tier-sub">
+          <span>Saldo actual: 366 Play Points</span>
+          <span>Faltan 2,642 puntos para nivel Platino</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TARJETAS DE BONIFICACIONES -->
+    <section class="grid-cards">
+      <article class="card gold">
+        <span class="card-badge">Bonificación Semanal • Jueves</span>
+        <div class="card-stat">3x Puntos</div>
+        <h3>3 Puntos por Cada $1 (1 Día)</h3>
+        <p>
+          Estímulo semanal exclusivo para suscriptores de <strong>Google Play Pass</strong>.
+          Ventana activa por 23 horas para maximizar acumulación en compras y aplicaciones.
+        </p>
+      </article>
+
+      <article class="card cyan">
+        <span class="card-badge">Beneficio Desbloqueado</span>
+        <div class="card-stat">Nivel Oro</div>
+        <h3>Escala al Nivel Oro de Play Points</h3>
+        <p>
+          Incluido con la suscripción activa de Play Pass: tasa base permanente de <strong>1.2 puntos por cada $1</strong>
+          y acceso a premios semanales superiores.
+        </p>
+      </article>
+
+      <article class="card green">
+        <span class="card-badge">Estímulo Especial • 14 Días</span>
+        <div class="card-stat">5x Puntos</div>
+        <h3>5 Veces Más Puntos en LINE</h3>
+        <p>
+          Multiplicador especial para <em>LINE: Llama y mensajea</em> durante 14 días
+          (activable hasta el 11 de diciembre). Se aplica automáticamente la tasa más alta.
+        </p>
+      </article>
+    </section>
+
+    <!-- CALCULADORA DE PUNTOS -->
+    <section class="calc-panel">
+      <h2>Simulador de Acumulación Play Points</h2>
+      <p>Calcula cuántos puntos sumas hacia el nivel Platino según el multiplicador activo.</p>
+      <div class="calc-controls">
+        <div class="field">
+          <label for="usdAmount">Monto en USD ($)</label>
+          <input type="number" id="usdAmount" min="1" step="1" value="10" oninput="calcPoints()" />
+        </div>
+        <div class="field">
+          <label for="rateSelect">Tasa / Estímulo Activo</label>
+          <select id="rateSelect" onchange="calcPoints()">
+            <option value="1.2">Nivel Oro Base (1.2x)</option>
+            <option value="3" selected>Bonificación Play Pass (3x)</option>
+            <option value="5">Estímulo Especial LINE (5x)</option>
+          </select>
+        </div>
+        <div class="calc-result">
+          <span>Puntos Ganados / Nuevo Total</span>
+          <strong id="pointsOut">+30 pts (396)</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENLACES DEL ECOSISTEMA SADV41 -->
+    <section class="eco-links">
+      <a class="eco-card" href="../../../SPOTIFY/WRAPPED/PARTY/index.html">
+        <span>Frecuencia Musical</span>
+        <strong>Spotify Wrapped Party 2026 ↗</strong>
+      </a>
+      <a class="eco-card" href="../../../Artist/Spotify/Wrapped/2026/index.html">
+        <span>Hub Principal</span>
+        <strong>Spotify Wrapped 2026 Hub ↗</strong>
+      </a>
+      <a class="eco-card" href="../../../CÁNTICOS/index.html">
+        <span>Alabanza</span>
+        <strong>Cánticos: Al Que Es Digno ↗</strong>
+      </a>
+      <a class="eco-card" href="../../../ESCRITURA/index.html">
+        <span>Bitácora</span>
+        <strong>Las 26 Órdenes de Escritura ↗</strong>
+      </a>
+    </section>
+  </div>
+
+  <!-- BARRA FLOTANTE INFERIOR -->
+  <aside class="sticky-footer">
+    <div>
+      <strong>Play Pass Nivel Oro • 366 Play Points Activos</strong>
+      <span>Misión SADV41 • Ecosistema Digital StevenDior</span>
+    </div>
+    <a class="footer-btn" href="../../../SPOTIFY/WRAPPED/PARTY/index.html">Ir a Party ↗</a>
+  </aside>
+
+  <script>
+    function calcPoints() {
+      const basePoints = 366;
+      const usd = parseFloat(document.getElementById('usdAmount').value) || 0;
+      const rate = parseFloat(document.getElementById('rateSelect').value) || 1.2;
+      const earned = Math.round(usd * rate);
+      const total = basePoints + earned;
+      document.getElementById('pointsOut').textContent = `+${earned} pts (${total})`;
+    }
+  </script>
+</body>
+</html>
