@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Berión Flow | SADV41 — Apocalipsis 2:17 & 3:21</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-obsidian: #050507;
+      --surface-graphite: #11131A;
+      --surface-glass: rgba(17, 19, 26, 0.78);
+      --gold-sovereign: #D4AF37;
+      --gold-bright: #FFD700;
+      --alabaster: #F4F4F6;
+      --cyan-ethereal: #00E5FF;
+      --text-muted: #9CA3AF;
+      --border-subtle: rgba(212, 175, 55, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--alabaster);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(0, 229, 255, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(212, 175, 55, 0.07) 0%, transparent 40%),
+        radial-gradient(circle at 15% 75%, rgba(0, 229, 255, 0.05) 0%, transparent 45%);
+    }
+
+    h1, h2, h3, h4, .font-serif-title {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.06em;
+    }
+
+    /* Barra superior de navegación */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(5, 5, 7, 0.85);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.9rem 1.5rem;
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-tag {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--alabaster);
+      text-decoration: none;
+    }
+
+    .brand-tag span {
+      color: var(--gold-bright);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan-ethereal);
+    }
+
+    /* Contenedor Principal */
+    main {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 2.2rem 1.25rem 6rem;
+    }
+
+    /* Hero + Emblema de la Piedra Blanca */
+    .hero {
+      text-align: center;
+      padding: 2rem 1rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .emblem-wrapper {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      margin-bottom: 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cyan-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      border-top-color: var(--cyan-ethereal);
+      border-right-color: rgba(0, 229, 255, 0.45);
+      box-shadow: 0 0 28px rgba(0, 229, 255, 0.35), inset 0 0 18px rgba(0, 229, 255, 0.2);
+      animation: spinFlow 9s linear infinite;
+    }
+
+    .cyan-ring-inner {
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      border: 1px dashed rgba(0, 229, 255, 0.4);
+      animation: spinFlowReverse 14s linear infinite;
+    }
+
+    @keyframes spinFlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes spinFlowReverse {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .white-stone {
+      width: 142px;
+      height: 172px;
+      border-radius: 48% 52% 46% 54% / 55% 47% 53% 45%;
+      background: radial-gradient(circle at 30% 25%, #ffffff 0%, #f4f4f6 55%, #d6d8e0 100%);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.85),
+        0 0 25px rgba(244, 244, 246, 0.18),
+        inset -8px -10px 20px rgba(17, 19, 26, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .stone-monogram {
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      font-size: 2.75rem;
+      letter-spacing: -0.06em;
+      background: linear-gradient(135deg, #b8860b 0%, #ffd700 50%, #996515 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.28));
+      user-select: none;
+    }
+
+    .scripture-pill {
+      display: inline-block;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      background: rgba(212, 175, 55, 0.08);
+      color: var(--gold-bright);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 900;
+      color: var(--alabaster);
+      margin-bottom: 0.9rem;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.7);
+    }
+
+    .hero h1 span {
+      color: var(--cyan-ethereal);
+    }
+
+    .hero-bio {
+      max-width: 700px;
+      color: #E5E7EB;
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Botones de acción principales */
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.9rem 1.65rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: all 0.28s ease;
+      cursor: pointer;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-sovereign), var(--gold-bright));
+      color: #050507;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.28);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(255, 215, 0, 0.42);
+    }
+
+    .btn-cyan {
+      background: rgba(0, 229, 255, 0.08);
+      color: var(--cyan-ethereal);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+    }
+
+    .btn-cyan:hover {
+      background: rgba(0, 229, 255, 0.16);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 229, 255, 0.2);
+    }
+
+    /* Secciones y Tarjetas Glassmorphism */
+    section {
+      margin-top: 4rem;
+    }
+
+    .section-header {
+      margin-bottom: 1.75rem;
+      border-left: 3px solid var(--gold-sovereign);
+      padding-left: 1rem;
+    }
+
+    .section-header .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--cyan-ethereal);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      color: var(--alabaster);
+    }
+
+    .card {
+      background: var(--surface-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.75rem;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Mensaje Fijado */
+    .pinned-box {
+      border-left: 4px solid var(--cyan-ethereal);
+      background: linear-gradient(135deg, rgba(17, 19, 26, 0.94), rgba(10, 14, 22, 0.9));
+      position: relative;
+    }
+
+    .pinned-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--cyan-ethereal);
+      background: rgba(0, 229, 255, 0.1);
+      padding: 0.25rem 0.7rem;
+      border-radius: 6px;
+      margin-bottom: 0.9rem;
+      font-weight: 600;
+    }
+
+    .pinned-box p {
+      margin-bottom: 0.85rem;
+      color: #E5E7EB;
+    }
+
+    .pinned-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .pillar-num {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      letter-spacing: 0.15em;
+      margin-bottom: 0.45rem;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      color: var(--alabaster);
+      margin-bottom: 0.65rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .card ul {
+      list-style: none;
+      margin-top: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .card ul li {
+      color: #D1D5DB;
+      font-size: 0.93rem;
+      padding-left: 1.1rem;
+      position: relative;
+    }
+
+    .card ul li::before {
+      content: "◆";
+      position: absolute;
+      left: 0;
+      color: var(--cyan-ethereal);
+      font-size: 0.65rem;
+      top: 0.25rem;
+    }
+
+    .card ul li strong {
+      color: var(--gold-bright);
+    }
+
+    .closing-banner {
+      margin-top: 1.35rem;
+      padding: 1.25rem 1.5rem;
+      border-radius: 14px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      text-align: center;
+      color: var(--alabaster);
+      font-size: 1rem;
+    }
+
+    /* Tabla de Paleta Simbólica */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-graphite);
+      margin-top: 1.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 1rem 1.15rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    th {
+      background: rgba(212, 175, 55, 0.08);
+      color: var(--gold-bright);
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .swatch {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      vertical-align: middle;
+      margin-right: 0.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* Widget Flotante Arrastrable BERIÓN FLOW */
+    .berion-floating-widget {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 9999;
+      background: rgba(11, 13, 19, 0.94);
+      border: 1px solid var(--gold-sovereign);
+      border-radius: 16px;
+      padding: 0.75rem 1.1rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85), 0 0 18px rgba(0, 229, 255, 0.18);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      cursor: grab;
+      user-select: none;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .berion-floating-widget:active {
+      cursor: grabbing;
+    }
+
+    .widget-orb {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--cyan-ethereal);
+      box-shadow: 0 0 12px var(--cyan-ethereal);
+      flex-shrink: 0;
+      animation: pulseOrb 2.4s infinite ease-in-out;
+    }
+
+    @keyframes pulseOrb {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.7; }
+    }
+
+    .widget-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .widget-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      letter-spacing: 0.1em;
+    }
+
+    .widget-link {
+      font-size: 0.78rem;
+      color: var(--alabaster);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .widget-link:hover {
+      color: var(--cyan-ethereal);
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 5rem;
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    footer strong {
+      color: var(--gold-bright);
+      font-family: 'Cinzel', serif;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand-tag">BERIÓN <span>FLOW</span></a>
+      <nav class="nav-links">
+        <a href="#bienvenida">Bienvenida</a>
+        <a href="#manifiesto">Manifiesto</a>
+        <a href="#exegesis">Exégesis</a>
+        <a href="#pautas">Pautas</a>
+        <a href="#direccion-visual">Dirección Visual</a>
+        <a href="https://thesteef21.github.io/SADV41/CRYPTO/3WAYS/DECEMBER/" target="_blank" rel="noopener">3Ways Dec</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" style="margin-top: 0;">
+      <div class="emblem-wrapper" aria-label="Sello de la Piedra Blanca Berión Flow">
+        <div class="cyan-ring"></div>
+        <div class="cyan-ring-inner"></div>
+        <div class="white-stone">
+          <span class="stone-monogram">BF</span>
+        </div>
+      </div>
+
+      <span class="scripture-pill">Apocalipsis 2:17 &bull; Apocalipsis 3:21</span>
+      <h1>BERIÓN <span>FLOW</span> 🏛️🌊</h1>
+      <p class="hero-bio">
+        Colecciones con identidad propia y visión firme. Sustento oculto, criterio despierto y movimiento constante bajo el sello de Apocalipsis 2:17 y 3:21.
+      </p>
+
+      <div class="cta-group">
+        <a href="https://ig.me/j/AbacDHmH2DB_2mkC/" target="_blank" rel="noopener" class="btn btn-gold">
+          Canal Berión Flow (Instagram)
+        </a>
+        <a href="https://thesteef21.github.io/SADV41/CRYPTO/3WAYS/DECEMBER/" target="_blank" rel="noopener" class="btn btn-cyan">
+          Ruta 3Ways December
+        </a>
+      </div>
+    </section>
+
+    <!-- Mensaje Fijado -->
+    <section id="bienvenida">
+      <div class="section-header">
+        <span class="eyebrow">Anuncio Principal</span>
+        <h2>Mensaje de Bienvenida Fijado</h2>
+      </div>
+      <div class="card pinned-box">
+        <span class="pinned-badge">Fijado en Berión Flow</span>
+        <p><strong>Bienvenido a Berión Flow 🏛️🌊</strong></p>
+        <p>Este no es un espacio de ruido ni de contenido pasajero; es un archivo vivo de colecciones, sonidos e ideas edificadas con propósito.</p>
+        <p>Aquí nos movemos bajo dos pilares: la identidad propia que no depende de validación externa (<em>Apocalipsis 2:17</em>) y la firmeza de mantener el rumbo con claridad y convicción (<em>Apocalipsis 3:21</em>).</p>
+        <p>Explora las colecciones, examina cada pieza con criterio propio y deja que el mensaje fluya. Estás en el lugar correcto.</p>
+      </div>
+    </section>
+
+    <!-- Manifiesto Conceptual -->
+    <section id="manifiesto">
+      <div class="section-header">
+        <span class="eyebrow">Identidad Textual</span>
+        <h2>Manifiesto Conceptual: Berión Flow</h2>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <span class="pillar-num">1. APOCALIPSIS 2:17</span>
+          <h3>La Fuente Oculta</h3>
+          <p>No creamos ni coleccionamos desde el ruido de lo pasajero, sino desde una provisión interna. Así como el maná escondido sostiene en secreto, cada pieza reunida en este espacio responde a una búsqueda genuina de profundidad, arte y verdad que solo resuena en quienes sintonizan con esa misma frecuencia.</p>
+        </article>
+
+        <article class="card">
+          <span class="pillar-num">2. IDENTIDAD AUTÓNOMA</span>
+          <h3>El Nombre Nuevo</h3>
+          <p>Cada obra, sonido o idea tiene una firma irrepetible. La piedrecita blanca representa la absolución de las etiquetas externas y el nacimiento de una identidad autónoma. <strong>Berión Flow</strong> no imita tendencias; establece un lenguaje propio, íntimo y auténtico.</p>
+        </article>
+
+        <article class="card">
+          <span class="pillar-num">3. APOCALIPSIS 3:21</span>
+          <h3>Firmeza y Gobierno Creativo</h3>
+          <p>Vencer es mantener el rumbo con claridad. La curaduría de estas colecciones parte de la convicción y la autoridad espiritual: seleccionar con rigor, estructurar con propósito y edificar sobre roca firme. El término <em>Berión</em> honra ese peso inamovible y el espíritu de escrutinio atento que examina todas las cosas y retiene lo bueno.</p>
+        </article>
+
+        <article class="card">
+          <span class="pillar-num">4. CADENCIA CONTINUA</span>
+          <h3>El Movimiento Continuo (Flow)</h3>
+          <p>La firmeza no es rigidez. El <em>Flow</em> es la cadencia viva que conecta cada colección: el ritmo que permite que el mensaje fluya, evolucione y alcance nuevos horizontes sin perder su esencia original.</p>
+        </article>
+      </div>
+      <div class="closing-banner">
+        <strong>Berión Flow</strong> es el punto de encuentro entre la piedra blanca y el trono; entre la identidad revelada y la visión en movimiento.
+      </div>
+    </section>
+
+    <!-- Arquitectura Simbólica y Exégesis -->
+    <section id="exegesis">
+      <div class="section-header">
+        <span class="eyebrow">Fundamento Escritural</span>
+        <h2>Arquitectura Simbólica del Canal</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="pillar-num">I &bull; APOCALIPSIS 2:17</span>
+          <h3>El sustento oculto y el nombre nuevo</h3>
+          <ul>
+            <li><strong>El maná escondido:</strong> Representa una provisión espiritual y creativa que no depende de lo visible o comercial, sino de una fuente interna y reservada. En un espacio de colecciones o curaduría artística, equivale a piezas, ideas o mensajes cuyo valor profundo solo es plenamente comprendido por quienes participan de esa misma sintonía.</li>
+            <li><strong>La piedrecita blanca y el nombre nuevo:</strong> En la antigüedad, una piedra blanca simbolizaba absolución, admisión o identidad renovada. El "nombre nuevo" que nadie conoce sino quien lo recibe apunta a una firma creativa única y personal sin necesidad de validación externa.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="pillar-num">II &bull; APOCALIPSIS 3:21</span>
+          <h3>El trono y la victoria compartida</h3>
+          <ul>
+            <li><strong>Sentarse en el trono:</strong> Eleva la promesa del plano individual al plano de gobierno y autoridad espiritual. Quien vence no solo recibe una identidad nueva (2:17), sino que participa en la dirección y el propósito del mensaje.</li>
+            <li><strong>Proyección en el proyecto:</strong> Si el primer pasaje establece la identidad y la fuente del contenido, el segundo establece su alcance y firmeza: una curaduría con criterio propio donde cada pieza responde a una visión definida.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="pillar-num">III &bull; SÍNTESIS</span>
+          <h3>Significado de "Berión Flow"</h3>
+          <ul>
+            <li><strong>Berión:</strong> Evoca tanto el peso y la firmeza de una estructura sólida (en resonancia con el trono y la piedra) como la actitud de búsqueda y escrutinio atento de las Escrituras (al estilo de Berea en Hechos 17:11, donde se examinaba cada mensaje con rigor).</li>
+            <li><strong>Flow:</strong> Aporta la dinámica del movimiento, la cadencia musical o visual y la continuidad del río espiritual, evitando que la estructura se vuelva rígida.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Pautas Clave -->
+    <section id="pautas">
+      <div class="section-header">
+        <span class="eyebrow">Normativa de Comunidad</span>
+        <h2>3 Pautas Clave del Canal</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="pillar-num">PAUTA 01</span>
+          <h3>Escrutinio con Criterio (Espíritu de Berea)</h3>
+          <p>Cada colección compartida aquí tiene un trasfondo. Te invitamos a observar, escuchar y analizar cada publicación con atención y discernimiento, buscando el valor profundo más allá de la superficie.</p>
+        </div>
+        <div class="card">
+          <span class="pillar-num">PAUTA 02</span>
+          <h3>Respeto a la Identidad y la Obra</h3>
+          <p>Este espacio valora la autenticidad y la creación original. Las reacciones y participaciones deben sumar claridad, respeto y enfoque constructivo, sin desviar el propósito del canal.</p>
+        </div>
+        <div class="card">
+          <span class="pillar-num">PAUTA 03</span>
+          <h3>Sintonía y Permanencia (Flow)</h3>
+          <p>Las colecciones se construyen paso a paso. Mantente atento a las actualizaciones, guarda lo que edifique tu visión y comparte únicamente aquello que aporte peso y verdad a tu entorno.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dirección Visual y Estética -->
+    <section id="direccion-visual">
+      <div class="section-header">
+        <span class="eyebrow">Sistema Gráfico</span>
+        <h2>Dirección Visual, Paleta y Conceptos</h2>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 1.5rem;">
+        <div class="card">
+          <span class="pillar-num">ESTÉTICA CENTRAL</span>
+          <h3>Minimalismo Monumental Fluido</h3>
+          <p>Combina superficies oscuras y profundas con geometría sagrada o arquitectónica (arcos, columnas, sellos circulares) atravesadas por ondas de luz, fluidos metálicos o trazos cinéticos.</p>
+        </div>
+        <div class="card">
+          <span class="pillar-num">TEXTURAS</span>
+          <h3>Sólido vs. Etéreo</h3>
+          <p>Contraste entre materiales sólidos (mármol blanco pulido, piedra volcánica oscura, oro cepillado) y elementos etéreos (bruma luminosa, ondas sonoras en cian, reflejos líquidos).</p>
+        </div>
+        <div class="card">
+          <span class="pillar-num">TIPOGRAFÍA</span>
+          <h3>Autoridad y Claridad</h3>
+          <p><strong>Títulos / Emblemas:</strong> Serif de alto contraste (<em>Cinzel / Playfair Display</em>) para permanencia y peso escritural.<br><strong>Subtítulos / Etiquetas:</strong> Sans-serif geométrica limpia (<em>Montserrat / Inter</em>) con espaciado amplio.</p>
+        </div>
+      </div>
+
+      <!-- Tabla de Paleta Simbólica -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rol</th>
+              <th>Color</th>
+              <th>Código Hex</th>
+              <th>Significado Simbólico</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Fondo Principal</td>
+              <td><span class="swatch" style="background:#050507;"></span>Negro Obsidiana</td>
+              <td><code>#050507</code></td>
+              <td>El espacio oculto donde se resguarda el maná escondido (Ap. 2:17).</td>
+            </tr>
+            <tr>
+              <td>Superficie / Tarjetas</td>
+              <td><span class="swatch" style="background:#11131A;"></span>Grafito Profundo</td>
+              <td><code>#11131A</code></td>
+              <td>Base estructural sólida que sostiene cada colección sin distraer.</td>
+            </tr>
+            <tr>
+              <td>Acento Primario</td>
+              <td><span class="swatch" style="background:#FFD700;"></span>Oro Soberano</td>
+              <td><code>#D4AF37 / #FFD700</code></td>
+              <td>El trono, la autoridad compartida y la victoria de Apocalipsis 3:21.</td>
+            </tr>
+            <tr>
+              <td>Acento Secundario</td>
+              <td><span class="swatch" style="background:#F4F4F6;"></span>Blanco Alabastro</td>
+              <td><code>#F4F4F6</code></td>
+              <td>La piedrecita blanca y la pureza del nombre nuevo (Ap. 2:17).</td>
+            </tr>
+            <tr>
+              <td>Acento Dinámico</td>
+              <td><span class="swatch" style="background:#00E5FF;"></span>Cian Etéreo</td>
+              <td><code>#00E5FF</code></td>
+              <td>El Flow: la corriente viva, el sonido y el movimiento continuo.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Conceptos de Portada y Avatar -->
+      <div class="grid-3" style="margin-top: 1.5rem;">
+        <div class="card">
+          <span class="pillar-num">CONCEPTO A &bull; AVATAR</span>
+          <h3>El Sello de la Piedra Blanca</h3>
+          <ul>
+            <li><strong>Composición:</strong> Monolito o gema ovalada de mármol blanco alabastro flotando en fondo negro obsidiana.</li>
+            <li><strong>Detalle clave:</strong> Glifo minimalista en oro (<code>#FFD700</code>) fusionando <strong>B</strong> y <strong>F</strong>, rodeado por un aro fino de luz cian (<code>#00E5FF</code>).</li>
+            <li><strong>Lectura visual:</strong> El "nombre nuevo" inscrito en la piedra blanca de Apocalipsis 2:17 rodeado por el flujo continuo.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="pillar-num">CONCEPTO B &bull; BANNER</span>
+          <h3>El Trono y la Corriente</h3>
+          <ul>
+            <li><strong>Composición:</strong> Estructura arquitectónica escalonada en perspectiva ascendente (trono o estrado oscuro con bordes en oro).</li>
+            <li><strong>Detalle clave:</strong> Onda luminosa líquida (oro y cian) expandiéndose desde la base como frecuencias de audio.</li>
+            <li><strong>Lectura visual:</strong> Une la firmeza inamovible de Apocalipsis 3:21 con la cadencia dinámica del canal.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="pillar-num">CONCEPTO C &bull; SERIES</span>
+          <h3>El Maná Oculto</h3>
+          <ul>
+            <li><strong>Composición:</strong> Cubo o esfera translúcida de cristal oscuro que encierra un núcleo brillante de luz dorada y partículas flotantes.</li>
+            <li><strong>Detalle clave:</strong> Tipografía limpia inferior con el título de la colección y la referencia <code>AP. 2:17 — 3:21</code>.</li>
+            <li><strong>Lectura visual:</strong> Comunica exclusividad, revelación interna y contenido reservado.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Widget Flotante Arrastrable BERIÓN FLOW -->
+  <div class="berion-floating-widget" id="berionWidget" title="Arrastrar widget Berión Flow">
+    <span class="widget-orb"></span>
+    <div class="widget-info">
+      <span class="widget-title">BERIÓN FLOW &bull; AP. 2:17 | 3:21</span>
+      <a href="https://ig.me/j/AbacDHmH2DB_2mkC/" target="_blank" rel="noopener" class="widget-link">Abrir Canal de Colecciones &rarr;</a>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>BERIÓN FLOW</strong> &mdash; Ecosistema <strong>SADV41</strong> | Punto de encuentro entre la piedra blanca y el trono.</p>
+  </footer>
+
+  <script>
+    // Arrastre táctil y con cursor para el widget flotante BERIÓN FLOW
+    (function () {
+      const widget = document.getElementById('berionWidget');
+      if (!widget) return;
+      let isDragging = false;
+      let offsetX = 0;
+      let offsetY = 0;
+
+      const startDrag = (clientX, clientY) => {
+        isDragging = true;
+        const rect = widget.getBoundingClientRect();
+        offsetX = clientX - rect.left;
+        offsetY = clientY - rect.top;
+        widget.style.right = 'auto';
+        widget.style.bottom = 'auto';
+        widget.style.left = rect.left + 'px';
+        widget.style.top = rect.top + 'px';
+      };
+
+      const onMove = (clientX, clientY) => {
+        if (!isDragging) return;
+        const maxX = window.innerWidth - widget.offsetWidth - 8;
+        const maxY = window.innerHeight - widget.offsetHeight - 8;
+        const x = Math.max(8, Math.min(clientX - offsetX, maxX));
+        const y = Math.max(8, Math.min(clientY - offsetY, maxY));
+        widget.style.left = x + 'px';
+        widget.style.top = y + 'px';
+      };
+
+      const endDrag = () => { isDragging = false; };
+
+      widget.addEventListener('mousedown', (e) => startDrag(e.clientX, e.clientY));
+      window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
+      window.addEventListener('mouseup', endDrag);
+
+      widget.addEventListener('touchstart', (e) => {
+        const t = e.touches[0];
+        startDrag(t.clientX, t.clientY);
+      }, { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (!isDragging) return;
+        const t = e.touches[0];
+        onMove(t.clientX, t.clientY);
+      }, { passive: true });
+      window.addEventListener('touchend', endDrag);
+    })();
+  </script>
+</body>
+</html>
