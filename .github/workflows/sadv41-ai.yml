@@ -1,0 +1,26 @@
+name: SADV41 Hakka AI Sync
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 12 * * *'
+
+jobs:
+  invoke-gemini:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Invocar Gemini con secreto AI
+        env:
+          GEMINI_KEY: ${{ secrets.AI }}
+        run: |
+          curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_KEY}" \
+            -H 'Content-Type: application/json' \
+            -d '{"contents":[{"parts":[{"text":"Genera una frase corta de bendición y amistad en Hakka (Sinogramas, v2 Oficial y v3 sin tildes para parlante español)"}]}]}' \
+            -o AMERICA/PANAMA/USA/CHINA/TAIWAN/daily_hakka.json
+      - name: Guardar actualización
+        run: |
+          git config user.name "SADV41 Bot"
+          git config user.email "bot@sadv41.local"
+          git add AMERICA/PANAMA/USA/CHINA/TAIWAN/daily_hakka.json
+          git commit -m "Actualización diaria Hakka AI" || exit 0
+          git push
