@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SADV41 · Puente Hakka & Amor Sin Fronteras | Panamá · EE.UU. · China · Taiwán</title>
+  <title>SADV41 · Puente Hakka & Amor Sin Fronteras</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Serif+TC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -11,12 +11,10 @@
     :root {
       --bg-obsidian: #080b10;
       --bg-card: #101622;
-      --bg-card-hover: #161f30;
       --gold-imperial: #d4af37;
       --gold-soft: rgba(212, 175, 55, 0.16);
       --jade-taiwan: #10b981;
       --jade-soft: rgba(16, 185, 129, 0.15);
-      --crimson-seal: #e11d48;
       --text-main: #f3f4f6;
       --text-muted: #9ca3af;
       --border-subtle: rgba(255, 255, 255, 0.08);
@@ -32,220 +30,156 @@
       min-height: 100vh;
     }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 2rem 1.25rem 4rem;
-    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 1.75rem 1.1rem 4rem; }
 
     header.hero {
       text-align: center;
-      padding: 2.5rem 1.5rem;
-      background: linear-gradient(145deg, rgba(16, 22, 34, 0.92), rgba(8, 11, 16, 0.96));
+      padding: 2.25rem 1.25rem;
+      background: linear-gradient(145deg, rgba(16, 22, 34, 0.94), rgba(8, 11, 16, 0.98));
       border: 1px solid var(--gold-soft);
       border-radius: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-      margin-bottom: 2rem;
+      margin-bottom: 1.75rem;
     }
 
-    .flags-bar {
-      font-size: 1.6rem;
-      letter-spacing: 0.35rem;
-      margin-bottom: 0.75rem;
-    }
+    .flags-bar { font-size: 1.45rem; letter-spacing: 0.25rem; margin-bottom: 0.65rem; }
 
     .badge {
       display: inline-block;
-      padding: 0.35rem 0.9rem;
+      padding: 0.3rem 0.85rem;
       border-radius: 999px;
       background: var(--gold-soft);
       color: var(--gold-imperial);
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
     }
 
     h1 {
       font-family: 'Cinzel', serif;
-      font-size: clamp(1.65rem, 3.5vw, 2.55rem);
+      font-size: clamp(1.55rem, 3.5vw, 2.4rem);
       color: #fff;
-      line-height: 1.2;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.65rem;
     }
 
-    .subtitle {
-      color: var(--text-muted);
-      max-width: 720px;
-      margin: 0 auto 1.5rem;
-      font-size: 0.98rem;
-    }
+    .subtitle { color: var(--text-muted); max-width: 680px; margin: 0 auto 1.35rem; font-size: 0.95rem; }
 
     .spotify-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1rem;
-      margin-top: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.85rem;
     }
 
     .spotify-btn {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.6rem;
-      padding: 0.85rem 1.1rem;
+      gap: 0.5rem;
+      padding: 0.8rem 1rem;
       border-radius: 12px;
       background: rgba(29, 185, 84, 0.14);
       border: 1px solid rgba(29, 185, 84, 0.4);
       color: #6ee7b7;
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.9rem;
-      transition: all 0.2s ease;
-    }
-
-    .spotify-btn:hover {
-      background: rgba(29, 185, 84, 0.25);
-      transform: translateY(-2px);
+      font-size: 0.88rem;
     }
 
     .pillars {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1rem;
-      margin-bottom: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.75rem;
     }
 
     .pillar-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
-      padding: 1.35rem;
+      padding: 1.2rem;
     }
 
-    .pillar-hanzi {
-      font-family: 'Noto Serif TC', serif;
-      font-size: 1.75rem;
-      color: var(--gold-imperial);
-      margin-bottom: 0.35rem;
-    }
+    .pillar-hanzi { font-family: 'Noto Serif TC', serif; font-size: 1.55rem; color: var(--gold-imperial); margin-bottom: 0.25rem; }
+    .pillar-title { font-weight: 700; font-size: 0.98rem; margin-bottom: 0.35rem; color: #fff; }
+    .pillar-desc { font-size: 0.86rem; color: var(--text-muted); }
 
-    .pillar-title {
-      font-weight: 700;
-      font-size: 1rem;
-      margin-bottom: 0.4rem;
-      color: #fff;
-    }
-
-    .pillar-desc {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    .ai-bridge {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(16, 22, 34, 0.95));
-      border: 1px solid rgba(16, 185, 129, 0.35);
+    .translator-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 22, 34, 0.96));
+      border: 1px solid rgba(16, 185, 129, 0.38);
       border-radius: 16px;
-      padding: 1.35rem;
-      margin-bottom: 2rem;
+      padding: 1.25rem;
+      margin-bottom: 1.75rem;
     }
 
-    .ai-bridge-header {
+    .translator-header {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 0.9rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
     }
 
-    .ai-status {
-      font-size: 0.8rem;
-      padding: 0.25rem 0.7rem;
+    .status-pill {
+      font-size: 0.76rem;
+      padding: 0.22rem 0.65rem;
       border-radius: 999px;
       background: var(--jade-soft);
       color: var(--jade-taiwan);
-      font-weight: 600;
+      font-weight: 700;
     }
 
-    .ai-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-    }
+    .translator-controls { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 
-    input[type="text"], input[type="password"], select {
+    input[type="text"], select {
       background: #0b0f17;
       border: 1px solid var(--border-subtle);
       color: #fff;
-      padding: 0.7rem 0.95rem;
+      padding: 0.75rem 0.95rem;
       border-radius: 10px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-family: inherit;
     }
 
-    input[type="text"] { flex: 1; min-width: 220px; }
+    input[type="text"] { flex: 1; min-width: 210px; }
 
     button {
       cursor: pointer;
       border: none;
       border-radius: 10px;
-      padding: 0.65rem 1rem;
-      font-weight: 600;
+      padding: 0.7rem 1.05rem;
+      font-weight: 700;
       font-size: 0.86rem;
       font-family: inherit;
-      transition: all 0.18s ease;
     }
 
-    .btn-primary {
-      background: var(--gold-imperial);
-      color: #080b10;
-    }
+    .btn-gold { background: var(--gold-imperial); color: #080b10; }
+    .btn-jade { background: var(--jade-soft); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.07); color: var(--text-main); }
 
-    .btn-primary:hover { filter: brightness(1.1); }
-
-    .btn-jade {
-      background: var(--jade-soft);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-    }
-
-    .btn-jade:hover { background: rgba(16, 185, 129, 0.25); }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-main);
-    }
-
-    .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); }
-
-    #ai-output {
+    .result-panel {
       margin-top: 0.9rem;
-      padding: 0.9rem 1rem;
-      border-radius: 10px;
-      background: rgba(8, 11, 16, 0.75);
-      border: 1px solid var(--border-subtle);
-      font-size: 0.9rem;
-      color: #e5e7eb;
+      padding: 1rem;
+      border-radius: 12px;
+      background: rgba(8, 11, 16, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.28);
       display: none;
-      white-space: pre-wrap;
     }
+
+    .result-hanzi { font-family: 'Noto Serif TC', serif; font-size: 1.5rem; color: #fff; margin-bottom: 0.25rem; }
+    .result-v2 { color: var(--text-muted); font-style: italic; font-size: 0.9rem; margin-bottom: 0.35rem; }
+    .result-v3 { color: #6ee7b7; font-weight: 700; font-size: 1.02rem; margin-bottom: 0.75rem; }
 
     .toolbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      gap: 0.7rem;
       align-items: center;
-      justify-content: space-between;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1rem;
     }
 
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.25rem; }
 
     .filter-chip {
       background: var(--bg-card);
@@ -253,7 +187,8 @@
       border: 1px solid var(--border-subtle);
       padding: 0.45rem 0.85rem;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
+      font-weight: 600;
     }
 
     .filter-chip.active {
@@ -264,99 +199,49 @@
 
     .phrases-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 0.95rem;
     }
 
     .phrase-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
-      padding: 1.25rem;
+      padding: 1.15rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .phrase-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(212, 175, 55, 0.4);
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.6rem;
-    }
-
-    .num-badge {
-      background: var(--gold-soft);
-      color: var(--gold-imperial);
-      font-weight: 700;
-      font-size: 0.78rem;
-      padding: 0.2rem 0.6rem;
-      border-radius: 8px;
-    }
-
-    .cat-tag {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .hanzi-main {
-      font-family: 'Noto Serif TC', serif;
-      font-size: 1.45rem;
-      color: #fff;
-      margin-bottom: 0.3rem;
-    }
-
-    .es-main {
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--gold-imperial);
-      margin-bottom: 0.65rem;
-    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+    .num-badge { background: var(--gold-soft); color: var(--gold-imperial); font-weight: 700; font-size: 0.76rem; padding: 0.18rem 0.55rem; border-radius: 7px; }
+    .cat-tag { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; }
+    .hanzi-main { font-family: 'Noto Serif TC', serif; font-size: 1.4rem; color: #fff; margin-bottom: 0.25rem; }
+    .es-main { font-weight: 700; font-size: 0.98rem; color: var(--gold-imperial); margin-bottom: 0.6rem; }
 
     .version-box {
       background: rgba(8, 11, 16, 0.65);
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
-      padding: 0.6rem 0.8rem;
-      margin-bottom: 0.5rem;
-      font-size: 0.85rem;
+      padding: 0.55rem 0.75rem;
+      margin-bottom: 0.45rem;
+      font-size: 0.84rem;
     }
 
-    .version-label {
-      display: block;
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin-bottom: 0.15rem;
-    }
-
+    .version-label { display: block; font-size: 0.68rem; text-transform: uppercase; color: var(--text-muted); }
     .v2-text { color: #e5e7eb; font-style: italic; }
     .v3-text { color: #6ee7b7; font-weight: 600; }
 
-    .card-actions {
-      display: flex;
-      gap: 0.5rem;
-      margin-top: 0.75rem;
-    }
-
+    .card-actions { display: flex; gap: 0.5rem; margin-top: 0.65rem; }
     .card-actions button { flex: 1; font-size: 0.8rem; padding: 0.55rem; }
 
     footer {
       text-align: center;
-      margin-top: 3rem;
-      padding-top: 1.5rem;
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
       border-top: 1px solid var(--border-subtle);
       color: var(--text-muted);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
     }
   </style>
 </head>
@@ -367,20 +252,12 @@
       <div class="badge">SADV41 · Sinceridad a Disposición Vívida</div>
       <h1>Puente Hakka & Amor Sin Fronteras</h1>
       <p class="subtitle">
-        Donde la geopolítica levanta muros y tensiones comerciales, la hospitalidad ancestral Hakka (客家),
-        la herencia de Taiwán y la música derriban toda barrera.
+        Hospitalidad ancestral Hakka (客家), herencia de Taiwán y música que derriba muros entre naciones.
       </p>
-
       <div class="spotify-grid">
-        <a class="spotify-btn" href="https://open.spotify.com/track/4EOJZCLZ8Txl0C7vjuZAW2" target="_blank" rel="noopener">
-          ▶ Escuchar "Amor Sin Frontera" · Steven
-        </a>
-        <a class="spotify-btn" href="https://open.spotify.com/album/686VH2QIirJntFppE9olrh" target="_blank" rel="noopener">
-          💿 Álbum: Sinceridad a Disposición Vívida
-        </a>
-        <a class="spotify-btn" href="https://open.spotify.com/album/7yIrQ4vQq08Iqxbzkvt1wa" target="_blank" rel="noopener">
-          ✨ Álbum: Qué Belleza Cuando Vivo Así
-        </a>
+        <a class="spotify-btn" href="https://open.spotify.com/track/4EOJZCLZ8Txl0C7vjuZAW2" target="_blank" rel="noopener">▶ Amor Sin Frontera · Steven</a>
+        <a class="spotify-btn" href="https://open.spotify.com/album/686VH2QIirJntFppE9olrh" target="_blank" rel="noopener">💿 Sinceridad a Disposición Vívida</a>
+        <a class="spotify-btn" href="https://open.spotify.com/album/7yIrQ4vQq08Iqxbzkvt1wa" target="_blank" rel="noopener">✨ Qué Belleza Cuando Vivo Así</a>
       </div>
     </header>
 
@@ -388,61 +265,54 @@
       <article class="pillar-card">
         <div class="pillar-hanzi">客家 · Hak-kâ</div>
         <div class="pillar-title">Familias Invitadas</div>
-        <p class="pillar-desc">
-          Identidad forjada en la migración y la resiliencia. Conservada en Taiwán y América como símbolo de calidez,
-          fe y hospitalidad que bendice la tierra a la que llega.
-        </p>
+        <p class="pillar-desc">Identidad forjada en la resiliencia y hospitalidad que bendice cada tierra donde llega.</p>
       </article>
       <article class="pillar-card">
         <div class="pillar-hanzi">食饱吂？ · Sṳ̍t-páu màng?</div>
-        <div class="pillar-title">¿Ya comiste? · El Saludo Supremo</div>
-        <p class="pillar-desc">
-          Nacido en épocas de escasez agraria: preguntar primero por el sustento físico del prójimo es la máxima
-          expresión de empatía y hermandad por encima de cualquier formalidad.
-        </p>
+        <div class="pillar-title">¿Ya comiste?</div>
+        <p class="pillar-desc">El saludo supremo del sur: preguntar primero por el sustento del prójimo antes que cualquier formalidad.</p>
       </article>
       <article class="pillar-card">
         <div class="pillar-hanzi">峠 · Tōge</div>
         <div class="pillar-title">Paso de Montaña (山 + 上 + 下)</div>
-        <p class="pillar-desc">
-          El punto exacto donde terminas de subir y empiezas a bajar. Cuando sientas que desciendes desde lo alto,
-          recuerda el reflejo en el agua: cada etapa tiene propósito.
-        </p>
+        <p class="pillar-desc">Donde terminas de subir y empiezas a bajar; mira tu reflejo en el agua y recuerda que cada etapa tiene propósito.</p>
       </article>
     </section>
 
-    <section class="ai-bridge">
-      <div class="ai-bridge-header">
-        <div>
-          <strong style="color:#fff;">🤖 Nodo IA SADV41 · Conector Gemini (Secreto GitHub: <code>AI</code>)</strong>
-          <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.2rem;">
-            Por seguridad en GitHub Pages, el secreto <code>AI</code> se inyecta mediante proxy/Action o clave de sesión local (nunca hardcodeada en HTML público).
-          </p>
+    <section class="translator-box">
+      <div class="translator-header">
+        <strong style="color:#fff;">🎙️ Intérprete Instantáneo Hakka (v2 Oficial + v3 Parlante)</strong>
+        <span class="status-pill">Listo para usar · Sin claves</span>
+      </div>
+      <div class="translator-controls">
+        <input type="text" id="quick-input" placeholder="Escribe en español o número (ej: Hola, ¿Ya comiste?, Amor sin fronteras, 5)..." onkeydown="if(event.key==='Enter') runInstantHakka()" />
+        <button class="btn-gold" onclick="runInstantHakka()">Traducir y Escuchar</button>
+      </div>
+      <div class="result-panel" id="instant-result">
+        <div class="result-hanzi" id="res-hanzi"></div>
+        <div class="result-v2" id="res-v2"></div>
+        <div class="result-v3" id="res-v3"></div>
+        <div style="display:flex; gap:0.5rem;">
+          <button class="btn-jade" onclick="speakV3(document.getElementById('res-v3').textContent)">🔊 Escuchar de nuevo</button>
+          <button class="btn-ghost" onclick="copyText(document.getElementById('res-v3').textContent, this)">📋 Copiar v3</button>
         </div>
-        <span class="ai-status" id="ai-mode-badge">Modo Sesión Segura</span>
       </div>
-      <div class="ai-controls">
-        <input type="password" id="session-key" placeholder="Clave API temporal de sesión (opcional si usas proxy)" />
-        <input type="text" id="ai-prompt" placeholder="Escribe una frase en español para traducir a Hakka v2 + v3..." />
-        <button class="btn-primary" onclick="invokeHakkaAI()">Generar v2 + v3</button>
-      </div>
-      <div id="ai-output"></div>
     </section>
 
     <div class="toolbar">
-      <input type="text" id="search-input" placeholder="Buscar por número, español, sinograma, v2 o v3..." oninput="renderCards()" />
-      <select id="voice-select" aria-label="Seleccionar voz en español"></select>
+      <input type="text" id="search-input" placeholder="Filtrar las 27 frases por número, español, v2 o v3..." oninput="renderCards()" />
+      <select id="voice-select" aria-label="Voz"></select>
     </div>
 
-    <div class="filters" id="filter-bar">
-      <button class="filter-chip active" data-cat="all" onclick="setCategory('all', this)">Todas (27)</button>
-      <button class="filter-chip" data-cat="saludos" onclick="setCategory('saludos', this)">Saludos y Cortesía</button>
-      <button class="filter-chip" data-cat="identidad" onclick="setCategory('identidad', this)">Identidad y Raíces</button>
-      <button class="filter-chip" data-cat="musica" onclick="setCategory('musica', this)">Música y Afinidad</button>
-      <button class="filter-chip" data-cat="paz" onclick="setCategory('paz', this)">Fe y Amor Sin Fronteras</button>
+    <div class="filters">
+      <button class="filter-chip active" onclick="setCategory('all', this)">Todas (27)</button>
+      <button class="filter-chip" onclick="setCategory('saludos', this)">Saludos y Cortesía</button>
+      <button class="filter-chip" onclick="setCategory('identidad', this)">Identidad y Raíces</button>
+      <button class="filter-chip" onclick="setCategory('musica', this)">Música y Afinidad</button>
+      <button class="filter-chip" onclick="setCategory('paz', this)">Fe y Amor Sin Fronteras</button>
     </div>
 
-    <main class="phrases-grid" id="phrases-grid" style="margin-top:1.25rem;"></main>
+    <main class="phrases-grid" id="phrases-grid"></main>
 
     <footer>
       SADV41 · Siempre Seremos · Nodo América · Panamá · EE. UU. · China · Taiwán · ❣️☦️🌌🏁⭐️
@@ -450,9 +320,6 @@
   </div>
 
   <script>
-    // Si un GitHub Action inyecta el endpoint seguro del secreto AI en build-time, se lee aquí sin exponer la clave:
-    const PROXY_ENDPOINT = "__SADV41_AI_PROXY__";
-
     const phrases = [
       { id: 1, cat: "saludos", es: "¡Muchas gracias! Qué bueno es conocerte.", hanzi: "承蒙汝！认识汝真好。", v2: "Sṳ̀n-mùng ngì! Ngin-sṳt ngì chîn hó.", v3: "Sin mung gui! Guin sit gui chin jo." },
       { id: 2, cat: "saludos", es: "¿Ya comiste hoy?", hanzi: "汝今晡日食饱吂？", v2: "Ńg kîm-pû-ngì sṳ̍t-páu màng?", v3: "¿Ung kim pu gui sit pau mang?" },
@@ -483,8 +350,90 @@
       { id: 27, cat: "musica", es: "La música une a los pueblos", hanzi: "音乐连结各族", v2: "Yīn-ngio̍k lièn-kiet kok-chhu̍k", v3: "Yin guioc lien kiet kok chuk" }
     ];
 
+    const miniLexicon = {
+      "yo": ["𠊎", "ngài", "gai"],
+      "tu": ["汝", "ńg", "ung"],
+      "tú": ["汝", "ńg", "ung"],
+      "amigo": ["朋友", "phèn-yû", "pen yu"],
+      "paz": ["平安", "phìn-ôn", "pin on"],
+      "amor": ["爱", "oi", "oi"],
+      "dios": ["上帝", "Song-ti", "Song ti"],
+      "cristo": ["基督", "Kî-tuk", "Ki tuk"],
+      "musica": ["音乐", "yīn-ngio̍k", "yin guioc"],
+      "música": ["音乐", "yīn-ngio̍k", "yin guioc"],
+      "gracias": ["承蒙", "sṳ̀n-mùng", "sin mung"],
+      "panama": ["巴拿马", "Pâ-nâ-mâ", "Pa na ma"],
+      "panamá": ["巴拿马", "Pâ-nâ-mâ", "Pa na ma"],
+      "taiwan": ["台湾", "Thòi-vân", "Toi van"],
+      "taiwán": ["台湾", "Thòi-vân", "Toi van"],
+      "china": ["中国", "Chûng-koet", "Chung koet"]
+    };
+
     let activeCategory = "all";
     let spanishVoices = [];
+
+    function normalizeStr(s) {
+      return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[¿?¡!.,]/g, "").trim();
+    }
+
+    function blindToV3(raw) {
+      return raw
+        .replace(/ngì/gi, "gui")
+        .replace(/ngi/gi, "gui")
+        .replace(/ngài/gi, "gai")
+        .replace(/ngai/gi, "gai")
+        .replace(/\bńg\b/gi, "ung")
+        .replace(/\bng\b/gi, "ung")
+        .replace(/\bm̀\b/gi, "um")
+        .replace(/\bm\b/gi, "um")
+        .replace(/ok\b/gi, "oc")
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function runInstantHakka() {
+      const input = document.getElementById("quick-input").value.trim();
+      if (!input) return;
+
+      const panel = document.getElementById("instant-result");
+      const clean = normalizeStr(input);
+
+      // 1. Buscar por número exacto o coincidencia directa en las 27 frases
+      let found = phrases.find(p => String(p.id) === clean || normalizeStr(p.es) === clean);
+      if (!found) {
+        found = phrases.find(p => normalizeStr(p.es).includes(clean) || clean.includes(normalizeStr(p.es)));
+      }
+
+      if (found) {
+        document.getElementById("res-hanzi").textContent = `#${found.id} · ${found.hanzi}`;
+        document.getElementById("res-v2").textContent = `v2 Oficial: ${found.v2}`;
+        document.getElementById("res-v3").textContent = found.v3;
+        panel.style.display = "block";
+        speakV3(found.v3);
+        return;
+      }
+
+      // 2. Composición palabra por palabra + blindaje automático v3
+      const words = clean.split(/\s+/);
+      const hArr = [], v2Arr = [], v3Arr = [];
+      words.forEach(w => {
+        if (miniLexicon[w]) {
+          hArr.push(miniLexicon[w][0]);
+          v2Arr.push(miniLexicon[w][1]);
+          v3Arr.push(miniLexicon[w][2]);
+        } else {
+          hArr.push(w);
+          v2Arr.push(w);
+          v3Arr.push(blindToV3(w));
+        }
+      });
+
+      const finalV3 = v3Arr.join(" ");
+      document.getElementById("res-hanzi").textContent = hArr.join(" ");
+      document.getElementById("res-v2").textContent = `v2: ${v2Arr.join(" ")}`;
+      document.getElementById("res-v3").textContent = finalV3;
+      panel.style.display = "block";
+      speakV3(finalV3);
+    }
 
     function loadVoices() {
       const all = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
@@ -556,7 +505,7 @@
             <div class="hanzi-main">${p.hanzi}</div>
             <div class="es-main">${p.es}</div>
             <div class="version-box">
-              <span class="version-label">v2 · Hakka Oficial (Pha̍k-fa-sṳ)</span>
+              <span class="version-label">v2 · Hakka Oficial</span>
               <span class="v2-text">${p.v2}</span>
             </div>
             <div class="version-box">
@@ -566,56 +515,10 @@
           </div>
           <div class="card-actions">
             <button class="btn-jade" onclick="speakV3('${p.v3.replace(/'/g, "\\'")}')">🔊 Escuchar v3</button>
-            <button class="btn-ghost" onclick="copyText('${p.v3.replace(/'/g, "\\'")}', this)">📋 Copiar v3</button>
+            <button class="btn-ghost" onclick="copyText('${p.v3.replace(/'/g, "\\'")}', this)">📋 Copiar</button>
           </div>
         </article>
       `).join("");
-    }
-
-    async function invokeHakkaAI() {
-      const promptInput = document.getElementById("ai-prompt").value.trim();
-      const keyInput = document.getElementById("session-key").value.trim();
-      const out = document.getElementById("ai-output");
-
-      if (!promptInput) return;
-      out.style.display = "block";
-      out.textContent = "Consultando nodo SADV41...";
-
-      const systemRule = `Eres el puente lingüístico Hakka SADV41. Traduce la frase del usuario al Hakka en 3 líneas exactas:
-1. Sinogramas (Hanzi tradicional/dialectal)
-2. v2 Oficial (Pha̍k-fa-sṳ)
-3. v3 Fonética fluida para TTS en español (sin tildes, sin 'Ng' suelta -> usar 'Ung' o 'Gai', sin 'ngui' -> usar 'gui', sin 'ok' -> usar 'oc').`;
-
-      try {
-        if (!PROXY_ENDPOINT.startsWith("__") && PROXY_ENDPOINT.length > 5) {
-          const res = await fetch(PROXY_ENDPOINT, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ prompt: `${systemRule}\n\nFrase: ${promptInput}` })
-          });
-          const data = await res.json();
-          out.textContent = data.text || JSON.stringify(data, null, 2);
-          return;
-        }
-
-        if (!keyInput) {
-          out.textContent = "⚠️ Ingresa una clave de sesión temporal arriba o configura el GitHub Action con el secreto AI.";
-          return;
-        }
-
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(keyInput)}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: `${systemRule}\n\nFrase: ${promptInput}` }] }]
-          })
-        });
-        const data = await res.json();
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        out.textContent = text || "Sin respuesta del modelo.";
-      } catch (err) {
-        out.textContent = "Error de conexión: " + err.message;
-      }
     }
 
     renderCards();
