@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SADV41 · Puente Hakka & Amor Sin Fronteras | Panamá · EE.UU. · China · Taiwán</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Serif+TC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #080b10;
+      --bg-card: #101622;
+      --bg-card-hover: #161f30;
+      --gold-imperial: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --jade-taiwan: #10b981;
+      --jade-soft: rgba(16, 185, 129, 0.15);
+      --crimson-seal: #e11d48;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at top center, #111b2e 0%, var(--bg-obsidian) 65%);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    header.hero {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      background: linear-gradient(145deg, rgba(16, 22, 34, 0.92), rgba(8, 11, 16, 0.96));
+      border: 1px solid var(--gold-soft);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      margin-bottom: 2rem;
+    }
+
+    .flags-bar {
+      font-size: 1.6rem;
+      letter-spacing: 0.35rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold-imperial);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.65rem, 3.5vw, 2.55rem);
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 auto 1.5rem;
+      font-size: 0.98rem;
+    }
+
+    .spotify-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .spotify-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.85rem 1.1rem;
+      border-radius: 12px;
+      background: rgba(29, 185, 84, 0.14);
+      border: 1px solid rgba(29, 185, 84, 0.4);
+      color: #6ee7b7;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+
+    .spotify-btn:hover {
+      background: rgba(29, 185, 84, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .pillar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.35rem;
+    }
+
+    .pillar-hanzi {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.75rem;
+      color: var(--gold-imperial);
+      margin-bottom: 0.35rem;
+    }
+
+    .pillar-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+      color: #fff;
+    }
+
+    .pillar-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .ai-bridge {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(16, 22, 34, 0.95));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 16px;
+      padding: 1.35rem;
+      margin-bottom: 2rem;
+    }
+
+    .ai-bridge-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .ai-status {
+      font-size: 0.8rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: var(--jade-soft);
+      color: var(--jade-taiwan);
+      font-weight: 600;
+    }
+
+    .ai-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    input[type="text"], input[type="password"], select {
+      background: #0b0f17;
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      padding: 0.7rem 0.95rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    input[type="text"] { flex: 1; min-width: 220px; }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 0.65rem 1rem;
+      font-weight: 600;
+      font-size: 0.86rem;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--gold-imperial);
+      color: #080b10;
+    }
+
+    .btn-primary:hover { filter: brightness(1.1); }
+
+    .btn-jade {
+      background: var(--jade-soft);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-jade:hover { background: rgba(16, 185, 129, 0.25); }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+    }
+
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); }
+
+    #ai-output {
+      margin-top: 0.9rem;
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      background: rgba(8, 11, 16, 0.75);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.9rem;
+      color: #e5e7eb;
+      display: none;
+      white-space: pre-wrap;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-chip {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    .filter-chip.active {
+      background: var(--gold-soft);
+      color: var(--gold-imperial);
+      border-color: var(--gold-imperial);
+    }
+
+    .phrases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1rem;
+    }
+
+    .phrase-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .phrase-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(212, 175, 55, 0.4);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+    }
+
+    .num-badge {
+      background: var(--gold-soft);
+      color: var(--gold-imperial);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 8px;
+    }
+
+    .cat-tag {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hanzi-main {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.45rem;
+      color: #fff;
+      margin-bottom: 0.3rem;
+    }
+
+    .es-main {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--gold-imperial);
+      margin-bottom: 0.65rem;
+    }
+
+    .version-box {
+      background: rgba(8, 11, 16, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.6rem 0.8rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.85rem;
+    }
+
+    .version-label {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .v2-text { color: #e5e7eb; font-style: italic; }
+    .v3-text { color: #6ee7b7; font-weight: 600; }
+
+    .card-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .card-actions button { flex: 1; font-size: 0.8rem; padding: 0.55rem; }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="flags-bar">🇵🇦 🇺🇸 🇨🇳 🇹🇼 🇰🇷 🇰🇵 🇮🇱 🇷🇺 🇧🇷 🇻🇪 🇨🇴 🇮🇳</div>
+      <div class="badge">SADV41 · Sinceridad a Disposición Vívida</div>
+      <h1>Puente Hakka & Amor Sin Fronteras</h1>
+      <p class="subtitle">
+        Donde la geopolítica levanta muros y tensiones comerciales, la hospitalidad ancestral Hakka (客家),
+        la herencia de Taiwán y la música derriban toda barrera.
+      </p>
+
+      <div class="spotify-grid">
+        <a class="spotify-btn" href="https://open.spotify.com/track/4EOJZCLZ8Txl0C7vjuZAW2" target="_blank" rel="noopener">
+          ▶ Escuchar "Amor Sin Frontera" · Steven
+        </a>
+        <a class="spotify-btn" href="https://open.spotify.com/album/686VH2QIirJntFppE9olrh" target="_blank" rel="noopener">
+          💿 Álbum: Sinceridad a Disposición Vívida
+        </a>
+        <a class="spotify-btn" href="https://open.spotify.com/album/7yIrQ4vQq08Iqxbzkvt1wa" target="_blank" rel="noopener">
+          ✨ Álbum: Qué Belleza Cuando Vivo Así
+        </a>
+      </div>
+    </header>
+
+    <section class="pillars">
+      <article class="pillar-card">
+        <div class="pillar-hanzi">客家 · Hak-kâ</div>
+        <div class="pillar-title">Familias Invitadas</div>
+        <p class="pillar-desc">
+          Identidad forjada en la migración y la resiliencia. Conservada en Taiwán y América como símbolo de calidez,
+          fe y hospitalidad que bendice la tierra a la que llega.
+        </p>
+      </article>
+      <article class="pillar-card">
+        <div class="pillar-hanzi">食饱吂？ · Sṳ̍t-páu màng?</div>
+        <div class="pillar-title">¿Ya comiste? · El Saludo Supremo</div>
+        <p class="pillar-desc">
+          Nacido en épocas de escasez agraria: preguntar primero por el sustento físico del prójimo es la máxima
+          expresión de empatía y hermandad por encima de cualquier formalidad.
+        </p>
+      </article>
+      <article class="pillar-card">
+        <div class="pillar-hanzi">峠 · Tōge</div>
+        <div class="pillar-title">Paso de Montaña (山 + 上 + 下)</div>
+        <p class="pillar-desc">
+          El punto exacto donde terminas de subir y empiezas a bajar. Cuando sientas que desciendes desde lo alto,
+          recuerda el reflejo en el agua: cada etapa tiene propósito.
+        </p>
+      </article>
+    </section>
+
+    <section class="ai-bridge">
+      <div class="ai-bridge-header">
+        <div>
+          <strong style="color:#fff;">🤖 Nodo IA SADV41 · Conector Gemini (Secreto GitHub: <code>AI</code>)</strong>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.2rem;">
+            Por seguridad en GitHub Pages, el secreto <code>AI</code> se inyecta mediante proxy/Action o clave de sesión local (nunca hardcodeada en HTML público).
+          </p>
+        </div>
+        <span class="ai-status" id="ai-mode-badge">Modo Sesión Segura</span>
+      </div>
+      <div class="ai-controls">
+        <input type="password" id="session-key" placeholder="Clave API temporal de sesión (opcional si usas proxy)" />
+        <input type="text" id="ai-prompt" placeholder="Escribe una frase en español para traducir a Hakka v2 + v3..." />
+        <button class="btn-primary" onclick="invokeHakkaAI()">Generar v2 + v3</button>
+      </div>
+      <div id="ai-output"></div>
+    </section>
+
+    <div class="toolbar">
+      <input type="text" id="search-input" placeholder="Buscar por número, español, sinograma, v2 o v3..." oninput="renderCards()" />
+      <select id="voice-select" aria-label="Seleccionar voz en español"></select>
+    </div>
+
+    <div class="filters" id="filter-bar">
+      <button class="filter-chip active" data-cat="all" onclick="setCategory('all', this)">Todas (27)</button>
+      <button class="filter-chip" data-cat="saludos" onclick="setCategory('saludos', this)">Saludos y Cortesía</button>
+      <button class="filter-chip" data-cat="identidad" onclick="setCategory('identidad', this)">Identidad y Raíces</button>
+      <button class="filter-chip" data-cat="musica" onclick="setCategory('musica', this)">Música y Afinidad</button>
+      <button class="filter-chip" data-cat="paz" onclick="setCategory('paz', this)">Fe y Amor Sin Fronteras</button>
+    </div>
+
+    <main class="phrases-grid" id="phrases-grid" style="margin-top:1.25rem;"></main>
+
+    <footer>
+      SADV41 · Siempre Seremos · Nodo América · Panamá · EE. UU. · China · Taiwán · ❣️☦️🌌🏁⭐️
+    </footer>
+  </div>
+
+  <script>
+    // Si un GitHub Action inyecta el endpoint seguro del secreto AI en build-time, se lee aquí sin exponer la clave:
+    const PROXY_ENDPOINT = "__SADV41_AI_PROXY__";
+
+    const phrases = [
+      { id: 1, cat: "saludos", es: "¡Muchas gracias! Qué bueno es conocerte.", hanzi: "承蒙汝！认识汝真好。", v2: "Sṳ̀n-mùng ngì! Ngin-sṳt ngì chîn hó.", v3: "Sin mung gui! Guin sit gui chin jo." },
+      { id: 2, cat: "saludos", es: "¿Ya comiste hoy?", hanzi: "汝今晡日食饱吂？", v2: "Ńg kîm-pû-ngì sṳ̍t-páu màng?", v3: "¿Ung kim pu gui sit pau mang?" },
+      { id: 3, cat: "saludos", es: "¿Cómo te fue hoy?", hanzi: "汝今晡日过得好無？", v2: "Ńg kîm-pû-ngì ko-tet hó m̀?", v3: "¿Ung kim pu gui ko tet jo um?" },
+      { id: 4, cat: "paz", es: "¡Te deseo paz y que todo te salga bien!", hanzi: "祝汝平安顺心！", v2: "Chuk ngì phìn-ôn sun-sîm!", v3: "¡Chuk gui pin on sun sim!" },
+      { id: 5, cat: "saludos", es: "¡Tú también eres mi buen amigo!", hanzi: "汝也係𠊎嘅好朋友！", v2: "Ńg yâ he ngài-ke hó phèn-yû!", v3: "¡Ung ya je gai ke jo pen yu!" },
+      { id: 6, cat: "saludos", es: "Hola", hanzi: "你好", v2: "Ńg hó", v3: "Ung jo" },
+      { id: 7, cat: "saludos", es: "¿Ya comiste?", hanzi: "食饱吂？", v2: "Sṳ̍t-páu màng?", v3: "¿Sit pau mang?" },
+      { id: 8, cat: "saludos", es: "¿Cómo estuvo tu día?", hanzi: "汝今晡日按般？", v2: "Ńg kîm-pû-ngì án-pân?", v3: "¿Ung kim pu gui an pan?" },
+      { id: 9, cat: "identidad", es: "Yo soy Hakka", hanzi: "𠊎系客家人", v2: "Ngài he Hak-kâ-ngìn", v3: "Gai je Hak ka guin" },
+      { id: 10, cat: "identidad", es: "Escucho pero no entiendo", hanzi: "听唔识", v2: "Thâng-m̀-sṳt", v3: "Tang um sit" },
+      { id: 11, cat: "paz", es: "Cristo no nos soltó", hanzi: "基督唔失掉𠊎", v2: "Kî-tuk m̀-sṳt-khì ngài", v3: "Ki tuk um sit ki gai" },
+      { id: 12, cat: "musica", es: "Escuchas una música muy bonita", hanzi: "汝听嘅音乐真好听。", v2: "Ńg thâng kài yīn-ngio̍k chîn hó-thâng.", v3: "Ung tang kai yin guioc chin jo tang" },
+      { id: 13, cat: "musica", es: "¿Qué música te gusta escuchar?", hanzi: "汝钟意听什么音乐？", v2: "Ńg chûng-yi thâng matted yīn-ngio̍k?", v3: "¿Ung chung yi tang ma tet yin guioc?" },
+      { id: 14, cat: "musica", es: "¿Tenemos gustos o afinidades en común?", hanzi: "𠊎俚有相同嘅趣向無？", v2: "Ngài-lî yû siông-thùng ke chhì-hiong m̀?", v3: "¿Gai li yu siong tung ke chi jiong um?" },
+      { id: 15, cat: "musica", es: "¿Te gusta esto a ti también?", hanzi: "恁也钟意分这箇無？", v2: "Ngì yâ chûng-yí pûn ia-ke m̀?", v3: "¿Gui ya chung yi pun ia ke um?" },
+      { id: 16, cat: "identidad", es: "Sur de China / China del Sur", hanzi: "中国南方 / 华南", v2: "Chông-koet Nàm-fông / Fà-nàm", v3: "Chong koet Nam fong / Fa nam" },
+      { id: 17, cat: "identidad", es: "Pueblo / Familias Hakka", hanzi: "客家", v2: "Hak-kâ", v3: "Hak ka" },
+      { id: 18, cat: "saludos", es: "Eres una persona muy amable", hanzi: "汝人口面真好。 / 汝真好人。", v2: "Ńg ngìn-khéu-mien chîn hó. / Ńg chîn hó-ngìn.", v3: "Ung guin keu mien chin jo / Ung chin jo guin" },
+      { id: 19, cat: "identidad", es: "¿Ella es tu hija?", hanzi: "佢系汝嘅妹仔無？", v2: "Kì he ńg kài moi-é m̀?", v3: "¿Ki je ung kai moi e um?" },
+      { id: 20, cat: "saludos", es: "¿Te sientes bien cuando hablamos?", hanzi: "𠊎俚讲话嘅时节，汝觉得舒畅無？", v2: "Ngài-lî kóng-fa kài sṳ̀-chiet, ńg kok-tet sû-thiong m̀?", v3: "¿Gai li kong fa kai si chiet, ung kok tet su tiong um?" },
+      { id: 21, cat: "saludos", es: "Me alegra mucho el querer saber de ti", hanzi: "𠊎好欢喜想爱了解汝。", v2: "Ngài hó fôn-hí sióng-oi liáu-kié ńg.", v3: "Gai jo fon ji siong oi liau kie ung" },
+      { id: 22, cat: "identidad", es: "¿Te gusta algún sabor de las frutas?", hanzi: "汝钟意哪一种果子嘅味道無？", v2: "Ńg chûng-yi nài-yit-chúng kó-chṳ́ kài mi-tho m̀?", v3: "¿Ung chung yi nai yit chung ko chi kai mi to um?" },
+      { id: 23, cat: "identidad", es: "Aunque te criaste acá... ¿Qué más quisieses conocer de tus raíces?", hanzi: "虽然汝在liá-vi大汉……汝还想爱了解哪兜自家嘅根源？", v2: "Sûi-yèn ńg chhai liá-vi thai-hon... Ńg hàn sióng-oi liáu-kié nài-têu chhṳ-kâ kài kîn-ngièn?", v3: "Sui yen ung chai lia vi tai jon... ¿Ung jan siong oi liau kie nai teu chi ka kai kin guien?" },
+      { id: 24, cat: "paz", es: "Conocerte es una bendición", hanzi: "认识汝系一种福气", v2: "Ngin-sṳt ńg he yit-chúng fuk-hi", v3: "Guin sit ung je yit chung fuk ji" },
+      { id: 25, cat: "paz", es: "Amor sin fronteras", hanzi: "无边界嘅爱", v2: "Mò piên-kie kài oi", v3: "Mo pien kie kai oi" },
+      { id: 26, cat: "paz", es: "Los muros caen", hanzi: "墙壁倒塌", v2: "Chhiòng-piak tû-chhiòng", v3: "Chiong piak tu chiong" },
+      { id: 27, cat: "musica", es: "La música une a los pueblos", hanzi: "音乐连结各族", v2: "Yīn-ngio̍k lièn-kiet kok-chhu̍k", v3: "Yin guioc lien kiet kok chuk" }
+    ];
+
+    let activeCategory = "all";
+    let spanishVoices = [];
+
+    function loadVoices() {
+      const all = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+      spanishVoices = all.filter(v => v.lang.toLowerCase().startsWith("es"));
+      const select = document.getElementById("voice-select");
+      select.innerHTML = "";
+      const list = spanishVoices.length ? spanishVoices : all;
+      list.forEach((v, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = `${v.name} (${v.lang})`;
+        select.appendChild(opt);
+      });
+    }
+
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speakV3(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const select = document.getElementById("voice-select");
+      const all = window.speechSynthesis.getVoices();
+      const list = spanishVoices.length ? spanishVoices : all;
+      if (list[select.value]) utter.voice = list[select.value];
+      utter.lang = "es-PA";
+      utter.rate = 0.94;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text);
+      const orig = btn.textContent;
+      btn.textContent = "✅ Copiado";
+      setTimeout(() => (btn.textContent = orig), 1400);
+    }
+
+    function setCategory(cat, el) {
+      activeCategory = cat;
+      document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+      el.classList.add("active");
+      renderCards();
+    }
+
+    function renderCards() {
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const grid = document.getElementById("phrases-grid");
+      const filtered = phrases.filter(p => {
+        const matchCat = activeCategory === "all" || p.cat === activeCategory;
+        const matchQ = !q ||
+          String(p.id) === q ||
+          p.es.toLowerCase().includes(q) ||
+          p.hanzi.toLowerCase().includes(q) ||
+          p.v2.toLowerCase().includes(q) ||
+          p.v3.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="phrase-card">
+          <div>
+            <div class="card-top">
+              <span class="num-badge">#${p.id}</span>
+              <span class="cat-tag">${p.cat}</span>
+            </div>
+            <div class="hanzi-main">${p.hanzi}</div>
+            <div class="es-main">${p.es}</div>
+            <div class="version-box">
+              <span class="version-label">v2 · Hakka Oficial (Pha̍k-fa-sṳ)</span>
+              <span class="v2-text">${p.v2}</span>
+            </div>
+            <div class="version-box">
+              <span class="version-label">v3 · Fonética Blindada TTS</span>
+              <span class="v3-text">${p.v3}</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-jade" onclick="speakV3('${p.v3.replace(/'/g, "\\'")}')">🔊 Escuchar v3</button>
+            <button class="btn-ghost" onclick="copyText('${p.v3.replace(/'/g, "\\'")}', this)">📋 Copiar v3</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    async function invokeHakkaAI() {
+      const promptInput = document.getElementById("ai-prompt").value.trim();
+      const keyInput = document.getElementById("session-key").value.trim();
+      const out = document.getElementById("ai-output");
+
+      if (!promptInput) return;
+      out.style.display = "block";
+      out.textContent = "Consultando nodo SADV41...";
+
+      const systemRule = `Eres el puente lingüístico Hakka SADV41. Traduce la frase del usuario al Hakka en 3 líneas exactas:
+1. Sinogramas (Hanzi tradicional/dialectal)
+2. v2 Oficial (Pha̍k-fa-sṳ)
+3. v3 Fonética fluida para TTS en español (sin tildes, sin 'Ng' suelta -> usar 'Ung' o 'Gai', sin 'ngui' -> usar 'gui', sin 'ok' -> usar 'oc').`;
+
+      try {
+        if (!PROXY_ENDPOINT.startsWith("__") && PROXY_ENDPOINT.length > 5) {
+          const res = await fetch(PROXY_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ prompt: `${systemRule}\n\nFrase: ${promptInput}` })
+          });
+          const data = await res.json();
+          out.textContent = data.text || JSON.stringify(data, null, 2);
+          return;
+        }
+
+        if (!keyInput) {
+          out.textContent = "⚠️ Ingresa una clave de sesión temporal arriba o configura el GitHub Action con el secreto AI.";
+          return;
+        }
+
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(keyInput)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: `${systemRule}\n\nFrase: ${promptInput}` }] }]
+          })
+        });
+        const data = await res.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        out.textContent = text || "Sin respuesta del modelo.";
+      } catch (err) {
+        out.textContent = "Error de conexión: " + err.message;
+      }
+    }
+
+    renderCards();
+  </script>
+</body>
+</html>
+
