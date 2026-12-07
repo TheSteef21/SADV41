@@ -1,0 +1,36 @@
+name: SADV41 Sismos 10D Auto
+
+on:
+  workflow_dispatch:   # disparo manual / inmediato desde GitHub Actions
+  schedule:
+    - cron: '0 14 * * *'  # diario a las 09:00 AM hora Panamá (UTC-5)
+
+jobs:
+  post-10d:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependencias
+        run: pip install instagrapi pillow requests
+
+      - name: Publicar sismos 10 días
+        env:
+          IG_USERNAME: ${{ secrets.IG_USERNAME }}
+          IG_PASSWORD: ${{ secrets.IG_PASSWORD }}
+        run: python post_10d_sismos.py
+
+      - name: Guardar registro de publicados
+        run: |
+          git config user.name "SADV41-BOT"
+          git config user.email "bot@sadv41.io"
+          git add posted_events_10d.json ig_session.json || true
+          git diff --cached --quiet || git commit -m "auto: registro sismos 10d [skip ci]"
+          git push || true
