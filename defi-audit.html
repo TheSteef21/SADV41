@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SADV41 // Auditoría DeFi & Liquidez LP</title>
+  <style>
+    :root {
+      --bg: #030305;
+      --panel: #070A12;
+      --border: #1a2234;
+      --gold: #FFD700;
+      --cyan: #00e5ff;
+      --green: #00e676;
+      --muted: #8a94a6;
+      --text: #e6edf3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    header {
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #0b101d 0%, var(--panel) 100%);
+      border-left: 4px solid var(--gold);
+      padding: 18px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--bg);
+      background: var(--cyan);
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    h1 { font-size: 1.35rem; color: var(--gold); margin-bottom: 4px; }
+    .meta { font-size: 0.82rem; color: var(--muted); }
+    .grid-kpi {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .kpi-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; }
+    .kpi-value { font-size: 1.35rem; font-weight: 700; color: var(--text); margin-top: 4px; }
+    .kpi-value.gold { color: var(--gold); }
+    .kpi-value.cyan { color: var(--cyan); }
+    .kpi-sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .contracts {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+    .contracts h2, .table-wrap h2 {
+      font-size: 0.95rem;
+      color: var(--cyan);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .contract-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #111726;
+      gap: 8px;
+    }
+    .contract-row:last-child { border-bottom: none; }
+    .c-name { font-weight: 600; font-size: 0.85rem; color: var(--gold); }
+    .c-addr {
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: var(--text);
+      word-break: break-all;
+    }
+    button.copy-btn {
+      background: #121929;
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    button.copy-btn:active { background: var(--cyan); color: var(--bg); }
+    .controls {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .table-wrap {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #121827; }
+    th { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; }
+    .tag {
+      font-size: 0.72rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .tag-active { background: rgba(0, 230, 118, 0.15); color: var(--green); }
+    .tag-low { background: rgba(0, 229, 255, 0.15); color: var(--cyan); }
+    .tag-zero { background: rgba(255, 215, 0, 0.12); color: var(--gold); }
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">RSSSADV41 // Bitácora Patrimonial DeFi</span>
+      <h1>Auditoría de Liquidez PancakeSwap & Activos Tokenizados</h1>
+      <div class="meta">Wallet: 0x4cBf...2498 | Corte: 08 Dic 2026 — 02:57 a. m. (Sync precios: 02:28 a. m.)</div>
+    </header>
+
+    <section class="grid-kpi">
+      <div class="kpi">
+        <div class="kpi-label">Balance Total Wallet</div>
+        <div class="kpi-value gold">$82.29</div>
+        <div class="kpi-sub">24h: -0.08% (-$0.06)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Liquidez en 16 Pools LP</div>
+        <div class="kpi-value">$32.01</div>
+        <div class="kpi-sub">Diferencial en Tokens: $50.28</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Rendimiento Diario Est.</div>
+        <div class="kpi-value cyan">~$0.92 / día</div>
+        <div class="kpi-sub">Concentrado en Top 4 Pools</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Recompensas Sin Reclamar</div>
+        <div class="kpi-value gold">$1.24</div>
+        <div class="kpi-sub">Listo para Claim All</div>
+      </div>
+    </section>
+
+    <section class="contracts">
+      <h2>Contratos Registrados en Bitácora</h2>
+      <div class="contract-row">
+        <div>
+          <div class="c-name">BLACKROCK-URANIO-ORO</div>
+          <div class="c-addr" id="c1">0x46A15B0b27311cedF172AB29E4f4766fbE7F4364</div>
+        </div>
+        <button class="copy-btn" onclick="copyText('c1', this)">Copiar</button>
+      </div>
+      <div class="contract-row">
+        <div>
+          <div class="c-name">GOOGLE PANCAKE</div>
+          <div class="c-addr" id="c2">0x46370486ebC64e79e296Dee1450CCA714f78FbB2</div>
+        </div>
+        <button class="copy-btn" onclick="copyText('c2', this)">Copiar</button>
+      </div>
+    </section>
+
+    <section class="table-wrap">
+      <h2>Inventario de Posiciones LP (16 Pools)</h2>
+      <div class="controls">
+        <button class="filter-btn active" onclick="filterPools('all', this)">Todos (16)</button>
+        <button class="filter-btn" onclick="filterPools('active', this)">Flujo Activo (4)</button>
+        <button class="filter-btn" onclick="filterPools('low', this)">Goteo Marginal (4)</button>
+        <button class="filter-btn" onclick="filterPools('zero', this)">Sin Flujo $0/día (8)</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Par / Pool</th>
+            <th>Versión / Fee</th>
+            <th>ID</th>
+            <th>Valor (USD)</th>
+            <th>Est. Diario</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody id="pool-body"></tbody>
+      </table>
+    </section>
+
+    <footer>
+      SADV41 // Registro Técnico Limpio — Siempre Seremos SADV41
+    </footer>
+  </div>
+
+  <script>
+    const pools = [
+      { pair: "GSTOCK-USDT", ver: "V3 1.00%", id: "#7874390", val: "$12.42", earn: "$0.43/día", status: "active", label: "Activo" },
+      { pair: "GSTOCK-4Stock", ver: "V3 1.00%", id: "#7874352", val: "$9.23", earn: "$0.31/día", status: "active", label: "Activo" },
+      { pair: "4Stock-USDT", ver: "V3 1.00%", id: "#7874358", val: "$6.92", earn: "$0.07/día", status: "active", label: "Activo" },
+      { pair: "MRVLB-USDT", ver: "V3 1.00%", id: "#7853922", val: "$0.38", earn: "$0.10/día", status: "active", label: "Activo" },
+      { pair: "EWJB-USDT", ver: "V3 0.25%", id: "#7839425", val: "$0.51", earn: "<$0.01/día", status: "low", label: "Marginal" },
+      { pair: "UP-4Stock", ver: "V3 1.00%", id: "#7855714", val: "$0.50", earn: "<$0.01/día", status: "low", label: "Marginal" },
+      { pair: "GC-BNB", ver: "V2 0.25%", id: "—", val: "$0.34", earn: "<$0.01/día", status: "low", label: "Marginal" },
+      { pair: "KSTRB-USDT", ver: "V3 1.00%", id: "#7853589", val: "$0.10", earn: "<$0.01/día", status: "low", label: "Marginal" },
+      { pair: "AAPLB-MCDon", ver: "V3 1.00%", id: "#7813458", val: "$0.65", earn: "$0/día", status: "zero", label: "Sin Flujo" },
+      { pair: "XAUt-BLKon", ver: "V3 1.00%", id: "#7877706", val: "$0.34", earn: "$0/día", status: "zero", label: "Sin Flujo" },
+      { pair: "XAUt-URAon", ver: "V3 1.00%", id: "#7877791", val: "$0.22", earn: "$0/día", status: "zero", label: "Sin Flujo" },
+      { pair: "ANTB-BNB", ver: "V3 1.00%", id: "#7853967", val: "$0.14", earn: "$0/día", status: "zero", label: "Sin Flujo" },
+      { pair: "BLKon-URAon", ver: "V3 1.00%", id: "#7877789", val: "$0.08", earn: "$0/día", status: "zero", label: "Sin Flujo" },
+      { pair: "NVDAB-MCDon", ver: "V3 1.00%", id: "#7807235", val: "$0.08", earn: "$0/día", status: "zero", label: "Sin Flujo" },
+      { pair: "NVDAB-ANTB", ver: "V3 1.00%", id: "#7829773", val: "$0.07", earn: "$0/día", status: "zero", label: "Sin Flujo" },
+      { pair: "xSPCX-4Stock", ver: "V3 1.00%", id: "#7853252", val: "$0.03", earn: "$0/día", status: "zero", label: "Sin Flujo" }
+    ];
+
+    function renderPools(filter) {
+      const tbody = document.getElementById("pool-body");
+      tbody.innerHTML = "";
+      pools
+        .filter(p => filter === "all" || p.status === filter)
+        .forEach(p => {
+          const badgeClass = p.status === "active" ? "tag-active" : (p.status === "low" ? "tag-low" : "tag-zero");
+          tbody.innerHTML += `
+            <tr>
+              <td><strong>${p.pair}</strong></td>
+              <td>${p.ver}</td>
+              <td>${p.id}</td>
+              <td>${p.val}</td>
+              <td>${p.earn}</td>
+              <td><span class="tag ${badgeClass}">${p.label}</span></td>
+            </tr>
+          `;
+        });
+    }
+
+    function filterPools(filter, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderPools(filter);
+    }
+
+    function copyText(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text);
+      const orig = btn.innerText;
+      btn.innerText = "Copiado";
+      setTimeout(() => btn.innerText = orig, 1500);
+    }
+
+    renderPools("all");
+  </script>
+</body>
+</html>
