@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Termux — /ESTO/ES/UN/TERMUX/ 🗿🇵🇦</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --fg: #e5e5e5;
+      --dim: #7a7a7a;
+      --green: #4af626;
+      --cyan: #00e5ff;
+      --yellow: #ffd700;
+      --red: #ff3b30;
+      --key-bg: #181818;
+      --key-active: #2e2e2e;
+      --bar-bg: #0a0a0a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      height: 100dvh;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'DejaVu Sans Mono', 'JetBrains Mono', 'Courier New', monospace;
+      font-size: 13.5px;
+      line-height: 1.42;
+      overflow: hidden;
+    }
+
+    .termux-app {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      height: 100dvh;
+      width: 100%;
+    }
+
+    .terminal-screen {
+      flex: 1;
+      padding: 10px 12px;
+      overflow-y: auto;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+      cursor: text;
+    }
+
+    .line {
+      margin-bottom: 2px;
+    }
+
+    .prompt-dir {
+      color: var(--cyan);
+      font-weight: bold;
+    }
+
+    .prompt-sym {
+      color: var(--green);
+      font-weight: bold;
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+    }
+
+    #cmd-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: inherit;
+      caret-color: #ffffff;
+      min-width: 20px;
+    }
+
+    /* Barra Extra Keys idéntica a Termux */
+    .extra-keys {
+      background: var(--bar-bg);
+      border-top: 1px solid #1f1f1f;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+      padding: 3px;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .key-btn {
+      background: var(--key-bg);
+      color: #d4d4d4;
+      border: none;
+      border-radius: 3px;
+      padding: 9px 2px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: bold;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .key-btn:active {
+      background: var(--key-active);
+      color: #ffffff;
+    }
+
+    .key-btn.toggled {
+      background: #0d3b44;
+      color: var(--cyan);
+      box-shadow: inset 0 0 0 1px var(--cyan);
+    }
+
+    .c-green { color: var(--green); }
+    .c-cyan { color: var(--cyan); }
+    .c-yellow { color: var(--yellow); }
+    .c-red { color: var(--red); }
+    .c-dim { color: var(--dim); }
+    .bold { font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="termux-app">
+    <div class="terminal-screen" id="screen">
+      <div id="output"></div>
+      <div class="input-row" id="input-row">
+        <span id="prompt-label"><span class="prompt-dir">~/SADV41</span> <span class="prompt-sym">$</span>&nbsp;</span>
+        <input type="text" id="cmd-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" autofocus />
+      </div>
+    </div>
+
+    <div class="extra-keys" id="extra-keys">
+      <button type="button" class="key-btn" data-key="ESC">ESC</button>
+      <button type="button" class="key-btn" data-char="/">/</button>
+      <button type="button" class="key-btn" data-char="-">-</button>
+      <button type="button" class="key-btn" data-key="HOME">HOME</button>
+      <button type="button" class="key-btn" data-key="UP">UP</button>
+      <button type="button" class="key-btn" data-key="END">END</button>
+      <button type="button" class="key-btn" data-key="PGUP">PGUP</button>
+
+      <button type="button" class="key-btn" data-key="TAB">TAB</button>
+      <button type="button" class="key-btn" id="btn-ctrl" data-key="CTRL">CTRL</button>
+      <button type="button" class="key-btn" id="btn-alt" data-key="ALT">ALT</button>
+      <button type="button" class="key-btn" data-key="LEFT">LEFT</button>
+      <button type="button" class="key-btn" data-key="DOWN">DOWN</button>
+      <button type="button" class="key-btn" data-key="RIGHT">RIGHT</button>
+      <button type="button" class="key-btn" data-key="PGDN">PGDN</button>
+    </div>
+  </div>
+
+  <script>
+    const screen = document.getElementById('screen');
+    const output = document.getElementById('output');
+    const input = document.getElementById('cmd-input');
+    const inputRow = document.getElementById('input-row');
+    const promptLabel = document.getElementById('prompt-label');
+    const btnCtrl = document.getElementById('btn-ctrl');
+    const btnAlt = document.getElementById('btn-alt');
+
+    let cwd = '~/SADV41';
+    let history = [];
+    let historyIdx = -1;
+    let ctrlActive = false;
+    let altActive = false;
+    let exited = false;
+
+    const fakeFiles = {
+      'ESTO/ES/UN/HTML/index.html': `mkdir -p PARECE/HUEVOS/img\n# Asegúrate de tener 1796750009809.jpg dentro de PARECE/HUEVOS/img/\n# Pega el HTML en PARECE/HUEVOS/index.html y sube:\ngit add PARECE/HUEVOS\ngit commit -m "Agrega PARECE/HUEVOS con cancaneo 🗿🇵🇦"\ngit push`,
+      'ESTO/ES/UN/TERMUX/index.html': `<!-- Aquí sí hay HTML, pero fingiendo que es Termux 🗿🇵🇦 -->\n<!DOCTYPE html><html>...</html>`,
+      'PARECE/HUEVOS/index.html': `AGARRA TUS HUEVOS • CALIDAD PREMIUM $6 • ¡Feliz día, Huela Madre! 💌`,
+      'AURA/core.log': `[2025] Cimientos iniciales de AURA cargados correctamente.`,
+      'M.I.A./status.txt': `[2026] M.I.A. + SADV41 operativos al 100% sin webear 🗿🇵🇦`
+    };
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function printLine(html, raw = false) {
+      const div = document.createElement('div');
+      div.className = 'line';
+      if (raw) {
+        div.innerHTML = html;
+      } else {
+        div.textContent = html;
+      }
+      output.appendChild(div);
+      screen.scrollTop = screen.scrollHeight;
+    }
+
+    function bootMessage() {
+      output.innerHTML = '';
+      printLine(`<span class="bold">Welcome to Termux!</span> <span class="c-yellow">(Spoiler: Es 100% HTML 🗿🇵🇦)</span>`, true);
+      printLine('');
+      printLine('Docs:       https://termux.dev/docs');
+      printLine('Repo:       https://github.com/TheSteef21/SADV41');
+      printLine('Ruta real:  /ESTO/ES/UN/TERMUX/index.html');
+      printLine('');
+      printLine('Working with packages:');
+      printLine(' - Search:  pkg search &lt;query&gt;', true);
+      printLine(' - Install: pkg install &lt;package&gt;', true);
+      printLine(' - Upgrade: pkg upgrade');
+      printLine('');
+      printLine(`<span class="c-cyan">Escribe 'help' para ver los comandos del falso Termux.</span>`, true);
+      printLine('');
+    }
+
+    function runCommand(rawCmd) {
+      const cmd = rawCmd.trim();
+      printLine(`<span class="prompt-dir">${cwd}</span> <span class="prompt-sym">$</span> ${escapeHtml(rawCmd)}`, true);
+
+      if (!cmd) return;
+      history.push(rawCmd);
+      historyIdx = history.length;
+
+      const parts = cmd.split(/\s+/);
+      const base = parts[0].toLowerCase();
+      const arg = parts.slice(1).join(' ');
+
+      switch (base) {
+        case 'help':
+          printLine(`<span class="c-green bold">Comandos disponibles (sin ser Termux de verdad):</span>`, true);
+          printLine('  help          Muestra esta ayuda');
+          printLine('  ls            Lista carpetas del ecosistema SADV41');
+          printLine('  cat [ruta]    Lee archivos (ej: cat ESTO/ES/UN/HTML/index.html)');
+          printLine('  pwd           Muestra la ruta actual');
+          printLine('  whoami        Identidad del operador');
+          printLine('  neofetch      Ficha técnica del nodo HTML-Termux');
+          printLine('  cancanear     Activa el modo tartamudo 🗿🇵🇦');
+          printLine('  pkg / apt     Simula instalación de paquetes');
+          printLine('  git           Simula estado del repositorio SADV41');
+          printLine('  clear         Limpia la pantalla');
+          printLine('  exit          Cierra la sesión falsa');
+          break;
+
+        case 'ls':
+        case 'll':
+          printLine(`<span class="c-cyan bold">AURA/</span>   <span class="c-cyan bold">ESTO/</span>   <span class="c-cyan bold">M.I.A./</span>   <span class="c-cyan bold">PARECE/</span>   <span class="c-green">README.md</span>`, true);
+          break;
+
+        case 'pwd':
+          printLine('/data/data/com.termux/files/home/SADV41 (Mentira, estás en el navegador)');
+          break;
+
+        case 'whoami':
+          printLine('u0_a41 — Steven Dior (TheSteef21) • Modo Parece Gente 🗿🇵🇦');
+          break;
+
+        case 'cat':
+          if (!arg) {
+            printLine('Uso: cat <archivo>  (ej: cat ESTO/ES/UN/HTML/index.html)');
+          } else if (fakeFiles[arg]) {
+            printLine(`<span class="c-yellow">--- ${escapeHtml(arg)} ---</span>`, true);
+            printLine(fakeFiles[arg]);
+          } else {
+            printLine(`cat: ${arg}: No such file or directory`);
+          }
+          break;
+
+        case 'neofetch':
+          printLine(`<span class="c-cyan bold">      🗿🇵🇦 SADV41-TERMUX-HTML</span>`, true);
+          printLine(`<span class="c-cyan">   -------------------------</span>`, true);
+          printLine(`<span class="c-green bold">OS:</span> Android / Navegador Web (Falso Termux)`, true);
+          printLine(`<span class="c-green bold">Host:</span> github.com/TheSteef21/SADV41`, true);
+          printLine(`<span class="c-green bold">Kernel:</span> HTML5 + CSS3 + Vanilla JS`, true);
+          printLine(`<span class="c-green bold">Shell:</span> no-soy-bash 5.2.41`, true);
+          printLine(`<span class="c-green bold">Proyectos:</span> AURA (2025) -> M.I.A. + SADV41 (2026)`, true);
+          printLine(`<span class="c-green bold">Estado:</span> Sin webear • Cartón a $6 🥚`, true);
+          break;
+
+        case 'cancanear':
+          printLine('A-a-aquí no andamos...');
+          setTimeout(() => printLine('Aquí no andamos, aquí no andamos...'), 350);
+          setTimeout(() => printLine(`<span class="c-yellow bold">Aquí no andamos, aquí no andamos, aquí no andamos... ¡HUEVEANDO! 🗿🇵🇦🥚</span>`, true), 750);
+          break;
+
+        case 'pkg':
+        case 'apt':
+          printLine('Checking availability of current mirror: ok');
+          printLine('Reading package lists... Done');
+          printLine('Building dependency tree... Done');
+          printLine(`<span class="c-yellow">Aviso:</span> No voy a instalar '${escapeHtml(arg || 'nada')}' porque esto es una página web, fren 🗿`, true);
+          break;
+
+        case 'git':
+          printLine('On branch main');
+          printLine("Your branch is up to date with 'origin/main'.");
+          printLine('nothing to commit, working tree clean (todo subido sin webear 🇵🇦)');
+          break;
+
+        case 'clear':
+          output.innerHTML = '';
+          break;
+
+        case 'exit':
+          exited = true;
+          inputRow.style.display = 'none';
+          printLine('');
+          printLine('[Process completed (code 0) - press Enter or tap screen]');
+          break;
+
+        default:
+          printLine(`bash: ${base}: command not found (escribe 'help')`);
+      }
+    }
+
+    input.addEventListener('keydown', (e) => {
+      if (ctrlActive) {
+        ctrlActive = false;
+        btnCtrl.classList.remove('toggled');
+        if (e.key.toLowerCase() === 'c') {
+          e.preventDefault();
+          printLine(`<span class="prompt-dir">${cwd}</span> <span class="prompt-sym">$</span> ${escapeHtml(input.value)}^C`, true);
+          input.value = '';
+          return;
+        }
+        if (e.key.toLowerCase() === 'l') {
+          e.preventDefault();
+          output.innerHTML = '';
+          return;
+        }
+      }
+
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const val = input.value;
+        input.value = '';
+        runCommand(val);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (historyIdx > 0) {
+          historyIdx--;
+          input.value = history[historyIdx];
+        }
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (historyIdx < history.length - 1) {
+          historyIdx++;
+          input.value = history[historyIdx];
+        } else {
+          historyIdx = history.length;
+          input.value = '';
+        }
+      } else if (e.key === 'Tab') {
+        e.preventDefault();
+        handleTab();
+      }
+    });
+
+    function handleTab() {
+      const val = input.value;
+      const completions = [
+        'help', 'ls', 'cat ', 'pwd', 'whoami', 'neofetch', 'cancanear', 'pkg install ', 'git status', 'clear', 'exit',
+        'ESTO/ES/UN/HTML/index.html', 'ESTO/ES/UN/TERMUX/index.html', 'PARECE/HUEVOS/index.html', 'AURA/core.log', 'M.I.A./status.txt'
+      ];
+      const parts = val.split(' ');
+      const last = parts[parts.length - 1];
+      const match = completions.find(c => c.startsWith(last) && c !== last);
+      if (match) {
+        parts[parts.length - 1] = match;
+        input.value = parts.join(' ');
+      }
+    }
+
+    screen.addEventListener('click', () => {
+      if (exited) {
+        exited = false;
+        inputRow.style.display = 'flex';
+        bootMessage();
+      }
+      input.focus();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (exited && e.key === 'Enter') {
+        exited = false;
+        inputRow.style.display = 'flex';
+        bootMessage();
+        input.focus();
+      }
+    });
+
+    document.getElementById('extra-keys').addEventListener('click', (e) => {
+      const btn = e.target.closest('.key-btn');
+      if (!btn) return;
+      input.focus();
+
+      const ch = btn.dataset.char;
+      const key = btn.dataset.key;
+
+      if (ch) {
+        input.value += ch;
+        return;
+      }
+
+      if (key === 'CTRL') {
+        ctrlActive = !ctrlActive;
+        btnCtrl.classList.toggle('toggled', ctrlActive);
+      } else if (key === 'ALT') {
+        altActive = !altActive;
+        btnAlt.classList.toggle('toggled', altActive);
+      } else if (key === 'TAB') {
+        handleTab();
+      } else if (key === 'UP') {
+        if (historyIdx > 0) {
+          historyIdx--;
+          input.value = history[historyIdx];
+        }
+      } else if (key === 'DOWN') {
+        if (historyIdx < history.length - 1) {
+          historyIdx++;
+          input.value = history[historyIdx];
+        } else {
+          historyIdx = history.length;
+          input.value = '';
+        }
+      } else if (key === 'HOME') {
+        input.setSelectionRange(0, 0);
+      } else if (key === 'END') {
+        const len = input.value.length;
+        input.setSelectionRange(len, len);
+      } else if (key === 'ESC') {
+        input.value = '';
+      } else if (key === 'PGUP') {
+        screen.scrollTop -= 200;
+      } else if (key === 'PGDN') {
+        screen.scrollTop += 200;
+      }
+    });
+
+    bootMessage();
+  </script>
+</body>
+</html>
