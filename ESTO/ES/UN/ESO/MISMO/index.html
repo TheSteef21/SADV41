@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SADV-XD v41 | Flor de la Vida 4D • RSSSADV41 & COMANDO 🗿🇵🇦</title>
+  <meta name="description" content="Lenguaje tetradimensional SADV-XD apoyado en RSSSADV41 y SADV41-COMANDO. Ecuación X•D = 360°•(2•3.14²) + D, Flor de la Vida y Llantería TurboTire 6326-3403." />
+  <style>
+    :root {
+      --bg: #030305;
+      --panel: #080b12;
+      --panel-alt: #0d121d;
+      --gold: #ffd700;
+      --cyan: #00e5ff;
+      --green: #00ff88;
+      --red: #ff2a5f;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(0, 229, 255, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(0, 229, 255, 0.14), transparent 55%),
+        radial-gradient(circle at 85% 90%, rgba(255, 215, 0, 0.08), transparent 45%);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      padding: 1rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.15rem;
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.78);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--gold), var(--red), var(--cyan));
+    }
+
+    .top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.76rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .geo-path {
+      color: var(--cyan);
+      font-weight: bold;
+      word-break: break-all;
+    }
+
+    .unit-badges {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.7rem;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-rss {
+      background: rgba(255, 215, 0, 0.14);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+    }
+
+    .badge-cmd {
+      background: rgba(0, 229, 255, 0.14);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+    }
+
+    h1 {
+      font-size: 1.48rem;
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 0.35rem;
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    /* Navegación de la Red SADV41 */
+    .network-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.85rem;
+    }
+
+    .net-pill {
+      text-decoration: none;
+      font-family: 'Courier New', monospace;
+      font-size: 0.74rem;
+      font-weight: bold;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .net-pill:hover, .net-pill.active {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Lienzo SVG Flor de la Vida + Goodyear + XD */
+    .svg-stage {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    @media (min-width: 680px) {
+      .svg-stage {
+        grid-template-columns: 1.15fr 1fr;
+      }
+    }
+
+    .svg-box {
+      background: radial-gradient(circle at center, #0d1424 0%, #030305 78%);
+      border: 1.5px solid rgba(255, 215, 0, 0.35);
+      border-radius: 16px;
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    svg#xd-sacred-svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 0 18px rgba(0, 229, 255, 0.22));
+    }
+
+    .spin-slow {
+      transform-origin: 200px 200px;
+      animation: wheelSpin 28s linear infinite;
+    }
+
+    .spin-reverse {
+      transform-origin: 200px 200px;
+      animation: wheelSpinRev 40s linear infinite;
+    }
+
+    @keyframes wheelSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes wheelSpinRev {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    .math-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .formula-box {
+      background: var(--panel-alt);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 0.85rem;
+      font-family: 'Courier New', monospace;
+    }
+
+    .formula-title {
+      font-size: 0.74rem;
+      color: var(--cyan);
+      text-transform: uppercase;
+      font-weight: bold;
+      margin-bottom: 0.3rem;
+    }
+
+    .formula-main {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+
+    .formula-result {
+      font-size: 0.85rem;
+      color: var(--green);
+      line-height: 1.45;
+    }
+
+    .slider-row {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 0.7rem 0.85rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.8rem;
+    }
+
+    .slider-row input[type="range"] {
+      width: 100%;
+      margin-top: 0.45rem;
+      accent-color: var(--gold);
+    }
+
+    .svg-toggles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+    }
+
+    /* Tarjeta Llantería TurboTire */
+    .turbo-banner {
+      background: linear-gradient(135deg, #0d1322 0%, #1a1305 100%);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .turbo-info h2 {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .turbo-info p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-top: 0.2rem;
+    }
+
+    .turbo-cta {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-cta {
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 0.82rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 9px;
+      text-transform: uppercase;
+    }
+
+    .btn-wa {
+      background: linear-gradient(135deg, #00e676, #00b248);
+      color: #030305;
+    }
+
+    .btn-tel {
+      background: rgba(0, 229, 255, 0.15);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* IDE del Lenguaje SADV-XD */
+    .ide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 0.75rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.8rem;
+      color: var(--gold);
+      font-weight: bold;
+    }
+
+    textarea#xd-code {
+      width: 100%;
+      min-height: 235px;
+      background: #04060a;
+      color: var(--green);
+      border: 1px solid rgba(0, 229, 255, 0.2);
+      border-radius: 10px;
+      padding: 0.85rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.84rem;
+      line-height: 1.48;
+      resize: vertical;
+      outline: none;
+    }
+
+    .btn-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 9px;
+      padding: 0.62rem 0.85rem;
+      font-family: 'Courier New', monospace;
+      font-weight: 900;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      transition: transform 0.12s ease;
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), #0099cc);
+      color: #030305;
+      flex: 1;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #d97706);
+      color: #030305;
+    }
+
+    .btn-dark {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    #xd-console {
+      margin-top: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.82rem;
+    }
+
+    .log-block {
+      background: var(--panel-alt);
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
+      line-height: 1.42;
+      white-space: pre-wrap;
+    }
+
+    .log-xd { border-left: 3px solid var(--gold); color: #fef08a; }
+    .log-cmd { border-left: 3px solid var(--cyan); color: #bae6fd; }
+    .log-rss { border-left: 3px solid var(--green); color: #bbf7d0; }
+    .log-err { border-left: 3px solid var(--red); color: #fecdd3; }
+
+    footer {
+      text-align: center;
+      font-family: 'Courier New', monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+      padding: 0.4rem 0 1rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <!-- Cabecera de Mando y Reserva -->
+    <section class="card">
+      <div class="top-meta">
+        <span class="geo-path">/AMERICA/PANAMA/USA/CHINA/TAIWAN/index.html</span>
+        <div class="unit-badges">
+          <span class="badge badge-rss">RSSSADV41</span>
+          <span class="badge badge-cmd">SADV41-COMANDO</span>
+        </div>
+      </div>
+      <h1>Lenguaje <span>SADV-XD (v41.XD)</span> — Geometría 4D & Trazabilidad</h1>
+      <p class="subtitle">
+        Apoyado en la reserva operativa <strong>RSSSADV41</strong> y el rigor forense de <strong>SADV41 - COMANDO</strong>: programación tetradimensional donde la Flor de la Vida gira más redonda que una llanta Goodyear 🗿🇵🇦.
+      </p>
+
+      <nav class="network-links" aria-label="Rutas SADV41">
+        <a class="net-pill" href="../../../../ESTO/ES/UN/HTML/">/ESTO/ES/UN/HTML/</a>
+        <a class="net-pill" href="../../../../ESTO/ES/UN/TERMUX/">/ESTO/ES/UN/TERMUX/</a>
+        <a class="net-pill" href="../../../../ESTO/ES/UN/ESO/MISMO/">/ESTO/ES/UN/ESO/MISMO/</a>
+        <a class="net-pill" href="../../../../PARECE/HUEVOS/">/PARECE/HUEVOS/</a>
+        <a class="net-pill active" href="./">/AMERICA/PANAMA/USA/CHINA/TAIWAN/</a>
+      </nav>
+    </section>
+
+    <!-- Módulo Visual SVG: Flor de la Vida + Llanta Goodyear + XD -->
+    <section class="card">
+      <div class="svg-stage">
+        <div class="svg-box">
+          <svg id="xd-sacred-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SVG XD Flor de la Vida Tetradimensional Goodyear">
+            <defs>
+              <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.28" />
+                <stop offset="65%" stop-color="#ffd700" stop-opacity="0.08" />
+                <stop offset="100%" stop-color="#030305" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="xdGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00e5ff" />
+                <stop offset="50%" stop-color="#ffd700" />
+                <stop offset="100%" stop-color="#ff2a5f" />
+              </linearGradient>
+              <clipPath id="goodyearClip">
+                <circle cx="200" cy="200" r="144" />
+              </clipPath>
+            </defs>
+
+            <!-- Fondo energético -->
+            <circle cx="200" cy="200" r="192" fill="url(#coreGlow)" />
+
+            <!-- Anillo Exterior Llanta Goodyear (360° de redondez máxima) -->
+            <g id="layer-goodyear" class="spin-slow">
+              <circle cx="200" cy="200" r="184" fill="none" stroke="#ffd700" stroke-width="5" stroke-dasharray="18 8 6 8" opacity="0.9" />
+              <circle cx="200" cy="200" r="172" fill="none" stroke="#00e5ff" stroke-width="2" stroke-dasharray="4 6" opacity="0.75" />
+              <circle cx="200" cy="200" r="158" fill="none" stroke="#ffd700" stroke-width="3" />
+              <circle cx="200" cy="200" r="146" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+            </g>
+
+            <!-- Flor de la Vida Tetradimensional (19 círculos armónicos recortados al rin) -->
+            <g id="layer-flower" clip-path="url(#goodyearClip)" stroke="#00e5ff" stroke-width="1.35" fill="none" opacity="0.72">
+              <!-- Círculo Central -->
+              <circle cx="200" cy="200" r="48" stroke="#ffd700" stroke-width="1.8" />
+              <!-- Primer anillo (Semilla de la Vida - 6 círculos) -->
+              <circle cx="248" cy="200" r="48" />
+              <circle cx="224" cy="241.57" r="48" />
+              <circle cx="176" cy="241.57" r="48" />
+              <circle cx="152" cy="200" r="48" />
+              <circle cx="176" cy="158.43" r="48" />
+              <circle cx="224" cy="158.43" r="48" />
+              <!-- Segundo anillo (Flor de la Vida completa - 12 círculos) -->
+              <circle cx="296" cy="200" r="48" />
+              <circle cx="272" cy="241.57" r="48" />
+              <circle cx="248" cy="283.14" r="48" />
+              <circle cx="200" cy="283.14" r="48" />
+              <circle cx="152" cy="283.14" r="48" />
+              <circle cx="128" cy="241.57" r="48" />
+              <circle cx="104" cy="200" r="48" />
+              <circle cx="128" cy="158.43" r="48" />
+              <circle cx="152" cy="116.86" r="48" />
+              <circle cx="200" cy="116.86" r="48" />
+              <circle cx="248" cy="116.86" r="48" />
+              <circle cx="272" cy="158.43" r="48" />
+            </g>
+
+            <!-- Ejes Diametrales Tetradimensionales (D) -->
+            <g id="layer-axes" class="spin-reverse" opacity="0.65">
+              <line x1="42" y1="200" x2="358" y2="200" stroke="#ff2a5f" stroke-width="1.2" stroke-dasharray="6 4" />
+              <line x1="200" y1="42" x2="200" y2="358" stroke="#ff2a5f" stroke-width="1.2" stroke-dasharray="6 4" />
+              <polygon points="200,56 344,200 200,344 56,200" fill="none" stroke="#ffd700" stroke-width="1.2" opacity="0.7" />
+            </g>
+
+            <!-- Monograma Geométrico XD (X = Ejes Cruzados | D = Diámetro + Arco 360°) -->
+            <g id="layer-xd" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Letra X -->
+              <line x1="112" y1="146" x2="184" y2="254" stroke="#030305" stroke-width="18" />
+              <line x1="184" y1="146" x2="112" y2="254" stroke="#030305" stroke-width="18" />
+              <line x1="112" y1="146" x2="184" y2="254" stroke="url(#xdGrad)" stroke-width="11" />
+              <line x1="184" y1="146" x2="112" y2="254" stroke="url(#xdGrad)" stroke-width="11" />
+
+              <!-- Letra D (Cuerda vertical D + Semicircunferencia perfecta) -->
+              <path d="M 214 146 L 214 254 C 286 254, 286 146, 214 146 Z" fill="none" stroke="#030305" stroke-width="18" />
+              <path d="M 214 146 L 214 254 C 286 254, 286 146, 214 146 Z" fill="rgba(0,229,255,0.08)" stroke="url(#xdGrad)" stroke-width="11" />
+            </g>
+
+            <!-- Etiquetas orbitales -->
+            <text x="200" y="32" text-anchor="middle" fill="#ffd700" font-family="Courier New, monospace" font-size="11" font-weight="bold">
+              360° • (2 • 3.14²) + D • GOODYEAR 4D
+            </text>
+            <text x="200" y="382" text-anchor="middle" fill="#00e5ff" font-family="Courier New, monospace" font-size="10.5" font-weight="bold">
+              FLOR DE LA VIDA • SADV41-XD 🗿🇵🇦
+            </text>
+          </svg>
+        </div>
+
+        <div class="math-panel">
+          <div class="formula-box">
+            <div class="formula-title">📐 Axioma Escolar Tetradimensional</div>
+            <div class="formula-main">X • D = 360° • (2 • 3.14²) + D</div>
+            <div class="formula-result" id="math-readout"></div>
+          </div>
+
+          <div class="slider-row">
+            <label for="diameter-slider">
+              Diámetro del Círculo (<strong>D</strong>): <span id="d-val" style="color:#ffd700;font-weight:bold;">41</span> unidades
+            </label>
+            <input type="range" id="diameter-slider" min="1" max="360" value="41" />
+          </div>
+
+          <div class="svg-toggles">
+            <button type="button" class="btn-dark" id="toggle-flower">🌸 Flor de la Vida</button>
+            <button type="button" class="btn-dark" id="toggle-goodyear">🛞 Banda Goodyear</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enlace Comercial Llantería TurboTire -->
+    <section class="turbo-banner">
+      <div class="turbo-info">
+        <h2>🛞 Llantería TurboTire — Redondez Certificada</h2>
+        <p>Más redondas que una Goodyear en el pizarrón: monta tus rines y llantas al <strong>6326-3403</strong>.</p>
+      </div>
+      <div class="turbo-cta">
+        <a class="btn-cta btn-wa" href="https://wa.me/50763263403?text=%F0%9F%97%BF%F0%9F%87%B5%F0%9F%87%A6%20Saludos%20Llanter%C3%ADa%20TurboTire%2C%20vengo%20desde%20SADV-XD%20(Flor%20de%20la%20Vida%204D)%20y%20quiero%20cotizar%20rines%20y%20llantas." target="_blank" rel="noopener">
+          💬 WhatsApp 6326-3403
+        </a>
+        <a class="btn-cta btn-tel" href="tel:+50763263403">
+          📞 Llamar
+        </a>
+      </div>
+    </section>
+
+    <!-- Intérprete Interactivo SADV-XD -->
+    <section class="card">
+      <div class="ide-header">
+        <span>⚙️ INTÉRPRETE SADV-XD (.xd) • RSSSADV41 + COMANDO</span>
+        <span id="run-badge">LISTO</span>
+      </div>
+
+      <textarea id="xd-code" spellcheck="false">@geopolitica AMERICA -> PANAMA -> USA -> CHINA -> TAIWAN
+xd:: diametro(41)
+xd:: flor_de_la_vida("4D-GOODYEAR")
+comando:: peritaje("Verificar redondez tetradimensional en nodo TAIWAN")
+comando:: defensa("Licitud probatoria 100% respaldada en repositorio público")
+rss:: trazabilidad("SVG-XD", "Constante 7098.912 + D", "Inventario TurboTire 6326-3403")
+rss:: anonimizar("Operador SADV41 en Panamá Oeste sin exponer datos privados")
+turbotire:: cotizar("Rines y llantas AT / RT / MT al 6326-3403")</textarea>
+
+      <div class="btn-bar">
+        <button type="button" class="btn-primary" id="btn-exec-xd">▶ Compilar & Ejecutar .XD</button>
+        <button type="button" class="btn-gold" id="btn-audit">🛡️ Auditoría RSSSADV41</button>
+        <button type="button" class="btn-dark" id="btn-reset-xd">↺ Reiniciar</button>
+      </div>
+
+      <div id="xd-console"></div>
+    </section>
+
+    <footer>
+      [RSSSADV41 // COMANDO SADV41 — ACTIVO] • Siempre Seremos SADV41 🗿🇵🇦
+    </footer>
+  </main>
+
+  <script>
+    const slider = document.getElementById('diameter-slider');
+    const dValEl = document.getElementById('d-val');
+    const mathReadout = document.getElementById('math-readout');
+    const xdCode = document.getElementById('xd-code');
+    const xdConsole = document.getElementById('xd-console');
+    const runBadge = document.getElementById('run-badge');
+
+    const layerFlower = document.getElementById('layer-flower');
+    const layerGoodyear = document.getElementById('layer-goodyear');
+
+    const initialScript = xdCode.value;
+
+    function computeXD(D) {
+      const piSchool = 3.14;
+      const piSq = +(piSchool * piSchool).toFixed(4); // 9.8596
+      const twoPiSq = +(2 * piSq).toFixed(4);         // 19.7192
+      const base360 = +(360 * twoPiSq).toFixed(3);    // 7098.912
+      const totalXD = +(base360 + D).toFixed(3);
+      const factorX = +(totalXD / D).toFixed(4);
+
+      dValEl.textContent = D;
+      mathReadout.innerHTML =
+        `• 2 • 3.14² = <strong>${twoPiSq}</strong><br>` +
+        `• 360° • (${twoPiSq}) = <strong>${base360}</strong><br>` +
+        `• Sumando diámetro (+ ${D}) => <strong>X•D = ${totalXD}</strong><br>` +
+        `• Despeje dimensional X = <strong>${factorX}</strong> (Redondez Goodyear 🛞)`;
+
+      return { twoPiSq, base360, totalXD, factorX };
+    }
+
+    function appendLog(typeClass, text) {
+      const div = document.createElement('div');
+      div.className = `log-block ${typeClass}`;
+      div.textContent = text;
+      xdConsole.appendChild(div);
+    }
+
+    function runXD() {
+      xdConsole.innerHTML = '';
+      const now = new Date().toISOString();
+      runBadge.textContent = 'EJECUTADO ✓';
+
+      const lines = xdCode.value.split('\n');
+      lines.forEach((raw, idx) => {
+        const line = raw.trim();
+        if (!line || line.startsWith('//') || line.startsWith('#')) return;
+
+        if (line.startsWith('@geopolitica')) {
+          const route = line.replace('@geopolitica', '').trim();
+          appendLog('log-xd', `[NODO GEOPOLÍTICO] Eje activo: ${route} | Sello UTC: ${now}`);
+          return;
+        }
+
+        if (line.startsWith('xd::')) {
+          const expr = line.slice(4).trim();
+          const dMatch = expr.match(/^diametro\(\s*(\d+(?:\.\d+)?)\s*\)$/);
+          if (dMatch) {
+            const newD = Math.max(1, Math.min(360, parseFloat(dMatch[1])));
+            slider.value = newD;
+            const res = computeXD(newD);
+            appendLog(
+              'log-xd',
+              `[SADV-XD MATH] D=${newD} -> 360°•(2•3.14²) + ${newD} = ${res.totalXD} | Factor X = ${res.factorX}`
+            );
+          } else if (expr.startsWith('flor_de_la_vida')) {
+            layerFlower.style.opacity = '0.95';
+            appendLog('log-xd', `[GEOMETRÍA 4D] ${expr} -> 19 círculos armónicos sincronizados con banda Goodyear.`);
+          } else {
+            appendLog('log-xd', `[SADV-XD] ${expr}`);
+          }
+          return;
+        }
+
+        if (line.startsWith('comando::')) {
+          const expr = line.slice(9).trim();
+          appendLog('log-cmd', `[SADV41-COMANDO // MÓDULO FORENSE] ${expr} -> Cadena de custodia íntegra.`);
+          return;
+        }
+
+        if (line.startsWith('rss::')) {
+          const expr = line.slice(5).trim();
+          appendLog('log-rss', `[RSSSADV41 // RESERVA Y TRAZABILIDAD] ${expr} -> Validado en 3 ejes.`);
+          return;
+        }
+
+        if (line.startsWith('turbotire::')) {
+          const expr = line.slice(11).trim();
+          appendLog('log-xd', `[LLANTERÍA TURBOTIRE] ${expr} -> Contacto directo: +507 6326-3403 🛞`);
+          return;
+        }
+
+        appendLog('log-err', `[ERROR LÍNEA ${idx + 1}] Directiva no reconocida en SADV-XD: "${line}"`);
+      });
+    }
+
+    slider.addEventListener('input', (e) => {
+      computeXD(parseFloat(e.target.value));
+    });
+
+    document.getElementById('toggle-flower').addEventListener('click', () => {
+      const hidden = layerFlower.style.display === 'none';
+      layerFlower.style.display = hidden ? 'inline' : 'none';
+    });
+
+    document.getElementById('toggle-goodyear').addEventListener('click', () => {
+      const hidden = layerGoodyear.style.display === 'none';
+      layerGoodyear.style.display = hidden ? 'inline' : 'none';
+    });
+
+    document.getElementById('btn-exec-xd').addEventListener('click', runXD);
+
+    document.getElementById('btn-audit').addEventListener('click', () => {
+      const d = parseFloat(slider.value);
+      const res = computeXD(d);
+      appendLog(
+        'log-rss',
+        `[DICTAMEN EXPRESS RSSSADV41]\n` +
+        `1. Respaldo Visual: SVG XD + Flor de la Vida + Aro Goodyear activos.\n` +
+        `2. Movimiento Matemático: X•D = ${res.totalXD} (con D=${d}).\n` +
+        `3. Inventario & Privacidad: Cero datos sensibles filtrados; ruta /AMERICA/PANAMA/USA/CHINA/TAIWAN/ operativa.`
+      );
+    });
+
+    document.getElementById('btn-reset-xd').addEventListener('click', () => {
+      xdCode.value = initialScript;
+      layerFlower.style.display = 'inline';
+      layerGoodyear.style.display = 'inline';
+      runXD();
+    });
+
+    computeXD(41);
+    runXD();
+  </script>
+</body>
+</html>
