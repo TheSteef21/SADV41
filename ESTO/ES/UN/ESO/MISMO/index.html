@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>"ESTO"/ES/UN/ESO/MISMO — SADV-XD v41 (Borra Esto 🗿🇵🇦)</title>
-  <meta name="description" content="Error maravilloso oficial de 'ESTO'/ES/UN/ESO/MISMO. Se recomienda borrar esto, pero sabemos que corre SADV-XD con Flor de la Vida 4D y Llantería TurboTire 6326-3403." />
+  <title>"ESTO"/ES/UN/ESO/MISMO — El Peor Error de la SADV41 🗿🇵🇦</title>
+  <meta name="description" content="Funciona, ese es el peor error de la SADV41, feliz día de las Huela Madre. SADV-XD v41 con Flor de la Vida 4D y Llantería TurboTire 6326-3403." />
   <style>
     :root {
       --bg: #030305;
@@ -36,11 +36,12 @@
       padding: 1rem;
       display: flex;
       justify-content: center;
-      transition: opacity 0.25s ease, filter 0.25s ease;
+      transition: filter 0.35s ease;
     }
 
-    body.fake-deleted {
-      filter: grayscale(1) contrast(1.25);
+    /* Gris dramático estilo meme clásico */
+    body.meme-gray {
+      filter: grayscale(100%) contrast(1.28) brightness(0.92);
     }
 
     .shell {
@@ -71,58 +72,99 @@
       background: linear-gradient(90deg, var(--cyan), var(--gold), var(--red), var(--cyan));
     }
 
-    /* Banner humorístico: Recomienda borrar esto */
-    .delete-notice {
-      background: linear-gradient(135deg, rgba(255, 42, 95, 0.18), rgba(255, 215, 0, 0.12));
-      border: 1.5px dashed var(--red);
-      border-radius: 14px;
-      padding: 1rem;
+    /* Tarjeta Meme Dramático + Oferta de borrar el ESTO */
+    .meme-error-card {
+      background: linear-gradient(180deg, #111318 0%, #07080b 100%);
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 1.15rem;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .meme-top-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.5rem;
     }
 
-    .delete-copy {
-      flex: 1;
-      min-width: 240px;
-    }
-
-    .delete-tag {
-      display: inline-block;
-      background: var(--red);
-      color: #ffffff;
+    .meme-tag {
+      background: #e2e8f0;
+      color: #030305;
       font-family: 'Courier New', monospace;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 900;
-      padding: 0.2rem 0.55rem;
+      padding: 0.25rem 0.65rem;
       border-radius: 6px;
-      margin-bottom: 0.35rem;
       text-transform: uppercase;
     }
 
-    .delete-copy h2 {
-      font-size: 1.05rem;
-      font-weight: 900;
-      color: var(--gold);
-      margin-bottom: 0.25rem;
-    }
-
-    .delete-copy p {
-      font-size: 0.86rem;
-      color: #e2e8f0;
-      line-height: 1.42;
-    }
-
-    #delete-status {
-      width: 100%;
+    .broken-paths-list {
+      background: rgba(0, 0, 0, 0.55);
+      border-left: 3px solid var(--red);
+      border-radius: 8px;
+      padding: 0.7rem 0.85rem;
       font-family: 'Courier New', monospace;
-      font-size: 0.8rem;
-      color: var(--cyan);
-      display: none;
-      padding-top: 0.4rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+
+    .broken-paths-list code {
+      color: #fca5a5;
+      word-break: break-all;
+    }
+
+    .broken-paths-list.fixed {
+      border-left-color: var(--green);
+    }
+
+    .broken-paths-list.fixed code {
+      color: #86efac;
+    }
+
+    /* Cuadro del Meme en Gris Dramático */
+    .dramatic-meme-box {
+      background: #0a0a0c;
+      border: 2px solid #ffffff;
+      padding: 1rem;
+      text-align: center;
+      border-radius: 10px;
+      filter: grayscale(100%) contrast(1.25);
+    }
+
+    .dramatic-meme-box .moai-hero {
+      font-size: 2.3rem;
+      line-height: 1.1;
+      margin-bottom: 0.45rem;
+    }
+
+    .dramatic-meme-box blockquote {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.18rem;
+      font-weight: bold;
+      font-style: italic;
+      color: #ffffff;
+      line-height: 1.35;
+      letter-spacing: 0.3px;
+    }
+
+    .dramatic-meme-box .meme-sub {
+      margin-top: 0.45rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.74rem;
+      color: #a1a1aa;
+      text-transform: uppercase;
+    }
+
+    .meme-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
     }
 
     .top-meta {
@@ -208,6 +250,11 @@
     .net-pill:hover, .net-pill.active {
       border-color: var(--gold);
       color: var(--gold);
+    }
+
+    .net-pill.has-esto-bug {
+      border-color: rgba(255, 42, 95, 0.55);
+      color: #fda4af;
     }
 
     /* Lienzo SVG Flor de la Vida + Goodyear + XD */
@@ -440,6 +487,12 @@
       color: #ffffff;
     }
 
+    .btn-meme {
+      background: #e2e8f0;
+      color: #030305;
+      flex: 1;
+    }
+
     .btn-dark {
       background: rgba(255, 255, 255, 0.08);
       color: var(--text);
@@ -479,23 +532,41 @@
 </head>
 <body>
   <main class="shell">
-    <!-- Recomendación explícita dentro del HTML para borrar esto -->
-    <section class="delete-notice">
-      <div class="delete-copy">
-        <span class="delete-tag">⚠️ Recomendación Oficial al Usuario</span>
-        <h2>Por favor, BORRA ESTO (Ctrl + A → Supr) 🗑️</h2>
-        <p>
-          Si estás viendo esto en <strong>"ESTO"/ES/UN/ESO/MISMO</strong>, sí: fue un error maravilloso donde se pegó todo el universo de SADV41 junto. Se recomienda borrarlo, aunque todos sabemos que pertenece oficialmente a <strong>"ESTO"/ES/UN/ESO/MISMO</strong> 🗿🇵🇦.
-        </p>
+    <!-- Oferta de borrar el ESTO + Gris Dramático del Meme -->
+    <section class="meme-error-card">
+      <div class="meme-top-row">
+        <span class="meme-tag">🗿🇵🇦 Parche Histórico SADV41 • Error 404 Detectado</span>
+        <span id="esto-badge" style="font-family:'Courier New',monospace;font-size:0.75rem;color:#fca5a5;font-weight:bold;">
+          ESTADO: /ESTO/ INFILTRADO EN 2 RUTAS
+        </span>
       </div>
-      <button type="button" class="btn-danger" id="btn-fake-delete">🗑️ Borrar Esto</button>
-      <div id="delete-status"></div>
+
+      <div class="broken-paths-list" id="paths-status-box">
+        <div>📍 <strong>Lugar 1:</strong> <code id="path-1">/SADV41/ESTO/AMERICA/PANAMA/USA/CHINA/TAIWAN/</code></div>
+        <div>📍 <strong>Lugar 2:</strong> <code id="path-2">/SADV41/ESTO/PARECE/HUEVOS/</code></div>
+      </div>
+
+      <!-- Cuadro con el Gris Dramático del Meme -->
+      <div class="dramatic-meme-box">
+        <div class="moai-hero">🗿🇵🇦💌</div>
+        <blockquote>
+          “Funciona, ese es el peor error de la SADV41, feliz día de las Huela Madre”
+        </blockquote>
+        <div class="meme-sub">
+          [Archivo Forense RSSSADV41 • 5 niveles de carpeta vs 4 saltos relativos]
+        </div>
+      </div>
+
+      <div class="meme-actions">
+        <button type="button" class="btn-meme" id="btn-clean-esto">🧹 Borrar el "ESTO" de estos lugares (Gris Dramático)</button>
+        <button type="button" class="btn-dark" id="btn-toggle-gray">🎬 Alternar Gris Meme</button>
+      </div>
     </section>
 
     <!-- Cabecera de Mando y Reserva -->
     <section class="card">
       <div class="top-meta">
-        <span class="geo-path">/"ESTO"/ES/UN/ESO/MISMO/index.html (Alias: TAIWAN 4D)</span>
+        <span class="geo-path">/"ESTO"/ES/UN/ESO/MISMO/index.html</span>
         <div class="unit-badges">
           <span class="badge badge-rss">RSSSADV41</span>
           <span class="badge badge-cmd">SADV41-COMANDO</span>
@@ -503,15 +574,15 @@
       </div>
       <h1>Lenguaje <span>SADV-XD (v41.XD)</span> — Geometría 4D & Trazabilidad</h1>
       <p class="subtitle">
-        Apoyado en la reserva operativa <strong>RSSSADV41</strong> y el rigor forense de <strong>SADV41 - COMANDO</strong>: programación tetradimensional nacida del error más redondo de <strong>"ESTO"/ES/UN/ESO/MISMO</strong>, girando más parejo que una llanta Goodyear 🗿🇵🇦.
+        Apoyado en <strong>RSSSADV41</strong> y <strong>SADV41 - COMANDO</strong>: programación tetradimensional nacida en <strong>"ESTO"/ES/UN/ESO/MISMO</strong>, girando más redonda que una llanta Goodyear 🗿🇵🇦.
       </p>
 
       <nav class="network-links" aria-label="Rutas SADV41">
         <a class="net-pill" href="../../HTML/">/ESTO/ES/UN/HTML/</a>
         <a class="net-pill" href="../../TERMUX/">/ESTO/ES/UN/TERMUX/</a>
         <a class="net-pill active" href="./">/"ESTO"/ES/UN/ESO/MISMO/</a>
-        <a class="net-pill" href="../../../../PARECE/HUEVOS/">/PARECE/HUEVOS/</a>
-        <a class="net-pill" href="../../../../AMERICA/PANAMA/USA/CHINA/TAIWAN/">/AMERICA/PANAMA/USA/CHINA/TAIWAN/</a>
+        <a class="net-pill has-esto-bug" id="link-huevos" href="../../../../PARECE/HUEVOS/">/ESTO/PARECE/HUEVOS/</a>
+        <a class="net-pill has-esto-bug" id="link-taiwan" href="../../../../AMERICA/PANAMA/USA/CHINA/TAIWAN/">/ESTO/AMERICA/PANAMA/.../TAIWAN/</a>
       </nav>
     </section>
 
@@ -536,10 +607,8 @@
               </clipPath>
             </defs>
 
-            <!-- Fondo energético -->
             <circle cx="200" cy="200" r="185" fill="url(#coreGlow)" />
 
-            <!-- Anillo Exterior Llanta Goodyear (calibrado sin pisar textos) -->
             <g id="layer-goodyear" class="spin-slow">
               <circle cx="200" cy="200" r="164" fill="none" stroke="#ffd700" stroke-width="5" stroke-dasharray="18 8 6 8" opacity="0.92" />
               <circle cx="200" cy="200" r="153" fill="none" stroke="#00e5ff" stroke-width="2" stroke-dasharray="4 6" opacity="0.78" />
@@ -547,7 +616,6 @@
               <circle cx="200" cy="200" r="131" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
             </g>
 
-            <!-- Flor de la Vida Tetradimensional (19 círculos armónicos) -->
             <g id="layer-flower" clip-path="url(#goodyearClip)" stroke="#00e5ff" stroke-width="1.35" fill="none" opacity="0.74">
               <circle cx="200" cy="200" r="43" stroke="#ffd700" stroke-width="1.8" />
               <circle cx="243" cy="200" r="43" />
@@ -570,14 +638,12 @@
               <circle cx="264.5" cy="162.76" r="43" />
             </g>
 
-            <!-- Ejes Diametrales Tetradimensionales (D) -->
             <g id="layer-axes" class="spin-reverse" opacity="0.65">
               <line x1="56" y1="200" x2="344" y2="200" stroke="#ff2a5f" stroke-width="1.2" stroke-dasharray="6 4" />
               <line x1="200" y1="56" x2="200" y2="344" stroke="#ff2a5f" stroke-width="1.2" stroke-dasharray="6 4" />
               <polygon points="200,70 330,200 200,330 70,200" fill="none" stroke="#ffd700" stroke-width="1.2" opacity="0.7" />
             </g>
 
-            <!-- Monograma Geométrico XD -->
             <g id="layer-xd" stroke-linecap="round" stroke-linejoin="round">
               <line x1="118" y1="150" x2="184" y2="250" stroke="#030305" stroke-width="18" />
               <line x1="184" y1="150" x2="118" y2="250" stroke="#030305" stroke-width="18" />
@@ -588,7 +654,6 @@
               <path d="M 212 150 L 212 250 C 280 250, 280 150, 212 150 Z" fill="rgba(0,229,255,0.08)" stroke="url(#xdGrad)" stroke-width="11" />
             </g>
 
-            <!-- Etiquetas orbitales limpias sin superposición -->
             <text x="200" y="20" text-anchor="middle" fill="#ffd700" font-family="Courier New, monospace" font-size="11" font-weight="bold">
               360° • (2 • 3.14²) + D • GOODYEAR 4D
             </text>
@@ -643,11 +708,11 @@
         <span id="run-badge">LISTO</span>
       </div>
 
-      <textarea id="xd-code" spellcheck="false">@origen "ESTO"/ES/UN/ESO/MISMO -> TAIWAN_4D
-xd:: advertencia("Se recomienda borrar esto, pero sabemos que es de ESTO/ES/UN/ESO/MISMO 🗿🇵🇦")
+      <textarea id="xd-code" spellcheck="false">@origen "ESTO"/ES/UN/ESO/MISMO
+xd:: meme("Funciona, ese es el peor error de la SADV41, feliz día de las Huela Madre 🗿🇵🇦")
 xd:: diametro(41)
 xd:: flor_de_la_vida("4D-GOODYEAR")
-comando:: peritaje("Confirmado: el error de pegado produjo el lenguaje tetradimensional")
+comando:: peritaje("4 saltos relativos en 5 carpetas inyectaron /ESTO/ en las rutas")
 rss:: trazabilidad("SVG-XD", "Constante 7098.912 + D", "Inventario TurboTire 6326-3403")
 turbotire:: cotizar("Rines y llantas AT / RT / MT al 6326-3403")</textarea>
 
@@ -661,7 +726,7 @@ turbotire:: cotizar("Rines y llantas AT / RT / MT al 6326-3403")</textarea>
     </section>
 
     <footer>
-      [RSSSADV41 // COMANDO SADV41 — ACTIVO] • "ESTO"/ES/UN/ESO/MISMO 🗿🇵🇦
+      [RSSSADV41 // COMANDO SADV41 — ACTIVO] • Feliz día de las Huela Madre 🗿🇵🇦💌
     </footer>
   </main>
 
@@ -672,27 +737,66 @@ turbotire:: cotizar("Rines y llantas AT / RT / MT al 6326-3403")</textarea>
     const xdCode = document.getElementById('xd-code');
     const xdConsole = document.getElementById('xd-console');
     const runBadge = document.getElementById('run-badge');
-    const btnFakeDelete = document.getElementById('btn-fake-delete');
-    const deleteStatus = document.getElementById('delete-status');
+
+    const btnCleanEsto = document.getElementById('btn-clean-esto');
+    const btnToggleGray = document.getElementById('btn-toggle-gray');
+    const pathsStatusBox = document.getElementById('paths-status-box');
+    const estoBadge = document.getElementById('esto-badge');
+    const path1El = document.getElementById('path-1');
+    const path2El = document.getElementById('path-2');
+    const linkHuevos = document.getElementById('link-huevos');
+    const linkTaiwan = document.getElementById('link-taiwan');
 
     const layerFlower = document.getElementById('layer-flower');
     const layerGoodyear = document.getElementById('layer-goodyear');
 
     const initialScript = xdCode.value;
-    let fakeDeleted = false;
+    let estoCleaned = false;
 
-    btnFakeDelete.addEventListener('click', () => {
-      fakeDeleted = !fakeDeleted;
-      deleteStatus.style.display = 'block';
-      if (fakeDeleted) {
-        document.body.classList.add('fake-deleted');
-        btnFakeDelete.textContent = '♻️ Restaurar Error';
-        deleteStatus.textContent = '🗑️ Intentando borrar /"ESTO"/ES/UN/ESO/MISMO/... DENEGADO POR RSSSADV41: Este error es patrimonio de SADV41 🗿🇵🇦';
+    btnCleanEsto.addEventListener('click', () => {
+      estoCleaned = !estoCleaned;
+      if (estoCleaned) {
+        document.body.classList.add('meme-gray');
+        pathsStatusBox.classList.add('fixed');
+        estoBadge.textContent = 'ESTADO: /ESTO/ BORRADO ✓ (GRIS DRAMÁTICO)';
+        estoBadge.style.color = '#86efac';
+
+        path1El.textContent = '/SADV41/AMERICA/PANAMA/USA/CHINA/TAIWAN/';
+        path2El.textContent = '/SADV41/PARECE/HUEVOS/';
+
+        linkHuevos.href = '../../../../../PARECE/HUEVOS/';
+        linkHuevos.textContent = '/PARECE/HUEVOS/';
+        linkHuevos.classList.remove('has-esto-bug');
+
+        linkTaiwan.href = '../../../../../AMERICA/PANAMA/USA/CHINA/TAIWAN/';
+        linkTaiwan.textContent = '/AMERICA/PANAMA/.../TAIWAN/';
+        linkTaiwan.classList.remove('has-esto-bug');
+
+        btnCleanEsto.textContent = '↩️ Restaurar el "ESTO" (Volver al 404)';
+        appendLog('log-rss', '[PARCHE APLICADO] Se borró el /ESTO/ de ambos lugares. Funciona, ese es el peor error de la SADV41, feliz día de las Huela Madre 🗿🇵🇦');
       } else {
-        document.body.classList.remove('fake-deleted');
-        btnFakeDelete.textContent = '🗑️ Borrar Esto';
-        deleteStatus.textContent = '✅ Error maravilloso restaurado en "ESTO"/ES/UN/ESO/MISMO.';
+        document.body.classList.remove('meme-gray');
+        pathsStatusBox.classList.remove('fixed');
+        estoBadge.textContent = 'ESTADO: /ESTO/ INFILTRADO EN 2 RUTAS';
+        estoBadge.style.color = '#fca5a5';
+
+        path1El.textContent = '/SADV41/ESTO/AMERICA/PANAMA/USA/CHINA/TAIWAN/';
+        path2El.textContent = '/SADV41/ESTO/PARECE/HUEVOS/';
+
+        linkHuevos.href = '../../../../PARECE/HUEVOS/';
+        linkHuevos.textContent = '/ESTO/PARECE/HUEVOS/';
+        linkHuevos.classList.add('has-esto-bug');
+
+        linkTaiwan.href = '../../../../AMERICA/PANAMA/USA/CHINA/TAIWAN/';
+        linkTaiwan.textContent = '/ESTO/AMERICA/PANAMA/.../TAIWAN/';
+        linkTaiwan.classList.add('has-esto-bug');
+
+        btnCleanEsto.textContent = '🧹 Borrar el "ESTO" de estos lugares (Gris Dramático)';
       }
+    });
+
+    btnToggleGray.addEventListener('click', () => {
+      document.body.classList.toggle('meme-gray');
     });
 
     function computeXD(D) {
@@ -800,9 +904,9 @@ turbotire:: cotizar("Rines y llantas AT / RT / MT al 6326-3403")</textarea>
       appendLog(
         'log-rss',
         `[DICTAMEN EXPRESS RSSSADV41]\n` +
-        `1. Ruta Real: /"ESTO"/ES/UN/ESO/MISMO/ (Error maravilloso certificado).\n` +
-        `2. Movimiento Matemático: X•D = ${res.totalXD} (con D=${d}).\n` +
-        `3. Recomendación: Borrar esto (opcional) y montar llantas en TurboTire al 6326-3403.`
+        `1. Diagnóstico 404: 5 carpetas en ESTO/ES/UN/ESO/MISMO vs 4 saltos (../../../../).\n` +
+        `2. Veredicto Meme: Funciona, ese es el peor error de la SADV41, feliz día de las Huela Madre.\n` +
+        `3. Cálculo 4D: X•D = ${res.totalXD} (D=${d}) | TurboTire: 6326-3403.`
       );
     });
 
