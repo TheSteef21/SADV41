@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bitácora Universal // Protocolo Modo Parece Gente</title>
+<style>
+  :root{ --cyan:#00f0ff; --magenta:#ff2e9a; --gold:#ffd700; --bg:#0a0a0f; --panel:#12121a; --line:#2a2a3a; --text:#e8e8ef; --muted:#9a9ab0; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    background-image:radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(135deg,#0a0a0f 0%,#0d1220 55%,#120a18 100%);
+    background-size:6px 6px, auto;}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 18px 90px}
+  .badge{display:inline-block;padding:6px 10px;border:1px solid var(--cyan);color:var(--cyan);border-radius:999px;font-size:12px;letter-spacing:.12em;font-weight:700}
+  h1{font-size:34px;line-height:1.05;margin:14px 0 6px;text-transform:uppercase}
+  h1 span{color:var(--cyan)}
+  h1 em{color:var(--magenta);font-style:normal}
+  .sub{color:var(--muted);font-size:14px;line-height:1.6}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+  @media(max-width:700px){.grid{grid-template-columns:1fr} h1{font-size:28px}}
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:16px;padding:16px}
+  .card h3{margin:0 0 8px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+  .card p,.card li{font-size:14px;line-height:1.65;color:#d8d8e6}
+  h2{margin:34px 0 12px;font-size:20px;text-transform:uppercase;letter-spacing:.06em;border-left:4px solid var(--magenta);padding-left:12px}
+  table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:12px;overflow:hidden;font-size:13.5px}
+  th{background:#1a1a28;text-align:left;padding:10px;color:var(--cyan);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  td{padding:10px;border-top:1px solid var(--line);vertical-align:top;line-height:1.5}
+  .pill{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700}
+  .interno{background:#2a1a2e;color:#ffb3d9;border:1px solid #ff2e9a}
+  .conceptual{background:#0e2a33;color:#a5f3ff;border:1px solid #00f0ff}
+  .warn{background:#2a220a;color:#ffe27a;border:1px solid #ffd700}
+  .ok{background:#0e2a1a;color:#a7f3c8;border:1px solid #34d399}
+  code{background:#000;padding:2px 6px;border-radius:6px;color:var(--cyan);font-size:12.5px}
+  .callout{border:1px dashed var(--gold);border-radius:14px;padding:14px 16px;background:rgba(255,215,0,.06);font-size:14px;line-height:1.65}
+  .footer{margin-top:28px;color:var(--muted);font-size:12.5px;line-height:1.6;border-top:1px solid var(--line);padding-top:14px}
+  pre{background:#000;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;font-size:12.5px;line-height:1.6;color:#c9f7ff}
+  .msg{position:fixed;right:16px;bottom:16px;background:var(--cyan);color:#000;font-weight:800;padding:12px 14px;border-radius:999px;text-decoration:none;box-shadow:0 8px 30px rgba(0,240,255,.35);font-size:13px}
+  .msg:hover{background:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">EDICIÓN UNIVERSAL // CERO RODEOS</span>
+  <h1>Bitácora Consolidada<br><span>Protocolo</span> — <em>Modo Parece Gente</em></h1>
+  <p class="sub">Crónica de sentido común, humor de taller y sátira contra el relleno corporativo en internet. Versión 100% generalizada: sin nombres propios, sin apellidos, sin placas y apta para cualquier mortal con ganas de reírse.</p>
+
+  <div class="grid">
+    <div class="card"><h3>Veredicto</h3><p><strong>Archivo cerrado.</strong> La regla de oro es simple: la gente es gente, los principios son ideas y los checklists son papeles de oficina. Mezclar las tres cosas es lo que hace que internet "no parezca gente".</p></div>
+    <div class="card"><h3>Uso recomendado</h3><p>Humor de taller: 3 piezas (cualquier taller mecánico del mundo se identifica). Sátira conceptual: 7 piezas para reírse del marketing forzado sin perder el sentido común.</p></div>
+  </div>
+
+  <h2>Eje 1 — Respaldo Visual · 10 Piezas Universales</h2>
+  <table>
+    <tr><th>Pieza</th><th>Categoría</th><th>De qué trata el relajo</th><th>Estado</th></tr>
+    <tr><td><code>Pieza 01</code></td><td><span class="pill interno">HUMOR DE TALLER</span></td><td>Reglamento interno extremo: confiscación de la hamaca oficial, multa por huelga injustificada y guardia obligatoria cuidando carros europeos problemáticos.</td><td><span class="pill ok">UNIVERSAL</span></td></tr>
+    <tr><td><code>Pieza 02</code></td><td><span class="pill interno">HUMOR DE TALLER</span></td><td>Tribunal del taller: multa de 50 válvulas ("chingongos") a $1.24 fabricadas "antiayer" con -3 derechos humanos y condena a trabajar de verdad.</td><td><span class="pill warn">PULIR ERRATAS IA</span></td></tr>
+    <tr><td><code>Pieza 03</code></td><td><span class="pill interno">HUMOR DE TALLER</span></td><td>Reacción épica del jefe y el mecánico con ojos láser llorando de la risa al encontrar el lote de repuestos más barato del mercado.</td><td><span class="pill ok">UNIVERSAL</span></td></tr>
+    <tr><td><code>Pieza 04</code></td><td><span class="pill conceptual">PORTADA OFICIAL</span></td><td>Cartel principal: “MODO PARECE GENTE / CERO SERMÓN. RESPUESTA DIRECTA” — estética cian y dorado.</td><td><span class="pill ok">REFERENCIA LIMPIA</span></td></tr>
+    <tr><td><code>Pieza 05</code></td><td><span class="pill conceptual">PORTADA NODO B</span></td><td>Versión alterna generada en segundo nodo con tablero holográfico de control (batería al 13% sobreviviente).</td><td><span class="pill warn">PULIR ERRATAS IA</span></td></tr>
+    <tr><td><code>Pieza 06</code></td><td><span class="pill conceptual">SÁTIRA CONCEPTUAL</span></td><td>El checklist de diversidad corporativa: marcar casillas de relleno y olvidarse de tratar a la gente como personas normales.</td><td><span class="pill warn">REVISAR TEXTOS DE FONDO</span></td></tr>
+    <tr><td><code>Pieza 07</code></td><td><span class="pill conceptual">SÁTIRA CONCEPTUAL</span></td><td>Lo que inventa el algoritmo vs. el sentido común de calle: color de piel es genética y melanina, no un guion de oficina.</td><td><span class="pill warn">REVISAR TEXTOS DE FONDO</span></td></tr>
+    <tr><td><code>Pieza 08</code></td><td><span class="pill conceptual">SÁTIRA CONCEPTUAL</span></td><td>Tira de 3 viñetas: marketing corporativo vs. teorías conspirativas de internet vs. alguien tomándose un fresco tranquilo en el taller.</td><td><span class="pill ok">LISTA PARA REÍR</span></td></tr>
+    <tr><td><code>Pieza 09</code></td><td><span class="pill conceptual">SÁTIRA CONCEPTUAL</span></td><td>Cuando le pides algo directo a una IA y te quiere soltar un sermón de 10 párrafos vs. cuando responde como gente normal.</td><td><span class="pill ok">LISTA PARA REÍR</span></td></tr>
+    <tr><td><code>Pieza 10</code></td><td><span class="pill conceptual">SÁTIRA CONCEPTUAL</span></td><td>Reacción del trabajador promedio con ojos encendidos cuando le quieren meter discursos corporativos en plena jornada laboral.</td><td><span class="pill ok">LISTA PARA REÍR</span></td></tr>
+  </table>
+
+  <h2>Eje 2 — La Lógica Detrás del Chiste</h2>
+  <div class="grid">
+    <div class="card"><h3>Bloque A — Peras con Peras</h3><p>Separación básica: <strong>las personas</strong> tienen derechos y viven su vida; <strong>la inclusión</strong> es el principio de respeto mutuo; <strong>el checklist</strong> es solo una hoja de Excel corporativa para la foto.</p></div>
+    <div class="card"><h3>Bloque B — Historia Sin Cuento</h3><p>En los años 60 nadie regaló nada ni existía un comando secreto único: los derechos civiles se arrancaron con presión en la calle, estrategias legales en cortes, boicots, registro de votantes y alianzas puntuales donde coincidían intereses.</p></div>
+    <div class="card"><h3>Bloque C — Biología Básica</h3><p>La melanina es genética y adaptación evolutiva al sol, punto. Ponerle filosofía barata o convertir la existencia cotidiana de la gente en campaña publicitaria es lo que genera risa.</p></div>
+    <div class="card"><h3>Regla de Oro</h3><p>Tratar a todo el mundo con respeto en la calle y en el trabajo es sentido común; el show artificial de internet es material de comedia.</p></div>
+  </div>
+
+  <h2>Eje 3 — Detalles Técnicos a Pulir</h2>
+  <div class="callout"><strong>Erratas clásicas de generador de imágenes por IA (para corregir antes de hacer viral):</strong><br>
+  • Palabras cortadas o letras inventadas en carteles (“MADO”, “SEMÓN”, “RESPUΕΙΤΑ”) → corregir ortografía.<br>
+  • Nombres ficticios deformados en facturas de broma → dejar títulos genéricos (“JEFE DEL TALLER”, “OPERARIO”).<br>
+  • Texto ilegible en pantallas de computadora de fondo → difuminar o poner texto real.</div>
+
+  <h2>Despliegue Rápido en Termux</h2>
+  <pre>mkdir -p ~/SADV41/PROTOCOLO-PARECE-GENTE
+# Guarda este archivo como ~/SADV41/PROTOCOLO-PARECE-GENTE/index.html
+cd ~/SADV41
+git add PROTOCOLO-PARECE-GENTE/index.html
+git commit -m "feat: Bitacora universal Modo Parece Gente"
+git push</pre>
+
+  <div class="footer">EDICIÓN UNIVERSAL // MODO PARECE GENTE — Documento 100% generalizado. Cero nombres propios, cero datos privados, puro sentido común y humor de taller.</div>
+</div>
+<a class="msg" href="https://www.messenger.com/channel/61554018924556" target="_blank" rel="noopener">Messenger • Canal SADV41 ↗</a>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
+</html>
