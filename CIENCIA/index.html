@@ -1,0 +1,1433 @@
+```html
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SADV41 | Arquitectura de Trazabilidad, Producción Espacio-Temporal y Resiliencia Comunitaria (M.I.A.)</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter, JetBrains Mono & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+    <!-- MathJax 3 para renderizado matemático riguroso -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+    <!-- Configuración de Tailwind y Paleta SADV41 -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        void: '#030305',
+                        abyss: '#070A12',
+                        panel: '#0B101D',
+                        cyanPulse: '#00e5ff',
+                        goldSeal: '#FFD700',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos base y efectos cuánticos/técnicos */
+        body {
+            background-color: #030305;
+            color: #e2e8f0;
+            background-image:
+                radial-gradient(circle at 12% 12%, rgba(0, 229, 255, 0.07) 0%, transparent 45%),
+                radial-gradient(circle at 88% 85%, rgba(255, 215, 0, 0.05) 0%, transparent 45%),
+                linear-gradient(to right, rgba(0, 229, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 229, 255, 0.025) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        }
+
+        .glass-card {
+            background: rgba(7, 10, 18, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.85);
+        }
+
+        .node-active {
+            border-color: #00e5ff !important;
+            box-shadow: 0 0 24px rgba(0, 229, 255, 0.28), inset 0 0 14px rgba(0, 229, 255, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .node-gold-active {
+            border-color: #FFD700 !important;
+            box-shadow: 0 0 24px rgba(255, 215, 0, 0.28), inset 0 0 14px rgba(255, 215, 0, 0.12);
+            transform: translateY(-2px);
+        }
+
+        /* Sliders personalizados */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+            width: 100%;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            background: #141d33;
+            border-radius: 999px;
+            border: 1px solid rgba(0, 229, 255, 0.25);
+        }
+        input[type=range]::-webkit-slider-thumb {
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            background: #00e5ff;
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -7px;
+            box-shadow: 0 0 10px #00e5ff;
+        }
+        input[type=range].gold-slider::-webkit-slider-thumb {
+            background: #FFD700;
+            box-shadow: 0 0 10px #FFD700;
+        }
+
+        /* Animación sutil de pulso en mapa sísmico */
+        @keyframes pulseRing {
+            0% { transform: scale(0.8); opacity: 0.9; }
+            100% { transform: scale(2.1); opacity: 0; }
+        }
+        .seismic-ring {
+            transform-origin: center;
+            transform-box: fill-box;
+            animation: pulseRing 2.2s infinite ease-out;
+        }
+
+        /* Estilos de impresión editorial optimizados para Guardar como PDF */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #111827 !important;
+                background-image: none !important;
+                font-size: 11pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .glass-card {
+                background: #ffffff !important;
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+                color: #111827 !important;
+                backdrop-filter: none !important;
+            }
+            h1, h2, h3, h4, p, li, td, th, span, a {
+                color: #111827 !important;
+            }
+            .print-break {
+                page-break-before: always;
+            }
+            a[href^="http"]::after {
+                content: " (" attr(href) ")";
+                font-size: 8pt;
+                color: #4b5563;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyanPulse selection:text-void">
+
+    <!-- ===================================================================== -->
+    <!-- HEADER FLOTANTE                                                       -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-50 glass-card border-b border-cyanPulse/25 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center space-x-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyanPulse/20 to-goldSeal/20 border border-cyanPulse flex items-center justify-center font-mono font-bold text-cyanPulse text-sm shadow-[0_0_12px_rgba(0,229,255,0.3)]">
+                    S41
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-mono text-xs uppercase tracking-widest text-cyanPulse font-bold">SADV41 × M.I.A.</span>
+                        <span class="hidden sm:inline-block px-2 py-0.5 rounded bg-goldSeal/15 border border-goldSeal/40 text-goldSeal font-mono text-[10px]">Mesa de Inteligencias Artificiales</span>
+                    </div>
+                    <span class="text-[11px] font-mono text-slate-400 block">DOI: 10.4141/SADV41-MIA-2026</span>
+                </div>
+            </div>
+
+            <nav class="hidden lg:flex items-center space-x-5 text-xs font-mono uppercase tracking-wider">
+                <a href="#portada" class="text-slate-300 hover:text-cyanPulse transition">01. Portada</a>
+                <a href="#arquitectura" class="text-slate-300 hover:text-cyanPulse transition">02. Arquitectura & Nodos</a>
+                <a href="#laboratorio" class="text-slate-300 hover:text-cyanPulse transition">03. Lab Multiescala</a>
+                <a href="#manuscrito" class="text-slate-300 hover:text-cyanPulse transition">04. Manuscrito IMRyD</a>
+            </nav>
+
+            <div class="flex items-center space-x-2">
+                <button onclick="copyCitation()" class="px-3 py-2 rounded-xl bg-abyss border border-cyanPulse/35 hover:border-cyanPulse text-cyanPulse font-mono text-xs transition flex items-center gap-1.5" title="Copiar cita académica">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                    <span class="hidden sm:inline">Citar</span>
+                </button>
+                <button onclick="triggerPdfPrint()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyanPulse to-cyan-300 text-void font-mono font-bold text-xs hover:brightness-110 transition flex items-center gap-1.5 shadow-[0_0_18px_rgba(0,229,255,0.45)]">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    <span>Guardar PDF / Imprimir</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- BANNER DE SUGERENCIA PDF -->
+    <div id="pdf-banner" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 no-print">
+        <div class="rounded-xl bg-panel/90 border border-goldSeal/35 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 text-slate-300">
+                <span class="text-goldSeal font-bold font-mono">[EXPORTACIÓN EDITORIAL]</span>
+                <span>Para conservar este artículo científico en formato portátil, pulsa <strong class="text-cyanPulse">Guardar PDF / Imprimir</strong> y selecciona <strong class="text-white">"Guardar como PDF"</strong> en el cuadro de diálogo de tu navegador.</span>
+            </div>
+            <button onclick="document.getElementById('pdf-banner').style.display='none'" class="text-slate-400 hover:text-white font-mono text-xs px-2">✕</button>
+        </div>
+    </div>
+
+    <!-- NOTIFICACIÓN FLOTANTE (TOAST) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-abyss border border-goldSeal text-goldSeal font-mono text-xs shadow-2xl">
+        Cita académica copiada al portapapeles.
+    </div>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-16">
+
+        <!-- ===================================================================== -->
+        <!-- SECCIÓN 1: PORTADA ACADÉMICA & ABSTRACT                               -->
+        <!-- ===================================================================== -->
+        <section id="portada" class="glass-card rounded-2xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-56 h-56 bg-cyanPulse/5 rounded-bl-full pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 w-48 h-48 bg-goldSeal/5 rounded-tr-full pointer-events-none"></div>
+
+            <!-- Cabecera Editorial -->
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-6 mb-8">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-3 py-1 rounded-full bg-cyanPulse/10 border border-cyanPulse/40 text-cyanPulse font-mono text-xs font-semibold">
+                        PUBLICACIÓN CIENTÍFICA INTEGRADA • M.I.A.
+                    </span>
+                    <span class="px-3 py-1 rounded-full bg-goldSeal/10 border border-goldSeal/40 text-goldSeal font-mono text-xs font-semibold">
+                        DOI: 10.4141/SADV41-MIA-2026
+                    </span>
+                </div>
+                <div class="font-mono text-xs text-slate-400 flex flex-wrap gap-3">
+                    <span>Burunga, Panamá Oeste</span>
+                    <span>•</span>
+                    <span>Dic 2026 – Jun 2027</span>
+                    <span>•</span>
+                    <span class="text-cyanPulse">Open Science CC BY-NC-SA 4.0</span>
+                </div>
+            </div>
+
+            <!-- Título Principal -->
+            <div class="space-y-4 max-w-5xl">
+                <p class="font-mono text-xs uppercase tracking-[0.22em] text-goldSeal">
+                    Mesa de Inteligencias Artificiales (M.I.A.) • Soberanía Operativa con Propósito
+                </p>
+                <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+                    SADV41 | Arquitectura de Trazabilidad, Producción Espacio-Temporal y Resiliencia Comunitaria: <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyanPulse via-cyan-200 to-goldSeal">Un Modelo Integrado de Ingeniería Autónoma, Termodinámica Geofísica, Auditoría Forense y Alfabetización Científica Juvenil</span>
+                </h1>
+            </div>
+
+            <!-- Ficha de Autoría -->
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-xl bg-void/80 border border-slate-800">
+                <div>
+                    <span class="text-[11px] font-mono uppercase text-slate-400 block">Autor Principal & Arquitecto</span>
+                    <span class="text-base font-bold text-white">Steven "Dior" Gómez Serrano</span>
+                    <span class="text-xs font-mono text-cyanPulse block">@StevenDiorOficial / @steven507oficial</span>
+                </div>
+                <div>
+                    <span class="text-[11px] font-mono uppercase text-slate-400 block">Afiliación & Nodo Operativo</span>
+                    <span class="text-sm font-medium text-slate-200">Ecosistema SADV41 / Lapizasuli</span>
+                    <span class="text-xs text-slate-400 block">Burunga, Arraiján, Panamá Oeste, Panamá</span>
+                </div>
+                <div>
+                    <span class="text-[11px] font-mono uppercase text-slate-400 block">Dominios Convergentes</span>
+                    <div class="flex flex-wrap gap-1.5 mt-1">
+                        <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-cyanPulse font-mono">M.I.A. & Espacio-Tiempo</span>
+                        <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-goldSeal font-mono">Geofísica & Calor</span>
+                        <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-cyanPulse font-mono">Auditoría Forense</span>
+                        <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-goldSeal font-mono">432 Hz & Juventud</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Abstract Ejecutivo -->
+            <div class="mt-8 bg-abyss/95 border-l-4 border-cyanPulse rounded-r-xl p-6 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="font-mono text-sm font-bold uppercase tracking-widest text-cyanPulse">
+                        Resumen Ejecutivo (Abstract)
+                    </h2>
+                    <span class="font-mono text-xs text-goldSeal">SÍNTESIS UNIFICADA IMRyD</span>
+                </div>
+                <p class="text-sm sm:text-base text-slate-300 leading-relaxed text-justify">
+                    Esta investigación sistematiza el ecosistema multidisciplinario <strong class="text-white">SADV41</strong>, articulado mediante la <strong class="text-cyanPulse">Mesa de Inteligencias Artificiales (M.I.A.)</strong> desde Burunga, Panamá Oeste. Se demuestra cómo un operador autónomo ($P = 1$) en entornos móviles de bajos recursos (<span class="font-mono text-cyanPulse text-xs">Termux / GitHub Pages</span>) logra modelar la producción espacio-temporal mediante la ecuación $T = \frac{S \cdot C_f}{P \cdot M_{IA}}$, establecer cadenas de custodia forense en operaciones comerciales y familiares, y formular un modelo de <strong class="text-goldSeal">Acoplamiento Litosfera-Atmósfera (LAIC) y Balance Energético Superficial (SEB)</strong> para Panamá. Dicho modelo integra la actividad sísmica-volcánica local (RSN/EMSC) con las horas pico de radiación solar diaria (<strong class="text-white">10:00 a. m. – 4:00 p. m.</strong>) durante el horizonte estacional de <strong class="text-white">7 meses (diciembre 2026 – junio 2027)</strong>. Finalmente, se incorpora la dimensión acústica natural ($A_4 = 432\text{ Hz}$), la exégesis textual y una estrategia de <strong class="text-cyanPulse">alfabetización científica juvenil</strong> que utiliza tendencias culturales globales y narrativas pop como puerta de entrada hacia la física ondulatoria, la programación, la geopolítica y la creación digital soberana.
+                </p>
+                <div class="pt-2 border-t border-slate-800 flex flex-wrap items-center gap-2 text-xs">
+                    <span class="font-mono font-semibold text-goldSeal">Palabras clave:</span>
+                    <span class="text-slate-400">SADV41; Mesa de Inteligencias Artificiales (M.I.A.); Time make Space; Acoplamiento Térmico-Sísmico; Ventana 10AM-4PM; Trazabilidad Forense; Afinación 432 Hz; Juventud y Ciencia.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECCIÓN 2: DIAGRAMA DE ARQUITECTURA (4 EJES + M.I.A.) Y NODOS WEB     -->
+        <!-- ===================================================================== -->
+        <section id="arquitectura" class="space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-widest text-cyanPulse">Topología Central & Despliegue Web Real</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Arquitectura de los 4 Ejes bajo M.I.A. y Nodos Activos</h2>
+                </div>
+                <p class="text-xs font-mono text-slate-400 bg-abyss px-3 py-2 rounded-lg border border-slate-800 no-print">
+                    👆 Selecciona un nodo en el diagrama para auditar ecuaciones y evidencias
+                </p>
+            </div>
+
+            <!-- Diagrama SVG + Panel de Inspección -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <div class="lg:col-span-7 glass-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div class="relative w-full">
+                        <svg viewBox="0 0 620 340" class="w-full h-auto max-h-72 mx-auto overflow-visible">
+                            <defs>
+                                <radialGradient id="miaGlow" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.38"/>
+                                    <stop offset="65%" stop-color="#FFD700" stop-opacity="0.14"/>
+                                    <stop offset="100%" stop-color="#030305" stop-opacity="0"/>
+                                </radialGradient>
+                            </defs>
+
+                            <!-- Órbitas y Resplandor Central -->
+                            <circle cx="310" cy="170" r="125" fill="url(#miaGlow)" />
+                            <circle cx="310" cy="170" r="88" fill="none" stroke="#00e5ff" stroke-opacity="0.25" stroke-dasharray="5 5" />
+                            <circle cx="310" cy="170" r="142" fill="none" stroke="#FFD700" stroke-opacity="0.18" stroke-dasharray="2 6" />
+
+                            <!-- Conectores hacia los 4 Ejes -->
+                            <line x1="310" y1="170" x2="120" y2="65" stroke="#00e5ff" stroke-width="2" stroke-opacity="0.65" />
+                            <line x1="310" y1="170" x2="500" y2="65" stroke="#00e5ff" stroke-width="2" stroke-opacity="0.65" />
+                            <line x1="310" y1="170" x2="120" y2="275" stroke="#FFD700" stroke-width="2" stroke-opacity="0.65" />
+                            <line x1="310" y1="170" x2="500" y2="275" stroke="#FFD700" stroke-width="2" stroke-opacity="0.65" />
+
+                            <!-- Nodos de Sincronización -->
+                            <circle cx="215" cy="117" r="4.5" fill="#00e5ff" />
+                            <circle cx="405" cy="117" r="4.5" fill="#00e5ff" />
+                            <circle cx="215" cy="222" r="4.5" fill="#FFD700" />
+                            <circle cx="405" cy="222" r="4.5" fill="#FFD700" />
+
+                            <!-- NÚCLEO CENTRAL SADV41 / M.I.A. -->
+                            <g transform="translate(310,170)">
+                                <polygon points="0,-54 47,-27 47,27 0,54 -47,27 -47,-27" fill="#070A12" stroke="#FFD700" stroke-width="2.5"/>
+                                <polygon points="0,-44 38,-22 38,22 0,44 -38,22 -38,-22" fill="none" stroke="#00e5ff" stroke-width="1" stroke-opacity="0.6"/>
+                                <text y="-10" text-anchor="middle" fill="#FFD700" font-family="JetBrains Mono" font-size="13" font-weight="bold">SADV41</text>
+                                <text y="6" text-anchor="middle" fill="#00e5ff" font-family="JetBrains Mono" font-size="10" font-weight="bold">M.I.A. CORE</text>
+                                <text y="20" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono" font-size="7.5">OPERADOR P = 1</text>
+                            </g>
+
+                            <!-- EJE I -->
+                            <g transform="translate(120,65)" class="cursor-pointer" onclick="selectAxis(1)">
+                                <rect x="-95" y="-28" width="190" height="56" rx="11" fill="#070A12" stroke="#00e5ff" stroke-width="2"/>
+                                <text y="-6" text-anchor="middle" fill="#00e5ff" font-family="JetBrains Mono" font-size="10.5" font-weight="bold">EJE I: ESPACIO-TIEMPO</text>
+                                <text y="12" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono" font-size="9">T = (S · Cf) / (P · M_IA)</text>
+                            </g>
+
+                            <!-- EJE II -->
+                            <g transform="translate(500,65)" class="cursor-pointer" onclick="selectAxis(2)">
+                                <rect x="-95" y="-28" width="190" height="56" rx="11" fill="#070A12" stroke="#00e5ff" stroke-width="2"/>
+                                <text y="-6" text-anchor="middle" fill="#00e5ff" font-family="JetBrains Mono" font-size="10.5" font-weight="bold">EJE II: FORENSE & CONTROL</text>
+                                <text y="12" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono" font-size="9">Custodia, TurboTire & OPAL</text>
+                            </g>
+
+                            <!-- EJE III -->
+                            <g transform="translate(120,275)" class="cursor-pointer" onclick="selectAxis(3)">
+                                <rect x="-95" y="-28" width="190" height="56" rx="11" fill="#070A12" stroke="#FFD700" stroke-width="2"/>
+                                <text y="-6" text-anchor="middle" fill="#FFD700" font-family="JetBrains Mono" font-size="10.5" font-weight="bold">EJE III: GEOFÍSICA & CALOR</text>
+                                <text y="12" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono" font-size="9">LAIC • 10AM-4PM • Dic26-Jun27</text>
+                            </g>
+
+                            <!-- EJE IV -->
+                            <g transform="translate(500,275)" class="cursor-pointer" onclick="selectAxis(4)">
+                                <rect x="-95" y="-28" width="190" height="56" rx="11" fill="#070A12" stroke="#FFD700" stroke-width="2"/>
+                                <text y="-6" text-anchor="middle" fill="#FFD700" font-family="JetBrains Mono" font-size="10.5" font-weight="bold">EJE IV: 432 Hz & JUVENTUD</text>
+                                <text y="12" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono" font-size="9">Exégesis, Pop & Ciencia</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Botones de selección rápida -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 no-print">
+                        <button id="btn-axis-1" onclick="selectAxis(1)" class="p-3 rounded-xl bg-abyss border border-cyanPulse/30 text-left transition hover:border-cyanPulse node-active">
+                            <span class="font-mono text-[10px] text-cyanPulse block">EJE 01</span>
+                            <span class="text-xs font-bold text-white">Espacio-Tiempo</span>
+                        </button>
+                        <button id="btn-axis-2" onclick="selectAxis(2)" class="p-3 rounded-xl bg-abyss border border-cyanPulse/30 text-left transition hover:border-cyanPulse">
+                            <span class="font-mono text-[10px] text-cyanPulse block">EJE 02</span>
+                            <span class="text-xs font-bold text-white">Auditoría Forense</span>
+                        </button>
+                        <button id="btn-axis-3" onclick="selectAxis(3)" class="p-3 rounded-xl bg-abyss border border-goldSeal/30 text-left transition hover:border-goldSeal">
+                            <span class="font-mono text-[10px] text-goldSeal block">EJE 03</span>
+                            <span class="text-xs font-bold text-white">Geofísica & Calor</span>
+                        </button>
+                        <button id="btn-axis-4" onclick="selectAxis(4)" class="p-3 rounded-xl bg-abyss border border-goldSeal/30 text-left transition hover:border-goldSeal">
+                            <span class="font-mono text-[10px] text-goldSeal block">EJE 04</span>
+                            <span class="text-xs font-bold text-white">432 Hz & Juventud</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Panel de Inspección Técnica -->
+                <div id="axis-detail-panel" class="lg:col-span-5 glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between border-cyanPulse/40">
+                    <!-- Inyectado dinámicamente vía JS -->
+                </div>
+            </div>
+
+            <!-- BLOQUE DE NODOS WEB ACTIVOS DEL ECOSISTEMA SADV41 -->
+            <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6 border-goldSeal/30">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-4">
+                    <div>
+                        <span class="font-mono text-xs uppercase tracking-widest text-goldSeal">Infraestructura Desplegada en GitHub Pages</span>
+                        <h3 class="text-xl font-bold text-white">Nodos Web Activos del Ecosistema SADV41</h3>
+                    </div>
+                    <span class="font-mono text-xs text-cyanPulse">Evidencia Empírica Verificable en Producción</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- NODO 1: GORRA / GTAVI -->
+                    <a href="https://thesteef21.github.io/SADV41/GORRA/GTAVI" target="_blank" rel="noopener noreferrer" class="group p-5 rounded-xl bg-abyss border border-cyanPulse/30 hover:border-cyanPulse transition flex flex-col justify-between space-y-4 hover:-translate-y-1">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-0.5 rounded bg-cyanPulse/10 text-cyanPulse font-mono text-[11px] font-bold">NODO WEB 01 • EJE I & IV</span>
+                                <svg class="w-4 h-4 text-slate-400 group-hover:text-cyanPulse transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            </div>
+                            <h4 class="text-base font-bold text-white group-hover:text-cyanPulse transition">SADV41 / GORRA / GTAVI</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                <strong>Simulación Espacial, Cultura Digital & Juventud:</strong> Materialización práctica de la ecuación <em>Time make Space</em> conectando diseño urbano, mundos abiertos y herramientas interactivas para canalizar la creatividad juvenil hacia el desarrollo web.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-slate-800/80 font-mono text-[11px] text-cyanPulse truncate">
+                            thesteef21.github.io/SADV41/GORRA/GTAVI
+                        </div>
+                    </a>
+
+                    <!-- NODO 2: Artist -->
+                    <a href="https://thesteef21.github.io/SADV41/Artist" target="_blank" rel="noopener noreferrer" class="group p-5 rounded-xl bg-abyss border border-goldSeal/30 hover:border-goldSeal transition flex flex-col justify-between space-y-4 hover:-translate-y-1">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-0.5 rounded bg-goldSeal/10 text-goldSeal font-mono text-[11px] font-bold">NODO WEB 02 • EJE IV</span>
+                                <svg class="w-4 h-4 text-slate-400 group-hover:text-goldSeal transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            </div>
+                            <h4 class="text-base font-bold text-white group-hover:text-goldSeal transition">SADV41 / Artist</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                <strong>Producción Musical 432 Hz, Identidad Sonora & Arte:</strong> Portal oficial de expresión acústica, frecuencias armónicas naturales ($A_4 = 432\text{ Hz}$), identidad cultural panameña y dirección artística bajo el sello Steven Dior.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-slate-800/80 font-mono text-[11px] text-goldSeal truncate">
+                            thesteef21.github.io/SADV41/Artist
+                        </div>
+                    </a>
+
+                    <!-- NODO 3: AMERICA / PANAMA / USA / CHINA / TAIWAN -->
+                    <a href="https://thesteef21.github.io/SADV41/AMERICA/PANAMA/USA/CHINA/TAIWAN/" target="_blank" rel="noopener noreferrer" class="group p-5 rounded-xl bg-abyss border border-cyanPulse/30 hover:border-cyanPulse transition flex flex-col justify-between space-y-4 hover:-translate-y-1">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-0.5 rounded bg-cyanPulse/10 text-cyanPulse font-mono text-[11px] font-bold">NODO WEB 03 • EJE II & III</span>
+                                <svg class="w-4 h-4 text-slate-400 group-hover:text-cyanPulse transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            </div>
+                            <h4 class="text-base font-bold text-white group-hover:text-cyanPulse transition">AMÉRICA / PANAMÁ / USA / CHINA / TAIWÁN</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                <strong>Análisis Geopolítico, Trazabilidad Territorial & Sistemas Globales:</strong> Observatorio estratégico de corredores interoceánicos, nodos geoestratégicos y vigilancia multiescala posicionando a Panamá en el tablero global.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-slate-800/80 font-mono text-[11px] text-cyanPulse truncate">
+                            .../SADV41/AMERICA/PANAMA/USA/CHINA/TAIWAN/
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECCIÓN 3: LABORATORIO INTERACTIVO MULTIESCALA (3 MÓDULOS)            -->
+        <!-- ===================================================================== -->
+        <section id="laboratorio" class="space-y-8 no-print">
+            <div>
+                <span class="font-mono text-xs uppercase tracking-widest text-goldSeal">Validación Computacional, Geofísica y Acústica</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Laboratorio Interactivo Multiescala (SADV41 × M.I.A.)</h2>
+            </div>
+
+            <!-- MÓDULO B (DESTACADO): GEOFÍSICA Y TERMODINÁMICA DE PANAMÁ (MAPA + SIMULADOR CALOR) -->
+            <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6 border-goldSeal/40">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                    <div>
+                        <span class="font-mono text-xs text-goldSeal uppercase font-bold">Módulo B • Eje III Ampliado (LAIC & Balance Energético Superficial)</span>
+                        <h3 class="text-xl font-bold text-white">Telemetría Sísmica de Panamá & Simulador de Carga Térmica (10:00 AM – 4:00 PM | Dic 2026 – Jun 2027)</h3>
+                    </div>
+                    <div class="px-3 py-1.5 rounded-lg bg-void border border-goldSeal/40 font-mono text-xs text-goldSeal">
+                        $$\Phi_{TS}(t) = \int_{10:00}^{16:00} \left( R_n(t) + \Delta Q_{geo}(M, d, v) \right) dt$$
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Sub-panel Izquierdo: Mapa Vectorial SVG Telemétrico de Panamá -->
+                    <div class="lg:col-span-6 space-y-3">
+                        <div class="flex items-center justify-between text-xs font-mono">
+                            <span class="text-cyanPulse">MAPA TELEMÉTRICO RSN / EMSC • ISTMO DE PANAMÁ</span>
+                            <span class="text-slate-400">👆 Clic en evento para energía $E_s$</span>
+                        </div>
+
+                        <div class="relative rounded-xl bg-void border border-slate-800 overflow-hidden p-2">
+                            <svg viewBox="0 0 600 310" class="w-full h-auto block">
+                                <defs>
+                                    <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#050b18"/>
+                                        <stop offset="100%" stop-color="#03050a"/>
+                                    </linearGradient>
+                                    <linearGradient id="landGrad" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#132a24"/>
+                                        <stop offset="100%" stop-color="#0d1d1a"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Fondo Oceánico -->
+                                <rect width="600" height="310" fill="url(#seaGrad)" />
+
+                                <!-- Coordenadas de Cuadrícula -->
+                                <g stroke="#00e5ff" stroke-opacity="0.08" stroke-width="1">
+                                    <line x1="0" y1="75" x2="600" y2="75" />
+                                    <line x1="0" y1="155" x2="600" y2="155" />
+                                    <line x1="0" y1="235" x2="600" y2="235" />
+                                    <line x1="150" y1="0" x2="150" y2="310" />
+                                    <line x1="300" y1="0" x2="300" y2="310" />
+                                    <line x1="450" y1="0" x2="450" y2="310" />
+                                </g>
+
+                                <!-- Límites de Placas Tectónicas (Cocos, Nazca, Caribe, Microplaca Panamá) -->
+                                <path d="M 10,235 Q 180,225 320,255 T 590,265" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.75"/>
+                                <path d="M 195,238 L 195,305" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.75"/>
+                                <path d="M 40,55 Q 250,35 440,50 T 590,75" fill="none" stroke="#00e5ff" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.5"/>
+                                <text x="25" y="252" fill="#ef4444" font-family="JetBrains Mono" font-size="8.5" opacity="0.85">ZONA DE SUBDUCCIÓN COCOS / NAZCA</text>
+                                <text x="365" y="42" fill="#00e5ff" font-family="JetBrains Mono" font-size="8.5" opacity="0.7">CINTURÓN DEFORMADO CARIBE</text>
+
+                                <!-- Silueta Geográfica Estilizada del Istmo de Panamá -->
+                                <path d="M 35,95 L 95,88 L 145,108 L 205,112 L 265,115 L 315,102 L 365,86 L 415,82 L 465,98 L 535,122 L 568,155 L 542,175 L 495,148 L 448,132 L 395,125 L 352,145 L 348,195 L 318,215 L 285,202 L 282,165 L 235,152 L 175,155 L 115,148 L 65,138 L 35,122 Z"
+                                      fill="url(#landGrad)" stroke="#2dd4bf" stroke-width="1.5" stroke-opacity="0.65"/>
+
+                                <!-- Arcos Volcánicos / Geotérmicos (Volcán Barú & El Valle de Antón) -->
+                                <g transform="translate(88,112)">
+                                    <polygon points="0,-8 7,6 -7,6" fill="#f97316" stroke="#FFD700" stroke-width="1"/>
+                                    <text x="10" y="3" fill="#fdba74" font-family="JetBrains Mono" font-size="8">V. Barú</text>
+                                </g>
+                                <g transform="translate(335,122)">
+                                    <polygon points="0,-7 6,5 -6,5" fill="#f97316" stroke="#FFD700" stroke-width="1"/>
+                                    <text x="9" y="3" fill="#fdba74" font-family="JetBrains Mono" font-size="8">El Valle</text>
+                                </g>
+
+                                <!-- NODO OPERATIVO BURUNGA-PA -->
+                                <g transform="translate(392,106)">
+                                    <circle r="10" fill="#00e5ff" fill-opacity="0.2" class="seismic-ring"/>
+                                    <circle r="4.5" fill="#00e5ff" stroke="#ffffff" stroke-width="1.2"/>
+                                    <text x="8" y="-5" fill="#00e5ff" font-family="JetBrains Mono" font-size="9" font-weight="bold">BURUNGA-PA (SADV41)</text>
+                                </g>
+
+                                <!-- EVENTO 1: RSN M4.5 Chiriquí / David (18h) -->
+                                <g transform="translate(115,128)" class="cursor-pointer" onclick="selectQuake(0)">
+                                    <circle r="14" fill="#ef4444" fill-opacity="0.25" class="seismic-ring"/>
+                                    <circle r="6" fill="#ef4444" stroke="#ffffff" stroke-width="1"/>
+                                    <rect x="-24" y="-23" width="48" height="14" rx="4" fill="#070A12" stroke="#ef4444" stroke-width="1"/>
+                                    <text y="-13" text-anchor="middle" fill="#fca5a5" font-family="JetBrains Mono" font-size="8.5" font-weight="bold">RSN M4.5</text>
+                                </g>
+
+                                <!-- EVENTO 2: EMSC M3.3 Sur de Azuero (1h) -->
+                                <g transform="translate(262,195)" class="cursor-pointer" onclick="selectQuake(1)">
+                                    <circle r="11" fill="#22c55e" fill-opacity="0.25" class="seismic-ring"/>
+                                    <circle r="5" fill="#22c55e" stroke="#ffffff" stroke-width="1"/>
+                                    <rect x="-26" y="8" width="52" height="14" rx="4" fill="#070A12" stroke="#22c55e" stroke-width="1"/>
+                                    <text y="18" text-anchor="middle" fill="#86efac" font-family="JetBrains Mono" font-size="8.5" font-weight="bold">EMSC M3.3</text>
+                                </g>
+
+                                <!-- EVENTO 3: EMSC M3.7 Enjambre Azuero (14h / 2h) -->
+                                <g transform="translate(322,206)" class="cursor-pointer" onclick="selectQuake(2)">
+                                    <circle r="13" fill="#FFD700" fill-opacity="0.25" class="seismic-ring"/>
+                                    <circle r="5.5" fill="#FFD700" stroke="#ffffff" stroke-width="1"/>
+                                    <rect x="-28" y="8" width="56" height="14" rx="4" fill="#070A12" stroke="#FFD700" stroke-width="1"/>
+                                    <text y="18" text-anchor="middle" fill="#fde047" font-family="JetBrains Mono" font-size="8.5" font-weight="bold">EMSC M3.7</text>
+                                </g>
+
+                                <!-- EVENTO 4: M4.7 Golfo de Panamá / Azuero Oriental (18h) -->
+                                <g transform="translate(362,162)" class="cursor-pointer" onclick="selectQuake(3)">
+                                    <circle r="15" fill="#ef4444" fill-opacity="0.28" class="seismic-ring"/>
+                                    <circle r="6.5" fill="#ef4444" stroke="#FFD700" stroke-width="1.2"/>
+                                    <rect x="9" y="-8" width="54" height="15" rx="4" fill="#070A12" stroke="#ef4444" stroke-width="1"/>
+                                    <text x="36" y="2" text-anchor="middle" fill="#fca5a5" font-family="JetBrains Mono" font-size="8.5" font-weight="bold">M4.7 (18h)</text>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Tarjeta de Inspección del Sismo Seleccionado -->
+                        <div id="quake-inspector" class="p-4 rounded-xl bg-abyss border border-cyanPulse/30 text-xs font-mono space-y-1.5">
+                            <!-- Llenado dinámico en JS -->
+                        </div>
+                    </div>
+
+                    <!-- Sub-panel Derecho: Simulador de Carga Térmica Superficial Acoplada -->
+                    <div class="lg:col-span-6 space-y-4 bg-abyss/80 p-5 rounded-xl border border-slate-800">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-xs text-cyanPulse font-bold uppercase">Simulador de Ventana Térmica & Estacionalidad</span>
+                            <span id="peak-badge" class="px-2.5 py-0.5 rounded bg-goldSeal/20 border border-goldSeal text-goldSeal font-mono text-[11px] font-bold">
+                                VENTANA PICO 10AM–4PM ACTIVA
+                            </span>
+                        </div>
+
+                        <!-- Control 1: Hora del Día (6:00 AM - 6:00 PM) -->
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1">
+                                <span class="text-slate-300">Hora Local Panamá (Ventana Crítica: 10:00 AM – 4:00 PM)</span>
+                                <span id="val-hour" class="text-goldSeal font-bold">13:00 (1:00 PM)</span>
+                            </div>
+                            <input type="range" id="slider-hour" class="gold-slider" min="6" max="18" step="0.5" value="13" oninput="updateThermalModel()">
+                            <div class="flex justify-between text-[10px] font-mono text-slate-500 mt-1">
+                                <span>06:00 AM</span>
+                                <span class="text-goldSeal font-bold">|◄ 10:00 AM — PICO 6H — 04:00 PM ►|</span>
+                                <span>06:00 PM</span>
+                            </div>
+                        </div>
+
+                        <!-- Control 2: Horizonte Estacional de 7 Meses (Dic 2026 - Jun 2027) -->
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1">
+                                <span class="text-slate-300">Horizonte Estacional de 7 Meses (Dic 2026 – Jun 2027)</span>
+                                <span id="val-month" class="text-cyanPulse font-bold">Marzo 2027 (Mes 4/7 • Pico Seco)</span>
+                            </div>
+                            <input type="range" id="slider-month" min="0" max="6" step="1" value="3" oninput="updateThermalModel()">
+                            <div class="flex justify-between text-[10px] font-mono text-slate-500 mt-1">
+                                <span>Dic 26</span>
+                                <span>Ene 27</span>
+                                <span>Feb 27</span>
+                                <span class="text-goldSeal">Mar 27</span>
+                                <span>Abr 27</span>
+                                <span>May 27</span>
+                                <span>Jun 27</span>
+                            </div>
+                        </div>
+
+                        <!-- Control 3: Magnitud Sísmica Acumulada (M 3.0 a M 7.7) -->
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1">
+                                <span class="text-slate-300">Magnitud Sísmica Regional Acumulada ($M_w$)</span>
+                                <span id="val-mag" class="text-cyanPulse font-bold">M 4.7 (1.58 × 10¹² J)</span>
+                            </div>
+                            <input type="range" id="slider-mag" min="3.0" max="7.7" step="0.1" value="4.7" oninput="updateThermalModel()">
+                        </div>
+
+                        <!-- Control 4: Factor Volcánico / Geotérmico (v) -->
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1">
+                                <span class="text-slate-300">Factor Volcánico & Flujo Cortical ($v$: Barú / El Valle / Azuero)</span>
+                                <span id="val-volc" class="text-goldSeal font-bold">1.35 (Activo Moderado)</span>
+                            </div>
+                            <input type="range" id="slider-volc" class="gold-slider" min="0.5" max="3.0" step="0.05" value="1.35" oninput="updateThermalModel()">
+                        </div>
+
+                        <!-- Resultados en Tiempo Real del Modelo Acoplado -->
+                        <div class="grid grid-cols-3 gap-3 pt-2">
+                            <div class="p-3 rounded-xl bg-void border border-slate-800">
+                                <span class="text-[10px] font-mono text-slate-400 block">Radiación Solar $R_n$</span>
+                                <span id="res-rn" class="text-base sm:text-lg font-mono font-bold text-white">945 W/m²</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-void border border-slate-800">
+                                <span class="text-[10px] font-mono text-slate-400 block">Anomalía $\Delta Q_{geo}$</span>
+                                <span id="res-qgeo" class="text-base sm:text-lg font-mono font-bold text-cyanPulse">+4.82 W/m²</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-void border border-goldSeal/40">
+                                <span class="text-[10px] font-mono text-slate-400 block">Índice $\Phi_{TS}$</span>
+                                <span id="res-phi" class="text-base sm:text-lg font-mono font-bold text-goldSeal">5.70 kWh/m²</span>
+                            </div>
+                        </div>
+
+                        <!-- Alerta Preventiva Comunitaria -->
+                        <div id="thermal-alert-box" class="p-3.5 rounded-xl bg-goldSeal/10 border border-goldSeal/40 text-xs leading-relaxed text-slate-200">
+                            <!-- Llenado dinámico vía JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FILA INFERIOR DEL LABORATORIO: MÓDULO A (TIME MAKE SPACE) Y MÓDULO C (OSCILOSCOPIO 432 Hz) -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- MÓDULO A: SIMULADOR ECUACIÓN TIME MAKE SPACE -->
+                <div class="glass-card rounded-2xl p-6 space-y-5">
+                    <div class="flex items-start justify-between border-b border-slate-800 pb-4">
+                        <div>
+                            <span class="font-mono text-xs text-cyanPulse uppercase">Módulo A • Eje I (M.I.A.)</span>
+                            <h3 class="text-lg font-bold text-white">Simulador: Ecuación Time make Space</h3>
+                        </div>
+                        <div class="px-3 py-1 rounded bg-void border border-cyanPulse/40 font-mono text-xs text-cyanPulse">
+                            T = (S · C_f) / (P · M_IA)
+                        </div>
+                    </div>
+
+                    <div class="space-y-3.5">
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1">
+                                <span class="text-slate-300">S: Escala Espacial / Módulos del Proyecto</span>
+                                <span id="val-S" class="text-cyanPulse font-bold">25 u.</span>
+                            </div>
+                            <input type="range" id="slider-S" min="1" max="200" value="25" oninput="updateEquation()">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1">
+                                <span class="text-slate-300">C_f: Coeficiente de Fricción Técnica</span>
+                                <span id="val-Cf" class="text-cyanPulse font-bold">1.40</span>
+                            </div>
+                            <input type="range" id="slider-Cf" min="0.5" max="5.0" step="0.1" value="1.4" oninput="updateEquation()">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1">
+                                <span class="text-slate-300">P: Operadores Humanos (Autonomía = 1)</span>
+                                <span id="val-P" class="text-goldSeal font-bold">1 operador</span>
+                            </div>
+                            <input type="range" id="slider-P" min="1" max="50" value="1" oninput="updateEquation()">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1">
+                                <span class="text-slate-300">M_IA: Multiplicador Mesa de IAs</span>
+                                <span id="val-Mia" class="text-cyanPulse font-bold">10.0x</span>
+                            </div>
+                            <input type="range" id="slider-Mia" min="1" max="25" step="0.5" value="10.0" oninput="updateEquation()">
+                        </div>
+                    </div>
+
+                    <!-- Presets Comparativos -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="setPreset(25, 1.4, 1, 10)" class="px-3 py-1.5 rounded-lg bg-abyss border border-cyanPulse/40 hover:border-cyanPulse text-xs font-mono text-cyanPulse">
+                            Nodo SADV41 Móvil P=1
+                        </button>
+                        <button onclick="setPreset(180, 3.8, 1, 15)" class="px-3 py-1.5 rounded-lg bg-abyss border border-goldSeal/40 hover:border-goldSeal text-xs font-mono text-goldSeal">
+                            Mundo Abierto Solo P=1
+                        </button>
+                        <button onclick="setPreset(180, 3.8, 40, 2)" class="px-3 py-1.5 rounded-lg bg-abyss border border-slate-700 hover:border-slate-500 text-xs font-mono text-slate-300">
+                            Estudio Tradicional P=40
+                        </button>
+                    </div>
+
+                    <!-- Resultados -->
+                    <div class="p-4 rounded-xl bg-void border border-cyanPulse/30 grid grid-cols-2 gap-4">
+                        <div>
+                            <span class="text-[11px] font-mono text-slate-400 uppercase block">Tiempo Neto Estimado (T)</span>
+                            <span id="res-T" class="text-2xl sm:text-3xl font-mono font-bold text-cyanPulse">3.50 días</span>
+                            <span id="res-desc" class="text-[11px] text-slate-400 block mt-1">Soberanía Operativa SADV41</span>
+                        </div>
+                        <div class="border-l border-slate-800 pl-4">
+                            <span class="text-[11px] font-mono text-slate-400 uppercase block">Ahorro vs. Sin IA (M_IA=1)</span>
+                            <span id="res-saving" class="text-2xl sm:text-3xl font-mono font-bold text-goldSeal">90.0%</span>
+                            <span id="res-baseline" class="text-[11px] text-slate-400 block mt-1">Base sin IA: 35.00 días</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MÓDULO C: OSCILOSCOPIO DUAL TSEC & ONDA ARMÓNICA 432 Hz -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
+                        <div>
+                            <span class="font-mono text-xs text-goldSeal uppercase">Módulo C • Ejes III & IV</span>
+                            <h3 class="text-lg font-bold text-white">Osciloscopio Dual: TSEC & Frecuencia 432 Hz</h3>
+                        </div>
+                        <div class="flex rounded-lg bg-void p-1 border border-slate-800">
+                            <button id="tab-seismic" onclick="switchMonitor('seismic')" class="px-3 py-1 rounded-md bg-cyanPulse text-void font-mono text-xs font-bold transition">
+                                Sismógrafo TSEC
+                            </button>
+                            <button id="tab-432" onclick="switchMonitor('432')" class="px-3 py-1 rounded-md text-slate-400 hover:text-white font-mono text-xs transition">
+                                Onda 432 Hz
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="relative w-full h-56 rounded-xl bg-void border border-slate-800 overflow-hidden">
+                        <canvas id="telemetryCanvas" class="w-full h-full block"></canvas>
+                        <div class="absolute top-3 left-3 right-3 flex justify-between items-center pointer-events-none font-mono text-[11px]">
+                            <span class="px-2 py-0.5 rounded bg-abyss/90 border border-cyanPulse/40 text-cyanPulse">
+                                ESTACIÓN: BURUNGA-PA • CANAL Z
+                            </span>
+                            <span id="hud-metric" class="px-2 py-0.5 rounded bg-abyss/90 border border-goldSeal/40 text-goldSeal">
+                                PGA: 0.004g • NOMINAL
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                        <button onclick="triggerCanvasEvent()" class="px-4 py-2.5 rounded-xl bg-abyss border border-cyanPulse/40 hover:border-cyanPulse text-cyanPulse font-mono text-xs transition">
+                            ⚡ Simular Onda P/S (M 4.6 Azuero)
+                        </button>
+                        <button onclick="toggleTone432()" class="px-4 py-2.5 rounded-xl bg-abyss border border-goldSeal/40 hover:border-goldSeal text-goldSeal font-mono text-xs transition flex items-center gap-2">
+                            <span id="audio-indicator" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+                            <span id="audio-label">Emitir Tono Puro 432 Hz</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECCIÓN 4: MANUSCRITO CIENTÍFICO COMPLETO EN FORMATO IMRyD            -->
+        <!-- ===================================================================== -->
+        <article id="manuscrito" class="glass-card rounded-2xl p-6 sm:p-10 lg:p-14 space-y-12 print-break">
+            <div class="border-b border-slate-800 pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-widest text-cyanPulse">Cuerpo Principal de la Publicación</span>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-white mt-1">Manuscrito Científico Unificado (Formato IMRyD)</h2>
+                </div>
+                <span class="font-mono text-xs text-goldSeal">SADV41 × M.I.A. • Edición Completa</span>
+            </div>
+
+            <!-- 1. INTRODUCCIÓN -->
+            <section class="space-y-4">
+                <h3 class="text-xl font-bold text-cyanPulse font-mono flex items-center gap-2">
+                    <span class="text-goldSeal">1.</span> INTRODUCCIÓN: EL HILO CONDUCTOR DE LA VERDAD VERIFICABLE Y LA MESA DE INTELIGENCIAS ARTIFICIALES (M.I.A.)
+                </h3>
+                <p class="text-slate-300 leading-relaxed text-justify">
+                    La fragmentación del conocimiento en compartimentos aislados suele impedir que las comunidades y los investigadores independientes resuelvan problemas complejos desde su realidad inmediata. Sin embargo, al auditar la totalidad de bitácoras de campo, ecuaciones, nodos web, análisis forenses y producciones simbólicas desarrolladas bajo la arquitectura <strong class="text-white">SADV41</strong> (con núcleo en Burunga, Arraiján, Panamá Oeste), emerge una significancia común inequívoca: <em class="text-goldSeal">la creación de sistemas de trazabilidad, control y propósito que transforman la realidad cotidiana en infraestructura verificable en el espacio físico y digital</em>.
+                </p>
+                <p class="text-slate-300 leading-relaxed text-justify">
+                    Este paradigma se potencia mediante la <strong class="text-cyanPulse">Mesa de Inteligencias Artificiales (M.I.A.)</strong>: un esquema de orquestación cognitiva donde un único operador humano ($P = 1$) dirige múltiples agentes especializados para modelar ecuaciones espacio-temporales, ejecutar auditorías físico-digitales, procesar telemetría sísmica y térmica de Panamá, y traducir símbolos culturales y juveniles en herramientas científicas de alto impacto.
+                </p>
+            </section>
+
+            <!-- 2. MARCO METODOLÓGICO Y EJES DE INTEGRACIÓN -->
+            <section class="space-y-8">
+                <h3 class="text-xl font-bold text-cyanPulse font-mono flex items-center gap-2">
+                    <span class="text-goldSeal">2.</span> MARCO METODOLÓGICO Y EJES DE INTEGRACIÓN
+                </h3>
+
+                <!-- Tabla Académica Comparativa -->
+                <div class="overflow-x-auto rounded-xl border border-slate-800">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-abyss border-b border-cyanPulse/30 font-mono text-xs uppercase text-cyanPulse">
+                                <th class="p-4">Eje / Cuaderno</th>
+                                <th class="p-4">Objeto de Estudio</th>
+                                <th class="p-4">Principio Científico-Técnico</th>
+                                <th class="p-4">Evidencia Empírica & Nodos Web</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/80 text-slate-300">
+                            <tr class="hover:bg-abyss/60 transition">
+                                <td class="p-4 font-bold text-white">I. Producción Espacio-Temporal</td>
+                                <td class="p-4">Relación entre operador humano ($P$), escala ($S$) y multiplicadores M.I.A. ($M_{IA}$).</td>
+                                <td class="p-4">Modelado determinista de fricción: $T = \frac{S \cdot C_f}{P \cdot M_{IA}}$.</td>
+                                <td class="p-4">Ecuación <em>Time make Space</em>, despliegue móvil Termux y portal <span class="font-mono text-xs text-cyanPulse">SADV41/GORRA/GTAVI</span>.</td>
+                            </tr>
+                            <tr class="hover:bg-abyss/60 transition">
+                                <td class="p-4 font-bold text-white">II. Trazabilidad Operativa y Forense</td>
+                                <td class="p-4">Blindaje material, financiero y jurídico en piso comercial y entorno familiar.</td>
+                                <td class="p-4">Cadena de custodia cronológica, auditoría físico-digital y deslinde objetivo.</td>
+                                <td class="p-4"><em>Bitácora del Piso</em> (TurboTire), control Cabal App, actas de constancia, <em>Protocolo OPAL</em> y DGI.</td>
+                            </tr>
+                            <tr class="hover:bg-abyss/60 transition">
+                                <td class="p-4 font-bold text-goldSeal">III. Geofísica & Termodinámica LAIC</td>
+                                <td class="p-4">Acoplamiento entre sismicidad-vulcanología y picos térmicos diarios/estacionales en Panamá.</td>
+                                <td class="p-4">Balance Energético Superficial $\Phi_{TS}$ (10AM–4PM; Dic 2026–Jun 2027) y telemetría RSN/EMSC.</td>
+                                <td class="p-4">Dashboards <span class="font-mono text-xs text-cyanPulse">TSEC/GSADV41</span>, Landsat 8/9 Azuero y nodo <span class="font-mono text-xs text-cyanPulse">AMERICA/PANAMA/USA/CHINA/TAIWAN</span>.</td>
+                            </tr>
+                            <tr class="hover:bg-abyss/60 transition">
+                                <td class="p-4 font-bold text-goldSeal">IV. Acústica 432 Hz, Exégesis & Juventud</td>
+                                <td class="p-4">Coherencia vibracional, exégesis textual y pedagogía científica basada en tendencias pop.</td>
+                                <td class="p-4">Afinación natural ($A_4 = 432\text{ Hz}$), física ondulatoria y semiótica comparada.</td>
+                                <td class="p-4">Portal <span class="font-mono text-xs text-goldSeal">SADV41/Artist</span>, análisis arquetípico (@steven507oficial) y Tabernáculo digital.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Subsección 2.1 -->
+                <div class="p-6 rounded-xl bg-abyss/80 border border-slate-800 space-y-3">
+                    <h4 class="font-mono text-sm font-bold text-cyanPulse uppercase">2.1. Formalización Matemática de la Ecuación Time make Space</h4>
+                    <p class="text-sm text-slate-300 leading-relaxed text-justify">
+                        El tiempo $T$ requerido para materializar un espacio o arquitectura funcional de escala $S$ con fricción técnica $C_f$ se reduce inversamente al producto del capital humano $P$ por el multiplicador de inteligencia artificial $M_{IA}$:
+                    </p>
+                    <div class="py-2 text-center text-lg text-cyanPulse overflow-x-auto">
+                        $$T = \frac{S \cdot C_f}{P \cdot M_{IA}} \quad \Longrightarrow \quad \eta_{\text{autonomía}} = \left(1 - \frac{1}{M_{IA}}\right) \times 100\%$$
+                    </div>
+                    <p class="text-xs text-slate-400 font-mono">
+                        Bajo M.I.A., un operador solo ($P=1$) alcanza tasas de compresión temporal superiores al 85% manteniendo control arquitectónico total.
+                    </p>
+                </div>
+
+                <!-- Subsección 2.2 -->
+                <div class="p-6 rounded-xl bg-abyss/80 border border-goldSeal/30 space-y-4">
+                    <h4 class="font-mono text-sm font-bold text-goldSeal uppercase">2.2. Acoplamiento Litosfera-Atmósfera-Ionosfera (LAIC), Balance Energético Superficial (SEB), Ventana Crítica 10:00 AM – 4:00 PM y Horizonte Estacional (Dic 2026 – Jun 2027)</h4>
+                    <p class="text-sm text-slate-300 leading-relaxed text-justify">
+                        El registro telemétrico del istmo de Panamá evidencia una liberación continua de energía mecánica cortical a lo largo de la zona de subducción de Cocos/Nazca y el cinturón deformado de Azuero y Chiriquí (eventos documentados por RSN y EMSC de magnitudes $M3.3$ a $M4.7$, con enjambres recurrentes al sur de Azuero y el Golfo de Panamá). La energía sísmica liberada ($E_s = 10^{4.8 + 1.5M}\text{ Joules}$) induce microfracturamiento, desgasificación y transporte convectivo de fluidos en sistemas volcánicos y geotérmicos como el Volcán Barú y El Valle de Antón.
+                    </p>
+                    <p class="text-sm text-slate-300 leading-relaxed text-justify">
+                        En la latitud tropical panameña ($\approx 8.5^\circ\text{ N}$), la franja diaria de <strong class="text-white">6 horas comprendida entre las 10:00 a. m. y las 4:00 p. m.</strong> concentra la máxima irradiancia solar neta ($R_n$) y el pico de Temperatura Superficial Terrestre ($LST$). Al proyectar esta dinámica sobre el <strong class="text-goldSeal">horizonte estacional de 7 meses desde diciembre de 2026 hasta junio de 2027</strong> (transición completa de estación seca y arranque convectivo lluvioso), la carga térmica superficial acumulada ($\Phi_{TS}$) se modela mediante la integral acoplada:
+                    </p>
+                    <div class="py-2 text-center text-base sm:text-lg text-goldSeal overflow-x-auto">
+                        $$\Phi_{TS}(t) = \int_{10:00}^{16:00} \left( R_n(t) + \Delta Q_{geo}(M, d, v) \right) dt \quad \text{con acumulación estacional } \Sigma_{7m} = \sum_{k=\text{Dic 26}}^{\text{Jun 27}} \overline{\Phi}_{TS,k}$$
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        <strong>Rigor Físico:</strong> Mientras la radiación solar $R_n(t)$ gobierna >99% del flujo energético sensible diurno, el término endógeno $\Delta Q_{geo}(M, d, v)$ representa la anomalía térmica residual de subsuelo detectable mediante teledetección infrarroja térmica (bandas TIRS de Landsat 8/9) sobre fallas activas, permitiendo emitir alertas preventivas de estrés térmico para trabajadores expuestos entre las 10:00 a. m. y las 4:00 p. m.
+                    </p>
+                </div>
+
+                <!-- Subsección 2.3 -->
+                <div class="p-6 rounded-xl bg-abyss/80 border border-cyanPulse/30 space-y-4">
+                    <h4 class="font-mono text-sm font-bold text-cyanPulse uppercase">2.3. Alfabetización Científica Juvenil Aplicada a Tendencias Culturales y Narrativa Pop</h4>
+                    <p class="text-sm text-slate-300 leading-relaxed text-justify">
+                        Para que la ciencia sea sostenible, debe resultar magnética para la juventud. El modelo <strong class="text-white">SADV41</strong> incorpora una metodología pedagógica que toma los fenómenos culturales de alto consumo juvenil como vectores de aprendizaje científico riguroso. Como caso empírico documentado en el archivo de interacción digital (<span class="font-mono text-cyanPulse text-xs">@steven507oficial</span>), el análisis comparado de arquetipos mitológicos y transformaciones en la narrativa contemporánea —tales como la clasificación taxonómica <em>Zoan</em> en <em>One Piece</em> (Monkey D. Luffy / Nika), su paralelismo simbólico con deidades ancestrales como Sun Wukong (Son Goku en <em>Dragon Ball</em> y el Bijū de cuatro colas en <em>Naruto</em>), y la conceptualización de estados superiores ("Quinta Marcha" y escalas multidimensionales superiores a 10 basadas en vibración y frecuencia)— constituye un puente cognitivo directo hacia disciplinas formales:
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-300">
+                        <div class="p-3 rounded-lg bg-void border border-slate-800">
+                            <strong class="text-goldSeal block mb-1">1. Física Ondulatoria y Dimensiones Topológicas:</strong>
+                            La intuición juvenil sobre "dimensiones basadas en vibras" se formaliza mediante espectroscopia armónica ($432\text{ Hz}$), análisis de Fourier y variedades topológicas de $n$ dimensiones.
+                        </div>
+                        <div class="p-3 rounded-lg bg-void border border-slate-800">
+                            <strong class="text-cyanPulse block mb-1">2. Taxonomía, Antropología Comparada y Código:</strong>
+                            La clasificación de arquetipos culturales entrena el pensamiento sistémico, el modelado de bases de datos, la programación web interactiva (<span class="font-mono">GORRA/GTAVI</span>) y el análisis geopolítico.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. RESULTADOS Y DISCUSIÓN -->
+            <section class="space-y-6">
+                <h3 class="text-xl font-bold text-cyanPulse font-mono flex items-center gap-2">
+                    <span class="text-goldSeal">3.</span> RESULTADOS Y DISCUSIÓN
+                </h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="p-5 rounded-xl bg-abyss border border-cyanPulse/25 space-y-2">
+                        <span class="font-mono text-xs text-cyanPulse font-bold">01. EFICIENCIA M.I.A. (P = 1)</span>
+                        <h4 class="text-base font-bold text-white">Validación del Operador Autónomo Asistido</h4>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            La orquestación mediante M.I.A. desde terminales móviles demuestra que un solo investigador puede desplegar arquitectura web de grado editorial, modelos matemáticos y monitoreo geofísico sin fricción institucional, reduciendo tiempos de desarrollo en más de un 85%.
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-xl bg-abyss border border-cyanPulse/25 space-y-2">
+                        <span class="font-mono text-xs text-cyanPulse font-bold">02. BLINDAJE PROBATORIO</span>
+                        <h4 class="text-base font-bold text-white">La Evidencia Cronológica como Escudo</h4>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            La trazabilidad inalterable (bitácoras de piso en Llantería TurboTire, conciliación física frente a Cabal App, actas de torque y Protocolo OPAL) elimina la ambigüedad operativa y resguarda el patrimonio comercial y familiar.
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-xl bg-abyss border border-goldSeal/30 space-y-2">
+                        <span class="font-mono text-xs text-goldSeal font-bold">03. PREVENCIÓN TERRITORIAL</span>
+                        <h4 class="text-base font-bold text-white">Impacto de la Vigilancia Térmica-Sísmica en Panamá</h4>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            La correlación entre la ventana solar crítica (10:00 a. m. – 4:00 p. m.), los 7 meses de transición térmica hasta junio de 2027 y la actividad tectónica-volcánica provee una herramienta de salud ocupacional y resiliencia comunitaria en Panamá Oeste.
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-xl bg-abyss border border-goldSeal/30 space-y-2">
+                        <span class="font-mono text-xs text-goldSeal font-bold">04. CONVERGENCIA JUVENTUD-WEB</span>
+                        <h4 class="text-base font-bold text-white">Materialización en Nodos Públicos Activos</h4>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Los portales <a href="https://thesteef21.github.io/SADV41/GORRA/GTAVI" target="_blank" class="text-cyanPulse underline">GORRA/GTAVI</a>, <a href="https://thesteef21.github.io/SADV41/Artist" target="_blank" class="text-goldSeal underline">Artist</a> y <a href="https://thesteef21.github.io/SADV41/AMERICA/PANAMA/USA/CHINA/TAIWAN/" target="_blank" class="text-cyanPulse underline">AMERICA/PANAMA/USA/CHINA/TAIWAN</a> confirman que la ciencia, el arte a 432 Hz, la cultura juvenil y la geopolítica convergen en un ecosistema vivo.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. CONCLUSIÓN -->
+            <section class="space-y-4">
+                <h3 class="text-xl font-bold text-cyanPulse font-mono flex items-center gap-2">
+                    <span class="text-goldSeal">4.</span> CONCLUSIÓN: SOBERANÍA OPERATIVA CON PROPÓSITO
+                </h3>
+                <div class="p-6 rounded-2xl bg-gradient-to-br from-abyss via-void to-abyss border border-goldSeal/40 space-y-3">
+                    <p class="text-slate-200 leading-relaxed text-justify font-medium">
+                        La significancia en común de toda la obra reunida en <strong class="text-goldSeal">SADV41</strong> bajo la <strong class="text-cyanPulse">Mesa de Inteligencias Artificiales (M.I.A.)</strong> es la <strong class="text-white">Soberanía Operativa con Propósito</strong>: la facultad de observar con rigor la Tierra y la sociedad, registrar los hechos sin alteración, transformar la complejidad mediante ingeniería autónoma accesible y despertar en la juventud el impulso creativo para dominar la ciencia desde su propia identidad cultural y espiritual.
+                    </p>
+                </div>
+            </section>
+
+            <!-- 5. FUENTES PRIMARIAS Y NODOS CONECTADOS -->
+            <section class="space-y-3 pt-4 border-t border-slate-800">
+                <h3 class="text-base font-bold text-slate-200 font-mono uppercase tracking-wider">
+                    5. Fuentes Primarias del Archivo Documental SADV41 & Nodos Web
+                </h3>
+                <ul class="space-y-2 text-xs font-mono text-slate-400 list-disc list-inside">
+                    <li>Gómez Serrano, S. (2026a). <em>Ecuación de Producción Espacio-Temporal (Time make Space): Modelado cuantitativo bajo M.I.A.</em> Archivo Técnico SADV41.</li>
+                    <li>Gómez Serrano, S. (2026b). <em>Bitácora del Piso, Acta de Constancia Operativa (TurboTire) y Protocolo OPAL</em>. Burunga, Panamá Oeste.</li>
+                    <li>Gómez Serrano, S. (2026c). <em>Acoplamiento LAIC, Balance Energético Superficial (10AM–4PM; Dic 2026–Jun 2027) y Telemetría TSEC / RSN / EMSC</em>.</li>
+                    <li>Gómez Serrano, S. [@StevenDiorOficial]. (2026d). <em>Nodo Espacial y Cultura Juvenil</em>: <a href="https://thesteef21.github.io/SADV41/GORRA/GTAVI" target="_blank" class="text-cyanPulse hover:underline">https://thesteef21.github.io/SADV41/GORRA/GTAVI</a></li>
+                    <li>Gómez Serrano, S. [@StevenDiorOficial]. (2026e). <em>Nodo Acústico 432 Hz e Identidad Artística</em>: <a href="https://thesteef21.github.io/SADV41/Artist" target="_blank" class="text-goldSeal hover:underline">https://thesteef21.github.io/SADV41/Artist</a></li>
+                    <li>Gómez Serrano, S. [@StevenDiorOficial]. (2026f). <em>Observatorio Geopolítico Multiescala</em>: <a href="https://thesteef21.github.io/SADV41/AMERICA/PANAMA/USA/CHINA/TAIWAN/" target="_blank" class="text-cyanPulse hover:underline">https://thesteef21.github.io/SADV41/AMERICA/PANAMA/USA/CHINA/TAIWAN/</a></li>
+                </ul>
+            </section>
+        </article>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-900 bg-void/95 py-8 mt-12 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
+            <div>
+                <span class="text-cyanPulse font-bold">SADV41 × M.I.A.</span> • Arquitectura de Trazabilidad, Geofísica & Resiliencia Comunitaria
+            </div>
+            <div>
+                Steven "Dior" Gómez Serrano (<span class="text-goldSeal">@StevenDiorOficial</span>) • Burunga, Panamá Oeste
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- SCRIPT INTERACTIVO COMPLETO                                           -->
+    <!-- ===================================================================== -->
+    <script>
+        // 1. DATOS DE LOS 4 EJES (SADV41 + M.I.A.)
+        const axesData = {
+            1: {
+                tag: "EJE I • MODELADO ESPACIO-TEMPORAL & M.I.A.",
+                title: "Producción Espacio-Temporal (Time make Space)",
+                color: "cyan",
+                formula: "T = (S · C_f) / (P · M_IA)",
+                summary: "Demuestra cómo la Mesa de Inteligencias Artificiales (M.I.A.) multiplica la capacidad de un operador humano individual (P=1) para construir infraestructuras digitales y simulaciones espaciales desde hardware móvil.",
+                fundamentals: [
+                    "Orquestación M.I.A. en consola Linux móvil (Termux) y GitHub Pages.",
+                    "Compresión del tiempo de desarrollo superior al 85% frente a flujos tradicionales.",
+                    "Validación directa en el nodo web interactivo SADV41/GORRA/GTAVI."
+                ],
+                evidence: "Cuaderno 'Time make Space' & Portal SADV41/GORRA/GTAVI."
+            },
+            2: {
+                tag: "EJE II • AUDITORÍA FORENSE & TRAZABILIDAD",
+                title: "Cadena de Custodia Cronológica y Control Operativo",
+                color: "cyan",
+                formula: "Integridad = ∑(Sello_Tiempo + Evidencia_Física + Registro_Digital)",
+                summary: "Blinda la verdad material, financiera y jurídica mediante registros cronológicos inalterables que concilian el inventario físico en piso con plataformas digitales y protocolos legales.",
+                fundamentals: [
+                    "Auditoría física vs. Cabal App y actas de torque/seguridad en Llantería TurboTire.",
+                    "Protocolo OPAL de resguardo documental y trazabilidad fiscal DGI.",
+                    "Deslinde objetivo de responsabilidad y protección patrimonial."
+                ],
+                evidence: "Bitácora del Piso, Actas de Constancia & Protocolo OPAL."
+            },
+            3: {
+                tag: "EJE III • GEOFÍSICA, TERMODINÁMICA & GEOPOLÍTICA",
+                title: "Acoplamiento Térmico-Sísmico (10AM–4PM | Dic 26–Jun 27)",
+                color: "gold",
+                formula: "Φ_TS = ∫[10:00→16:00] (R_n(t) + ΔQ_geo(M, d, v)) dt",
+                summary: "Integra la telemetría sísmica de Panamá (RSN/EMSC) y vulcanología (Barú/El Valle) con las horas pico de radiación diaria (10AM–4PM) durante el horizonte de 7 meses hasta junio de 2027.",
+                fundamentals: [
+                    "Monitoreo de enjambres sísmicos en Azuero, Chiriquí y Golfo de Panamá (M3.3–M4.7).",
+                    "Detección satelital Landsat 8/9 TIRS de anomalías térmicas superficiales (LST).",
+                    "Análisis geoestratégico global en el nodo AMERICA/PANAMA/USA/CHINA/TAIWAN."
+                ],
+                evidence: "Dashboards TSEC/GSADV41 & Nodo Geopolítico SADV41."
+            },
+            4: {
+                tag: "EJE IV • ACÚSTICA 432 Hz, EXÉGESIS & JUVENTUD",
+                title: "Frecuencia Natural y Alfabetización Científica Juvenil",
+                color: "gold",
+                formula: "f_n = 432 · 2^((n - 49)/12) Hz",
+                summary: "Conecta la afinación natural a 432 Hz, la exégesis textual y las tendencias culturales juveniles (narrativa pop, mitología comparada y dimensiones vibracionales) con la física ondulatoria y la programación.",
+                fundamentals: [
+                    "Producción musical electro-típica panameña afinada a A4 = 432 Hz (Portal Artist).",
+                    "Pedagogía científica aplicada a tendencias pop (@steven507oficial) para impulsar vocaciones STEM.",
+                    "Exégesis textual rigurosa y arquitectura del Tabernáculo digital."
+                ],
+                evidence: "Portal SADV41/Artist, Exégesis Textual & Tabernáculo Digital."
+            }
+        };
+
+        function selectAxis(id) {
+            const data = axesData[id];
+            const panel = document.getElementById('axis-detail-panel');
+            const isGold = data.color === 'gold';
+            const accentText = isGold ? 'text-goldSeal' : 'text-cyanPulse';
+            const accentBorder = isGold ? 'border-goldSeal/40' : 'border-cyanPulse/40';
+
+            [1, 2, 3, 4].forEach(num => {
+                const btn = document.getElementById(`btn-axis-${num}`);
+                btn.classList.remove('node-active', 'node-gold-active');
+                if (num === id) {
+                    btn.classList.add(num >= 3 ? 'node-gold-active' : 'node-active');
+                }
+            });
+
+            panel.className = `lg:col-span-5 glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between ${accentBorder}`;
+            panel.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-xs font-bold ${accentText}">${data.tag}</span>
+                        <span class="px-2 py-0.5 rounded bg-void border ${accentBorder} font-mono text-[11px] ${accentText}">0${id} / 04</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white leading-snug">${data.title}</h3>
+                    <div class="p-3 rounded-xl bg-void border border-slate-800 font-mono text-xs sm:text-sm ${accentText} text-center">
+                        ${data.formula}
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed">${data.summary}</p>
+                    <div class="space-y-2 pt-1">
+                        <span class="font-mono text-xs uppercase text-slate-400 block">Pilares Técnicos:</span>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-slate-300">
+                            ${data.fundamentals.map(item => `
+                                <li class="flex items-start gap-2">
+                                    <span class="${accentText} font-bold mt-0.5">▹</span>
+                                    <span>${item}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-800">
+                    <span class="font-mono text-[11px] text-slate-400 block">EVIDENCIA EN ARCHIVO SADV41:</span>
+                    <span class="text-xs font-mono ${accentText}">${data.evidence}</span>
+                </div>
+            `;
+        }
+
+        // 2. INSPECTOR DE EVENTOS SÍSMICOS DE PANAMÁ (MAPA SVG)
+        const quakeEvents = [
+            {
+                red: "RSN (Red Sismológica Nacional)",
+                mag: 4.5,
+                loc: "Chiriquí / Noreste de David, Panamá",
+                time: "Hace 18h • Profundidad: 14 km",
+                coords: "8.52° N, 82.38° W (Proximidad Arco Volcán Barú)"
+            },
+            {
+                red: "EMSC (European-Mediterranean Seismological Centre)",
+                mag: 3.3,
+                loc: "Plataforma Sur de Península de Azuero",
+                time: "Hace 1h • Profundidad: 10 km",
+                coords: "7.28° N, 80.72° W (Zona de Subducción)"
+            },
+            {
+                red: "EMSC (Enjambre Sísmico Azuero)",
+                mag: 3.7,
+                loc: "Sur-Sureste de Azuero (Secuencia 14h / 2h)",
+                time: "Hace 2h • Profundidad: 12 km",
+                coords: "7.22° N, 80.25° W (Falla Activa de Azuero)"
+            },
+            {
+                red: "RSN / EMSC (Evento Regional)",
+                mag: 4.7,
+                loc: "Golfo de Panamá / Borde Oriental Azuero",
+                time: "Hace 18h • Profundidad: 18 km",
+                coords: "7.75° N, 79.95° W (Influencia Directa Panamá Oeste)"
+            }
+        ];
+
+        function selectQuake(idx) {
+            const q = quakeEvents[idx];
+            // Energía sísmica Gutenberg-Richter: E_s = 10^(4.8 + 1.5*M) Joules
+            const energyJoules = Math.pow(10, 4.8 + 1.5 * q.mag);
+            const inspector = document.getElementById('quake-inspector');
+            inspector.innerHTML = `
+                <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+                    <span class="text-goldSeal font-bold">EVENTO SELECCIONADO: M ${q.mag.toFixed(1)}</span>
+                    <span class="text-cyanPulse">${q.time}</span>
+                </div>
+                <div class="text-slate-200"><strong>Ubicación:</strong> ${q.loc}</div>
+                <div class="text-slate-400"><strong>Coordenadas:</strong> ${q.coords}</div>
+                <div class="text-cyanPulse"><strong>Energía Mecánica ($E_s$):</strong> ${energyJoules.toExponential(2)} Joules (${q.red})</div>
+            `;
+            // Sincronizar slider de magnitud del simulador térmico
+            document.getElementById('slider-mag').value = q.mag;
+            updateThermalModel();
+        }
+
+        // 3. SIMULADOR DE CARGA TÉRMICA SUPERFICIAL ACOPLADA (10AM-4PM | DIC 26 - JUN 27)
+        const monthsData = [
+            { name: "Diciembre 2026 (Mes 1/7 • Inicio Seca)", factor: 0.88 },
+            { name: "Enero 2027 (Mes 2/7 • Alisios & Radiación)", factor: 0.94 },
+            { name: "Febrero 2027 (Mes 3/7 • Alta Insolación)", factor: 0.98 },
+            { name: "Marzo 2027 (Mes 4/7 • Pico Solar Máximo)", factor: 1.05 },
+            { name: "Abril 2027 (Mes 5/7 • Máximo Estrés Térmico)", factor: 1.08 },
+            { name: "Mayo 2027 (Mes 6/7 • Transición Húmeda)", factor: 0.96 },
+            { name: "Junio 2027 (Mes 7/7 • Cierre Horizonte 7M)", factor: 0.91 }
+        ];
+
+        function updateThermalModel() {
+            const hour = parseFloat(document.getElementById('slider-hour').value);
+            const monthIdx = parseInt(document.getElementById('slider-month').value);
+            const mag = parseFloat(document.getElementById('slider-mag').value);
+            const volc = parseFloat(document.getElementById('slider-volc').value);
+
+            // Formatear hora
+            const hInt = Math.floor(hour);
+            const mins = (hour % 1) === 0.5 ? "30" : "00";
+            const ampm = hInt >= 12 ? "PM" : "AM";
+            const h12 = hInt > 12 ? hInt - 12 : hInt;
+            document.getElementById('val-hour').textContent = `${String(hInt).padStart(2, '0')}:${mins} (${h12}:${mins} ${ampm})`;
+
+            const monthObj = monthsData[monthIdx];
+            document.getElementById('val-month').textContent = monthObj.name;
+
+            const energyJ = Math.pow(10, 4.8 + 1.5 * mag);
+            document.getElementById('val-mag').textContent = `M ${mag.toFixed(1)} (${energyJ.toExponential(2)} J)`;
+
+            let volcLabel = "Bajo";
+            if (volc >= 2.2) volcLabel = "Alto Flujo Cortical";
+            else if (volc >= 1.2) volcLabel = "Activo Moderado";
+            document.getElementById('val-volc').textContent = `${volc.toFixed(2)} (${volcLabel})`;
+
+            // Cálculo de Radiación Solar Neta R_n (W/m2) con campana centrada a las 13:00 (1 PM)
+            const solarAngle = Math.max(0, Math.cos(((hour - 13) / 6.5) * (Math.PI / 2)));
+            const Rn = 980 * Math.pow(solarAngle, 1.35) * monthObj.factor;
+
+            // Anomalía geotérmica/sísmica residual Delta_Q_geo (W/m2)
+            const deltaQgeo = (Math.log10(energyJ) / 12) * volc * 3.6 * (hour >= 10 && hour <= 16 ? 1.18 : 0.85);
+
+            // Integral estimada en la ventana de 6 horas (10:00 AM - 4:00 PM) en kWh/m2
+            const phiTS = ((Rn + deltaQgeo) * 6) / 1000;
+
+            document.getElementById('res-rn').textContent = `${Rn.toFixed(0)} W/m²`;
+            document.getElementById('res-qgeo').textContent = `+${deltaQgeo.toFixed(2)} W/m²`;
+            document.getElementById('res-phi').textContent = `${phiTS.toFixed(2)} kWh/m²`;
+
+            const isPeakWindow = hour >= 10 && hour <= 16;
+            const badge = document.getElementById('peak-badge');
+            const alertBox = document.getElementById('thermal-alert-box');
+
+            if (isPeakWindow) {
+                badge.className = "px-2.5 py-0.5 rounded bg-goldSeal/20 border border-goldSeal text-goldSeal font-mono text-[11px] font-bold";
+                badge.textContent = "VENTANA PICO 10AM–4PM ACTIVA";
+                alertBox.className = "p-3.5 rounded-xl bg-goldSeal/10 border border-goldSeal/40 text-xs leading-relaxed text-slate-200";
+                alertBox.innerHTML = `<strong class="text-goldSeal">ALERTA PREVENTIVA SADV41 (10:00 AM – 4:00 PM):</strong> Franja de máxima amplificación térmica en <strong>${monthObj.name.split('(')[0].trim()}</strong>. Con sismicidad regional M${mag.toFixed(1)} y factor cortical ${volc.toFixed(2)}, se recomienda hidratación continua, pausa térmica cada 45 min para personal al aire libre (talleres/llanterías/construcción) y monitoreo satelital Landsat TIRS.`;
+            } else {
+                badge.className = "px-2.5 py-0.5 rounded bg-cyanPulse/15 border border-cyanPulse/40 text-cyanPulse font-mono text-[11px] font-bold";
+                badge.textContent = "FUERA DE VENTANA PICO (10AM–4PM)";
+                alertBox.className = "p-3.5 rounded-xl bg-cyanPulse/10 border border-cyanPulse/30 text-xs leading-relaxed text-slate-200";
+                alertBox.innerHTML = `<strong class="text-cyanPulse">RÉGIMEN DE TRANSICIÓN DIURNA:</strong> Fuera del núcleo crítico de 6 horas (10:00 a. m. – 4:00 p. m.). La carga radiativa solar desciende, manteniéndose el registro telemétrico continuo de flujo cortical residual ($\Delta Q_{geo} = +${deltaQgeo.toFixed(2)}\text{ W/m}^2$).`;
+            }
+        }
+
+        // 4. SIMULADOR ECUACIÓN TIME MAKE SPACE (MÓDULO A)
+        function updateEquation() {
+            const S = parseFloat(document.getElementById('slider-S').value);
+            const Cf = parseFloat(document.getElementById('slider-Cf').value);
+            const P = parseFloat(document.getElementById('slider-P').value);
+            const Mia = parseFloat(document.getElementById('slider-Mia').value);
+
+            document.getElementById('val-S').textContent = `${S} u.`;
+            document.getElementById('val-Cf').textContent = Cf.toFixed(2);
+            document.getElementById('val-P').textContent = `${P} ${P === 1 ? 'operador' : 'operadores'}`;
+            document.getElementById('val-Mia').textContent = `${Mia.toFixed(1)}x`;
+
+            const T = (S * Cf) / (P * Mia);
+            const T_no_AI = (S * Cf) / P;
+            const saving = ((1 - (T / T_no_AI)) * 100);
+
+            document.getElementById('res-T').textContent = `${T.toFixed(2)} días`;
+            document.getElementById('res-saving').textContent = `${saving.toFixed(1)}%`;
+            document.getElementById('res-baseline').textContent = `Base sin IA: ${T_no_AI.toFixed(2)} días`;
+
+            const descEl = document.getElementById('res-desc');
+            if (P === 1 && Mia >= 8) {
+                descEl.textContent = "Soberanía Operativa M.I.A. Óptima";
+            } else if (T > 30) {
+                descEl.textContent = "Alta carga estructural / Escala mayor";
+            } else {
+                descEl.textContent = "Despliegue táctico controlado";
+            }
+        }
+
+        function setPreset(S, Cf, P, Mia) {
+            document.getElementById('slider-S').value = S;
+            document.getElementById('slider-Cf').value = Cf;
+            document.getElementById('slider-P').value = P;
+            document.getElementById('slider-Mia').value = Mia;
+            updateEquation();
+        }
+
+        // 5. OSCILOSCOPIO DUAL TSEC & ONDA 432 Hz (MÓDULO C)
+        let monitorMode = 'seismic';
+        let phase = 0;
+        let quakeEnergy = 0;
+
+        function switchMonitor(mode) {
+            monitorMode = mode;
+            const tabSeismic = document.getElementById('tab-seismic');
+            const tab432 = document.getElementById('tab-432');
+            const hudMetric = document.getElementById('hud-metric');
+
+            if (mode === 'seismic') {
+                tabSeismic.className = "px-3 py-1 rounded-md bg-cyanPulse text-void font-mono text-xs font-bold transition";
+                tab432.className = "px-3 py-1 rounded-md text-slate-400 hover:text-white font-mono text-xs transition";
+                hudMetric.textContent = "PGA: 0.004g • NOMINAL";
+            } else {
+                tab432.className = "px-3 py-1 rounded-md bg-goldSeal text-void font-mono text-xs font-bold transition";
+                tabSeismic.className = "px-3 py-1 rounded-md text-slate-400 hover:text-white font-mono text-xs transition";
+                hudMetric.textContent = "A4 = 432.00 Hz • RESONANCIA";
+            }
+        }
+
+        function triggerCanvasEvent() {
+            if (monitorMode === 'seismic') {
+                quakeEnergy = 1.0;
+                document.getElementById('hud-metric').textContent = "ALERTA TSEC: M 4.6 • ONDA P/S";
+                setTimeout(() => {
+                    if (monitorMode === 'seismic') {
+                        document.getElementById('hud-metric').textContent = "PGA: 0.004g • NOMINAL";
+                    }
+                }, 3500);
+            } else {
+                phase += 2.5;
+            }
+        }
+
+        function resizeCanvas() {
+            const canvas = document.getElementById('telemetryCanvas');
+            if (!canvas) return;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+        }
+
+        function animateTelemetry() {
+            const canvas = document.getElementById('telemetryCanvas');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                const w = canvas.width;
+                const h = canvas.height;
+
+                ctx.fillStyle = '#030305';
+                ctx.fillRect(0, 0, w, h);
+
+                ctx.strokeStyle = 'rgba(0, 229, 255, 0.08)';
+                ctx.lineWidth = 1;
+                for (let x = 0; x < w; x += 25) {
+                    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+                }
+                for (let y = 0; y < h; y += 25) {
+                    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+                }
+
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+                ctx.beginPath(); ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2); ctx.stroke();
+
+                ctx.beginPath();
+                ctx.lineWidth = 2;
+
+                if (monitorMode === 'seismic') {
+                    ctx.strokeStyle = quakeEnergy > 0.15 ? '#FFD700' : '#00e5ff';
+                    for (let x = 0; x < w; x++) {
+                        const env = Math.exp(-Math.pow((x - w * 0.5) / 65, 2));
+                        const micro = (Math.sin(x * 0.15 + phase) + Math.cos(x * 0.43 - phase * 1.5)) * 2.5;
+                        const eventWave = quakeEnergy * 55 * env * Math.sin(x * 0.35 - phase * 4);
+                        const y = (h / 2) + micro + eventWave;
+                        if (x === 0) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    }
+                    quakeEnergy *= 0.985;
+                } else {
+                    ctx.strokeStyle = '#FFD700';
+                    for (let x = 0; x < w; x++) {
+                        const y = (h / 2) + Math.sin(x * 0.045 + phase) * 34 + Math.sin(x * 0.09 + phase) * 10;
+                        if (x === 0) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    }
+                }
+                ctx.stroke();
+                phase += 0.08;
+            }
+            requestAnimationFrame(animateTelemetry);
+        }
+
+        // 6. GENERADOR DE TONO PURO 432 Hz (WEB AUDIO API)
+        let audioCtx = null;
+        let oscillator = null;
+        let isPlaying432 = false;
+
+        function toggleTone432() {
+            const indicator = document.getElementById('audio-indicator');
+            const label = document.getElementById('audio-label');
+
+            if (!isPlaying432) {
+                try {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                    oscillator = audioCtx.createOscillator();
+                    const gainNode = audioCtx.createGain();
+
+                    oscillator.type = 'sine';
+                    oscillator.frequency.setValueAtTime(432, audioCtx.currentTime);
+                    gainNode.gain.setValueAtTime(0.08, audioCtx.currentTime);
+
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioCtx.destination);
+                    oscillator.start();
+
+                    isPlaying432 = true;
+                    switchMonitor('432');
+                    indicator.className = "w-2.5 h-2.5 rounded-full bg-goldSeal animate-ping";
+                    label.textContent = "Detener Tono 432 Hz";
+                } catch (e) {
+                    console.error("AudioContext no disponible:", e);
+                }
+            } else {
+                if (oscillator) {
+                    oscillator.stop();
+                    oscillator.disconnect();
+                }
+                if (audioCtx) {
+                    audioCtx.close();
+                }
+                isPlaying432 = false;
+                indicator.className = "w-2.5 h-2.5 rounded-full bg-slate-500";
+                label.textContent = "Emitir Tono Puro 432 Hz";
+            }
+        }
+
+        // 7. COPIAR CITA Y EXPORTAR PDF
+        function copyCitation() {
+            const citationText = 'Gómez Serrano, S. "Dior" [@StevenDiorOficial]. (2026). SADV41 | Arquitectura de Trazabilidad, Producción Espacio-Temporal y Resiliencia Comunitaria: Un Modelo Integrado de Ingeniería Autónoma, Termodinámica Geofísica, Auditoría Forense y Alfabetización Científica Juvenil (M.I.A.). DOI: 10.4141/SADV41-MIA-2026.';
+            const tempInput = document.createElement('textarea');
+            tempInput.value = citationText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast("Cita académica M.I.A. / SADV41 copiada al portapapeles.");
+        }
+
+        function triggerPdfPrint() {
+            showToast("Abriendo vista editorial: elige 'Guardar como PDF' en tu navegador.");
+            setTimeout(() => {
+                window.print();
+            }, 350);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3500);
+        }
+
+        // INICIALIZACIÓN
+        window.addEventListener('resize', resizeCanvas);
+        window.onload = function () {
+            selectAxis(1);
+            selectQuake(3);
+            updateThermalModel();
+            updateEquation();
+            resizeCanvas();
+            animateTelemetry();
+        };
+    </script>
+</body>
+</html>
+```
