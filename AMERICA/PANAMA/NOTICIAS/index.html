@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SADV41 · Noticias Panamá</title>
 <style>
-:root{--bg:#0b0d12;--card:#141824;--gold:#d4af37;--txt:#e8e6df;--mut:#9aa0ad;--line:#262c3d;--red:#c0392b}
+:root{--bg:#0b0d12;--card:#141824;--gold:#d4af37;--txt:#e8e6df;--mut:#9aa0ad;--line:#262c3d;--red:#c0392b;--grn:#2e8b57}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 system-ui,sans-serif}
 header{padding:26px 16px 16px;text-align:center;border-bottom:1px solid var(--line)}
@@ -17,15 +17,21 @@ main{max-width:760px;margin:0 auto;padding:16px}
 .menu a{color:var(--gold);border:1px solid var(--gold);padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.9rem}
 .menu a.on{background:var(--gold);color:var(--bg)}
 article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
-.tag{display:inline-block;font-size:.72rem;letter-spacing:.08em;color:var(--bg);background:var(--gold);padding:2px 10px;border-radius:999px;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.tag,.est{display:inline-block;font-size:.72rem;letter-spacing:.08em;padding:2px 10px;border-radius:999px;font-weight:700}
+.tag{color:var(--bg);background:var(--gold)}
+.est{color:#fff;background:var(--grn)}
+.est.EN-VERIFICACION{background:#b7791f}
+.est.SIN-VERIFICAR{background:var(--red)}
 article h2{margin:10px 0 4px;font-size:1.15rem;line-height:1.3}
 .meta{color:var(--mut);font-size:.82rem;margin-bottom:10px}
 h3{font-size:.85rem;color:var(--gold);margin:14px 0 6px;letter-spacing:.05em;text-transform:uppercase}
 ul{margin:0;padding-left:20px}
 li{margin:6px 0}
-.box{background:#0f1320;border-left:3px solid var(--gold);padding:9px 12px;border-radius:6px;margin:6px 0}
-.box.warn{border-color:var(--red)}
+.box{background:#0f1320;border-left:3px solid var(--red);padding:9px 12px;border-radius:6px;margin:6px 0}
+.tel{display:inline-block;margin:4px 6px 0 0;border:1px solid var(--gold);color:var(--gold);padding:6px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.88rem}
 .src{display:inline-block;margin-top:12px;color:var(--bg);background:var(--gold);padding:9px 18px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.9rem}
+.msg{text-align:center;color:var(--mut);padding:30px 10px}
 footer{text-align:center;color:var(--mut);font-size:.78rem;padding:6px 16px 28px}
 </style>
 </head>
@@ -42,58 +48,56 @@ footer{text-align:center;color:var(--mut);font-size:.78rem;padding:6px 16px 28px
 <a href="https://thesteef21.github.io/SADV41/AMERICA/PANAMA/FUTBOL">Fútbol</a>
 <a href="../../../index.html">Inicio</a>
 </div>
-<div id="lista"></div>
+<div id="lista"><p class="msg">Cargando noticias…</p></div>
 </main>
 <footer>Resúmenes propios. El texto completo pertenece a cada medio: usa el botón de fuente.</footer>
 
 <script>
-/* Para añadir una noticia: copia un bloque {...} y ponlo arriba de la lista. */
-const NOTICIAS = [
-{
-  tag: "PROTECCIÓN DE LA NIÑEZ",
-  titulo: "¿Están seguros los menores en TikTok? Aldeas Infantiles SOS alerta sobre abuso sexual infantil",
-  fecha: "09/12/2026",
-  medio: "La Estrella de Panamá · Deborah Peña",
-  fuente: "https://www.laestrella.com.pa/mundo/america/estan-seguros-los-menores-en-tiktok-aldeas-infantiles-sos-alerta-sobre-abuso-sexual-infantil-IN27913128",
-  resumen: "Aldeas Infantiles SOS emitió un pronunciamiento regional de rechazo por la circulación de material de abuso sexual infantil y por el contacto inapropiado de adultos con menores en TikTok. Pide a gobiernos, plataformas y sociedad civil reforzar la prevención, la vigilancia y la protección de la niñez en entornos digitales.",
-  hechos: [
-    "La organización cita una investigación del medio español Maldita.es, cuya primera entrega salió el 9 de noviembre de 2026.",
-    "Según esa investigación (citada por la organización): 48 millones de visualizaciones de videos de abuso sexual infantil en 35 días; 1,183 videos documentados; 91 transmisiones en vivo de menores en 17 países, con solicitudes de adultos a cambio de dinero; más de 26 mil cuentas vinculadas a posibles conductas de abuso.",
-    "De una muestra de 50 videos denunciados a la plataforma, inicialmente solo 5 fueron eliminados.",
-    "El 13 de noviembre, la Fiscalía española presentó una denuncia contra TikTok Technologies Spain ante un tribunal de Madrid para investigar posibles delitos.",
-    "TikTok respondió, según EFE, que prohíbe este contenido y que usa tecnología para detectarlo y eliminarlo, y pidió a Maldita.es los resultados completos."
-  ],
-  alcance: "Las cifras provienen de la investigación de Maldita.es tal como las cita la organización y el medio; aquí no se verificaron de forma independiente. La denuncia en España es una investigación abierta, no una condena.",
-  accion: [
-    "Hablar con los menores sobre qué es una solicitud inapropiada y que pueden contarlo sin miedo a castigo.",
-    "Revisar la privacidad de sus cuentas y quién puede escribirles o verlos en vivo.",
-    "Usar las herramientas de reporte de la plataforma y guardar capturas como evidencia, sin reenviar el material.",
-    "Ante un caso real en Panamá, acudir a las autoridades competentes y a un abogado colegiado."
-  ]
-}
-];
-
 const cont = document.getElementById("lista");
 function el(t, c, txt){const e=document.createElement(t); if(c)e.className=c; if(txt!==undefined)e.textContent=txt; return e;}
 function lista(titulo, items){
   const f=document.createDocumentFragment();
   f.appendChild(el("h3","",titulo));
-  const ul=el("ul"); items.forEach(i=>ul.appendChild(el("li","",i))); f.appendChild(ul);
+  const ul=el("ul"); items.forEach(i=>ul.appendChild(el("li","",String(i)))); f.appendChild(ul);
   return f;
 }
-NOTICIAS.forEach(n=>{
-  const a=el("article");
-  a.appendChild(el("span","tag",n.tag));
-  a.appendChild(el("h2","",n.titulo));
-  a.appendChild(el("div","meta",n.fecha+" · "+n.medio));
-  a.appendChild(el("h3","","Resumen"));
-  a.appendChild(el("p","",n.resumen));
-  a.appendChild(lista("Hechos reportados",n.hechos));
-  const w=el("div","box warn"); w.appendChild(el("b","","Alcance: ")); w.appendChild(document.createTextNode(n.alcance)); a.appendChild(w);
-  a.appendChild(lista("Qué hacer como familia",n.accion));
-  const l=el("a","src","Leer en la fuente original"); l.href=n.fuente; l.target="_blank"; l.rel="noopener noreferrer"; a.appendChild(l);
-  cont.appendChild(a);
-});
+function ts(f){const p=String(f||"").split("/"); return p.length===3?new Date(p[2],p[1]-1,p[0]).getTime():0;}
+function urlSegura(u){try{const x=new URL(u); return (x.protocol==="https:"||x.protocol==="http:")?x.href:null;}catch(e){return null;}}
+
+function pintar(n){
+  const a=el("article"); if(n.id)a.id=n.id;
+  const r=el("div","row");
+  if(n.tag)r.appendChild(el("span","tag",n.tag));
+  if(n.estado){const e=el("span","est "+String(n.estado).replace(/\s+/g,"-").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase(),n.estado); r.appendChild(e);}
+  a.appendChild(r);
+  a.appendChild(el("h2","",n.titulo||""));
+  a.appendChild(el("div","meta",[n.fecha,n.medio].filter(Boolean).join(" · ")));
+  if(n.resumen){a.appendChild(el("h3","","Resumen")); a.appendChild(el("p","",n.resumen));}
+  if(n.hechos&&n.hechos.length)a.appendChild(lista("Hechos reportados",n.hechos));
+  if(n.alcance){const w=el("div","box"); w.appendChild(el("b","","Alcance: ")); w.appendChild(document.createTextNode(n.alcance)); a.appendChild(w);}
+  if(n.accion&&n.accion.length)a.appendChild(lista("Qué hacer",n.accion));
+  if(n.contactos&&n.contactos.length){
+    a.appendChild(el("h3","","Contactos"));
+    n.contactos.forEach(c=>{
+      const num=String(c.tel||"").replace(/[^\d+]/g,"");
+      if(!num)return;
+      const t=el("a","tel",(c.nombre||"Llamar")+": "+c.tel); t.href="tel:"+num; a.appendChild(t);
+    });
+  }
+  const u=urlSegura(n.fuente);
+  if(u){const l=el("a","src","Leer en la fuente original"); l.href=u; l.target="_blank"; l.rel="noopener noreferrer"; a.appendChild(l);}
+  return a;
+}
+
+fetch("noticias.json",{cache:"no-store"})
+ .then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+ .then(d=>{
+   cont.textContent="";
+   if(!Array.isArray(d)||!d.length){cont.appendChild(el("p","msg","Aún no hay noticias publicadas."));return;}
+   d.slice().sort((x,y)=>ts(y.fecha)-ts(x.fecha)).forEach(n=>cont.appendChild(pintar(n)));
+   if(location.hash){const t=document.getElementById(location.hash.slice(1)); if(t)t.scrollIntoView();}
+ })
+ .catch(e=>{cont.textContent=""; cont.appendChild(el("p","msg","No se pudo cargar noticias.json ("+e.message+"). Ábrelo desde la URL publicada, no como archivo local."));});
 </script>
 </body>
 </html>
