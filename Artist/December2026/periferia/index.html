@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SADV41 · Artist · December 2026</title>
+<title>SADV41 · Artist</title>
 <style>
 :root{--bg:#0b0d12;--gold:#d4af37;--cy:#00e5ff;--txt:#e8e6df;--mut:#9aa0ad;--line:#262c3d}
 *{box-sizing:border-box}
@@ -25,14 +25,15 @@ main{max-width:640px;margin:0 auto;padding:16px}
 .lv4{color:var(--gold);font-weight:700;border-left:3px solid var(--gold);padding-left:10px}
 .msg{color:var(--mut);text-align:center;font-family:system-ui,sans-serif}
 footer{text-align:center;color:var(--mut);font:12px system-ui,sans-serif;padding:8px 16px 30px}
-@media print{body{background:#fff;color:#111}.menu,.acc,footer small{display:none}h1,.lv3,.lv4{color:#111}.lv1,.lv2{color:#333}}
+@media print{body{background:#fff;color:#111}.menu,.acc{display:none}h1,.lv3,.lv4{color:#111}.lv1,.lv2{color:#333}}
 </style>
 </head>
 <body data-id="periferia">
 <header>
-<small>SADV41 · ARTIST · DECEMBER 2026</small>
+<small>SADV41 · ARTIST</small>
 <h1 id="tit">Cargando…</h1>
 <div class="meta" id="meta"></div>
+<div class="meta" id="crea"></div>
 </header>
 <main>
 <div class="menu">
@@ -49,9 +50,11 @@ footer{text-align:center;color:var(--mut);font:12px system-ui,sans-serif;padding
 (function(){
   var MARCAS=false; /* true = mostrar también los signos < > de la letra original */
   var ID=document.body.getAttribute('data-id'), raw='';
+  var MF=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
   function urlOk(u){try{var x=new URL(u);return x.protocol==='https:'?x.href:null;}catch(e){return null;}}
-
+  function fechaTxt(s){return s.dia?('0'+s.dia).slice(-2)+'/'+('0'+s.mes).slice(-2)+'/'+s.anio:MF[s.mes-1]+' '+s.anio;}
+  function creadaTxt(t){var m=/^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2}:\d{2})$/.exec(t||'');return m?m[3]+'/'+m[2]+'/'+m[1]+' · '+m[4]+' (hora de Panamá)':null;}
   function pintar(txt){
     var cont=document.getElementById('letra'); cont.textContent='';
     txt.replace(/\r/g,'').split(/\n\s*\n/).forEach(function(bloque){
@@ -60,22 +63,22 @@ footer{text-align:center;color:var(--mut);font:12px system-ui,sans-serif;padding
       bloque.split('\n').forEach(function(l){
         l=l.replace(/\s+$/,''); if(!l)return;
         var m=l.match(/^(<{1,4})(.*?)(>{0,4})$/), s;
-        if(m){ s=el('span','lv'+m[1].length, MARCAS?l:m[2].trim()); }
-        else { s=el('span','',l); }
+        if(m){ s=el('span','lv'+m[1].length, MARCAS?l:m[2].trim()); } else { s=el('span','',l); }
         p.appendChild(s);
       });
       cont.appendChild(p);
     });
   }
-
-  fetch('../canciones.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
-    var c=d.filter(function(x){return x.id===ID;})[0]; if(!c)return;
+  fetch('../../canciones.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(data){
+    var c=(data.canciones||[]).filter(function(x){return x.id===ID;})[0]; if(!c)return;
     document.title='SADV41 · '+c.titulo;
     document.getElementById('tit').textContent=(c.numero?'#'+c.numero+' ':'')+c.titulo;
-    document.getElementById('meta').textContent=[c.tipo,c.fecha].filter(Boolean).join(' · ');
-    var acc=document.getElementById('acc');
-    var u=urlOk(c.canal);
-    if(u){var a=el('a','btn cy','Ver en el canal');a.href=u;a.target='_blank';a.rel='noopener noreferrer';acc.appendChild(a);}
+    document.getElementById('meta').textContent=[c.tipo,fechaTxt(c)].filter(Boolean).join(' · ');
+    var cr=creadaTxt(c.creada);
+    document.getElementById('crea').textContent=cr?'Creada: '+cr:'Hora de creación: por registrar';
+    var acc=document.getElementById('acc'),u;
+    if((u=urlOk(c.post))){var a=el('a','btn cy','SADV41 ENSURANCE');a.href=u;a.target='_blank';a.rel='noopener noreferrer';acc.appendChild(a);}
+    if((u=urlOk(c.spotify))){var s=el('a','btn cy','Spotify');s.href=u;s.target='_blank';s.rel='noopener noreferrer';acc.appendChild(s);}
     var b=el('button','btn','Copiar letra');
     b.onclick=function(){
       function ok(){b.textContent='¡Copiada!';setTimeout(function(){b.textContent='Copiar letra';},1800);}
@@ -85,7 +88,6 @@ footer{text-align:center;color:var(--mut);font:12px system-ui,sans-serif;padding
     acc.appendChild(b);
     var pr=el('button','btn','Imprimir / PDF');pr.onclick=function(){window.print();};acc.appendChild(pr);
   }).catch(function(){document.getElementById('tit').textContent='SADV41 · Artist';});
-
   fetch('letra.txt',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();})
    .then(function(t){raw=t;pintar(t);})
    .catch(function(e){var c=document.getElementById('letra');c.textContent='';c.appendChild(el('p','msg','No se pudo cargar letra.txt ('+e.message+')'));});

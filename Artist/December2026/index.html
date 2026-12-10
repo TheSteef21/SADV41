@@ -16,7 +16,7 @@ main{max-width:640px;margin:0 auto;padding:16px}
 .menu{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 14px}
 .menu a{color:var(--gold);border:1px solid var(--gold);padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.86rem}
 .card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0;text-decoration:none;color:var(--txt)}
-.card:hover{border-color:var(--gold)}
+a.card:hover{border-color:var(--gold)}
 .card b{display:block;font:1.2rem Georgia,serif;color:var(--gold)}
 .card span{color:var(--mut);font-size:.82rem}
 .msg{color:var(--mut);text-align:center}
@@ -39,15 +39,18 @@ footer{text-align:center;color:var(--mut);font-size:.78rem;padding:10px 16px 30p
 </main>
 <footer>SADV41 by @StevenDiorOficial · Panamá 🇵🇦</footer>
 <script>
-fetch('canciones.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+fetch('../canciones.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
   var c=document.getElementById('lista');c.textContent='';
-  d.slice().sort(function(a,b){return (a.numero||0)-(b.numero||0);}).forEach(function(s){
-    var a=document.createElement('a');a.className='card';a.href=s.carpeta;
+  (d.canciones||[]).filter(function(s){return s.anio===2026&&s.mes===12;})
+   .sort(function(a,b){return (a.dia||0)-(b.dia||0)||(a.numero||0)-(b.numero||0);})
+   .forEach(function(s){
+    var a=document.createElement(s.ruta?'a':'div');a.className='card';
+    if(s.ruta)a.href='../'+s.ruta;
     var b=document.createElement('b');b.textContent=(s.numero?'#'+s.numero+' ':'')+s.titulo;a.appendChild(b);
-    var sp=document.createElement('span');sp.textContent=[s.tipo,s.fecha].filter(Boolean).join(' · ');a.appendChild(sp);
+    var sp=document.createElement('span');sp.textContent=s.tipo+(s.dia?' · '+('0'+s.dia).slice(-2)+'/12/2026':' · Diciembre 2026');a.appendChild(sp);
     c.appendChild(a);
   });
-}).catch(function(e){var c=document.getElementById('lista');c.textContent='No se pudo cargar canciones.json ('+e.message+')';});
+}).catch(function(e){document.getElementById('lista').textContent='No se pudo cargar canciones.json ('+e.message+')';});
 </script>
 </body>
 </html>
