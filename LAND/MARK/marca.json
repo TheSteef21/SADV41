@@ -1,4 +1,47 @@
 {
   "actualizado": "10/12/2026",
-  "imagenes": []
+  "imagenes": [
+    {
+      "archivo": "imgs/1796890570846.jpg",
+      "ancho": 2048,
+      "alto": 2048,
+      "formato": "cuadrada",
+      "titulo": "Imagen cuadrada 1"
+    },
+    {
+      "archivo": "imgs/1796891166415.jpg",
+      "ancho": 2048,
+      "alto": 2048,
+      "formato": "cuadrada",
+      "titulo": "Imagen cuadrada 2"
+    },
+    {
+      "archivo": "imgs/1796891218854.jpg",
+      "ancho": 1728,
+      "alto": 2304,
+      "formato": "afiche",
+      "titulo": "Afiche 1"
+    },
+    {
+      "archivo": "imgs/1796891870393.jpg",
+      "ancho": 1512,
+      "alto": 2688,
+      "formato": "story",
+      "titulo": "Story vertical 1"
+    },
+    {
+      "archivo": "imgs/1796891887522.jpg",
+      "ancho": 1512,
+      "alto": 2688,
+      "formato": "story",
+      "titulo": "Story vertical 2"
+    },
+    {
+      "archivo": "imgs/1796891899782.jpg",
+      "ancho": 1512,
+      "alto": 2688,
+      "formato": "story",
+      "titulo": "Story vertical 3"
+    }
+  ]
 }
