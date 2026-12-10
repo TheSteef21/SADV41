@@ -241,4 +241,23 @@
 <script src="https://thesteef21.github.io/SADV41/assets/sadv41-snake.js" defer></script>
   <script src="https://thesteef21.github.io/SADV41/spotify-referral-widget.js" defer></script>
 <script src="https://thesteef21.github.io/SADV41/BERI%C3%93N/FLOW/berion-widget.js"></script>
+<!-- SADV41-MIA:INICIO -->
+<section id="sadv41-mia-nodo" style="max-width:760px;margin:24px auto;padding:16px;background:#070A12;border:1px solid rgba(0,229,255,.3);border-radius:14px;color:#e2e8f0;font:14px/1.5 system-ui,sans-serif">
+<div style="font:600 11px monospace;letter-spacing:.15em;color:#00e5ff">SADV41 × M.I.A. · ID SADV41-MIA-2026 · 432 Hz</div>
+<h3 style="margin:8px 0 4px;font-size:17px;color:#FFD700">Arquitectura de Trazabilidad, Producción Espacio-Temporal y Resiliencia Comunitaria</h3>
+<p style="margin:0 0 8px;color:#cbd5e1">4 ejes: T=(S·Cf)/(P·M_IA) · Forense · LAIC 10:00–16:00 · 432 Hz.</p>
+<p id="sadv41-mia-avance" style="margin:0 0 10px;color:#94a3b8;font-size:12px"></p>
+<a href="https://thesteef21.github.io/SADV41/MIA/" style="display:inline-block;padding:9px 18px;border-radius:999px;background:#00e5ff;color:#030305;font:700 12px monospace;text-decoration:none">Ver publicación oficial →</a>
+</section>
+<script>
+(function(){
+  var el=document.getElementById('sadv41-mia-avance'); if(!el)return;
+  fetch('https://thesteef21.github.io/SADV41/MIA/mia.json',{cache:'no-store'})
+   .then(function(r){return r.json();})
+   .then(function(d){var a=(d.avances||[]).slice(-1)[0]; if(a)el.textContent='Último avance ('+a.fecha+'): '+a.texto;})
+   .catch(function(){});
+})();
+</script>
+<!-- SADV41-MIA:FIN -->
+
 </body></html>
