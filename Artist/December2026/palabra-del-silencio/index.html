@@ -54,7 +54,7 @@ footer{text-align:center;color:var(--mut);font:12px system-ui,sans-serif;padding
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
   function urlOk(u){try{var x=new URL(u);return x.protocol==='https:'?x.href:null;}catch(e){return null;}}
   function fechaTxt(s){return s.dia?('0'+s.dia).slice(-2)+'/'+('0'+s.mes).slice(-2)+'/'+s.anio:MF[s.mes-1]+' '+s.anio;}
-  function creadaTxt(t){var m=/^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2}:\d{2})$/.exec(t||'');return m?m[3]+'/'+m[2]+'/'+m[1]+' · '+m[4]+' (hora de Panamá)':null;}
+  function creadaTxt(t){var m=/^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2}(?::\d{2})?)$/.exec(t||'');return m?m[3]+'/'+m[2]+'/'+m[1]+' · '+m[4]+' (hora de Panamá)':null;}
   function pintar(txt){
     var cont=document.getElementById('letra'); cont.textContent='';
     txt.replace(/\r/g,'').split(/\n\s*\n/).forEach(function(bloque){

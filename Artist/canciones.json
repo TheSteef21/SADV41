@@ -1,27 +1,61 @@
 {
-  "artista": { "nombre": "Steven Dior", "handle": "@StevenDiorOficial" },
+  "artista": {
+    "nombre": "Steven Dior",
+    "handle": "@StevenDiorOficial"
+  },
   "enlaces": [
-    { "nombre": "Spotify", "url": "https://open.spotify.com/artist/5imHnTjivt5qDGTeV2gDMT" },
-    { "nombre": "SADV41 ENSURANCE", "url": "https://whatsapp.com/channel/0029VajCC520AgWGixs9RM3u" },
-    { "nombre": "Publicación sin asignar", "url": "https://whatsapp.com/channel/0029VaEwmXj4IBh7PNCCeN30/273" }
+    {
+      "nombre": "Spotify",
+      "url": "https://open.spotify.com/artist/5imHnTjivt5qDGTeV2gDMT"
+    },
+    {
+      "nombre": "SADV41 ENSURANCE",
+      "url": "https://whatsapp.com/channel/0029VajCC520AgWGixs9RM3u"
+    },
+    {
+      "nombre": "Análisis de ambos poemas · Steven Dior Flow (Noticias)",
+      "url": "https://whatsapp.com/channel/0029VaEwmXj4IBh7PNCCeN30/273"
+    }
   ],
   "canciones": [
     {
-      "id": "periferia", "numero": 1, "titulo": "Por más que veas", "tipo": "Poema-canción",
-      "anio": 2026, "mes": 12, "dia": null, "creada": "",
+      "id": "periferia",
+      "numero": 1,
+      "titulo": "Por más que veas",
+      "tipo": "Poema-canción",
+      "anio": 2026,
+      "mes": 12,
+      "dia": null,
+      "creada": "",
       "ruta": "December2026/periferia/",
-      "post": "https://whatsapp.com/channel/0029VajCC520AgWGixs9RM3u/141", "spotify": ""
+      "post": "https://whatsapp.com/channel/0029VajCC520AgWGixs9RM3u/141",
+      "spotify": ""
     },
     {
-      "id": "palabra-del-silencio", "numero": 2, "titulo": "La Palabra del Silencio", "tipo": "Poema-canción",
-      "anio": 2026, "mes": 12, "dia": null, "creada": "",
+      "id": "palabra-del-silencio",
+      "numero": 2,
+      "titulo": "La Palabra del Silencio",
+      "tipo": "Poema-canción",
+      "anio": 2026,
+      "mes": 12,
+      "dia": null,
+      "creada": "",
       "ruta": "December2026/palabra-del-silencio/",
-      "post": "https://whatsapp.com/channel/0029VajCC520AgWGixs9RM3u/142", "spotify": ""
+      "post": "https://whatsapp.com/channel/0029VajCC520AgWGixs9RM3u/142",
+      "spotify": ""
     },
     {
-      "id": "burunga", "numero": null, "titulo": "BURUNGA", "tipo": "Sencillo · estreno programado",
-      "anio": 2026, "mes": 12, "dia": 24, "creada": "",
-      "ruta": "", "post": "", "spotify": ""
+      "id": "burunga",
+      "numero": null,
+      "titulo": "BURUNGA",
+      "tipo": "Sencillo · estreno programado",
+      "anio": 2026,
+      "mes": 12,
+      "dia": 24,
+      "creada": "",
+      "ruta": "",
+      "post": "",
+      "spotify": ""
     }
   ]
 }

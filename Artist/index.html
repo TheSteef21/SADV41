@@ -291,7 +291,7 @@
   function ok(u){try{var x=new URL(u);return x.protocol==='https:'?x.href:null;}catch(e){return null;}}
   function link(txt,u,c){var h=ok(u);if(!h)return null;var a=el('a',c||'b',txt);a.href=h;a.target='_blank';a.rel='noopener noreferrer';return a;}
   function fechaTxt(s){return s.dia?('0'+s.dia).slice(-2)+'/'+('0'+s.mes).slice(-2)+'/'+s.anio:MF[s.mes-1]+' '+s.anio;}
-  function creadaTxt(t){var m=/^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2}:\d{2})$/.exec(t||'');return m?m[3]+'/'+m[2]+'/'+m[1]+' · '+m[4]+' (hora de Panamá)':null;}
+  function creadaTxt(t){var m=/^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2}(?::\d{2})?)$/.exec(t||'');return m?m[3]+'/'+m[2]+'/'+m[1]+' · '+m[4]+' (hora de Panamá)':null;}
   function cuenta(y,m){return S.filter(function(s){return s.anio===y&&s.mes===m;}).length;}
   function anios(){var a=[];S.forEach(function(s){if(a.indexOf(s.anio)<0)a.push(s.anio);});var hoy=new Date().getFullYear();if(a.indexOf(hoy)<0)a.push(hoy);return a.sort(function(x,y){return y-x;});}
   function render(){
