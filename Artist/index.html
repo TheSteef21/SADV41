@@ -311,10 +311,10 @@
       var c=el('div','card');
       c.appendChild(el('h4','',(s.numero?'#'+s.numero+' ':'')+s.titulo));
       c.appendChild(el('div','m',[s.tipo,fechaTxt(s)].filter(Boolean).join(' · ')));
-      if(s.ruta){var cr=creadaTxt(s.creada);c.appendChild(el('div','m',cr?'Creada: '+cr:'Hora de creación: por registrar'));}
+      if(s.ruta){var cr=creadaTxt(s.creada);c.appendChild(el('div','m',cr?'Creada: '+cr:'Fecha y hora de publicación: en el canal ↗'));}
       var acc=el('div','acc'),a;
       if(s.ruta&&(a=link('Leer letra',BASE+s.ruta)))acc.appendChild(a);
-      if((a=link('SADV41 ENSURANCE',s.post,'b cy')))acc.appendChild(a);
+      if((a=link('Ver publicación en el canal',s.post,'b cy')))acc.appendChild(a);
       if((a=link('Spotify',s.spotify,'b cy')))acc.appendChild(a);
       if(acc.childNodes.length)c.appendChild(acc);
       lista.appendChild(c);

@@ -75,9 +75,9 @@ footer{text-align:center;color:var(--mut);font:12px system-ui,sans-serif;padding
     document.getElementById('tit').textContent=(c.numero?'#'+c.numero+' ':'')+c.titulo;
     document.getElementById('meta').textContent=[c.tipo,fechaTxt(c)].filter(Boolean).join(' · ');
     var cr=creadaTxt(c.creada);
-    document.getElementById('crea').textContent=cr?'Creada: '+cr:'Hora de creación: por registrar';
+    document.getElementById('crea').textContent=cr?'Creada: '+cr:'Fecha y hora de publicación: en el canal ↗';
     var acc=document.getElementById('acc'),u;
-    if((u=urlOk(c.post))){var a=el('a','btn cy','SADV41 ENSURANCE');a.href=u;a.target='_blank';a.rel='noopener noreferrer';acc.appendChild(a);}
+    if((u=urlOk(c.post))){var a=el('a','btn cy','Ver publicación en el canal');a.href=u;a.target='_blank';a.rel='noopener noreferrer';acc.appendChild(a);}
     if((u=urlOk(c.spotify))){var s=el('a','btn cy','Spotify');s.href=u;s.target='_blank';s.rel='noopener noreferrer';acc.appendChild(s);}
     var b=el('button','btn','Copiar letra');
     b.onclick=function(){
