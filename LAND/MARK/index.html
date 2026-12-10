@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SADV41 · Marca y Prensa</title>
+<meta name="description" content="Comunicados oficiales y kit de marca de SADV41 by @StevenDiorOficial">
+<style>
+:root{--bg:#0b0d12;--card:#141824;--gold:#d4af37;--cy:#00e5ff;--txt:#e8e6df;--mut:#9aa0ad;--line:#262c3d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 system-ui,sans-serif}
+header{padding:28px 16px 16px;text-align:center;border-bottom:1px solid var(--line)}
+header small{color:var(--cy);letter-spacing:.2em;font-size:12px}
+h1{margin:8px 0 4px;font-size:1.6rem;color:var(--gold);font-family:Georgia,serif}
+header p{margin:0;color:var(--mut);font-size:.9rem}
+main{max-width:780px;margin:0 auto;padding:16px}
+.menu{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 10px}
+.menu a{color:var(--gold);border:1px solid var(--gold);padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.88rem}
+.menu a.on{background:var(--gold);color:var(--bg)}
+h2.sec{font-size:.9rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cy);margin:26px 0 8px}
+.com{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:12px 0}
+.tabla{width:100%;border-collapse:collapse;font-size:.85rem;margin:8px 0 14px}
+.tabla td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.tabla td:first-child{color:var(--gold);white-space:nowrap;padding-right:12px;font-family:monospace;font-size:.78rem}
+.com h3{font-family:Georgia,serif;font-size:1.25rem;line-height:1.3;color:var(--gold);margin:6px 0;text-transform:uppercase}
+.sub{color:var(--mut);font-style:italic;margin:0 0 12px}
+.com h4{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cy);margin:16px 0 6px}
+blockquote{margin:6px 0;padding:10px 14px;border-left:3px solid var(--gold);background:#0f1320;border-radius:6px}
+blockquote cite{display:block;margin-top:6px;color:var(--mut);font-size:.85rem;font-style:normal}
+.pt{margin:8px 0}.pt b{color:var(--gold)}
+.firma{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);color:var(--mut);font-size:.88rem}
+.btn{display:inline-block;margin:10px 8px 0 0;padding:9px 18px;border-radius:999px;border:0;cursor:pointer;background:var(--gold);color:var(--bg);font:700 .85rem system-ui;text-decoration:none}
+.btn.cy{background:var(--cy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.grid.h{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+figure img{width:100%;display:block;background:#05070b}
+figcaption{padding:7px 9px;font-size:.75rem;color:var(--mut)}
+figcaption a{color:var(--cy);margin-right:8px;text-decoration:none}
+.msg{color:var(--mut);text-align:center;padding:20px}
+footer{text-align:center;color:var(--mut);font-size:.78rem;padding:10px 16px 30px}
+@media print{body{background:#fff;color:#111}header,.menu,.btn,#kit,.sec.kit,footer{display:none}.com{border:0;background:#fff}.com h3,.tabla td:first-child,.pt b{color:#111}blockquote{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+<small>SADV41 BY @STEVENDIOROFICIAL</small>
+<h1>Marca y Prensa</h1>
+<p>Seis Caminos Reales · 1+3=4 · República de Panamá</p>
+</header>
+<main>
+<div class="menu">
+<a class="on" href="https://thesteef21.github.io/SADV41/LAND/MARK/">Marca</a>
+<a href="https://thesteef21.github.io/SADV41/Artist/">Artist</a>
+<a href="https://thesteef21.github.io/SADV41/MIA/">M.I.A.</a>
+<a href="https://thesteef21.github.io/SADV41/AMERICA/PANAMA/NOTICIAS/">Noticias</a>
+<a href="https://thesteef21.github.io/SADV41/">Inicio</a>
+</div>
+
+<h2 class="sec">Comunicados oficiales</h2>
+<div id="coms"><p class="msg">Cargando…</p></div>
+
+<h2 class="sec kit">Kit de marca</h2>
+<div id="kit"><p class="msg">Cargando…</p></div>
+</main>
+<footer>SADV41 by @StevenDiorOficial · Seis Caminos Reales · 1+3=4 · República de Panamá</footer>
+
+<script>
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
+function ts(f){var p=String(f||'').split(' ')[0].split('/');return p.length===3?new Date(p[2],p[1]-1,p[0]).getTime():0;}
+function urlOk(u){try{var x=new URL(u);return(x.protocol==='https:'||x.protocol==='http:')?x.href:null;}catch(e){return null;}}
+
+function pintarCom(c){
+  var a=el('article','com');
+  var tb=el('table','tabla');
+  [['FOLIO',c.folio],['FECHA',c.fecha],['ORIGEN',c.origen],['CLASIFICACIÓN',c.clasificacion],['DESTINATARIOS',c.destinatarios]].forEach(function(r){
+    if(!r[1])return; var tr=el('tr'); tr.appendChild(el('td','',r[0])); tr.appendChild(el('td','',r[1])); tb.appendChild(tr);
+  });
+  a.appendChild(tb);
+  a.appendChild(el('h3','',c.titulo||''));
+  if(c.subtitulo)a.appendChild(el('p','sub',c.subtitulo));
+  if(c.apertura){a.appendChild(el('h4','','Apertura y síntesis ejecutiva'));a.appendChild(el('p','',c.apertura));}
+  if(c.desarrollo&&c.desarrollo.length){a.appendChild(el('h4','','Desarrollo y contexto operativo (1+3=4)'));c.desarrollo.forEach(function(p){a.appendChild(el('p','',p));});}
+  if(c.declaracion&&c.declaracion.texto){
+    a.appendChild(el('h4','','Declaración oficial'));
+    var b=el('blockquote','','«'+c.declaracion.texto+'»');
+    if(c.declaracion.autor)b.appendChild(el('cite','','— '+c.declaracion.autor));
+    a.appendChild(b);
+  }
+  if(c.puntos&&c.puntos.length){
+    a.appendChild(el('h4','','Disposiciones y puntos clave'));
+    c.puntos.forEach(function(p){var d=el('div','pt');d.appendChild(el('b','',p.titulo+': '));d.appendChild(document.createTextNode(p.texto));a.appendChild(d);});
+  }
+  var f=el('div','firma');
+  f.appendChild(el('div','',c.cierre||''));
+  f.appendChild(el('div','','Steven Gómez Serrano · Dirección General — SADV41 · @StevenDiorOficial'));
+  a.appendChild(f);
+  var u=urlOk(c.escucha);
+  if(u){var l=el('a','btn cy','Escuchar el estreno');l.href=u;l.target='_blank';l.rel='noopener noreferrer';a.appendChild(l);}
+  var p=el('button','btn','Imprimir / Guardar PDF');p.onclick=function(){window.print();};a.appendChild(p);
+  return a;
+}
+
+var GRUPOS=[['story','Stories y formatos verticales (9:16)','grid'],['afiche','Afiches verticales (3:4)','grid'],['cuadrada','Portadas y logos (1:1)','grid'],['banner','Banners horizontales','grid h'],['otra','Otros','grid']];
+function pintarKit(d){
+  var cont=document.getElementById('kit');cont.textContent='';
+  var im=d.imagenes||[];
+  if(!im.length){cont.appendChild(el('p','msg','Aún no hay imágenes publicadas.'));return;}
+  GRUPOS.forEach(function(g){
+    var l=im.filter(function(i){return i.formato===g[0];}); if(!l.length)return;
+    cont.appendChild(el('h4','',g[1])).style.cssText='font-size:.8rem;color:#9aa0ad;margin:14px 0 6px';
+    var gr=el('div',g[2]);
+    l.forEach(function(i){
+      var f=el('figure'),img=el('img');
+      img.src=i.archivo;img.loading='lazy';img.alt=i.titulo||'SADV41 · '+g[1];
+      img.onerror=function(){f.remove();};
+      f.appendChild(img);
+      var c=el('figcaption');
+      if(i.titulo)c.appendChild(document.createTextNode(i.titulo+' · '));
+      var a1=el('a','','Abrir');a1.href=i.archivo;a1.target='_blank';
+      var a2=el('a','','Descargar');a2.href=i.archivo;a2.setAttribute('download','');
+      c.appendChild(a1);c.appendChild(a2);f.appendChild(c);gr.appendChild(f);
+    });
+    cont.appendChild(gr);
+  });
+}
+
+fetch('comunicados.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+ .then(function(d){var c=document.getElementById('coms');c.textContent='';
+   if(!Array.isArray(d)||!d.length){c.appendChild(el('p','msg','Aún no hay comunicados.'));return;}
+   d.slice().sort(function(a,b){return ts(b.fecha)-ts(a.fecha);}).forEach(function(x){c.appendChild(pintarCom(x));});})
+ .catch(function(e){var c=document.getElementById('coms');c.textContent='';c.appendChild(el('p','msg','No se pudo cargar comunicados.json ('+e.message+')'));});
+
+fetch('marca.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+ .then(pintarKit)
+ .catch(function(e){var c=document.getElementById('kit');c.textContent='';c.appendChild(el('p','msg','No se pudo cargar marca.json ('+e.message+')'));});
+</script>
+</body>
+</html>

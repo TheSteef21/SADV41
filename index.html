@@ -260,4 +260,22 @@
 </script>
 <!-- SADV41-MIA:FIN -->
 
+<!-- SADV41-MARCA:INICIO -->
+<section id="sadv41-marca-nodo" style="max-width:760px;margin:24px auto;padding:16px;background:#070A12;border:1px solid rgba(212,175,55,.4);border-radius:14px;color:#e2e8f0;font:14px/1.5 system-ui,sans-serif">
+<div style="font:600 11px monospace;letter-spacing:.15em;color:#d4af37">SADV41 BY @STEVENDIOROFICIAL · MARCA Y PRENSA</div>
+<h3 style="margin:8px 0 4px;font-size:17px;color:#00e5ff">Comunicados oficiales y kit de marca</h3>
+<p id="sadv41-marca-ultimo" style="margin:0 0 10px;color:#94a3b8;font-size:12px"></p>
+<a href="https://thesteef21.github.io/SADV41/LAND/MARK/" style="display:inline-block;padding:9px 18px;border-radius:999px;background:#d4af37;color:#030305;font:700 12px monospace;text-decoration:none">Ver marca y prensa →</a>
+</section>
+<script>
+(function(){
+  var el=document.getElementById('sadv41-marca-ultimo'); if(!el)return;
+  fetch('https://thesteef21.github.io/SADV41/LAND/MARK/comunicados.json',{cache:'no-store'})
+   .then(function(r){return r.json();})
+   .then(function(d){if(d&&d.length){var c=d[d.length-1];el.textContent='Último comunicado: '+c.folio+' · '+String(c.fecha).split(' ·')[0];}})
+   .catch(function(){});
+})();
+</script>
+<!-- SADV41-MARCA:FIN -->
+
 </body></html>
