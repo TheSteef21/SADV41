@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SADV41 · Artist · December 2026</title>
+<style>
+:root{--bg:#0b0d12;--gold:#d4af37;--cy:#00e5ff;--txt:#e8e6df;--mut:#9aa0ad;--line:#262c3d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.7 Georgia,serif}
+header{padding:26px 16px 14px;text-align:center;border-bottom:1px solid var(--line)}
+header small{font:600 11px monospace;letter-spacing:.2em;color:var(--cy)}
+h1{margin:8px 0 4px;font-size:1.7rem;color:var(--gold);line-height:1.25}
+.meta{color:var(--mut);font:13px system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+.menu,.acc{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.menu a{color:var(--gold);border:1px solid var(--gold);padding:7px 14px;border-radius:999px;text-decoration:none;font:600 .82rem system-ui,sans-serif}
+.btn{display:inline-block;padding:9px 16px;border-radius:999px;border:0;cursor:pointer;background:var(--gold);color:var(--bg);font:700 .82rem system-ui,sans-serif;text-decoration:none}
+.btn.cy{background:var(--cy)}
+.est{margin:0 0 1.5em}
+.est span{display:block}
+.lv1{color:#c9c6bb;font-style:italic}
+.lv2{color:#e8d9a0;font-style:italic}
+.lv3{color:var(--gold);font-weight:600}
+.lv4{color:var(--gold);font-weight:700;border-left:3px solid var(--gold);padding-left:10px}
+.msg{color:var(--mut);text-align:center;font-family:system-ui,sans-serif}
+footer{text-align:center;color:var(--mut);font:12px system-ui,sans-serif;padding:8px 16px 30px}
+@media print{body{background:#fff;color:#111}.menu,.acc,footer small{display:none}h1,.lv3,.lv4{color:#111}.lv1,.lv2{color:#333}}
+</style>
+</head>
+<body data-id="periferia">
+<header>
+<small>SADV41 · ARTIST · DECEMBER 2026</small>
+<h1 id="tit">Cargando…</h1>
+<div class="meta" id="meta"></div>
+</header>
+<main>
+<div class="menu">
+<a href="../">December 2026</a>
+<a href="https://thesteef21.github.io/SADV41/Artist/">Artist</a>
+<a href="https://thesteef21.github.io/SADV41/LAND/MARK/">Marca</a>
+<a href="https://thesteef21.github.io/SADV41/">Inicio</a>
+</div>
+<div class="acc" id="acc"></div>
+<div id="letra"><p class="msg">Cargando letra…</p></div>
+</main>
+<footer>Steven Gómez Serrano · @StevenDiorOficial · SADV41 · Flow de Poetas · Panamá 🇵🇦</footer>
+<script>
+(function(){
+  var MARCAS=false; /* true = mostrar también los signos < > de la letra original */
+  var ID=document.body.getAttribute('data-id'), raw='';
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
+  function urlOk(u){try{var x=new URL(u);return x.protocol==='https:'?x.href:null;}catch(e){return null;}}
+
+  function pintar(txt){
+    var cont=document.getElementById('letra'); cont.textContent='';
+    txt.replace(/\r/g,'').split(/\n\s*\n/).forEach(function(bloque){
+      if(!bloque.trim())return;
+      var p=el('p','est');
+      bloque.split('\n').forEach(function(l){
+        l=l.replace(/\s+$/,''); if(!l)return;
+        var m=l.match(/^(<{1,4})(.*?)(>{0,4})$/), s;
+        if(m){ s=el('span','lv'+m[1].length, MARCAS?l:m[2].trim()); }
+        else { s=el('span','',l); }
+        p.appendChild(s);
+      });
+      cont.appendChild(p);
+    });
+  }
+
+  fetch('../canciones.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+    var c=d.filter(function(x){return x.id===ID;})[0]; if(!c)return;
+    document.title='SADV41 · '+c.titulo;
+    document.getElementById('tit').textContent=(c.numero?'#'+c.numero+' ':'')+c.titulo;
+    document.getElementById('meta').textContent=[c.tipo,c.fecha].filter(Boolean).join(' · ');
+    var acc=document.getElementById('acc');
+    var u=urlOk(c.canal);
+    if(u){var a=el('a','btn cy','Ver en el canal');a.href=u;a.target='_blank';a.rel='noopener noreferrer';acc.appendChild(a);}
+    var b=el('button','btn','Copiar letra');
+    b.onclick=function(){
+      function ok(){b.textContent='¡Copiada!';setTimeout(function(){b.textContent='Copiar letra';},1800);}
+      if(navigator.clipboard){navigator.clipboard.writeText(raw).then(ok);}
+      else{var t=document.createElement('textarea');t.value=raw;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);ok();}
+    };
+    acc.appendChild(b);
+    var pr=el('button','btn','Imprimir / PDF');pr.onclick=function(){window.print();};acc.appendChild(pr);
+  }).catch(function(){document.getElementById('tit').textContent='SADV41 · Artist';});
+
+  fetch('letra.txt',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();})
+   .then(function(t){raw=t;pintar(t);})
+   .catch(function(e){var c=document.getElementById('letra');c.textContent='';c.appendChild(el('p','msg','No se pudo cargar letra.txt ('+e.message+')'));});
+})();
+</script>
+</body>
+</html>

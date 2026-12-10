@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SADV41 · Artist · December 2026</title>
+<style>
+:root{--bg:#0b0d12;--card:#141824;--gold:#d4af37;--cy:#00e5ff;--txt:#e8e6df;--mut:#9aa0ad;--line:#262c3d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 system-ui,sans-serif}
+header{padding:28px 16px 16px;text-align:center;border-bottom:1px solid var(--line)}
+header small{font:600 11px monospace;letter-spacing:.2em;color:var(--cy)}
+h1{margin:8px 0 4px;font:1.7rem Georgia,serif;color:var(--gold)}
+header p{margin:0;color:var(--mut);font-size:.9rem}
+main{max-width:640px;margin:0 auto;padding:16px}
+.menu{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 14px}
+.menu a{color:var(--gold);border:1px solid var(--gold);padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.86rem}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0;text-decoration:none;color:var(--txt)}
+.card:hover{border-color:var(--gold)}
+.card b{display:block;font:1.2rem Georgia,serif;color:var(--gold)}
+.card span{color:var(--mut);font-size:.82rem}
+.msg{color:var(--mut);text-align:center}
+footer{text-align:center;color:var(--mut);font-size:.78rem;padding:10px 16px 30px}
+</style>
+</head>
+<body>
+<header>
+<small>SADV41 · ARTIST</small>
+<h1>December 2026</h1>
+<p>Poemas-canción · Flow de Poetas · @StevenDiorOficial</p>
+</header>
+<main>
+<div class="menu">
+<a href="https://thesteef21.github.io/SADV41/Artist/">Artist</a>
+<a href="https://thesteef21.github.io/SADV41/LAND/MARK/">Marca</a>
+<a href="https://thesteef21.github.io/SADV41/">Inicio</a>
+</div>
+<div id="lista"><p class="msg">Cargando…</p></div>
+</main>
+<footer>SADV41 by @StevenDiorOficial · Panamá 🇵🇦</footer>
+<script>
+fetch('canciones.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+  var c=document.getElementById('lista');c.textContent='';
+  d.slice().sort(function(a,b){return (a.numero||0)-(b.numero||0);}).forEach(function(s){
+    var a=document.createElement('a');a.className='card';a.href=s.carpeta;
+    var b=document.createElement('b');b.textContent=(s.numero?'#'+s.numero+' ':'')+s.titulo;a.appendChild(b);
+    var sp=document.createElement('span');sp.textContent=[s.tipo,s.fecha].filter(Boolean).join(' · ');a.appendChild(sp);
+    c.appendChild(a);
+  });
+}).catch(function(e){var c=document.getElementById('lista');c.textContent='No se pudo cargar canciones.json ('+e.message+')';});
+</script>
+</body>
+</html>
