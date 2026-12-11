@@ -1,137 +1,247 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VULKAN/OLOGY · SADV41</title>
-<style>
-  :root{--bg:#0e0f13;--card:#171922;--ink:#e9e9ee;--mute:#9a9cab;--acc:#ff7a3c;--ok:#4cc38a;--warn:#e8b64c;--bad:#e5604f;--line:#262938}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:0 16px 64px}
-  main{max-width:860px;margin:0 auto}
-  header{padding:32px 0 8px}
-  .home{color:var(--mute);font-size:14px;text-decoration:none}
-  h1{font-size:28px;margin:12px 0 4px;letter-spacing:.5px}
-  h1 span{color:var(--acc)}
-  .sub{color:var(--mute);margin:0 0 20px}
-  h2{font-size:20px;margin:36px 0 12px;border-bottom:1px solid var(--line);padding-bottom:6px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
-  .card h3{margin:0 0 4px;font-size:17px}
-  .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid;margin-left:6px;vertical-align:middle}
-  .ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)}
-  p{margin:6px 0}
-  .mute{color:var(--mute)}
-  pre{background:#0a0b0f;border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;font-size:13px;margin:10px 0 4px;white-space:pre-wrap;word-break:break-all}
-  button{background:transparent;color:var(--acc);border:1px solid var(--acc);border-radius:8px;padding:4px 10px;font-size:13px;cursor:pointer}
-  table{width:100%;border-collapse:collapse;font-size:14px}
-  th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{color:var(--mute);font-weight:600}
-  .note{border-left:3px solid var(--warn);padding:8px 12px;background:#1d1a12;border-radius:0 8px 8px 0;margin:12px 0}
-  footer{margin-top:40px;color:var(--mute);font-size:13px}
+    <style>
+  /* Contenedor del video de fondo */
+  #video-bg {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: -100; /* Lo envía al fondo de todo */
+    transform: translate(-50%, -50%) scale(1.1); /* Centra y evita bordes blancos por el blur */
+    filter: blur(20px) brightness(0.5); /* El efecto más borroso posible y oscuro para legibilidad */
+    object-fit: cover;
+  }
+
+  /* Capa opcional para asegurar que el texto resalte */
+  .overlay-sadv41 {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Sombra suave sobre el video */
+    z-index: -99;
+  }
 </style>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SADV41 - Misión Digital</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #121212; /* Fondo oscuro estilo cripto */
+            color: white;
+            text-align: center;
+            padding: 50px;
+        }
+        h1 { color: #3399ff; }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+    </style>
 </head>
 <body>
-<main>
-<header>
-  <a class="home" href="../../">&larr; Inicio SADV41</a>
-  <h1>VULKAN<span>/</span>OLOGY</h1>
-  <p class="sub">Guía de fuentes de datos volcánicos para el ecosistema SADV41 · actualizada 10 dic 2026</p>
-</header>
 
-<div class="note">
-  <strong>Estado de verificación.</strong> Lumo no pudo probar los endpoints. Aquí quedaron revisados contra su documentación o con una consulta real; lo que no se pudo probar está marcado. Las cifras de volcanes y erupciones del texto original (1,209 / 11,109 / 161 / 34 / 211) <em>no</em> están verificadas.
+<video autoplay muted loop playsinline id="video-bg">
+  <source src="InShot_20260216_192659194.mp4" type="video/mp4">
+  Tu navegador no soporta video de fondo.
+</video>
+
+<div class="overlay-sadv41"></div>
+
+    
+<style>
+  /* Contenedor del video */
+  #video-background {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    filter: blur(15px); /* Aquí controlas qué tan borroso se ve */
+    z-index: -1;
+    transform: scale(1.1); /* Evita bordes blancos por el blur */
+    object-fit: cover;
+  }
+
+  /* Capa oscura para legibilidad */
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: -1;
+  }
+
+  /* Estilo de los nuevos botones */
+  .btn-atrio {
+    display: block;
+    width: 85%;
+    max-width: 400px;
+    margin: 12px auto;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    backdrop-filter: blur(5px);
+    transition: 0.3s;
+    font-weight: 500;
+  }
+
+  .btn-atrio:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #007bff; /* Color azul SADV41 */
+  }
+</style>
+
+<video autoplay muted loop id="video-background">
+  <source src="TU_VIDEO.mp4" type="video/mp4">
+</video>
+<div class="overlay"></div>
+
+<div style="text-align:center; padding-top: 50px;">
+  <h1 style="color: #007bff;">SADV41</h1>
+  <p>Bienvenido al Atrio Digital</p>
+  
+  <a href="#" class="btn-atrio">CRISTO TE ESPERA! 📜</a>
+  <a href="#" class="btn-atrio">SADV41 🪜</a>
+  <a href="#" class="btn-atrio">Spotify de Artista 🎧</a>
+  </div>
+
+    
+    <div class="container">
+        <h1>SADV41</h1>
+        <p>Bienvenido al Atrio Digital.</p>
+        <p>Conecta tu billetera para continuar.</p>
+        
+        <w3m-button></w3m-button>
+    </div>
+
+    <script type="module">
+        import { createWeb3Modal, defaultWagmiConfig } from 'https://esm.sh/@web3modal/wagmi?bundle'
+        import { mainnet, arbitrum } from 'https://esm.sh/viem/chains?bundle'
+
+        // Tu ID de Proyecto (No borrar)
+        const projectId = '2329befe80aa9e63f4aa218366bf7947'
+
+        const metadata = {
+            name: 'SADV41 Mission',
+            description: 'Unión Digital Steven Dior',
+            url: 'https://sadv41.netlify.app',
+            icons: ['https://avatars.githubusercontent.com/u/37784886']
+        }
+
+        const chains = [mainnet, arbitrum]
+        const config = defaultWagmiConfig({ chains, projectId, metadata })
+
+        createWeb3Modal({ wagmiConfig: config, projectId, chains })
+    </script>
+
+<footer class="no-print fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-2xl z-50">
+    <div class="bg-black/40 backdrop-blur-xl border border-white/10 p-4 rounded-3xl shadow-[0_0_30px_rgba(59,130,246,0.2)] flex justify-around items-center">
+        
+        <a href="https://open.spotify.com/artist/5imHnTjivt5qDGTeV2gDMT" target="_blank" class="group flex flex-col items-center gap-1 transition-all hover:scale-110">
+            <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-green-900 rounded-xl shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] group-hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center text-2xl">
+                ARTISTA MUSICAL🎧
+            </div>
+            <span class="text-[10px] text-gray-400 font-mono uppercase tracking-tighter">Spotify</span>
+        </a>
+
+        <a href="/crear-certificado.html" class="group flex flex-col items-center gap-1 transition-all hover:scale-110">
+            <div class="w-14 h-14 bg-gradient-to-br from-yellow-300 to-yellow-700 rounded-2xl shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] group-hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] border-2 border-white/20 flex items-center justify-center text-3xl">
+                AFILIACIÓN📜
+            </div>
+            <span class="text-[10px] text-yellow-500 font-bold uppercase tracking-tighter italic">SADV41</span>
+        </a>
+
+        <a href="https://instagram.com/stevendioroficial" target="_blank" class="group flex flex-col items-center gap-1 transition-all hover:scale-110">
+            <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] group-hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center text-2xl">
+                INSTAGRAM📸
+            </div>
+            <span class="text-[10px] text-gray-400 font-mono uppercase tracking-tighter">Social</span>
+        </a>
+
+        <a href="https://www.facebook.com/share/1Dvjm8L1mt/" class="group flex flex-col items-center gap-1 transition-all hover:scale-110">
+            <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-900 rounded-xl shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] group-hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center text-2xl">
+                FACEBOOK🪜
+            </div>
+            
+
+ <footer class="no-print fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-2xl z-50">
+    <div class="bg-black/40 backdrop-blur-xl border border-white/10 p-4 rounded-3xl shadow-[0_0_30px_rgba(59,130,246,0.2)] flex justify-around items-center">
+        
+        <a href="https://www.tiktok.com/@stevendioroficial" target="_blank" class="group flex flex-col items-center gap-1 transition-all hover:scale-110">
+            <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-green-900 rounded-xl shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] group-hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center text-2xl">
+                TIKTOK🏛
+            </div>
+            <span class="text-[10px] text-gray-400 font-mono uppercase tracking-tighter">Artist on Facebook</span>
+        </a>
+
+        <a href="/crear-certificado.html" class="group flex flex-col items-center gap-1 transition-all hover:scale-110">
+            <div class="w-14 h-14 bg-gradient-to-br from-yellow-300 to-yellow-700 rounded-2xl shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] group-hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] border-2 border-white/20 flex items-center justify-center text-3xl">
+                📜
+            </div>
+            <span class="text-[10px] text-yellow-500 font-bold uppercase tracking-tighter italic">SADV41</span>
+        </a>
+
+        <a href="https://instagram.com/stevendioroficial" target="_blank" class="group flex flex-col items-center gap-1 transition-all hover:scale-110">
+            <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] group-hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center text-2xl">
+                📸
+            </div>
+            <span class="text-[10px] text-gray-400 font-mono uppercase tracking-tighter">Social</span>
+        </a>
+
+        <a href="#" class="group flex flex-col items-center gap-1 transition-all hover:scale-110">
+            <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-900 rounded-xl shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] group-hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center text-2xl">
+                💎
+            </div>
+            <span class="text-[10px] text-gray-400 font-mono uppercase tracking-tighter">Wallet</span>
+        </a>
+<div class="mt-12 space-y-4 w-full max-w-sm mx-auto no-print">
+    
+    <a href="https://ud.me/stevendior.unstoppable" target="_blank" 
+       class="flex items-center gap-4 p-4 bg-gradient-to-r from-blue-600 to-indigo-900 rounded-2xl border border-white/20 shadow-[0_8px_0_0_#1e3a8a] hover:translate-y-1 hover:shadow-[0_4px_0_0_#1e3a8a] transition-all">
+        <span class="text-2xl">🌐</span>
+        <div class="text-left">
+            <h4 class="text-xs font-bold text-white uppercase">Guianza Criptográfica</h4>
+            <p class="text-[9px] text-blue-200">Verificar Soberanía Unstoppable</p>
+        </div>
+    </a>
+
+    <a href="https://bscscan.com/address/0x4cB...2498" target="_blank" 
+       class="flex items-center gap-4 p-4 bg-gradient-to-r from-yellow-500 to-yellow-800 rounded-2xl border border-white/20 shadow-[0_8px_0_0_#854d0e] hover:translate-y-1 hover:shadow-[0_4px_0_0_#854d0e] transition-all">
+        <span class="text-2xl">🔶</span>
+        <div class="text-left">
+            <h4 class="text-xs font-bold text-white uppercase">stevendior.bnb</h4>
+            <p class="text-[9px] text-yellow-100">Nodo Activo: Protocolo ...2498</p>
+        </div>
+    </a>
 </div>
 
-<h2>Respuesta corta</h2>
-<p>La mejor fuente base es el <strong>Smithsonian GVP</strong> (catálogo global de volcanes del Holoceno y sus erupciones). Para "qué pasa ahora" se usa <strong>NASA EONET</strong>, y para alertas oficiales de EE.UU., <strong>USGS HANS</strong>. Para ceniza en América, <strong>VAAC Washington</strong>.</p>
-
-<h2>Ranking práctico</h2>
-<table>
-  <tr><th>#</th><th>Fuente</th><th>Sirve para</th></tr>
-  <tr><td>1</td><td>Smithsonian GVP (WFS)</td><td>Catálogo global: ubicación, tipo, historia eruptiva</td></tr>
-  <tr><td>2</td><td>NASA EONET</td><td>Eventos abiertos casi en vivo (GeoJSON)</td></tr>
-  <tr><td>3</td><td>USGS HANS</td><td>Volcanes de EE.UU. con alerta elevada y código de aviación</td></tr>
-  <tr><td>4</td><td>WOVOdat</td><td>Datos de inquietud previa a erupciones (investigación)</td></tr>
-  <tr><td>5</td><td>NOAA NCEI / HazEL</td><td>Historia larga de erupciones significativas</td></tr>
-  <tr><td>·</td><td>Iceland Met, INGV, VAAC Washington</td><td>Regionales y ceniza</td></tr>
-</table>
-
-<h2>Stack mínimo para SADV41</h2>
-
-<div class="card">
-  <h3>1 · Smithsonian GVP <span class="tag warn">comando corregido</span></h3>
-  <p class="mute">El comando del texto original usaba <code>Holocene_Volcanoes</code>. La documentación oficial usa el nombre de capa de abajo. La descarga completa no se probó aquí.</p>
-  <pre>curl -s "https://webservices.volcano.si.edu/geoserver/GVP-VOTW/ows?service=WFS&amp;version=1.0.0&amp;request=GetFeature&amp;typeName=GVP-VOTW:Smithsonian_VOTW_Holocene_Volcanoes&amp;outputFormat=application/json"</pre>
-  <button data-copy>Copiar</button>
-  <p class="mute">Erupciones: misma URL con <code>typeName=GVP-VOTW:Smithsonian_VOTW_Holocene_Eruptions</code>. Para pruebas rápidas agrega <code>&amp;maxFeatures=100</code>.</p>
-  <p class="mute">Fuente: <a style="color:var(--acc)" href="https://volcano.si.edu/database/webservices.cfm">volcano.si.edu/database/webservices</a></p>
-</div>
-
-<div class="card">
-  <h3>2 · NASA EONET <span class="tag warn">parcial</span></h3>
-  <p class="mute">La documentación confirma el endpoint <code>/events/geojson</code> y los filtros <code>category</code>, <code>status</code> y <code>limit</code>. No pude llamarlo desde aquí, y el id exacto de categoría <code>volcanoes</code> hay que confirmarlo en <code>/api/v3/categories</code>.</p>
-  <pre>curl -s "https://eonet.gsfc.nasa.gov/api/v3/events/geojson?status=open&amp;category=volcanoes&amp;limit=50"</pre>
-  <button data-copy>Copiar</button>
-  <pre>curl -s "https://eonet.gsfc.nasa.gov/api/v3/categories"</pre>
-  <button data-copy>Copiar</button>
-  <p class="mute">Fuente: <a style="color:var(--acc)" href="https://eonet.gsfc.nasa.gov/docs/v3">eonet.gsfc.nasa.gov/docs/v3</a></p>
-</div>
-
-<div class="card">
-  <h3>3 · USGS HANS <span class="tag ok">respondió JSON</span></h3>
-  <p class="mute">En la prueba devolvió JSON válido con volcanes elevados (nombre, nivel de alerta y color de aviación). Solo cubre volcanes de EE.UU.</p>
-  <pre>curl -s "https://volcanoes.usgs.gov/hans-public/api/volcano/getElevatedVolcanoes"</pre>
-  <button data-copy>Copiar</button>
-</div>
-
-<h2>Catálogo, investigación y regionales</h2>
-
-<div class="card">
-  <h3>Iceland Met Office <span class="tag ok">volcanes: respondió</span></h3>
-  <p class="mute">El endpoint de volcanes devuelve JSON (código, nombre, país, altura, avisos VONA). Es una respuesta muy grande. El de VONA no se probó por separado.</p>
-  <pre>curl -s "https://api.vedur.is/volcanoes/volcanoes"
-curl -s "https://api.vedur.is/volcanoes/vona"</pre>
-  <button data-copy>Copiar</button>
-</div>
-
-<div class="card">
-  <h3>WOVOdat · NOAA HazEL · INGV <span class="tag warn">sin probar</span></h3>
-  <p><strong>WOVOdat:</strong> datos de inquietud volcánica por servicio web; requiere número de volcán, rango de fechas, tipo de dato y datos de usuario. Es para investigación, no para alertas.</p>
-  <p><strong>NOAA NCEI / HazEL:</strong> base histórica de erupciones significativas (Natural Hazards API).</p>
-  <p><strong>INGV FDSN:</strong> sismicidad volcánica de Italia (Etna, Stromboli, Vulcano).</p>
-</div>
-
-<div class="card">
-  <h3>VAAC Washington / NOAA OSPO <span class="tag warn">sin probar</span></h3>
-  <p>Avisos de ceniza para las Américas. Son boletines de texto, no JSON, así que hay que parsearlos. Es la fuente a tener en cuenta para Centroamérica y Sudamérica.</p>
-</div>
-
-<h2>Qué usar para cada pregunta</h2>
-<table>
-  <tr><th>Pregunta</th><th>Fuente</th></tr>
-  <tr><td>¿Qué está activo ahora?</td><td>EONET + HANS + VAAC Washington</td></tr>
-  <tr><td>¿Dónde está cada volcán y qué ha hecho?</td><td>Smithsonian GVP</td></tr>
-  <tr><td>¿Cómo se comportó antes de erupcionar?</td><td>WOVOdat</td></tr>
-  <tr><td>¿Historia larga?</td><td>NOAA HazEL</td></tr>
-</table>
-
-<h2>Pendiente para Panamá / Centroamérica</h2>
-<p>Filtrar el GVP por región con <code>bbox</code> es el siguiente paso natural, pero no lo probé. Para alertas locales hay que consultar la fuente oficial panameña, porque HANS y EONET no sustituyen a las autoridades del país.</p>
-
-<footer>
-  Aviso: esta página reúne fuentes públicas y no es un boletín oficial ni un pronóstico. Verifica siempre con las autoridades antes de decidir algo por una alerta.
+    </div>
 </footer>
-</main>
-<script>
-document.querySelectorAll('button[data-copy]').forEach(function(b){
-  b.addEventListener('click',function(){
-    var pre=b.previousElementSibling; if(!pre||pre.tagName!=='PRE') return;
-    var t=pre.textContent;
-    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){
-      b.textContent='Copiado'; setTimeout(function(){b.textContent='Copiar'},1500);
-    }).catch(function(){ b.textContent='Selecciona y copia'; });
-  });
-});
-</script>
+
+<style>
+    /* Efecto 3D para los iconos */
+    .group div {
+        transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .group:hover div {
+        transform: translateY(-5px) rotateX(10deg);
+    }
+</style>
+   
 </body>
-</html>
+    </html>
