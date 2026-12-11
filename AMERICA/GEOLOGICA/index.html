@@ -270,7 +270,7 @@
     });
 
     map.addControl(new maplibregl.NavigationControl(), 'top-left');
-    map.addControl(new maplibregl.GlobeControl(), 'top-left');
+    try { if (maplibregl.GlobeControl) map.addControl(new maplibregl.GlobeControl(), 'top-left'); } catch (e) {}
 
     const getColor = m => m >= 7.0 ? '#dc2626' : m >= 6.0 ? '#ef4444' : m >= 5.0 ? '#f97316' : m >= 4.0 ? '#eab308' : m >= 2.5 ? '#32d4ff' : '#a855f7';
     const fmtFecha = t => new Date(t).toLocaleString('es-PA', { timeZone: 'America/Panama', dateStyle: 'short', timeStyle: 'medium' });

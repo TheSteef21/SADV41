@@ -240,7 +240,7 @@
       zoom: REGIONES.AMERICA.zoom
     });
     map.addControl(new maplibregl.NavigationControl(), 'top-left');
-    map.addControl(new maplibregl.GlobeControl(), 'top-left');
+    try { if (maplibregl.GlobeControl) map.addControl(new maplibregl.GlobeControl(), 'top-left'); } catch (e) {}
 
     // Utilidades
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
