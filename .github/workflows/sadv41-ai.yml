@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: '0 12 * * *'
 
+permissions:
+  contents: write
+
 jobs:
   invoke-gemini:
     runs-on: ubuntu-latest
@@ -23,4 +26,5 @@ jobs:
           git config user.email "bot@sadv41.local"
           git add AMERICA/PANAMA/USA/CHINA/TAIWAN/daily_hakka.json
           git commit -m "Actualización diaria Hakka AI" || exit 0
+          git pull --rebase
           git push
