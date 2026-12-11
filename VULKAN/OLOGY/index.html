@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VULKAN/OLOGY · SADV41</title>
+<style>
+  :root{--bg:#0e0f13;--card:#171922;--ink:#e9e9ee;--mute:#9a9cab;--acc:#ff7a3c;--ok:#4cc38a;--warn:#e8b64c;--bad:#e5604f;--line:#262938}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:0 16px 64px}
+  main{max-width:860px;margin:0 auto}
+  header{padding:32px 0 8px}
+  .home{color:var(--mute);font-size:14px;text-decoration:none}
+  h1{font-size:28px;margin:12px 0 4px;letter-spacing:.5px}
+  h1 span{color:var(--acc)}
+  .sub{color:var(--mute);margin:0 0 20px}
+  h2{font-size:20px;margin:36px 0 12px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+  .card h3{margin:0 0 4px;font-size:17px}
+  .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid;margin-left:6px;vertical-align:middle}
+  .ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+  p{margin:6px 0}
+  .mute{color:var(--mute)}
+  pre{background:#0a0b0f;border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;font-size:13px;margin:10px 0 4px;white-space:pre-wrap;word-break:break-all}
+  button{background:transparent;color:var(--acc);border:1px solid var(--acc);border-radius:8px;padding:4px 10px;font-size:13px;cursor:pointer}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mute);font-weight:600}
+  .note{border-left:3px solid var(--warn);padding:8px 12px;background:#1d1a12;border-radius:0 8px 8px 0;margin:12px 0}
+  footer{margin-top:40px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <a class="home" href="../../">&larr; Inicio SADV41</a>
+  <h1>VULKAN<span>/</span>OLOGY</h1>
+  <p class="sub">Guía de fuentes de datos volcánicos para el ecosistema SADV41 · actualizada 10 dic 2026</p>
+</header>
+
+<div class="note">
+  <strong>Estado de verificación.</strong> Lumo no pudo probar los endpoints. Aquí quedaron revisados contra su documentación o con una consulta real; lo que no se pudo probar está marcado. Las cifras de volcanes y erupciones del texto original (1,209 / 11,109 / 161 / 34 / 211) <em>no</em> están verificadas.
+</div>
+
+<h2>Respuesta corta</h2>
+<p>La mejor fuente base es el <strong>Smithsonian GVP</strong> (catálogo global de volcanes del Holoceno y sus erupciones). Para "qué pasa ahora" se usa <strong>NASA EONET</strong>, y para alertas oficiales de EE.UU., <strong>USGS HANS</strong>. Para ceniza en América, <strong>VAAC Washington</strong>.</p>
+
+<h2>Ranking práctico</h2>
+<table>
+  <tr><th>#</th><th>Fuente</th><th>Sirve para</th></tr>
+  <tr><td>1</td><td>Smithsonian GVP (WFS)</td><td>Catálogo global: ubicación, tipo, historia eruptiva</td></tr>
+  <tr><td>2</td><td>NASA EONET</td><td>Eventos abiertos casi en vivo (GeoJSON)</td></tr>
+  <tr><td>3</td><td>USGS HANS</td><td>Volcanes de EE.UU. con alerta elevada y código de aviación</td></tr>
+  <tr><td>4</td><td>WOVOdat</td><td>Datos de inquietud previa a erupciones (investigación)</td></tr>
+  <tr><td>5</td><td>NOAA NCEI / HazEL</td><td>Historia larga de erupciones significativas</td></tr>
+  <tr><td>·</td><td>Iceland Met, INGV, VAAC Washington</td><td>Regionales y ceniza</td></tr>
+</table>
+
+<h2>Stack mínimo para SADV41</h2>
+
+<div class="card">
+  <h3>1 · Smithsonian GVP <span class="tag warn">comando corregido</span></h3>
+  <p class="mute">El comando del texto original usaba <code>Holocene_Volcanoes</code>. La documentación oficial usa el nombre de capa de abajo. La descarga completa no se probó aquí.</p>
+  <pre>curl -s "https://webservices.volcano.si.edu/geoserver/GVP-VOTW/ows?service=WFS&amp;version=1.0.0&amp;request=GetFeature&amp;typeName=GVP-VOTW:Smithsonian_VOTW_Holocene_Volcanoes&amp;outputFormat=application/json"</pre>
+  <button data-copy>Copiar</button>
+  <p class="mute">Erupciones: misma URL con <code>typeName=GVP-VOTW:Smithsonian_VOTW_Holocene_Eruptions</code>. Para pruebas rápidas agrega <code>&amp;maxFeatures=100</code>.</p>
+  <p class="mute">Fuente: <a style="color:var(--acc)" href="https://volcano.si.edu/database/webservices.cfm">volcano.si.edu/database/webservices</a></p>
+</div>
+
+<div class="card">
+  <h3>2 · NASA EONET <span class="tag warn">parcial</span></h3>
+  <p class="mute">La documentación confirma el endpoint <code>/events/geojson</code> y los filtros <code>category</code>, <code>status</code> y <code>limit</code>. No pude llamarlo desde aquí, y el id exacto de categoría <code>volcanoes</code> hay que confirmarlo en <code>/api/v3/categories</code>.</p>
+  <pre>curl -s "https://eonet.gsfc.nasa.gov/api/v3/events/geojson?status=open&amp;category=volcanoes&amp;limit=50"</pre>
+  <button data-copy>Copiar</button>
+  <pre>curl -s "https://eonet.gsfc.nasa.gov/api/v3/categories"</pre>
+  <button data-copy>Copiar</button>
+  <p class="mute">Fuente: <a style="color:var(--acc)" href="https://eonet.gsfc.nasa.gov/docs/v3">eonet.gsfc.nasa.gov/docs/v3</a></p>
+</div>
+
+<div class="card">
+  <h3>3 · USGS HANS <span class="tag ok">respondió JSON</span></h3>
+  <p class="mute">En la prueba devolvió JSON válido con volcanes elevados (nombre, nivel de alerta y color de aviación). Solo cubre volcanes de EE.UU.</p>
+  <pre>curl -s "https://volcanoes.usgs.gov/hans-public/api/volcano/getElevatedVolcanoes"</pre>
+  <button data-copy>Copiar</button>
+</div>
+
+<h2>Catálogo, investigación y regionales</h2>
+
+<div class="card">
+  <h3>Iceland Met Office <span class="tag ok">volcanes: respondió</span></h3>
+  <p class="mute">El endpoint de volcanes devuelve JSON (código, nombre, país, altura, avisos VONA). Es una respuesta muy grande. El de VONA no se probó por separado.</p>
+  <pre>curl -s "https://api.vedur.is/volcanoes/volcanoes"
+curl -s "https://api.vedur.is/volcanoes/vona"</pre>
+  <button data-copy>Copiar</button>
+</div>
+
+<div class="card">
+  <h3>WOVOdat · NOAA HazEL · INGV <span class="tag warn">sin probar</span></h3>
+  <p><strong>WOVOdat:</strong> datos de inquietud volcánica por servicio web; requiere número de volcán, rango de fechas, tipo de dato y datos de usuario. Es para investigación, no para alertas.</p>
+  <p><strong>NOAA NCEI / HazEL:</strong> base histórica de erupciones significativas (Natural Hazards API).</p>
+  <p><strong>INGV FDSN:</strong> sismicidad volcánica de Italia (Etna, Stromboli, Vulcano).</p>
+</div>
+
+<div class="card">
+  <h3>VAAC Washington / NOAA OSPO <span class="tag warn">sin probar</span></h3>
+  <p>Avisos de ceniza para las Américas. Son boletines de texto, no JSON, así que hay que parsearlos. Es la fuente a tener en cuenta para Centroamérica y Sudamérica.</p>
+</div>
+
+<h2>Qué usar para cada pregunta</h2>
+<table>
+  <tr><th>Pregunta</th><th>Fuente</th></tr>
+  <tr><td>¿Qué está activo ahora?</td><td>EONET + HANS + VAAC Washington</td></tr>
+  <tr><td>¿Dónde está cada volcán y qué ha hecho?</td><td>Smithsonian GVP</td></tr>
+  <tr><td>¿Cómo se comportó antes de erupcionar?</td><td>WOVOdat</td></tr>
+  <tr><td>¿Historia larga?</td><td>NOAA HazEL</td></tr>
+</table>
+
+<h2>Pendiente para Panamá / Centroamérica</h2>
+<p>Filtrar el GVP por región con <code>bbox</code> es el siguiente paso natural, pero no lo probé. Para alertas locales hay que consultar la fuente oficial panameña, porque HANS y EONET no sustituyen a las autoridades del país.</p>
+
+<footer>
+  Aviso: esta página reúne fuentes públicas y no es un boletín oficial ni un pronóstico. Verifica siempre con las autoridades antes de decidir algo por una alerta.
+</footer>
+</main>
+<script>
+document.querySelectorAll('button[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var pre=b.previousElementSibling; if(!pre||pre.tagName!=='PRE') return;
+    var t=pre.textContent;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){
+      b.textContent='Copiado'; setTimeout(function(){b.textContent='Copiar'},1500);
+    }).catch(function(){ b.textContent='Selecciona y copia'; });
+  });
+});
+</script>
+</body>
+</html>
