@@ -313,9 +313,8 @@
       if (volar) map.flyTo({ center: reg.center, zoom: reg.zoom, essential: true, duration: 1200 });
       statusEl.textContent = 'SINCRONIZANDO...';
 
-      const tGVP = cache.gvp[regionKey]
-        ? Promise.resolve(cache.gvp[regionKey])
-        : getJSON(URL_GVP(bb)).then(d => (cache.gvp[regionKey] = d.features || []));
+      const tGVP = (cache.gvpAll ? Promise.resolve(cache.gvpAll) : getJSON('./volcanes.geojson').then(d => (cache.gvpAll = d.features || [])))
+        .then(fs => fs.filter(f => f.geometry && f.geometry.coordinates && inBox(f.geometry.coordinates[0], f.geometry.coordinates[1])));
       const tEON = cache.eonet ? Promise.resolve(cache.eonet) : getJSON(URL_EONET).then(d => (cache.eonet = d.features || []));
       const tHANS = cache.hans ? Promise.resolve(cache.hans) : getJSON(URL_HANS).then(d => (cache.hans = Array.isArray(d) ? d : []));
 
