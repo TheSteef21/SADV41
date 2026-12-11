@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<script src="../../sadv41-switch.js"></script>
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -126,12 +125,6 @@
 </head>
 <body>
 
-<!-- SALMO46-INJECT -->
-<a href="https://www.bible.com/es/bible/149/PSA.46.1-11.RVR1960" target="_blank" rel="noopener"
- style="position:fixed;top:12px;left:12px;z-index:2147483647;background:#0a0a0ae6;color:#00e5ff;
- border:1px solid #00e5ff;border-radius:20px;padding:5px 11px;font:700 11px/1.3 system-ui,sans-serif;
- text-decoration:none;letter-spacing:.04em;box-shadow:0 4px 12px rgba(0,0,0,0.5)">📖 Salmos 46 · Dios es nuestro amparo</a>
-<!-- /SALMO46-INJECT -->
 
   <header id="header">
     <div class="brand-group">
@@ -169,54 +162,11 @@
     <div id="status">INICIALIZANDO...</div>
   </header>
 
-  <div id="widget-src" class="draggable-widget">
-    <div class="draggable-header"><span>⠿ Fuentes</span><span>ABIERTAS</span></div>
-    <a class="src-link" href="https://volcano.si.edu/" target="_blank" rel="noopener"><span><b>Smithsonian GVP</b><br>catálogo</span><span>↗</span></a>
-    <a class="src-link" href="https://eonet.gsfc.nasa.gov/" target="_blank" rel="noopener"><span><b>NASA EONET</b><br>eventos abiertos</span><span>↗</span></a>
-    <a class="src-link" href="https://volcanoes.usgs.gov/" target="_blank" rel="noopener"><span><b>USGS HANS</b><br>alertas EE.UU.</span><span>↗</span></a>
-  </div>
-
-  <div id="widget-stats" class="draggable-widget">
-    <div class="draggable-header">
-      <span>⠿ Telemetría Activa</span>
-      <span style="color:#ff7a3c;">SADV41</span>
-    </div>
-    <div class="stat-row"><span style="color:#94a3b8;">Volcanes visibles:</span><span id="cnt-vis" class="stat-val cyan">0</span></div>
-    <div class="stat-row"><span style="color:#94a3b8;">Eventos EONET:</span><span id="cnt-eon" class="stat-val fire">0</span></div>
-    <div class="stat-row"><span style="color:#fca5a5;">Alertas HANS:</span><span id="cnt-hans" class="stat-val red">0</span></div>
-  </div>
-
-  <div id="widget-legend" class="draggable-widget">
-    <div class="draggable-header"><span>⠿ Leyenda</span></div>
-    <div class="legend-title">Última erupción (catálogo)</div>
-    <div class="legend-grid">
-      <div class="leg-item"><span class="leg-dot" style="background:#ff4d2e"></span>2000+</div>
-      <div class="leg-item"><span class="leg-dot" style="background:#f59e0b"></span>1900–1999</div>
-      <div class="leg-item"><span class="leg-dot" style="background:#32d4ff"></span>1800–1899</div>
-      <div class="leg-item"><span class="leg-dot" style="background:#64748b"></span>Antes / sin dato</div>
-    </div>
-    <div class="legend-title">Evento NASA EONET</div>
-    <div class="legend-grid"><div class="leg-item"><span class="leg-dot" style="background:#e879f9"></span>Evento abierto</div></div>
-    <div class="legend-title">Alerta USGS HANS</div>
-    <div class="legend-grid">
-      <div class="leg-item"><span class="leg-dot leg-ring" style="border-color:#22c55e"></span>Verde</div>
-      <div class="leg-item"><span class="leg-dot leg-ring" style="border-color:#eab308"></span>Amarillo</div>
-      <div class="leg-item"><span class="leg-dot leg-ring" style="border-color:#f97316"></span>Naranja</div>
-      <div class="leg-item"><span class="leg-dot leg-ring" style="border-color:#ef4444"></span>Rojo</div>
-    </div>
-  </div>
-
   <div id="map"></div>
 
   <div id="aviso">Datos de Smithsonian GVP, NASA EONET y USGS HANS · Información de referencia, no es un boletín oficial ni un pronóstico</div>
 
-  <script src="/SADV41/BIBLIA/biblia.js" defer></script>
-  <script src="https://thesteef21.github.io/SADV41/sadv41-drag.js" defer></script>
 
-  <!-- Botón Home Cruz Dorada -->
-  <a id="sadv41-home" href="https://thesteef21.github.io/Lapizasuli/GSADV41.html" title="SADV41 · Página principal" aria-label="Ir a la página principal de SADV41" style="position:fixed;left:14px;bottom:48px;z-index:2147482999;width:44px;height:44px;border-radius:50%;background:#071642;border:2.5px solid #d9a93a;box-shadow:0 4px 14px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;text-decoration:none">
-    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><g fill="#d9a93a"><rect x="10.8" y="2" width="2.4" height="20" rx=".6"/><rect x="8" y="4.6" width="8" height="1.8" rx=".5"/><rect x="6" y="9" width="12" height="2.4" rx=".6"/><rect x="8.6" y="16.6" width="6.8" height="1.8" rx=".5" transform="rotate(12 12 17.5)"/></g></svg>
-  </a>
 
   <script>
     // Regiones (mismas que AMÉRICA GEOLÓGICA)
@@ -430,9 +380,6 @@
       map.getSource('eon-src').setData({ type: 'FeatureCollection', features: eonFeatures });
       map.getSource('hans-src').setData({ type: 'FeatureCollection', features: hansFeatures });
 
-      document.getElementById('cnt-vis').textContent = catFeatures.length;
-      document.getElementById('cnt-eon').textContent = eonFeatures.length;
-      document.getElementById('cnt-hans').textContent = hansFeatures.length;
 
       const todoOk = rG.status === 'fulfilled' && rE.status === 'fulfilled' && rH.status === 'fulfilled';
       statusEl.textContent = `${todoOk ? '● ' : '⚠ '}GVP ${mark(rG)} · EONET ${mark(rE)} · HANS ${mark(rH)}`;
