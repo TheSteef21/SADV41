@@ -1,72 +1,51 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StevenDiorF · StevenDior FACTOS'RY × Llantería TurboTire | Hub de Vanguardia & Estilo de Vida</title>
-  <meta name="description" content="StevenDior × Llantería TurboTire. Excelencia de estándar internacional desde el Hub Logístico de Panamá. Rines, llantas, accesorios automotrices y moda de tendencia." />
-  
-  <!-- Google Fonts: Cinzel, Cormorant Garamond & Inter -->
+  <title>StevenDiorF — StevenDior FACTOS'RY × Llantería TurboTire | Panamá</title>
+  <meta
+    name="description"
+    content="StevenDiorF (StevenDior FACTOS'RY) en alianza con Llantería TurboTire en Panamá. Llantas, rines, suspensiones, accesorios 4x4 al 6326-3403 y productos o servicios personalizados al 6936-2166 (@Steven507oficial)."
+  />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
   <style>
-    /* ==========================================================================
-       DESIGN TOKENS & PALETA EDITORIAL (@stevendiorf)
-       ========================================================================== */
     :root {
-      --bg-charcoal: #141615;
-      --bg-charcoal-elevated: #191c1a;
-      --forest-shadow: #2C352D;
-      --forest-glass: rgba(44, 53, 45, 0.24);
-      --misty-earth: #7A7467;
-      --soft-light: #D8D5CE;
-      --soft-light-muted: rgba(216, 213, 206, 0.72);
-      --border-subtle: rgba(216, 213, 206, 0.14);
-      --border-hover: rgba(216, 213, 206, 0.36);
-      --accent-gold: #C6B89E;
-      --whatsapp-green: #25D366;
-      
-      --font-display: 'Cinzel', Georgia, serif;
-      --font-editorial: 'Cormorant Garamond', Georgia, serif;
-      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-
-      --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
-      --transition-smooth: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      --carbon: #141615;
+      --carbon-elevated: #1b1e1c;
+      --forest: #2C352D;
+      --mist: #7A7467;
+      --light: #D8D5CE;
+      --light-muted: rgba(216, 213, 206, 0.76);
+      --border-subtle: rgba(216, 213, 206, 0.16);
+      --border-strong: rgba(216, 213, 206, 0.34);
     }
 
-    /* ==========================================================================
-       RESET & BASE STYLES
-       ========================================================================== */
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    html, body {
-      width: 100%;
-      overflow-x: hidden;
-      background-color: var(--bg-charcoal);
-      color: var(--soft-light);
-      font-family: var(--font-body);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
+    html {
+      scroll-behavior: smooth;
     }
 
-    /* Textura sutil atmosférica de fondo */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(circle at 15% 12%, rgba(44, 53, 45, 0.42) 0%, transparent 45%),
-        radial-gradient(circle at 85% 78%, rgba(122, 116, 103, 0.14) 0%, transparent 50%);
-      pointer-events: none;
-      z-index: -1;
+    body {
+      background-color: var(--carbon);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(44, 53, 45, 0.55) 0%, transparent 48%),
+        radial-gradient(circle at 85% 24%, rgba(122, 116, 103, 0.16) 0%, transparent 44%),
+        linear-gradient(180deg, #141615 0%, #171b18 55%, #141615 100%);
+      color: var(--light);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
     }
 
     a {
@@ -74,1278 +53,625 @@
       text-decoration: none;
     }
 
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      border: none;
-      background: none;
-      color: inherit;
-    }
-
     .container {
       width: 100%;
-      max-width: 1200px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 0 1.25rem;
+      padding: 0 24px;
     }
 
-    /* ==========================================================================
-       TYPOGRAPHY HELPERS
-       ========================================================================== */
-    .font-display {
-      font-family: var(--font-display);
-      letter-spacing: 0.06em;
-    }
-
-    .font-editorial {
-      font-family: var(--font-editorial);
-      font-style: italic;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.72rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      color: var(--accent-gold);
-      padding: 0.4rem 0.9rem;
-      border-radius: 999px;
-      background: var(--forest-glass);
-      border: 1px solid var(--border-subtle);
-      backdrop-filter: blur(8px);
-    }
-
-    /* ==========================================================================
-       0. MASTHEAD · STEVENDIOR FACTOS'RY
-       ========================================================================== */
-    .masthead {
-      padding: 3.5rem 0 0.5rem;
-      text-align: center;
-    }
-
-    .masthead h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.4rem, 8vw, 4.75rem);
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      line-height: 1.1;
-      margin: 1.1rem 0 0.6rem;
-      color: var(--soft-light);
-    }
-
-    .masthead .subtitle {
-      font-family: var(--font-editorial);
-      font-style: italic;
-      font-size: clamp(1.15rem, 2.6vw, 1.65rem);
-      line-height: 1.4;
-      color: var(--soft-light-muted);
-      max-width: 46ch;
-      margin: 0 auto;
-    }
-
-    /* ==========================================================================
-       1. STICKY NAVIGATION BAR
-       ========================================================================== */
-    .navbar {
+    /* Top Bar */
+    .topbar {
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(20, 22, 21, 0.88);
+      backdrop-filter: blur(10px);
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(20, 22, 21, 0.85);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-subtle);
+      z-index: 40;
     }
 
-    .navbar-inner {
+    .topbar-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 72px;
-      gap: 1rem;
-    }
-
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
+      gap: 16px;
+      padding: 14px 0;
       flex-wrap: wrap;
     }
 
-    .brand-wordmark {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 700;
+    .brand-mark {
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
       letter-spacing: 0.14em;
-      color: var(--soft-light);
-    }
-
-    .brand-badge {
-      font-family: var(--font-editorial);
-      font-style: italic;
-      font-size: 0.92rem;
-      letter-spacing: 0.08em;
-      color: var(--accent-gold);
-      border-left: 1px solid var(--border-subtle);
-      padding-left: 0.85rem;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
+      font-size: 0.95rem;
+      text-transform: uppercase;
     }
 
     .nav-links {
-      display: none;
-      gap: 1.5rem;
-      font-size: 0.82rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--soft-light-muted);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--light-muted);
     }
 
     .nav-links a:hover {
-      color: var(--soft-light);
+      color: var(--light);
     }
 
-    .btn-whatsapp-nav {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.65rem 1.1rem;
-      border-radius: 999px;
-      background: var(--forest-shadow);
-      border: 1px solid rgba(216, 213, 206, 0.25);
-      color: var(--soft-light);
-      font-size: 0.8rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      transition: var(--transition-smooth);
-    }
-
-    .btn-whatsapp-nav:hover {
-      background: #364237;
-      border-color: var(--accent-gold);
-      transform: translateY(-1px);
-    }
-
-    /* ==========================================================================
-       2. HERO SECTION
-       ========================================================================== */
-    .hero {
-      padding: 4.5rem 0 4rem;
+    /* Hero */
+    header.hero {
+      padding: 76px 0 64px;
       border-bottom: 1px solid var(--border-subtle);
-      position: relative;
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-      align-items: center;
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--light-muted);
+      border: 1px solid var(--border-subtle);
+      background: rgba(44, 53, 45, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
     }
 
-    .hero-title {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 5vw, 3.5rem);
-      font-weight: 700;
-      line-height: 1.15;
-      margin: 1.25rem 0 0.75rem;
-      color: var(--soft-light);
-    }
-
-    .hero-title span {
-      display: block;
-      color: var(--accent-gold);
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.5rem, 6vw, 4.4rem);
       font-weight: 600;
+      letter-spacing: 0.08em;
+      line-height: 1.08;
+      margin-bottom: 14px;
     }
 
-    .hero-subtitle {
-      font-family: var(--font-editorial);
+    .factos-ry {
+      font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: clamp(1.3rem, 2.5vw, 1.75rem);
-      color: var(--soft-light);
-      line-height: 1.4;
-      margin-bottom: 1.25rem;
-      max-width: 44ch;
+      font-size: clamp(1.35rem, 2.8vw, 2rem);
+      color: var(--light-muted);
+      margin-bottom: 22px;
+      display: block;
     }
 
-    .hero-description {
-      font-size: 0.98rem;
-      color: var(--soft-light-muted);
-      max-width: 60ch;
-      margin-bottom: 2rem;
+    .hero-copy {
+      max-width: 780px;
+      font-size: 1.02rem;
+      color: var(--light-muted);
+      margin-bottom: 30px;
     }
 
-    .hero-cta-row {
+    .cta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
       align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid var(--border-strong);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      cursor: pointer;
     }
 
     .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.65rem;
-      padding: 0.95rem 1.75rem;
-      border-radius: var(--radius-md);
-      background: var(--soft-light);
-      color: var(--bg-charcoal);
-      font-size: 0.86rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      transition: var(--transition-smooth);
+      background: var(--forest);
+      color: var(--light);
     }
 
     .btn-primary:hover {
-      background: #ffffff;
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      background: #374338;
+      border-color: var(--light);
     }
 
     .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.65rem;
-      padding: 0.95rem 1.6rem;
-      border-radius: var(--radius-md);
-      background: var(--forest-glass);
-      border: 1px solid var(--border-subtle);
-      color: var(--soft-light);
-      font-size: 0.86rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      transition: var(--transition-smooth);
+      background: rgba(27, 30, 28, 0.85);
+      color: var(--light);
     }
 
     .btn-secondary:hover {
-      border-color: var(--accent-gold);
-      background: rgba(44, 53, 45, 0.45);
+      background: rgba(122, 116, 103, 0.24);
+      border-color: var(--light);
     }
 
-    /* Tarjeta Editorial de Alianza en el Hero */
-    .hero-card {
-      background: linear-gradient(155deg, rgba(44, 53, 45, 0.35) 0%, rgba(20, 22, 21, 0.92) 100%);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 2rem;
-      backdrop-filter: blur(12px);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-card::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 140px;
-      height: 140px;
-      background: radial-gradient(circle, rgba(198, 184, 158, 0.14) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 1rem;
-      margin-bottom: 1.25rem;
+    /* Sections */
+    section {
+      padding: 64px 0;
       border-bottom: 1px solid var(--border-subtle);
     }
 
-    .hero-card-label {
-      font-size: 0.72rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent-gold);
+    .section-head {
+      margin-bottom: 32px;
     }
 
-    .hero-pillars {
+    .section-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--light-muted);
+      margin-bottom: 4px;
+    }
+
+    h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    /* Lines Split */
+    .lines-grid {
       display: grid;
-      gap: 1.1rem;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
     }
 
-    .pillar-item {
+    .card {
+      background: linear-gradient(160deg, rgba(44, 53, 45, 0.32) 0%, rgba(27, 30, 28, 0.92) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 28px;
       display: flex;
-      gap: 0.9rem;
-      align-items: flex-start;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
     }
 
-    .pillar-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent-gold);
-      margin-top: 0.48rem;
-      flex-shrink: 0;
+    .card-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--light-muted);
+      margin-bottom: 8px;
     }
 
-    .pillar-item h3 {
-      font-family: var(--font-display);
+    .card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    .phone-highlight {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--light);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--light-muted);
       font-size: 0.95rem;
-      color: var(--soft-light);
-      margin-bottom: 0.15rem;
     }
 
-    .pillar-item p {
-      font-size: 0.85rem;
-      color: var(--soft-light-muted);
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: var(--light);
     }
 
-    /* ==========================================================================
-       3. INTERACTIVE CATALOG SHOWCASE
-       ========================================================================== */
-    .section {
-      padding: 4.5rem 0;
+    .feature-list li::before {
+      content: "• ";
+      color: var(--light-muted);
+      margin-right: 6px;
     }
 
-    .section-header {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 2.75rem;
-    }
-
-    .section-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.65rem, 3.5vw, 2.5rem);
-      font-weight: 700;
-      margin: 0.85rem 0 0.65rem;
-      color: var(--soft-light);
-    }
-
-    .section-lead {
-      font-size: 0.96rem;
-      color: var(--soft-light-muted);
-    }
-
-    /* Tabs de Filtrado */
+    /* Catalog Filter & Cards */
     .filter-bar {
       display: flex;
-      justify-content: center;
       flex-wrap: wrap;
-      gap: 0.65rem;
-      margin-bottom: 2.5rem;
+      gap: 10px;
+      margin-bottom: 24px;
     }
 
     .filter-btn {
-      padding: 0.7rem 1.35rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      background: var(--bg-charcoal-elevated);
+      background: var(--carbon-elevated);
+      color: var(--light-muted);
       border: 1px solid var(--border-subtle);
-      color: var(--soft-light-muted);
-      transition: var(--transition-smooth);
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      cursor: pointer;
     }
 
+    .filter-btn.active,
     .filter-btn:hover {
-      border-color: var(--border-hover);
-      color: var(--soft-light);
+      background: var(--forest);
+      color: var(--light);
+      border-color: var(--border-strong);
     }
 
-    .filter-btn.active {
-      background: var(--forest-shadow);
-      border-color: var(--accent-gold);
-      color: var(--soft-light);
-    }
-
-    /* Grid de Productos */
     .catalog-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
     }
 
-    .product-card {
-      background: var(--bg-charcoal-elevated);
+    .item-card {
+      background: rgba(27, 30, 28, 0.88);
       border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
+      border-radius: 10px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
-      transition: var(--transition-smooth);
+      justify-content: space-between;
+      gap: 16px;
     }
 
-    .product-card.hidden {
+    .item-card[hidden] {
       display: none;
     }
 
-    .product-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--border-hover);
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5);
-    }
-
-    /* Visual Showcase Custom SVG / Art Card Header */
-    .product-visual {
-      height: 210px;
-      background: linear-gradient(145deg, #1e241f 0%, #141615 100%);
-      border-bottom: 1px solid var(--border-subtle);
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      overflow: hidden;
-    }
-
-    .product-visual::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at center, rgba(198, 184, 158, 0.1) 0%, transparent 68%);
-    }
-
-    .product-tag {
-      position: absolute;
-      top: 1rem;
-      left: 1rem;
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
+    .item-meta {
+      font-size: 0.74rem;
       text-transform: uppercase;
-      padding: 0.35rem 0.75rem;
-      border-radius: 999px;
-      background: rgba(20, 22, 21, 0.82);
+      letter-spacing: 0.12em;
+      color: var(--light-muted);
+      margin-bottom: 6px;
+    }
+
+    .item-card h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .item-card p {
+      font-size: 0.9rem;
+      color: var(--light-muted);
+    }
+
+    /* Official Channel Box */
+    .channel-box {
+      background: rgba(44, 53, 45, 0.26);
       border: 1px solid var(--border-subtle);
-      color: var(--accent-gold);
-      z-index: 2;
-    }
-
-    .product-price-badge {
-      position: absolute;
-      bottom: 1rem;
-      right: 1rem;
-      font-family: var(--font-display);
-      font-size: 0.85rem;
-      font-weight: 700;
-      padding: 0.35rem 0.85rem;
-      border-radius: var(--radius-sm);
-      background: var(--forest-shadow);
-      border: 1px solid var(--accent-gold);
-      color: var(--soft-light);
-      z-index: 2;
-    }
-
-    .product-body {
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
-
-    .product-category {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--misty-earth);
-      margin-bottom: 0.35rem;
-    }
-
-    .product-title {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: var(--soft-light);
-      margin-bottom: 0.65rem;
-      line-height: 1.3;
-    }
-
-    .product-desc {
-      font-size: 0.88rem;
-      color: var(--soft-light-muted);
-      margin-bottom: 1.25rem;
-      flex-grow: 1;
-    }
-
-    .product-specs {
+      border-radius: 10px;
+      padding: 28px;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-bottom: 1.35rem;
-    }
-
-    .spec-pill {
-      font-size: 0.74rem;
-      padding: 0.25rem 0.65rem;
-      border-radius: 6px;
-      background: rgba(216, 213, 206, 0.05);
-      border: 1px solid var(--border-subtle);
-      color: var(--soft-light-muted);
-    }
-
-    .btn-card-wa {
-      width: 100%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.55rem;
-      padding: 0.85rem 1rem;
-      border-radius: var(--radius-md);
-      background: var(--forest-glass);
-      border: 1px solid rgba(216, 213, 206, 0.22);
-      color: var(--soft-light);
-      font-size: 0.82rem;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      transition: var(--transition-smooth);
-    }
-
-    .btn-card-wa:hover {
-      background: var(--forest-shadow);
-      border-color: var(--accent-gold);
-      color: #ffffff;
-    }
-
-    /* ==========================================================================
-       4. HUB LOGÍSTICO & PROPUESTA DE VALOR
-       ========================================================================== */
-    .value-section {
-      background: linear-gradient(180deg, rgba(44, 53, 45, 0.14) 0%, rgba(20, 22, 21, 0.4) 100%);
-      border-top: 1px solid var(--border-subtle);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .value-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .value-card {
-      background: rgba(20, 22, 21, 0.75);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 2rem;
-      transition: var(--transition-smooth);
-    }
-
-    .value-card:hover {
-      border-color: var(--accent-gold);
-      transform: translateY(-3px);
-    }
-
-    .value-number {
-      font-family: var(--font-editorial);
-      font-style: italic;
-      font-size: 2rem;
-      color: var(--accent-gold);
-      line-height: 1;
-      margin-bottom: 1rem;
-    }
-
-    .value-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.1rem;
-      margin-bottom: 0.75rem;
-      color: var(--soft-light);
-    }
-
-    .value-card p {
-      font-size: 0.9rem;
-      color: var(--soft-light-muted);
-    }
-
-    /* ==========================================================================
-       5. UBICACIÓN & CONTACTO OFICIAL (@Steven507oficial)
-       ========================================================================== */
-    .contact-wrapper {
-      background: linear-gradient(145deg, rgba(44, 53, 45, 0.32) 0%, rgba(25, 28, 26, 0.95) 100%);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: clamp(1.75rem, 4vw, 3rem);
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2.25rem;
-      align-items: center;
-    }
-
-    .handle-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.65rem 1.1rem;
-      border-radius: var(--radius-md);
-      background: rgba(20, 22, 21, 0.85);
-      border: 1px solid var(--border-subtle);
-      margin-top: 1.25rem;
-    }
-
-    .handle-text {
-      font-family: var(--font-display);
-      font-size: 0.95rem;
-      color: var(--accent-gold);
-      letter-spacing: 0.06em;
-    }
-
-    .copy-btn {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 0.35rem 0.75rem;
-      border-radius: 6px;
-      background: var(--forest-shadow);
-      color: var(--soft-light);
-      transition: var(--transition-smooth);
-    }
-
-    .copy-btn:hover {
-      background: #3b473c;
-    }
-
-    .channels-grid {
-      display: grid;
-      gap: 1rem;
-    }
-
-    .channel-card {
-      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      padding: 1.15rem 1.35rem;
-      border-radius: var(--radius-md);
-      background: rgba(20, 22, 21, 0.78);
-      border: 1px solid var(--border-subtle);
-      transition: var(--transition-smooth);
+      gap: 20px;
     }
 
-    .channel-card:hover {
-      border-color: var(--accent-gold);
-      transform: translateX(4px);
+    .channel-copy h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
     }
 
-    .channel-info {
+    .channel-copy p {
+      color: var(--light-muted);
+      font-size: 0.94rem;
+      max-width: 640px;
+    }
+
+    footer {
+      padding: 40px 0 52px;
+      font-size: 0.86rem;
+      color: var(--light-muted);
+    }
+
+    .footer-inner {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 1rem;
-    }
-
-    .channel-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: var(--forest-glass);
-      border: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--accent-gold);
-      flex-shrink: 0;
-    }
-
-    .channel-title {
-      font-family: var(--font-display);
-      font-size: 0.95rem;
-      color: var(--soft-light);
-    }
-
-    .channel-sub {
-      font-size: 0.82rem;
-      color: var(--soft-light-muted);
-    }
-
-    /* ==========================================================================
-       FOOTER & TOAST NOTIFICATION
-       ========================================================================== */
-    .footer {
-      padding: 2.5rem 0;
-      border-top: 1px solid var(--border-subtle);
-      text-align: center;
-      font-size: 0.82rem;
-      color: var(--misty-earth);
-    }
-
-    .footer-brand {
-      font-family: var(--font-display);
-      color: var(--soft-light);
-      letter-spacing: 0.12em;
-      margin-bottom: 0.4rem;
+      justify-content: space-between;
+      gap: 16px;
     }
 
     .toast {
       position: fixed;
-      bottom: 1.5rem;
-      right: 1.5rem;
-      background: var(--forest-shadow);
-      color: var(--soft-light);
-      border: 1px solid var(--accent-gold);
-      padding: 0.85rem 1.25rem;
-      border-radius: var(--radius-md);
-      font-size: 0.85rem;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      bottom: 20px;
+      right: 20px;
+      background: var(--forest);
+      color: var(--light);
+      border: 1px solid var(--border-strong);
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 0.88rem;
       opacity: 0;
-      transform: translateY(16px);
+      transform: translateY(10px);
       pointer-events: none;
-      transition: var(--transition-smooth);
-      z-index: 100;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
     }
 
     .toast.show {
       opacity: 1;
       transform: translateY(0);
     }
-
-    /* ==========================================================================
-       RESPONSIVE BREAKPOINTS
-       ========================================================================== */
-    /* Móvil: el botón de WhatsApp no se parte y la marca se apila */
-    .btn-whatsapp-nav { white-space: nowrap; }
-
-    @media (max-width: 480px) {
-      .navbar-inner { min-height: 64px; }
-      .brand-group { flex-direction: column; align-items: flex-start; gap: 0.1rem; }
-      .brand-wordmark { font-size: 1.05rem; }
-      .brand-badge { border-left: 0; padding-left: 0; font-size: 0.8rem; }
-      .btn-whatsapp-nav { padding: 0.55rem 0.85rem; font-size: 0.74rem; }
-    }
-
-    @media (min-width: 768px) {
-      .nav-links {
-        display: flex;
-      }
-      .hero-grid {
-        grid-template-columns: 1.2fr 0.8fr;
-      }
-      .contact-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
   </style>
 </head>
 <body>
-
-  <!-- ========================================================================
-       1. BARRA DE NAVEGACIÓN MINIMALISTA
-       ======================================================================== -->
-  <header class="navbar">
-    <div class="container navbar-inner">
-      <div class="brand-group">
-        <a href="#" class="brand-wordmark">STEVENDIORF</a>
-        <span class="brand-badge">TIME MAKE SPACE!</span>
+  <nav class="topbar" aria-label="Navegación principal">
+    <div class="container topbar-inner">
+      <a class="brand-mark" href="#inicio">STEVENDIOR FACTOS'RY</a>
+      <div class="nav-links">
+        <a href="#lineas">Líneas Directas</a>
+        <a href="#catalogo">Catálogo &amp; 4x4</a>
+        <a href="#canal">@Steven507oficial</a>
       </div>
+    </div>
+  </nav>
 
-      <div class="nav-actions">
-        <nav class="nav-links" aria-label="Navegación principal">
-          <a href="#catalogo">Catálogo</a>
-          <a href="#hub">Hub Logístico</a>
-          <a href="#ubicacion">Ubicación</a>
-        </nav>
-
+  <header id="inicio" class="hero">
+    <div class="container">
+      <span class="eyebrow">STEVENDIOR FACTOS'RY • PANAMÁ 🇵🇦 • TIME MAKE SPACE!</span>
+      <h1>StevenDiorF</h1>
+      <span class="factos-ry">StevenDior FACTOS'RY × Llantería TurboTire</span>
+      <p class="hero-copy">
+        Escaparate creativo y comercial en Panamá nacido de la alianza entre
+        <strong>StevenDior FACTOS'RY</strong> y <strong>Llantería TurboTire</strong>.
+        Conectamos el rendimiento automotriz y el espíritu 4x4 con productos y servicios
+        personalizados de estándar internacional, bajo el sello <strong>@Steven507oficial</strong>.
+      </p>
+      <div class="cta-row">
         <a
-          href="https://wa.me/50769362166?text=Hola%20%40Steven507oficial%2C%20vengo%20desde%20el%20cat%C3%A1logo%20oficial%20StevenDiorF%20%C3%97%20Llanter%C3%ADa%20TurboTire.%20Deseo%20informaci%C3%B3n."
+          class="btn btn-primary"
+          href="https://wa.me/50763263403?text=Hola%20%40Steven507oficial%2C%20quiero%20informaci%C3%B3n%20sobre%20llantas%2C%20rines%2C%20suspensiones%2C%20accesorios%20o%20eventos%204x4%20en%20Llanter%C3%ADa%20TurboTire."
           target="_blank"
           rel="noopener noreferrer"
-          class="btn-whatsapp-nav"
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-          </svg>
-          <span>+507 6936-2166</span>
+          Llantas, Rines y 4x4 • 6326-3403
+        </a>
+        <a
+          class="btn btn-secondary"
+          href="https://wa.me/50769362166?text=Hola%20%40Steven507oficial%2C%20quiero%20consultar%20por%20productos%20y%20servicios%20personalizados%20de%20StevenDior%20FACTOS%27RY."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Personalizados • 6936-2166
         </a>
       </div>
     </div>
   </header>
 
-  <!-- ========================================================================
-       MASTHEAD · STEVENDIOR FACTOS'RY
-       ======================================================================== -->
-  <header class="masthead">
-    <div class="container">
-      <span class="eyebrow">STEVENDIOR FACTOS'RY • PANAMÁ 🇵🇦</span>
-      <h1>StevenDiorF</h1>
-      <p class="subtitle">StevenDior × Llantería TurboTire — Vanguardia entre Rines y Llantas</p>
-    </div>
-  </header>
-
-  <!-- ========================================================================
-       2. HERO SECTION EDITORIAL
-       ======================================================================== -->
   <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">Hub de Naciones &amp; Oportunidades 🇵🇦</span>
-          <h2 class="hero-title">
-            STEVENDIOR
-            <span>× LLANTERÍA TURBOTIRE</span>
-          </h2>
-          <p class="hero-subtitle">
-            “La vanguardia nacida entre Rines y Llantas pasa a ti trayendo la personalización bajo el estilo-tendencia del diario vivir, para que también luzcas la comodidad con la que eres más de la que se vive y se ve.”
-          </p>
-          <p class="hero-description">
-            Este nuevo hito nace como respuesta logística a nuestro hub de naciones y oportunidades en beneficio del mayor crecimiento económico, enfocados en la claridad de excelencia de estándar internacional. Disfruta de cada promoción como si fuese el ahorro el éxito de tu estilo de vida.
-          </p>
-          <div class="hero-cta-row">
-            <a href="#catalogo" class="btn-primary">Explorar Catálogo</a>
-            <a href="#ubicacion" class="btn-secondary">Ubícanos · @Steven507oficial</a>
-          </div>
-        </div>
-
-        <aside class="hero-card" aria-label="Pilares de la alianza">
-          <div class="hero-card-header">
-            <span class="hero-card-label">Respaldo &amp; Excelencia</span>
-            <span class="font-editorial" style="color: var(--soft-light); font-size: 1.05rem;">Panamá 🇵🇦</span>
-          </div>
-          <div class="hero-pillars">
-            <div class="pillar-item">
-              <span class="pillar-dot"></span>
-              <div>
-                <h3>Vanguardia Automotriz</h3>
-                <p>Especialistas en Rines, Llantas y accesorios de sujeción de alta resistencia con estándar internacional.</p>
-              </div>
-            </div>
-            <div class="pillar-item">
-              <span class="pillar-dot"></span>
-              <div>
-                <h3>Estilo-Tendencia &amp; Confort</h3>
-                <p>Prendas curadas para el diario vivir y el descanso con estética editorial y acabados de alta suavidad.</p>
-              </div>
-            </div>
-            <div class="pillar-item">
-              <span class="pillar-dot"></span>
-              <div>
-                <h3>Ahorro Inteligente</h3>
-                <p>Promociones directas al detal y por cantidad diseñadas para potenciar el éxito de tu estilo de vida.</p>
-              </div>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         3. CATÁLOGO INTERACTIVO CON FILTROS
-         ====================================================================== -->
-    <section id="catalogo" class="section">
+    <section id="lineas">
       <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Selección Oficial</span>
-          <h2 class="section-title">CATÁLOGO DE VANGUARDIA</h2>
-          <p class="section-lead">
-            Filtra por categoría y consulta disponibilidad inmediata por unidad o al por mayor directamente con nuestro equipo.
-          </p>
+        <div class="section-head">
+          <div class="section-label">Atención directa por WhatsApp</div>
+          <h2>Líneas de Contacto Especializadas</h2>
         </div>
 
-        <!-- Controles de Categoría -->
-        <div class="filter-bar" role="tablist" aria-label="Filtrar catálogo por categoría">
-          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Todo el Catálogo</button>
-          <button class="filter-btn" data-filter="automotriz" role="tab" aria-selected="false">Automotriz &amp; Rines</button>
-          <button class="filter-btn" data-filter="moda" role="tab" aria-selected="false">Moda &amp; Confort</button>
-        </div>
-
-        <!-- Grid de Productos -->
-        <div class="catalog-grid">
-          
-          <!-- PRODUCTO 1: Bridas Reutilizables -->
-          <article class="product-card" data-category="automotriz">
-            <div class="product-visual">
-              <span class="product-tag">Llantería TurboTire</span>
-              <span class="product-price-badge">B/. 1.00 c/u</span>
-              <svg width="110" height="110" viewBox="0 0 120 120" fill="none" stroke="#D8D5CE" stroke-width="2" aria-hidden="true">
-                <circle cx="60" cy="60" r="44" stroke-opacity="0.35" />
-                <circle cx="60" cy="60" r="26" stroke-opacity="0.7" />
-                <path d="M22 44 L98 76" stroke="#C6B89E" stroke-width="4" stroke-linecap="round" />
-                <rect x="86" y="68" width="14" height="14" rx="3" fill="#2C352D" stroke="#C6B89E" />
-                <path d="M35 49 L39 51 M45 53 L49 55 M55 57 L59 59 M65 61 L69 63 M75 65 L79 67" stroke="#141615" stroke-width="2" />
-              </svg>
-            </div>
-            <div class="product-body">
-              <span class="product-category">Automotriz &amp; Rines</span>
-              <h3 class="product-title">Bridas / Zunchos Reutilizables para Copas</h3>
-              <p class="product-desc">
-                Sistema de sujeción de alta resistencia diseñado para asegurar copas plásticas en rines de hierro sin dañar la superficie. Reutilizables con pestaña de liberación rápida.
-              </p>
-              <div class="product-specs">
-                <span class="spec-pill">Unidad o Cantidad</span>
-                <span class="spec-pill">Fácil Instalación</span>
-                <span class="spec-pill">Uso Rudo</span>
-              </div>
-              <a
-                href="https://wa.me/50769362166?text=Hola%20%40Steven507oficial%2C%20me%20interesan%20las%20Bridas%20Reutilizables%20para%20Copas%20en%20Rines%20de%20Hierro%20(B%2F.%201.00%20c%2Fu)%20de%20Llanter%C3%ADa%20TurboTire."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-card-wa"
-              >
-                Consultar por WhatsApp
-              </a>
-            </div>
-          </article>
-
-          <!-- PRODUCTO 2: Rines y Llantas de Vanguardia -->
-          <article class="product-card" data-category="automotriz">
-            <div class="product-visual">
-              <span class="product-tag">Vanguardia Automotriz</span>
-              <span class="product-price-badge">Cotizar Medida</span>
-              <svg width="110" height="110" viewBox="0 0 120 120" fill="none" stroke="#D8D5CE" stroke-width="2" aria-hidden="true">
-                <circle cx="60" cy="60" r="46" stroke="#C6B89E" stroke-width="3" />
-                <circle cx="60" cy="60" r="34" stroke-opacity="0.6" />
-                <circle cx="60" cy="60" r="10" fill="#2C352D" stroke="#C6B89E" />
-                <line x1="60" y1="26" x2="60" y2="50" stroke-width="2.5" />
-                <line x1="60" y1="70" x2="60" y2="94" stroke-width="2.5" />
-                <line x1="26" y1="60" x2="50" y2="60" stroke-width="2.5" />
-                <line x1="70" y1="60" x2="94" y2="60" stroke-width="2.5" />
-                <line x1="36" y1="36" x2="53" y2="53" stroke-width="2.5" />
-                <line x1="67" y1="67" x2="84" y2="84" stroke-width="2.5" />
-                <line x1="84" y1="36" x2="67" y2="53" stroke-width="2.5" />
-                <line x1="53" y1="67" x2="36" y2="84" stroke-width="2.5" />
-              </svg>
-            </div>
-            <div class="product-body">
-              <span class="product-category">Automotriz &amp; Rines</span>
-              <h3 class="product-title">Rines y Llantas de Vanguardia</h3>
-              <p class="product-desc">
-                Asesoría personalizada en rines de hierro, aleación y llantas de alto desempeño. Respaldo técnico y montaje profesional en Llantería TurboTire.
-              </p>
-              <div class="product-specs">
-                <span class="spec-pill">Estándar Internacional</span>
-                <span class="spec-pill">Personalización</span>
-                <span class="spec-pill">Garantía</span>
-              </div>
-              <a
-                href="https://wa.me/50769362166?text=Hola%20%40Steven507oficial%2C%20quisiera%20cotizar%20Rines%20y%20Llantas%20en%20Llanter%C3%ADa%20TurboTire."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-card-wa"
-              >
-                Consultar por WhatsApp
-              </a>
-            </div>
-          </article>
-
-          <!-- PRODUCTO 3: Vestido Blanco Texturizado -->
-          <article class="product-card" data-category="moda">
-            <div class="product-visual">
-              <span class="product-tag">Colección Editorial</span>
-              <span class="product-price-badge">Disponible</span>
-              <svg width="110" height="110" viewBox="0 0 120 120" fill="none" stroke="#D8D5CE" stroke-width="2" aria-hidden="true">
-                <path d="M44 24 L44 38 L76 38 L76 24" stroke="#C6B89E" />
-                <path d="M40 38 L80 38 L74 56 L46 56 Z" fill="rgba(216,213,206,0.08)" />
-                <path d="M46 56 L74 56 L92 100 L28 100 Z" fill="rgba(216,213,206,0.14)" stroke="#D8D5CE" />
-                <line x1="46" y1="52" x2="74" y2="52" stroke="#C6B89E" stroke-dasharray="3 3" />
-              </svg>
-            </div>
-            <div class="product-body">
-              <span class="product-category">Moda &amp; Confort</span>
-              <h3 class="product-title">Vestido Largo Blanco Texturizado</h3>
-              <p class="product-desc">
-                Diseño de escote cuadrado con tirantes finos, cintura fruncida elástica que estiliza la silueta y caída amplia en tejido texturizado fresco y ligero.
-              </p>
-              <div class="product-specs">
-                <span class="spec-pill">Escote Cuadrado</span>
-                <span class="spec-pill">Cintura Fruncida</span>
-                <span class="spec-pill">Tela Texturizada</span>
-              </div>
-              <a
-                href="https://wa.me/50769362166?text=Hola%20%40Steven507oficial%2C%20me%20interesa%20el%20Vestido%20Largo%20Blanco%20Texturizado%20del%20cat%C3%A1logo%20StevenDiorF."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-card-wa"
-              >
-                Consultar por WhatsApp
-              </a>
-            </div>
-          </article>
-
-          <!-- PRODUCTO 4: Enterizo de Peluche con Capucha -->
-          <article class="product-card" data-category="moda">
-            <div class="product-visual">
-              <span class="product-tag">Confort &amp; Descanso</span>
-              <span class="product-price-badge">Disponible</span>
-              <svg width="110" height="110" viewBox="0 0 120 120" fill="none" stroke="#D8D5CE" stroke-width="2" aria-hidden="true">
-                <circle cx="46" cy="28" r="7" stroke="#C6B89E" />
-                <circle cx="74" cy="28" r="7" stroke="#C6B89E" />
-                <rect x="42" y="28" width="36" height="24" rx="12" fill="rgba(216,213,206,0.1)" />
-                <path d="M38 52 L82 52 L86 92 L64 92 L60 76 L56 92 L34 92 Z" fill="rgba(216,213,206,0.12)" />
-                <path d="M52 68 L60 72 L68 68 L66 75 L60 72 L54 75 Z" stroke="#C6B89E" fill="#2C352D" />
-              </svg>
-            </div>
-            <div class="product-body">
-              <span class="product-category">Moda &amp; Confort</span>
-              <h3 class="product-title">Enterizo de Peluche con Capucha de Oso</h3>
-              <p class="product-desc">
-                Prenda ultra suave en tejido trenzado rosa pastel con capucha de orejitas y detalle de lazo azul posterior. Máxima comodidad para tus momentos de descanso.
-              </p>
-              <div class="product-specs">
-                <span class="spec-pill">Rosa Pastel</span>
-                <span class="spec-pill">Capucha Oso</span>
-                <span class="spec-pill">Textura Ultra Suave</span>
-              </div>
-              <a
-                href="https://wa.me/50769362166?text=Hola%20%40Steven507oficial%2C%20quiero%20consultar%20disponibilidad%20del%20Enterizo%20de%20Peluche%20Rosa%20con%20Capucha%20de%20Oso."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-card-wa"
-              >
-                Consultar por WhatsApp
-              </a>
-            </div>
-          </article>
-
-          <!-- PRODUCTO 5: Camisones de Satén -->
-          <article class="product-card" data-category="moda">
-            <div class="product-visual">
-              <span class="product-tag">Línea Satén</span>
-              <span class="product-price-badge">Rojo &amp; Blanco</span>
-              <svg width="110" height="110" viewBox="0 0 120 120" fill="none" stroke="#D8D5CE" stroke-width="2" aria-hidden="true">
-                <path d="M44 24 L76 44 M76 24 L44 44" stroke="#C6B89E" stroke-width="1.8" />
-                <path d="M42 44 L60 52 L78 44 L88 96 L32 96 Z" fill="rgba(198,184,158,0.14)" stroke="#D8D5CE" />
-              </svg>
-            </div>
-            <div class="product-body">
-              <span class="product-category">Moda &amp; Confort</span>
-              <h3 class="product-title">Camisones de Satén (Tirantes Cruzados)</h3>
-              <p class="product-desc">
-                Caída fluida con brillo sedoso y espalda descubierta de tirantes finos cruzados ajustables. Disponible en Rojo Carmesí y Blanco Perla.
-              </p>
-              <div class="product-specs">
-                <span class="spec-pill">Rojo Carmesí</span>
-                <span class="spec-pill">Blanco Perla</span>
-                <span class="spec-pill">Espalda Cruzada</span>
-              </div>
-              <a
-                href="https://wa.me/50769362166?text=Hola%20%40Steven507oficial%2C%20me%20interesan%20los%20Camisones%20de%20Sat%C3%A9n%20(Rojo%20%2F%20Blanco)%20del%20cat%C3%A1logo%20StevenDiorF."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-card-wa"
-              >
-                Consultar por WhatsApp
-              </a>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         4. HUB LOGÍSTICO & PROPUESTA DE VALOR
-         ====================================================================== -->
-    <section id="hub" class="section value-section">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Visión Estratégica</span>
-          <h2 class="section-title">CLARIDAD DE EXCELENCIA INTERNACIONAL</h2>
-          <p class="section-lead">
-            Conectamos la eficiencia logística de Panamá con soluciones reales para tu vehículo y tu estilo de vida diario.
-          </p>
-        </div>
-
-        <div class="value-grid">
-          <div class="value-card">
-            <div class="value-number">01.</div>
-            <h3>Estándar Internacional</h3>
-            <p>
-              Cada artículo automotriz y prenda de vestir pasa por selección rigurosa para garantizar durabilidad, acabado superior y respaldo real en cada entrega.
-            </p>
-          </div>
-
-          <div class="value-card">
-            <div class="value-number">02.</div>
-            <h3>Hub Logístico de Panamá 🇵🇦</h3>
-            <p>
-              Nacemos como respuesta logística en nuestro hub de naciones y oportunidades, impulsando el crecimiento económico con despacho ágil por unidad o por cantidad.
-            </p>
-          </div>
-
-          <div class="value-card">
-            <div class="value-number">03.</div>
-            <h3>El Ahorro es el Éxito</h3>
-            <p>
-              Disfruta cada promoción como parte de un estilo de vida inteligente: calidad de vanguardia accesible tanto para talleres como para clientes finales.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         5. UBICACIÓN & CONTACTO OFICIAL (@Steven507oficial)
-         ====================================================================== -->
-    <section id="ubicacion" class="section">
-      <div class="container">
-        <div class="contact-wrapper">
-          <div class="contact-grid">
+        <div class="lines-grid">
+          <article class="card">
             <div>
-              <span class="eyebrow">Canales Verificados</span>
-              <h2 class="section-title" style="margin-top: 1rem;">UBÍCANOS Y CONECTA</h2>
-              <p class="section-lead">
-                Escríbenos directamente como <strong>@Steven507oficial</strong> en WhatsApp para recibir nuestra ubicación exacta en tiempo real, o encuéntranos en Instagram y Google Maps bajo el respaldo de <strong>Llantería TurboTire</strong>.
+              <div class="card-tag">Alianza StevenDior × Llantería TurboTire</div>
+              <h3>Automotriz, Rines, Suspensiones y 4x4</h3>
+              <div class="phone-highlight">6326-3403</div>
+              <p>
+                Línea dedicada a llantas, rines, suspensiones y accesorios para tu auto,
+                además de convocatorias, rutas y novedades de eventos 4x4.
               </p>
-
-              <div class="handle-box">
-                <span class="handle-text">@Steven507oficial</span>
-                <button type="button" class="copy-btn" id="copyHandleBtn">Copiar usuario</button>
-              </div>
+              <ul class="feature-list">
+                <li>Llantas y rines para uso diario, ruta y off-road</li>
+                <li>Suspensiones y accesorios seleccionados para tu vehículo</li>
+                <li>Información y cobertura de eventos 4x4</li>
+              </ul>
             </div>
-
-            <div class="channels-grid">
-              <!-- Canal 1: WhatsApp Ubicación y Pedidos -->
+            <div class="cta-row">
               <a
-                href="https://wa.me/50769362166?text=Hola%20%40Steven507oficial%2C%20solicito%20la%20ubicaci%C3%B3n%20y%20atenci%C3%B3n%20de%20StevenDiorF%20%C3%97%20Llanter%C3%ADa%20TurboTire."
+                class="btn btn-primary"
+                href="https://wa.me/50763263403?text=Hola%20%40Steven507oficial%2C%20escribo%20al%206326-3403%20por%20llantas%2C%20rines%2C%20suspensiones%2C%20accesorios%20o%20eventos%204x4."
                 target="_blank"
                 rel="noopener noreferrer"
-                class="channel-card"
               >
-                <div class="channel-info">
-                  <div class="channel-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-                    </svg>
-                  </div>
-                  <div>
-                    <div class="channel-title">WhatsApp Oficial · 6936-2166</div>
-                    <div class="channel-sub">Solicitar ubicación y pedidos (@Steven507oficial)</div>
-                  </div>
-                </div>
-                <span aria-hidden="true">→</span>
+                Escribir al 6326-3403
               </a>
-
-              <!-- Canal 2: Instagram -->
-              <a
-                href="https://www.instagram.com/stevendiorf/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="channel-card"
-              >
-                <div class="channel-info">
-                  <div class="channel-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                    </svg>
-                  </div>
-                  <div>
-                    <div class="channel-title">Instagram · @stevendiorf</div>
-                    <div class="channel-sub">Sigue nuestras novedades y @Steven507oficial</div>
-                  </div>
-                </div>
-                <span aria-hidden="true">→</span>
-              </a>
-
-              <!-- Canal 3: Google Maps -->
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Llanteria+TurboTire+Panama"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="channel-card"
-              >
-                <div class="channel-info">
-                  <div class="channel-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                      <circle cx="12" cy="10" r="3"></circle>
-                    </svg>
-                  </div>
-                  <div>
-                    <div class="channel-title">Google Maps · Tu Respaldo</div>
-                    <div class="channel-sub">Llantería TurboTire / @Steven507oficial · Panamá 🇵🇦</div>
-                  </div>
-                </div>
-                <span aria-hidden="true">→</span>
-              </a>
+              <button class="btn btn-secondary" type="button" data-copy="6326-3403">
+                Copiar 6326-3403
+              </button>
             </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-tag">StevenDior FACTOS'RY</div>
+              <h3>Productos y Servicios Personalizados</h3>
+              <div class="phone-highlight">6936-2166</div>
+              <p>
+                Línea dedicada a pedidos a medida, piezas personalizadas, selección
+                editorial y atención directa bajo la firma de StevenDior FACTOS'RY.
+              </p>
+              <ul class="feature-list">
+                <li>Productos y acabados personalizados a tu estilo</li>
+                <li>Servicios creativos y asesoría comercial directa</li>
+                <li>Cotizaciones y coordinación personalizada</li>
+              </ul>
+            </div>
+            <div class="cta-row">
+              <a
+                class="btn btn-primary"
+                href="https://wa.me/50769362166?text=Hola%20%40Steven507oficial%2C%20escribo%20al%206936-2166%20por%20productos%20y%20servicios%20personalizados."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Escribir al 6936-2166
+              </a>
+              <button class="btn btn-secondary" type="button" data-copy="6936-2166">
+                Copiar 6936-2166
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogo">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Selección activa</div>
+          <h2>Catálogo de Enfoque</h2>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filtrar categorías">
+          <button class="filter-btn active" type="button" data-filter="all">Todo</button>
+          <button class="filter-btn" type="button" data-filter="automotriz">Automotriz &amp; 4x4 (6326-3403)</button>
+          <button class="filter-btn" type="button" data-filter="personalizado">Personalizados (6936-2166)</button>
+        </div>
+
+        <div class="catalog-grid">
+          <article class="item-card" data-category="automotriz">
+            <div>
+              <div class="item-meta">Línea 6326-3403 • Llantería TurboTire</div>
+              <h4>Llantas y Rines</h4>
+              <p>Opciones de tracción, medida y diseño de rines para respuesta firme en ciudad, carretera y trocha.</p>
+            </div>
+            <a
+              class="btn btn-secondary"
+              href="https://wa.me/50763263403?text=Hola%20%40Steven507oficial%2C%20busco%20cotizaci%C3%B3n%20de%20llantas%20y%20rines%20en%20Llanter%C3%ADa%20TurboTire."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Consultar al 6326-3403
+            </a>
+          </article>
+
+          <article class="item-card" data-category="automotriz">
+            <div>
+              <div class="item-meta">Línea 6326-3403 • Llantería TurboTire</div>
+              <h4>Suspensiones, Accesorios y Eventos 4x4</h4>
+              <p>Componentes de suspensión, accesorios para tu auto y agenda de salidas o eventos 4x4.</p>
+            </div>
+            <a
+              class="btn btn-secondary"
+              href="https://wa.me/50763263403?text=Hola%20%40Steven507oficial%2C%20quiero%20informaci%C3%B3n%20de%20suspensiones%2C%20accesorios%20y%20eventos%204x4."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Consultar al 6326-3403
+            </a>
+          </article>
+
+          <article class="item-card" data-category="personalizado">
+            <div>
+              <div class="item-meta">Línea 6936-2166 • StevenDior FACTOS'RY</div>
+              <h4>Productos y Servicios Personalizados</h4>
+              <p>Piezas, detalles y servicios hechos a medida con identidad StevenDior FACTOS'RY para tu estilo diario.</p>
+            </div>
+            <a
+              class="btn btn-secondary"
+              href="https://wa.me/50769362166?text=Hola%20%40Steven507oficial%2C%20quiero%20solicitar%20un%20producto%20o%20servicio%20personalizado."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Consultar al 6936-2166
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="canal">
+      <div class="container">
+        <div class="channel-box">
+          <div class="channel-copy">
+            <h3>Identificador Oficial: @Steven507oficial</h3>
+            <p>
+              Accede a las vías directas vinculadas a <strong>@Steven507oficial</strong> para
+              atención automotriz y 4x4 (<strong>6326-3403</strong>) o productos y servicios
+              personalizados (<strong>6936-2166</strong>).
+            </p>
+          </div>
+          <div class="cta-row">
+            <a
+              class="btn btn-primary"
+              href="https://wa.me/50763263403?text=Hola%20%40Steven507oficial%20(6326-3403)"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp 6326-3403
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="https://wa.me/50769362166?text=Hola%20%40Steven507oficial%20(6936-2166)"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp 6936-2166
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="https://www.instagram.com/steven507oficial/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Instagram @Steven507oficial
+            </a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ========================================================================
-       FOOTER
-       ======================================================================== -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-brand">STEVENDIORF × LLANTERÍA TURBOTIRE</div>
-      <p>Time make space! ✨ Panamá 🇵🇦 · Contacto Directo: +507 6936-2166 · @Steven507oficial</p>
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>StevenDiorF</strong> — StevenDior FACTOS'RY × Llantería TurboTire • Time make space!
+      </div>
+      <div>
+        6326-3403 (Llantas, Rines, Suspensiones, Accesorios y 4x4) • 6936-2166 (Personalizados) • @Steven507oficial
+      </div>
     </div>
   </footer>
 
-  <!-- Notificación Toast -->
-  <div id="toast" class="toast" role="status" aria-live="polite">
-    Usuario @Steven507oficial copiado al portapapeles
-  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- ========================================================================
-       INTERACTIVIDAD (FILTROS DE CATÁLOGO Y COPIADO AL PORTAPAPELES)
-       ======================================================================== -->
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // 1. Filtrado interactivo del catálogo
-      const filterButtons = document.querySelectorAll('.filter-btn');
-      const productCards = document.querySelectorAll('.product-card');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const catalogCards = document.querySelectorAll('.item-card');
+    const toast = document.getElementById('toast');
 
-      filterButtons.forEach(button => {
-        button.addEventListener('click', () => {
-          // Actualizar estado activo de botones
-          filterButtons.forEach(btn => {
-            btn.classList.remove('active');
-            btn.setAttribute('aria-selected', 'false');
-          });
-          button.classList.add('active');
-          button.setAttribute('aria-selected', 'true');
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2400);
+    }
 
-          const selectedCategory = button.getAttribute('data-filter');
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
 
-          productCards.forEach(card => {
-            const cardCategory = card.getAttribute('data-category');
-            if (selectedCategory === 'all' || cardCategory === selectedCategory) {
-              card.classList.remove('hidden');
-            } else {
-              card.classList.add('hidden');
-            }
-          });
+        catalogCards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          card.hidden = filter !== 'all' && filter !== category;
         });
       });
+    });
 
-      // 2. Copiar @Steven507oficial al portapapeles de forma compatible
-      const copyBtn = document.getElementById('copyHandleBtn');
-      const toast = document.getElementById('toast');
-
-      function showToast(message) {
-        toast.textContent = message;
-        toast.classList.add('show');
-        setTimeout(() => {
-          toast.classList.remove('show');
-        }, 2800);
-      }
-
-      if (copyBtn) {
-        copyBtn.addEventListener('click', () => {
-          const textToCopy = '@Steven507oficial';
-          const tempInput = document.createElement('textarea');
-          tempInput.value = textToCopy;
-          tempInput.style.position = 'fixed';
-          tempInput.style.opacity = '0';
-          document.body.appendChild(tempInput);
-          tempInput.select();
-
-          try {
-            document.execCommand('copy');
-            showToast('Copiado: @Steven507oficial');
-          } catch (err) {
-            showToast('Usuario oficial: @Steven507oficial');
-          } finally {
-            document.body.removeChild(tempInput);
-          }
-        });
-      }
+    document.querySelectorAll('[data-copy]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const value = button.getAttribute('data-copy');
+        try {
+          await navigator.clipboard.writeText(value);
+          showToast(`Copiado: ${value}`);
+        } catch {
+          showToast(`Número: ${value}`);
+        }
+      });
     });
   </script>
 </body>
