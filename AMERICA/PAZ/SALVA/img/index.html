@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SALVA · Galería de sismos</title>
+<style>
+  :root{--bg:#0a0f14;--card:#121a23;--line:#1f2b38;--tx:#e8eef5;--mut:#8a9bb0;--ac:#5aa9ff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,sans-serif}
+  header{position:sticky;top:0;background:#0a0f14ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 16px;z-index:5}
+  h1{margin:0;font-size:18px}
+  .sub{color:var(--mut);font-size:12px;margin-top:4px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .dot{width:8px;height:8px;border-radius:50%;background:#2ecc71;display:inline-block}
+  a.back{color:var(--ac);text-decoration:none;font-size:13px}
+  main{padding:14px;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));max-width:1100px;margin:0 auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .card img{width:100%;display:block;aspect-ratio:1/1;object-fit:cover;background:#0d141b}
+  .row{padding:10px 12px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+  .name{font-size:12px;color:var(--mut);word-break:break-all}
+  .btns{display:flex;gap:6px;padding:0 12px 12px}
+  button,a.b{flex:1;background:#1a2634;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px;font-size:13px;text-align:center;text-decoration:none;cursor:pointer}
+  button:active,a.b:active{background:#243447}
+  .empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>📸 Galería de sismos · SALVA</h1>
+  <div class="sub">
+    <a class="back" href="../">← Volver</a>
+    <span><span class="dot"></span> En vivo · <span id="est">cargando…</span></span>
+  </div>
+</header>
+<main id="grid"><div class="empty">Cargando…</div></main>
+<script>
+const API = "https://api.github.com/repos/TheSteef21/SADV41/contents/AMERICA/PAZ/SALVA/img";
+const grid = document.getElementById("grid"), est = document.getElementById("est");
+let firma = "";
+
+async function cargar(){
+  try{
+    const r = await fetch(API + "?ref=main&t=" + Date.now(), {headers:{Accept:"application/vnd.github+json"}});
+    if(!r.ok) throw new Error("GitHub " + r.status);
+    const lista = await r.json();
+    const imgs = lista.filter(f => /\.(jpe?g|png|webp)$/i.test(f.name))
+                      .sort((a,b) => b.name.localeCompare(a.name));
+    const txts = Object.fromEntries(lista.filter(f => /\.txt$/i.test(f.name))
+                      .map(f => [f.name.replace(/\.txt$/i,""), f.download_url]));
+    const nueva = imgs.map(f => f.sha).join(",");
+    if(nueva !== firma){
+      firma = nueva;
+      render(imgs, txts);
+    }
+    est.textContent = "actualizado " + new Date().toLocaleTimeString("es-PA");
+  }catch(e){
+    est.textContent = "sin conexión (" + e.message + ")";
+  }
+}
+
+function render(imgs, txts){
+  grid.innerHTML = "";
+  if(!imgs.length){ grid.innerHTML = '<div class="empty">Aún no hay imágenes.</div>'; return; }
+  imgs.forEach(f => {
+    const base = f.name.replace(/\.[^.]+$/,"");
+    const c = document.createElement("div"); c.className = "card";
+    const im = document.createElement("img");
+    im.loading = "lazy"; im.alt = base; im.src = f.name;
+    im.onerror = () => { im.onerror = null; im.src = f.download_url; };
+    c.appendChild(im);
+    c.insertAdjacentHTML("beforeend",
+      '<div class="row"><span class="name">'+base+'</span></div>'+
+      '<div class="btns"><a class="b" href="'+f.name+'" download>⬇️ Imagen</a>'+
+      (txts[base] ? '<button data-t="'+txts[base]+'">📋 Texto</button>' : '')+'</div>');
+    grid.appendChild(c);
+  });
+  grid.querySelectorAll("button[data-t]").forEach(b => b.onclick = async () => {
+    try{
+      const t = await (await fetch(b.dataset.t)).text();
+      await navigator.clipboard.writeText(t);
+      b.textContent = "✅ Copiado"; setTimeout(()=>b.textContent="📋 Texto",1800);
+    }catch(e){ b.textContent = "⚠️ No se pudo"; }
+  });
+}
+
+cargar();
+setInterval(() => { if(!document.hidden) cargar(); }, 30000);
+document.addEventListener("visibilitychange", () => { if(!document.hidden) cargar(); });
+</script>
+</body>
+</html>
