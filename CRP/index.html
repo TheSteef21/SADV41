@@ -1,0 +1,801 @@
+Ésto es un html
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TODO EN UNA JUGADA DE 1 AÑO | Análisis Táctico B-2 Spirit x 332 HP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            tactical: {
+              bg: '#070b12',
+              panel: '#0d1421',
+              border: '#1d2b44',
+              radar: '#10b981',
+              elixir: '#d946ef',
+              crown: '#fbbf24',
+              rocket: '#ef4444',
+              neon: '#38bdf8'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #070b12;
+      color: #e2e8f0;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 50%),
+        linear-gradient(rgba(29, 43, 68, 0.25) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(29, 43, 68, 0.25) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+    }
+
+    /* Efectos HUD y animaciones personalizadas */
+    .hud-card {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.92) 0%, rgba(9, 14, 24, 0.96) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .hud-glow-red {
+      box-shadow: 0 0 25px rgba(239, 68, 68, 0.28);
+    }
+
+    .hud-glow-gold {
+      box-shadow: 0 0 25px rgba(251, 191, 36, 0.25);
+    }
+
+    .scanline {
+      background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,0),
+        rgba(255,255,255,0) 50%,
+        rgba(56, 189, 248, 0.04) 50%,
+        rgba(56, 189, 248, 0.04)
+      );
+      background-size: 100% 4px;
+    }
+
+    @keyframes radarSweep {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .radar-sweep {
+      transform-origin: center;
+      animation: radarSweep 4s linear infinite;
+    }
+
+    @keyframes pulseAlert {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.65; transform: scale(1.03); }
+    }
+
+    .animate-alert {
+      animation: pulseAlert 1.4s ease-in-out infinite;
+    }
+
+    @keyframes shockwave {
+      0% { r: 8; opacity: 0.95; stroke-width: 5; }
+      100% { r: 95; opacity: 0; stroke-width: 1; }
+    }
+
+    .shockwave-ring {
+      animation: shockwave 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    @keyframes b2Flight {
+      0% { transform: translate(-110px, 130px) scale(0.85); opacity: 0.35; }
+      50% { transform: translate(0px, 0px) scale(1); opacity: 0.95; }
+      100% { transform: translate(65px, -85px) scale(1.08); opacity: 0.4; }
+    }
+
+    .b2-stealth-path {
+      animation: b2Flight 3.2s ease-in-out infinite;
+    }
+
+    @keyframes crownDrop {
+      0% { transform: translateY(-18px) rotate(-8deg) scale(1.15); opacity: 0; }
+      35% { transform: translateY(0px) rotate(0deg) scale(1); opacity: 1; }
+      75% { transform: translateY(0px) rotate(4deg) scale(1); opacity: 1; }
+      100% { transform: translateY(12px) rotate(12deg) scale(0.95); opacity: 0.85; }
+    }
+
+    .crown-fall {
+      animation: crownDrop 2.4s ease-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Barra Superior de Estado Táctico -->
+  <div class="sticky top-0 z-40 border-b border-slate-800/90 bg-[#060a10]/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+        <span class="text-emerald-400 font-bold tracking-wider">SAT-LINK // TELEMETRÍA GEOPOLÍTICA</span>
+      </div>
+      <div class="flex items-center gap-4 text-slate-400">
+        <span>VENTANA: <strong class="text-slate-200">ABR 2026 → DIC 2026</strong></span>
+        <span class="hidden sm:inline">|</span>
+        <span class="hidden sm:inline">MODO: <strong class="text-amber-400">BUZZER BEATER 0:01</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <main class="max-w-6xl mx-auto px-4 py-8 sm:py-12 space-y-10">
+
+    <!-- 1. HEADER / HERO TÁCTICO -->
+    <header class="hud-card rounded-2xl p-6 sm:p-10 relative overflow-hidden scanline">
+      <div class="absolute -top-24 -right-24 w-72 h-72 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-red-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/15 border border-red-500/40 text-red-400 font-mono text-xs font-bold tracking-widest uppercase">
+          <span>⚠️ EXPEDIENTE CLASIFICADO • ARENA GEOPOLÍTICA</span>
+        </div>
+
+        <div class="space-y-3">
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white uppercase leading-none">
+            TODO EN UNA <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-amber-300 to-red-500">JUGADA DE 1 AÑO</span>
+          </h1>
+          <p class="font-mono text-sm sm:text-base text-sky-300/90 font-semibold tracking-wide">
+            ANÁLISIS TÁCTICO: EL COHETE CAYÓ EN EL 0:01 • B-2 SPIRIT x 332 HP
+          </p>
+        </div>
+
+        <p class="text-slate-300 max-w-3xl text-sm sm:text-base leading-relaxed">
+          Desglose completo de la metáfora detrás de la secuencia viral de <em>Clash Royale</em>: cómo una partida que parecía empantanada en el puente se definió con un impacto quirúrgico al límite del reloj, revelando la conexión entre el <strong class="text-white">Cohete de 6 de elixir</strong>, el bombardero furtivo <strong class="text-sky-400">B-2 Spirit</strong> y la clave numérica <strong class="text-amber-400">332 HP</strong>.
+        </p>
+
+        <!-- Indicadores estilo HUD de Radar / Arena -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-2">
+          <!-- HUD 1: Elixir -->
+          <div class="rounded-xl bg-slate-900/90 border border-fuchsia-500/35 p-4 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] font-mono uppercase tracking-wider text-fuchsia-300/80">COSTE DE ELIXIR</p>
+              <p class="text-xl sm:text-2xl font-black font-mono text-fuchsia-400 mt-0.5">6 / 10</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Carta: Cohete (Rocket)</p>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-fuchsia-500/15 border border-fuchsia-500/40 flex items-center justify-center text-fuchsia-400 font-black font-mono text-lg">
+              💧6
+            </div>
+          </div>
+
+          <!-- HUD 2: Reloj -->
+          <div class="rounded-xl bg-slate-900/90 border border-red-500/40 p-4 flex items-center justify-between hud-glow-red">
+            <div>
+              <p class="text-[11px] font-mono uppercase tracking-wider text-red-300/80">RELOJ DE IMPACTO</p>
+              <p class="text-xl sm:text-2xl font-black font-mono text-red-400 mt-0.5 animate-alert">0:01</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Tiro de gracia (Buzzer)</p>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-red-500/15 border border-red-500/40 flex items-center justify-center text-red-400 text-xl">
+              ⏱️
+            </div>
+          </div>
+
+          <!-- HUD 3: Torre -->
+          <div class="rounded-xl bg-slate-900/90 border border-amber-500/40 p-4 flex items-center justify-between hud-glow-gold">
+            <div>
+              <p class="text-[11px] font-mono uppercase tracking-wider text-amber-300/80">TORRE PRINCESA</p>
+              <p class="text-xl sm:text-2xl font-black font-mono text-amber-400 mt-0.5">332 HP</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Clave: 2 Abr / -8 Meses</p>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400 text-xl">
+              👑
+            </div>
+          </div>
+
+          <!-- HUD 4: Vector -->
+          <div class="rounded-xl bg-slate-900/90 border border-emerald-500/35 p-4 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] font-mono uppercase tracking-wider text-emerald-300/80">VECTOR FURTIVO</p>
+              <p class="text-xl sm:text-2xl font-black font-mono text-emerald-400 mt-0.5">B-2 SPIRIT</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Radar: Indetectable</p>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400 text-xl">
+              ✈️
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. SIMULADOR INTERACTIVO DE LA SECUENCIA (3 FASES / CAPTURAS) -->
+    <section class="hud-card rounded-2xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800 pb-5">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-sky-400 font-bold">// REPLAY TÁCTICO DE 3 FOTOGRAMAS</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Simulador Interactivo de la Secuencia</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnAutoPlay" onclick="toggleAutoPlay()" class="px-4 py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-300 font-mono text-xs font-bold transition flex items-center gap-2">
+            <span id="autoPlayIcon">▶</span>
+            <span id="autoPlayText">REPRODUCIR SECUENCIA</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Botones / Pestañas de las 3 Fases -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="tablist">
+        <button onclick="setPhase(1)" id="tab-1" class="phase-tab text-left p-4 rounded-xl border transition-all duration-200 cursor-pointer">
+          <div class="flex items-center justify-between font-mono text-xs mb-1">
+            <span class="font-bold text-amber-400">FASE 01 • CAPTURA 3</span>
+            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">T-0:04</span>
+          </div>
+          <p class="font-bold text-white text-sm sm:text-base">La Acumulación en el Puente</p>
+          <p class="text-xs text-slate-400 mt-1">Cúmulo de frentes geopolíticos y torre a 332 HP.</p>
+        </button>
+
+        <button onclick="setPhase(2)" id="tab-2" class="phase-tab text-left p-4 rounded-xl border transition-all duration-200 cursor-pointer">
+          <div class="flex items-center justify-between font-mono text-xs mb-1">
+            <span class="font-bold text-sky-400">FASE 02 • CAPTURA 2</span>
+            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">T-0:02</span>
+          </div>
+          <p class="font-bold text-white text-sm sm:text-base">El Vuelo Furtivo y el Reloj</p>
+          <p class="text-xs text-slate-400 mt-1">B-2 Spirit en trayectoria mientras cae el Tornado en vano.</p>
+        </button>
+
+        <button onclick="setPhase(3)" id="tab-3" class="phase-tab text-left p-4 rounded-xl border transition-all duration-200 cursor-pointer">
+          <div class="flex items-center justify-between font-mono text-xs mb-1">
+            <span class="font-bold text-red-400">FASE 03 • CAPTURA 1</span>
+            <span class="px-2 py-0.5 rounded bg-red-500/20 text-red-300 font-bold">0:01</span>
+          </div>
+          <p class="font-bold text-white text-sm sm:text-base">El Impacto y Caída de la Corona</p>
+          <p class="text-xs text-slate-400 mt-1">Buzzer beater de 6 de elixir: 332 HP → 0 HP.</p>
+        </button>
+      </div>
+
+      <!-- Área Principal del Simulador: Radar/Arena SVG + Panel de Lectura -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        
+        <!-- Visualización Táctica Animada (SVG Arena + Radar B-2) -->
+        <div class="lg:col-span-7 rounded-2xl bg-[#060a11] border border-slate-800 p-4 relative overflow-hidden flex flex-col justify-between">
+          <!-- Barra superior del visor -->
+          <div class="flex items-center justify-between text-xs font-mono pb-3 border-b border-slate-800/80 z-10">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+              <span id="hudArenaLabel" class="text-slate-300 font-bold">SECTOR OESTE // TORRE PRINCESA</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-slate-400">RELOJ: <strong id="simClock" class="text-amber-400 text-sm">0:04</strong></span>
+              <span class="text-slate-400">HP: <strong id="simHpText" class="text-amber-400 text-sm">332</strong></span>
+            </div>
+          </div>
+
+          <!-- SVG Táctico Interactivo -->
+          <div class="relative my-3 flex items-center justify-center">
+            <svg viewBox="0 0 520 360" class="w-full h-auto rounded-xl border border-slate-800/90 bg-[#080e18] shadow-inner">
+              <defs>
+                <pattern id="gridPattern" width="26" height="26" patternUnits="userSpaceOnUse">
+                  <path d="M 26 0 L 0 0 0 26" fill="none" stroke="rgba(56, 189, 248, 0.08)" stroke-width="1"/>
+                </pattern>
+                <radialGradient id="explosionGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+                  <stop offset="35%" stop-color="#fbbf24" stop-opacity="0.9"/>
+                  <stop offset="70%" stop-color="#ef4444" stop-opacity="0.5"/>
+                  <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="tornadoField" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.05"/>
+                  <stop offset="75%" stop-color="#38bdf8" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.55"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Cuadrícula de Arena -->
+              <rect width="520" height="360" fill="url(#gridPattern)" />
+
+              <!-- Río Central de la Arena -->
+              <rect x="0" y="252" width="520" height="22" fill="rgba(14, 165, 233, 0.16)" />
+              <line x1="0" y1="252" x2="520" y2="252" stroke="rgba(56, 189, 248, 0.35)" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <line x1="0" y1="274" x2="520" y2="274" stroke="rgba(56, 189, 248, 0.35)" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <!-- Puente Izquierdo -->
+              <rect x="135" y="246" width="54" height="34" rx="4" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+              <text x="162" y="266" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono" font-size="9" font-weight="bold">PUENTE</text>
+
+              <!-- Radar Circular Centrado en la Torre Princesa (162, 132) -->
+              <g transform="translate(162, 132)">
+                <circle r="115" fill="none" stroke="rgba(16, 185, 129, 0.18)" stroke-width="1" stroke-dasharray="4 4"/>
+                <circle r="75" fill="none" stroke="rgba(16, 185, 129, 0.22)" stroke-width="1"/>
+                <line x1="-115" y1="0" x2="115" y2="0" stroke="rgba(16, 185, 129, 0.14)" stroke-width="1"/>
+                <line x1="0" y1="-115" x2="0" y2="115" stroke="rgba(16, 185, 129, 0.14)" stroke-width="1"/>
+                <!-- Barrido de radar -->
+                <g class="radar-sweep">
+                  <path d="M 0 0 L 0 -115 A 115 115 0 0 1 81 -81 Z" fill="rgba(16, 185, 129, 0.12)"/>
+                  <line x1="0" y1="0" x2="0" y2="-115" stroke="rgba(16, 185, 129, 0.55)" stroke-width="1.5"/>
+                </g>
+              </g>
+
+              <!-- TORRE DEL REY (Arriba a la derecha - Permanece intacta) -->
+              <g id="kingTower" transform="translate(390, 68)">
+                <rect x="-36" y="-32" width="72" height="64" rx="10" fill="#1e1b4b" stroke="#818cf8" stroke-width="2"/>
+                <rect x="-26" y="-22" width="52" height="44" rx="6" fill="#312e81"/>
+                <text x="0" y="-3" text-anchor="middle" fill="#e0e7ff" font-family="JetBrains Mono" font-size="10" font-weight="bold">TORRE REY</text>
+                <text x="0" y="11" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono" font-size="9" font-weight="bold">INTACTA</text>
+                <!-- Indicador de observación -->
+                <circle cx="28" cy="-24" r="5" fill="#10b981"/>
+              </g>
+
+              <!-- TORRE DE PRINCESA IZQUIERDA (Objetivo: 332 HP) -->
+              <g id="princessTower" transform="translate(162, 132)">
+                <!-- Base de la torre -->
+                <rect id="towerBody" x="-28" y="-28" width="56" height="56" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="2.5"/>
+                <rect x="-18" y="-18" width="36" height="36" rx="6" fill="#0f172a"/>
+                <text id="towerIcon" x="0" y="5" text-anchor="middle" font-size="18">🏰</text>
+
+                <!-- Barra de Vida 332 HP -->
+                <g id="hpBarGroup" transform="translate(0, -44)">
+                  <rect x="-38" y="-10" width="76" height="16" rx="5" fill="#090d16" stroke="#475569" stroke-width="1.2"/>
+                  <rect id="hpBarFill" x="-35" y="-7" width="36" height="10" rx="3" fill="#fbbf24"/>
+                  <text id="svgHpLabel" x="0" y="-14" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono" font-size="12" font-weight="800">332 HP</text>
+                </g>
+              </g>
+
+              <!-- GRUPO DE TROPAS EN EL PUENTE (Fase 1 y 2) -->
+              <g id="troopsGroup">
+                <!-- Puntos de presión geopolítica avanzando -->
+                <g transform="translate(142, 215)">
+                  <circle r="11" fill="#ef4444" fill-opacity="0.25" stroke="#ef4444" stroke-width="1.5"/>
+                  <text x="0" y="4" text-anchor="middle" fill="#fca5a5" font-family="JetBrains Mono" font-size="9" font-weight="bold">11</text>
+                </g>
+                <g transform="translate(178, 206)">
+                  <circle r="11" fill="#ef4444" fill-opacity="0.25" stroke="#ef4444" stroke-width="1.5"/>
+                  <text x="0" y="4" text-anchor="middle" fill="#fca5a5" font-family="JetBrains Mono" font-size="9" font-weight="bold">11</text>
+                </g>
+                <g transform="translate(160, 185)">
+                  <circle r="12" fill="#f97316" fill-opacity="0.3" stroke="#fb923c" stroke-width="1.5"/>
+                  <text x="0" y="4" text-anchor="middle" fill="#fed7aa" font-family="JetBrains Mono" font-size="9" font-weight="bold">⚔️</text>
+                </g>
+                <text x="162" y="238" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono" font-size="9">PRESIÓN EN EL PUENTE</text>
+              </g>
+
+              <!-- TORNADO DEFENSIVO DEL RIVAL (Fase 2) -->
+              <g id="tornadoGroup" transform="translate(162, 165)" style="display: none;">
+                <circle r="78" fill="url(#tornadoField)" stroke="#38bdf8" stroke-width="2" stroke-dasharray="10 6"/>
+                <circle r="52" fill="none" stroke="#7dd3fc" stroke-width="1.5" stroke-dasharray="6 6"/>
+                <text x="0" y="92" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono" font-size="10" font-weight="bold">TORNADO DEFENSIVO (INEFICAZ VS COHETE)</text>
+              </g>
+
+              <!-- VECTOR B-2 SPIRIT / COHETE EN VUELO (Fase 2) -->
+              <g id="b2VectorGroup" transform="translate(162, 132)" style="display: none;">
+                <!-- Línea de trayectoria balística / furtiva -->
+                <line x1="-130" y1="155" x2="0" y2="0" stroke="#ef4444" stroke-width="2" stroke-dasharray="5 5"/>
+                <!-- Silueta B-2 Spirit Stealth Bomber -->
+                <g class="b2-stealth-path">
+                  <polygon points="0,-24 34,12 18,16 10,8 0,15 -10,8 -18,16 -34,12" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                  <polygon points="0,-16 16,4 0,8 -16,4" fill="#38bdf8" fill-opacity="0.3"/>
+                  <text x="0" y="30" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono" font-size="10" font-weight="800">B-2 SPIRIT // COHETE 6💧</text>
+                </g>
+                <!-- Reloj de cuenta regresiva sobre objetivo -->
+                <g transform="translate(-44, 14)">
+                  <circle r="15" fill="#7f1d1d" stroke="#ef4444" stroke-width="2"/>
+                  <text x="0" y="4" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="10" font-weight="bold">0:01</text>
+                </g>
+              </g>
+
+              <!-- EXPLOSIÓN FINAL Y CAÍDA DE LA CORONA (Fase 3) -->
+              <g id="explosionGroup" transform="translate(162, 132)" style="display: none;">
+                <circle r="90" fill="url(#explosionGlow)"/>
+                <circle r="15" fill="none" stroke="#fbbf24" class="shockwave-ring"/>
+                <circle r="15" fill="none" stroke="#ef4444" class="shockwave-ring" style="animation-delay: 0.6s;"/>
+                <!-- Corona desprendiéndose -->
+                <g class="crown-fall" transform="translate(0, -45)">
+                  <text x="0" y="0" text-anchor="middle" font-size="34">👑</text>
+                  <text x="0" y="18" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono" font-size="10" font-weight="900">+1 CORONA (0:01)</text>
+                </g>
+                <text x="0" y="58" text-anchor="middle" fill="#fca5a5" font-family="JetBrains Mono" font-size="11" font-weight="800">IMPACTO DIRECTO: -370 DMG</text>
+              </g>
+
+              <!-- Leyenda inferior del visor -->
+              <text x="14" y="346" fill="#64748b" font-family="JetBrains Mono" font-size="9">CR-SIM // COHETE NV.11 = ~370 DMG &gt; 332 HP</text>
+              <text x="506" y="346" text-anchor="end" fill="#64748b" font-family="JetBrains Mono" font-size="9">STEALTH VECTOR: ACTIVE</text>
+            </svg>
+          </div>
+
+          <!-- Barra de Progreso de la Jugada -->
+          <div class="space-y-1.5 pt-1">
+            <div class="flex justify-between text-[11px] font-mono text-slate-400">
+              <span>PROGRESO DE LA JUGADA</span>
+              <span id="progressPercent" class="text-sky-400 font-bold">33%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+              <div id="progressBar" class="h-full bg-gradient-to-r from-amber-400 via-sky-400 to-red-500 transition-all duration-500" style="width: 33%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Derecho: Desglose Narrativo y Geopolítico de la Fase Activa -->
+        <div class="lg:col-span-5 rounded-2xl bg-slate-900/75 border border-slate-800 p-5 sm:p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span id="detailBadge" class="px-3 py-1 rounded-md bg-amber-500/15 border border-amber-500/40 text-amber-300 font-mono text-xs font-bold">
+                CAPTURA 3 • ACUMULACIÓN
+              </span>
+              <span id="detailMetric" class="font-mono text-xs text-slate-400">TORRE: 332 HP</span>
+            </div>
+
+            <h3 id="detailTitle" class="text-xl sm:text-2xl font-black text-white leading-snug">
+              La Acumulación: Tensiones en el Tablero Mundial
+            </h3>
+
+            <p id="detailDescription" class="text-sm text-slate-300 leading-relaxed">
+              El avance de las tropas hacia la torre a <strong>332 de vida</strong> representa el cúmulo de tensiones y crisis acumulándose simultáneamente en el tablero durante todo el año, dejando la estructura al borde del colapso.
+            </p>
+
+            <!-- Lista de puntos clave dinámicos -->
+            <div id="detailChecklist" class="space-y-2 pt-2 border-t border-slate-800">
+              <!-- Se rellena dinámicamente por JS -->
+            </div>
+          </div>
+
+          <!-- Navegación rápida Siguiente / Anterior -->
+          <div class="flex items-center justify-between gap-3 pt-4 border-t border-slate-800">
+            <button onclick="prevPhase()" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono text-xs font-bold transition">
+              ← ANTERIOR
+            </button>
+            <button onclick="nextPhase()" class="flex-1 py-2.5 px-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-mono text-xs font-bold transition">
+              SIGUIENTE FASE →
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. DECODIFICACIÓN DE LA CLAVE OCULTA (TARJETAS DE INTELIGENCIA) -->
+    <section class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold">// INTELIGENCIA DE SEÑALES (SIGINT)</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Decodificación de la Clave Oculta</h2>
+        </div>
+        <span class="text-xs font-mono text-slate-400">3 NODOS DE ANÁLISIS VERIFICADOS</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+        <!-- Tarjeta 1: Cohete de 6 de Elixir = B-2 Spirit -->
+        <article class="hud-card rounded-2xl p-6 flex flex-col justify-between border-t-2 border-t-sky-400">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded bg-sky-500/15 text-sky-300 font-mono text-xs font-bold">VECTOR 01 // FURTIVO</span>
+              <span class="text-2xl">✈️</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white leading-snug">
+              El Cohete de 6 de Elixir = Bombardero B-2 Spirit
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              En <em>Clash Royale</em>, el Cohete es el hechizo más caro y letal: una vez lanzado, no hay tropa ni Tornado que pueda desviarlo. En el plano militar, representa al <strong class="text-sky-300">B-2 Spirit</strong> despegando desde <strong class="text-white">Whiteman AFB</strong> en una operación quirúrgica de largo alcance, penetrando el espacio aéreo sin ser detectado por el radar hasta el impacto.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-800/90 flex items-center justify-between text-xs font-mono text-sky-400">
+            <span>COSTO: 6 ELIXIR</span>
+            <span>DAÑO: QUIRÚRGICO</span>
+          </div>
+        </article>
+
+        <!-- Tarjeta 2: La Clave Numérica 332 HP y Abril 2026 -->
+        <article class="hud-card rounded-2xl p-6 flex flex-col justify-between border-t-2 border-t-amber-400">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded bg-amber-500/15 text-amber-300 font-mono text-xs font-bold">CLAVE 02 // 332 HP</span>
+              <span class="text-2xl">📅</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white leading-snug">
+              La Clave 332 HP y el Retroceso de 8 Meses (Abril 2026)
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Al retroceder <strong class="text-amber-300">8 meses</strong> desde diciembre hasta <strong class="text-white">abril de 2026</strong>, el número <strong class="text-amber-400">332</strong> (clave <code class="text-amber-300">3-3-2</code> / 2 de abril de 2026) señala la ventana exacta en que la estructura quedó herida de muerte ("a tiro de gracia"): el despliegue de los <strong class="text-white">B-2 Spirit</strong> contra infraestructura estratégica de <strong class="text-red-400">Irán</strong> (el puente B1 y posiciones en el estrecho de Ormuz).
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-800/90 flex items-center justify-between text-xs font-mono text-amber-400">
+            <span>VENTANA: 02 ABR 2026</span>
+            <span>OBJETIVO: ORMUZ / B1</span>
+          </div>
+        </article>
+
+        <!-- Tarjeta 3: La Torre del Rey -->
+        <article class="hud-card rounded-2xl p-6 flex flex-col justify-between border-t-2 border-t-purple-400">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded bg-purple-500/15 text-purple-300 font-mono text-xs font-bold">NÚCLEO 03 // TABLERO</span>
+              <span class="text-2xl">🏰</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white leading-snug">
+              Lo que Queda en Pie: La Torre del Rey
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Tras caer la torre de princesas de la izquierda en el segundo <strong class="text-red-400">0:01</strong>, arriba a la derecha sigue intacta la <strong class="text-purple-300">Torre del Rey</strong> observando la explosión. En geopolítica, derribar una pieza no termina la partida mientras el núcleo principal siga activo y con frentes abiertos como <strong class="text-white">Ucrania/Rusia</strong>, <strong class="text-white">Taiwán/China</strong> o remezones internos en <strong class="text-white">EE.UU.</strong>
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-800/90 flex items-center justify-between text-xs font-mono text-purple-400">
+            <span>ESTADO: ACTIVA</span>
+            <span>CONTRAATAQUE: LATENTE</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 4. PANEL DE CIERRE / ESTADO LISTO PARA COPIAR -->
+    <section class="hud-card rounded-2xl p-6 sm:p-8 border border-sky-500/40 relative overflow-hidden">
+      <div class="absolute top-0 right-0 px-4 py-1 bg-sky-500/20 border-b border-l border-sky-500/30 rounded-bl-xl font-mono text-[11px] font-bold text-sky-300">
+        TRANSMISIÓN LISTA PARA ESTADO
+      </div>
+
+      <div class="space-y-5 pt-3 sm:pt-0">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-amber-400 font-bold">// SÍNTESIS FINAL</span>
+          <h2 class="text-xl sm:text-2xl font-black text-white mt-1">Mensaje Listo para Compartir en tu Estado</h2>
+        </div>
+
+        <div class="rounded-xl bg-[#05080f] border border-slate-700/90 p-5 relative">
+          <p id="statusQuoteText" class="text-base sm:text-lg font-semibold text-slate-100 leading-relaxed">
+            "El B-2 Spirit ya venía en vuelo desde aquella ventana de abril cuando la torre quedó en 332, para terminar cayendo justo en el 0:01. ✈️💣⏱️ Todo en una jugada de 1 año."
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p class="text-xs text-slate-400 font-mono">
+            Incluye la síntesis del vector B-2 Spirit, la clave 332 HP y el impacto en el 0:01.
+          </p>
+          <button onclick="copyStatusText()" id="copyBtn" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-mono text-xs sm:text-sm font-extrabold tracking-wide shadow-lg shadow-sky-500/25 transition active:scale-95 cursor-pointer">
+            <span id="copyBtnIcon">📋</span>
+            <span id="copyBtnLabel">COPIAR TEXTO PARA ESTADO</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Notificación Toast Flotante (Sin alert) -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-emerald-950/95 border border-emerald-500/60 text-emerald-200 shadow-2xl font-mono text-xs font-bold">
+      <span class="text-base">✅</span>
+      <span>¡Texto copiado al portapapeles! Listo para pegar en tu estado.</span>
+    </div>
+  </div>
+
+  <footer class="max-w-6xl mx-auto px-4 py-8 border-t border-slate-800/80 text-center font-mono text-xs text-slate-500">
+    ANÁLISIS TÁCTICO INTERACTIVO • CLASH ROYALE x B-2 SPIRIT STEALTH BOMBER • CLAVE 332 HP / 0:01
+  </footer>
+
+  <script>
+    // Datos estructurados de las 3 fases de la jugada
+    const phasesData = {
+      1: {
+        badge: "CAPTURA 3 • ACUMULACIÓN",
+        badgeClass: "bg-amber-500/15 border-amber-500/40 text-amber-300",
+        metric: "TORRE: 332 HP",
+        clock: "0:04",
+        hpText: "332",
+        hpColor: "#fbbf24",
+        hpBarWidth: "36",
+        progress: "33%",
+        title: "La Acumulación: Tensiones en el Tablero Mundial",
+        description: "El avance de las tropas hacia la torre a <strong>332 de vida</strong> representa el cúmulo de crisis y giros geopolíticos acumulándose en el tablero durante todo el año, desgastando la estructura hasta dejarla a tiro de gracia.",
+        checklist: [
+          { tag: "FRENTE 01", text: "Netanyahu saliendo del poder y reconfiguración en Medio Oriente." },
+          { tag: "FRENTE 02", text: "Daniel Ortega fallecido y vacío de poder en Centroamérica." },
+          { tag: "FRENTE 03", text: "Cuba habiendo amenazado a USA y Venezuela desdictada." },
+          { tag: "DETONANTE", text: "Irán cruzando la línea roja mientras la torre marca 332 HP." }
+        ]
+      },
+      2: {
+        badge: "CAPTURA 2 • VUELO FURTIVO",
+        badgeClass: "bg-sky-500/15 border-sky-500/40 text-sky-300",
+        metric: "COHETE: 6 ELIXIR EN AIRE",
+        clock: "0:02",
+        hpText: "332",
+        hpColor: "#38bdf8",
+        hpBarWidth: "36",
+        progress: "66%",
+        title: "El Impacto en Vuelo y el Reloj Corriendo",
+        description: "El lanzamiento del <strong>Cohete de 6 de elixir</strong> simboliza al bombardero furtivo <strong>B-2 Spirit</strong> en pleno vuelo hacia el objetivo. El rival lanza un <strong>Tornado</strong> y tropas en el puente intentando defender, pero un hechizo en el aire es indetenible.",
+        checklist: [
+          { tag: "STEALTH", text: "B-2 Spirit entra sin ser detectado por el radar (como el Cohete en vuelo)." },
+          { tag: "DEFENSA NULA", text: "El círculo azul del Tornado no puede desviar ni frenar el impacto." },
+          { tag: "VENTANA ABRIL", text: "El proyectil ya venía trazado desde el golpe estratégico de abril (332)." }
+        ]
+      },
+      3: {
+        badge: "CAPTURA 1 • BUZZER BEATER",
+        badgeClass: "bg-red-500/15 border-red-500/40 text-red-300",
+        metric: "DAÑO: -370 HP → 0 HP",
+        clock: "0:01",
+        hpText: "0 (CAÍDA)",
+        hpColor: "#ef4444",
+        hpBarWidth: "0",
+        progress: "100%",
+        title: "El Cohete Cayó en el 0:01: Caída de la Corona",
+        description: "Justo en el <strong>0:01</strong> (último segundo antes del pitazo final), el impacto liquida los <strong>332 HP</strong> de un solo golpe (~370 de daño a nivel de torneo). La corona amarilla se desprende mientras la Torre del Rey observa intacta desde la esquina superior derecha.",
+        checklist: [
+          { tag: "TIRO DE GRACIA", text: "Impacto exacto en el 0:01 sin margen de tiempo para contraataque." },
+          { tag: "CORONA CAÍDA", text: "Desplome de la torre izquierda tras el golpe quirúrgico." },
+          { tag: "TORRE DEL REY", text: "El núcleo principal sigue en pie frente a otros frentes globales activos." }
+        ]
+      }
+    };
+
+    let currentPhase = 1;
+    let autoPlayInterval = null;
+
+    function setPhase(phase) {
+      currentPhase = phase;
+      const data = phasesData[phase];
+
+      // Actualizar estilos de pestañas
+      [1, 2, 3].forEach(num => {
+        const tab = document.getElementById(`tab-${num}`);
+        if (num === phase) {
+          tab.className = "phase-tab text-left p-4 rounded-xl border-2 border-sky-400 bg-sky-500/10 shadow-lg shadow-sky-500/10 transition-all duration-200 cursor-pointer";
+        } else {
+          tab.className = "phase-tab text-left p-4 rounded-xl border border-slate-800 bg-slate-900/60 hover:bg-slate-800/70 opacity-75 hover:opacity-100 transition-all duration-200 cursor-pointer";
+        }
+      });
+
+      // Actualizar HUD del Simulador
+      document.getElementById("simClock").textContent = data.clock;
+      document.getElementById("simClock").style.color = data.hpColor;
+      document.getElementById("simHpText").textContent = data.hpText;
+      document.getElementById("simHpText").style.color = data.hpColor;
+      document.getElementById("progressPercent").textContent = data.progress;
+      document.getElementById("progressBar").style.width = data.progress;
+
+      // Actualizar elementos del SVG
+      const troopsGroup = document.getElementById("troopsGroup");
+      const tornadoGroup = document.getElementById("tornadoGroup");
+      const b2VectorGroup = document.getElementById("b2VectorGroup");
+      const explosionGroup = document.getElementById("explosionGroup");
+      const towerBody = document.getElementById("towerBody");
+      const towerIcon = document.getElementById("towerIcon");
+      const hpBarFill = document.getElementById("hpBarFill");
+      const svgHpLabel = document.getElementById("svgHpLabel");
+
+      if (phase === 1) {
+        troopsGroup.style.display = "block";
+        tornadoGroup.style.display = "none";
+        b2VectorGroup.style.display = "none";
+        explosionGroup.style.display = "none";
+        towerBody.setAttribute("stroke", "#fbbf24");
+        towerBody.setAttribute("fill", "#1e293b");
+        towerIcon.textContent = "🏰";
+        hpBarFill.setAttribute("width", "36");
+        hpBarFill.setAttribute("fill", "#fbbf24");
+        svgHpLabel.textContent = "332 HP";
+        svgHpLabel.setAttribute("fill", "#fbbf24");
+      } else if (phase === 2) {
+        troopsGroup.style.display = "block";
+        tornadoGroup.style.display = "block";
+        b2VectorGroup.style.display = "block";
+        explosionGroup.style.display = "none";
+        towerBody.setAttribute("stroke", "#38bdf8");
+        towerBody.setAttribute("fill", "#1e293b");
+        towerIcon.textContent = "🎯";
+        hpBarFill.setAttribute("width", "36");
+        hpBarFill.setAttribute("fill", "#38bdf8");
+        svgHpLabel.textContent = "332 HP (LOCK)";
+        svgHpLabel.setAttribute("fill", "#38bdf8");
+      } else if (phase === 3) {
+        troopsGroup.style.display = "none";
+        tornadoGroup.style.display = "none";
+        b2VectorGroup.style.display = "none";
+        explosionGroup.style.display = "block";
+        towerBody.setAttribute("stroke", "#ef4444");
+        towerBody.setAttribute("fill", "#450a0a");
+        towerIcon.textContent = "💥";
+        hpBarFill.setAttribute("width", "0");
+        svgHpLabel.textContent = "0 HP • DESTRUIDA";
+        svgHpLabel.setAttribute("fill", "#ef4444");
+      }
+
+      // Actualizar panel derecho de lectura
+      const badgeEl = document.getElementById("detailBadge");
+      badgeEl.textContent = data.badge;
+      badgeEl.className = `px-3 py-1 rounded-md border font-mono text-xs font-bold ${data.badgeClass}`;
+      document.getElementById("detailMetric").textContent = data.metric;
+      document.getElementById("detailTitle").textContent = data.title;
+      document.getElementById("detailDescription").innerHTML = data.description;
+
+      const checklistEl = document.getElementById("detailChecklist");
+      checklistEl.innerHTML = data.checklist.map(item => `
+        <div class="flex items-start gap-2.5 text-xs sm:text-sm bg-slate-950/60 border border-slate-800/80 rounded-lg p-2.5">
+          <span class="px-1.5 py-0.5 rounded bg-slate-800 text-sky-400 font-mono text-[10px] font-bold shrink-0 mt-0.5">${item.tag}</span>
+          <span class="text-slate-300 leading-snug">${item.text}</span>
+        </div>
+      `).join("");
+    }
+
+    function nextPhase() {
+      const next = currentPhase >= 3 ? 1 : currentPhase + 1;
+      setPhase(next);
+    }
+
+    function prevPhase() {
+      const prev = currentPhase <= 1 ? 3 : currentPhase - 1;
+      setPhase(prev);
+    }
+
+    function toggleAutoPlay() {
+      const btnText = document.getElementById("autoPlayText");
+      const btnIcon = document.getElementById("autoPlayIcon");
+
+      if (autoPlayInterval) {
+        clearInterval(autoPlayInterval);
+        autoPlayInterval = null;
+        btnText.textContent = "REPRODUCIR SECUENCIA";
+        btnIcon.textContent = "▶";
+      } else {
+        btnText.textContent = "PAUSAR REPLAY";
+        btnIcon.textContent = "⏸";
+        nextPhase();
+        autoPlayInterval = setInterval(() => {
+          nextPhase();
+        }, 3200);
+      }
+    }
+
+    // Copiar texto al portapapeles usando document.execCommand('copy') para compatibilidad total en iFrames
+    function copyStatusText() {
+      const textToCopy = document.getElementById("statusQuoteText").innerText.replace(/^"|"$/g, '').trim();
+      const tempTextArea = document.createElement("textarea");
+      tempTextArea.value = textToCopy;
+      tempTextArea.style.position = "fixed";
+      tempTextArea.style.left = "-9999px";
+      document.body.appendChild(tempTextArea);
+      tempTextArea.select();
+
+      try {
+        document.execCommand("copy");
+        showToast();
+      } catch (err) {
+        console.error("Error al copiar:", err);
+      } finally {
+        document.body.removeChild(tempTextArea);
+      }
+    }
+
+    function showToast() {
+      const toast = document.getElementById("toastNotification");
+      const btnLabel = document.getElementById("copyBtnLabel");
+      const btnIcon = document.getElementById("copyBtnIcon");
+
+      toast.classList.remove("translate-y-20", "opacity-0");
+      toast.classList.add("translate-y-0", "opacity-100");
+
+      btnLabel.textContent = "¡TEXTO COPIADO!";
+      btnIcon.textContent = "✅";
+
+      setTimeout(() => {
+        toast.classList.remove("translate-y-0", "opacity-100");
+        toast.classList.add("translate-y-20", "opacity-0");
+        btnLabel.textContent = "COPIAR TEXTO PARA ESTADO";
+        btnIcon.textContent = "📋";
+      }, 2800);
+    }
+
+    // Inicializar en Fase 1 al cargar
+    window.addEventListener("DOMContentLoaded", () => {
+      setPhase(1);
+    });
+  </script>
+</body>
+</html>
+No tengas miedo, lo sigue siendo. 
