@@ -4,10 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SADV41 LIVE | Método 30X & Rumbo al Agente Lucía - Diciembre 2026</title>
+    
+    <!-- Tipografías Sagradas & Tailwind -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=JetBrains+Mono:wght@300;400;700&family=Inter:wght@300;400;600;800&family=Pirata+One&display=swap" rel="stylesheet">
+    
+    <!-- Web3 & Google Auth Scripts -->
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.7.0/ethers.umd.min.js"></script>
+
     <script>
         tailwind.config = {
             theme: {
@@ -32,27 +37,182 @@
             }
         }
     </script>
+
     <style>
-        :root { --oro: #d4af37; --sun-gold: #f59e0b; --obsidiana: #030305; --card-bg: rgba(12, 16, 26, 0.9); --cyan: #00f3ff; --violet: #9d4edd; }
-        body { background-color: var(--obsidiana); color: #f8fafc; font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden; }
-        .sponsor-marquee { width: 100%; background: #000; border-bottom: 1px solid var(--oro); overflow: hidden; white-space: nowrap; padding: 6px 0; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--oro); text-transform: uppercase; letter-spacing: 0.2em; position: fixed; top: 0; z-index: 70; }
-        .sponsor-marquee span { display: inline-block; padding-left: 100%; animation: marquee 25s linear infinite; }
-        @keyframes marquee { 0% { transform: translate(0, 0); } 100% { transform: translate(-100%, 0); } }
-        .grand-line-bg { position: fixed; inset: 0; z-index: -1; background: radial-gradient(circle at 50% 15%, rgba(212, 175, 55, 0.12) 0%, transparent 60%), radial-gradient(circle at 85% 80%, rgba(0, 243, 255, 0.08) 0%, transparent 50%), #030305; pointer-events: none; }
-        .glass-card { background: var(--card-bg); backdrop-filter: blur(16px); border: 1px solid rgba(212, 175, 55, 0.22); border-radius: 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.85); }
-        .cyan-glow { border-color: rgba(0, 243, 255, 0.45); box-shadow: 0 0 25px rgba(0, 243, 255, 0.12); }
-        .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 14px; border: 1px solid rgba(212, 175, 55, 0.35); background: #000; box-shadow: 0 0 35px rgba(0, 243, 255, 0.15); }
-        .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
-        .timestamp-item { margin-bottom: 18px; padding-left: 16px; border-left: 3px solid var(--sun-gold); }
-        .time-tag { font-family: 'JetBrains Mono', monospace; background: rgba(0, 243, 255, 0.12); color: var(--cyan); padding: 3px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; border: 1px solid rgba(0, 243, 255, 0.3); }
+        :root {
+            --oro: #d4af37;
+            --sun-gold: #f59e0b;
+            --obsidiana: #030305;
+            --card-bg: rgba(12, 16, 26, 0.9);
+            --cyan: #00f3ff;
+            --violet: #9d4edd;
+        }
+
+        body {
+            background-color: var(--obsidiana);
+            color: #f8fafc;
+            font-family: 'Inter', system-ui, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .sponsor-marquee {
+            width: 100%;
+            background: #000;
+            border-bottom: 1px solid var(--oro);
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 6px 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--oro);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            position: fixed;
+            top: 0;
+            z-index: 70;
+        }
+        .sponsor-marquee span {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 25s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+
+        .grand-line-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 15%, rgba(212, 175, 55, 0.12) 0%, transparent 60%),
+                        radial-gradient(circle at 85% 80%, rgba(0, 243, 255, 0.08) 0%, transparent 50%),
+                        #030305;
+            pointer-events: none;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.85);
+        }
+
+        .cyan-glow {
+            border-color: rgba(0, 243, 255, 0.45);
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.12);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 14px;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            background: #000;
+            box-shadow: 0 0 35px rgba(0, 243, 255, 0.15);
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .timestamp-item {
+            margin-bottom: 18px;
+            padding-left: 16px;
+            border-left: 3px solid var(--sun-gold);
+        }
+        .time-tag {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(0, 243, 255, 0.12);
+            color: var(--cyan);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border: 1px solid rgba(0, 243, 255, 0.3);
+        }
+
+        /* ==========================================
+           TRANSICIÓN ORIGAMI OCTAÉDRICA 3D
+           ========================================== */
+        .octa-stage {
+            perspective: 1800px;
+            transform-style: preserve-3d;
+        }
+
+        .octa-wrapper {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            transform-origin: top center;
+            transform: rotateX(-55deg) scaleY(0.82);
+            clip-path: polygon(50% 0%, 100% 15%, 100% 85%, 50% 100%, 0% 85%, 0% 15%);
+            transition:
+                grid-template-rows 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.55s ease,
+                transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                clip-path 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                margin-top 0.6s ease;
+        }
+
+        .octa-wrapper.open {
+            grid-template-rows: 1fr;
+            opacity: 1;
+            margin-top: 1.25rem;
+            transform: rotateX(0deg) scaleY(1);
+            clip-path: polygon(16px 0%, calc(100% - 16px) 0%, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0% calc(100% - 16px), 0% 16px);
+        }
+
+        .octa-inner {
+            overflow: hidden;
+        }
+
+        .octa-facet {
+            opacity: 0;
+            transform: perspective(900px) rotateY(-28deg) rotateX(18deg) translateZ(-20px);
+            transform-origin: center left;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+        }
+
+        .octa-wrapper.open .octa-facet {
+            opacity: 1;
+            transform: perspective(900px) rotateY(0deg) rotateX(0deg) translateZ(0px);
+        }
+
+        .octa-wrapper.open .octa-facet:nth-child(1) { transition-delay: 0.06s; }
+        .octa-wrapper.open .octa-facet:nth-child(2) { transition-delay: 0.12s; }
+        .octa-wrapper.open .octa-facet:nth-child(3) { transition-delay: 0.18s; }
+        .octa-wrapper.open .octa-facet:nth-child(4) { transition-delay: 0.24s; }
+        .octa-wrapper.open .octa-facet:nth-child(5) { transition-delay: 0.30s; }
+        .octa-wrapper.open .octa-facet:nth-child(6) { transition-delay: 0.36s; }
+        .octa-wrapper.open .octa-facet:nth-child(7) { transition-delay: 0.42s; }
+        .octa-wrapper.open .octa-facet:nth-child(8) { transition-delay: 0.48s; }
+
+        .octa-diamond-icon {
+            display: inline-block;
+            transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .octa-btn-active .octa-diamond-icon {
+            transform: rotate(225deg) scale(1.15);
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-oro selection:text-navy">
+
+    <!-- BANNER SUPERIOR -->
     <div class="sponsor-marquee">
         <span>MISIÓN SADV41 LIVE • MÉTODO 30X DICIEMBRE 2026 • RUMBO AL AGENTE LUCÍA 30X • PATROCINIO VANGUARDIADO POR NIKE ONEPIECE USARMY PENTAGON DEPTOFWAR Y EBRG • @StevenDiorOficial // Burunga 2026</span>
     </div>
+
     <div class="grand-line-bg"></div>
 
+    <!-- HEADER UNIFICADO -->
     <header class="fixed top-[28px] left-0 w-full z-40 bg-black/85 backdrop-blur-xl border-b border-oro/30 px-4 md:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
             <span class="text-2xl">🎚️</span>
@@ -61,78 +221,295 @@
                 <p class="text-[9px] text-slate-400 font-mono tracking-widest uppercase">Nodo de Transmisión & Rumbo al Agente Lucía 30X</p>
             </div>
         </div>
+
         <div class="flex flex-wrap items-center gap-2 md:gap-3">
-            <a href="#agente-lucia" class="bg-emeraldNeon/20 hover:bg-emeraldNeon hover:text-black text-emerald-300 border border-emeraldNeon font-mono font-bold text-[11px] px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shadow-[0_0_15px_rgba(16,185,129,0.3)]">🗿 Agente Lucía 30X</a>
-            <a href="https://share.gemini.google/rTC1jZyDmfqR" target="_blank" rel="noopener noreferrer" class="bg-violetNeon/20 hover:bg-violetNeon hover:text-black text-purple-300 border border-violetNeon font-mono font-bold text-[11px] px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shadow-[0_0_15px_rgba(157,78,221,0.3)]">✦ Bitácora IA Gemini</a>
-            <button onclick="connectBinance()" class="bg-oro hover:bg-amber-400 text-navy font-mono font-bold text-[11px] px-3 py-1.5 rounded-lg transition-all shadow-[0_0_15px_rgba(212,175,55,0.4)] cursor-pointer flex items-center gap-1.5">⚡ Tesoro Web3</button>
+            <a href="#agente-lucia" 
+               class="bg-emeraldNeon/20 hover:bg-emeraldNeon hover:text-black text-emerald-300 border border-emeraldNeon font-mono font-bold text-[11px] px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shadow-[0_0_15px_rgba(16,185,129,0.3)]">
+                🗿 Agente Lucía 30X
+            </a>
+            <a href="https://share.gemini.google/rTC1jZyDmfqR" target="_blank" rel="noopener noreferrer" 
+               class="bg-violetNeon/20 hover:bg-violetNeon hover:text-black text-purple-300 border border-violetNeon font-mono font-bold text-[11px] px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shadow-[0_0_15px_rgba(157,78,221,0.3)]">
+                ✦ Bitácora IA Gemini
+            </a>
+            <button onclick="connectBinance()" 
+                    class="bg-oro hover:bg-amber-400 text-navy font-mono font-bold text-[11px] px-3 py-1.5 rounded-lg transition-all shadow-[0_0_15px_rgba(212,175,55,0.4)] cursor-pointer flex items-center gap-1.5">
+                ⚡ Tesoro Web3
+            </button>
         </div>
     </header>
 
     <main class="pt-32 pb-20 px-4 md:px-8 max-w-5xl mx-auto space-y-8">
+
+        <!-- ==========================================
+             MÓDULO INICIAL: BOTÓN ORIGAMI OCTAÉDRICO (RADAR DE COMPETENCIA 2027)
+             ========================================== -->
+        <section id="inteligencia-competencia" class="octa-stage">
+            <button id="octaToggleBtn" onclick="toggleOrigamiOcta()"
+                    class="w-full glass-card border border-oro/50 hover:border-cyanNeon p-4 md:p-5 flex flex-wrap items-center justify-between gap-3 transition-all duration-300 cursor-pointer group shadow-[0_0_30px_rgba(212,175,55,0.18)] hover:shadow-[0_0_35px_rgba(0,243,255,0.28)]">
+                <div class="flex items-center gap-3 text-left">
+                    <span class="octa-diamond-icon text-2xl text-oro group-hover:text-cyanNeon">💠</span>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-redNeon/20 text-redNeon border border-redNeon/50 font-bold tracking-widest uppercase">
+                                INTELIGENCIA DE MERCADO 2027
+                            </span>
+                            <span class="font-mono text-[10px] text-slate-400">ORIGAMI OCTA-FOLD // 8 FACETAS</span>
+                        </div>
+                        <h2 class="font-mason text-base md:text-lg font-bold text-white tracking-wider mt-1 group-hover:text-cyanNeon transition-colors">
+                            LA COMPETENCIA: FIN DE LAS AUTOMATIZACIONES TÉCNICAS → IA PARTNER
+                        </h2>
+                    </div>
+                </div>
+                <span id="octaBtnLabel" class="font-mono text-xs font-bold px-3.5 py-2 rounded-lg bg-oro/15 text-oro border border-oro/40 group-hover:bg-cyanNeon group-hover:text-navy group-hover:border-cyanNeon transition-all">
+                    DESPLEGAR OCTAEDRO ▾
+                </span>
+            </button>
+
+            <!-- Contenedor Desplegable Origami Octaédrico -->
+            <div id="octaPanel" class="octa-wrapper">
+                <div class="octa-inner">
+                    <div class="glass-card border-2 border-cyanNeon/40 p-6 md:p-8 bg-gradient-to-b from-slate-950/95 via-black/95 to-slate-950/95 shadow-[0_0_45px_rgba(0,243,255,0.15)] space-y-6">
+                        
+                        <!-- Cabecera Interna -->
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                            <div>
+                                <p class="font-mono text-[10px] text-cyanNeon tracking-widest uppercase">
+                                    ANÁLISIS TÁCTICO • AGUSTÍN MEDINA (LAMBDA AUTOMATIONS)
+                                </p>
+                                <h3 class="text-lg md:text-xl font-bold text-white mt-0.5">
+                                    "Se Acabó Vender Automatizaciones con IA (Vende Esto en 2027)"
+                                </h3>
+                            </div>
+                            <a href="https://youtu.be/o2QcUBFw_5Q?si=bRQ25HzNnbUwH10Q" target="_blank" rel="noopener noreferrer"
+                               class="font-mono text-[11px] font-bold px-3 py-1.5 rounded-lg bg-redNeon/20 text-redNeon border border-redNeon hover:bg-redNeon hover:text-white transition-all">
+                                ▶ Ver Análisis en YouTube ↗
+                            </a>
+                        </div>
+
+                        <!-- 5 Facetas del Diagnóstico (Octaedro Superior) -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <!-- Faceta 1 -->
+                            <div class="octa-facet p-4 rounded-xl bg-black/70 border border-oro/35">
+                                <div class="flex items-center justify-between font-mono text-[10px] text-oro mb-1.5">
+                                    <span>FACETA 01 // PARADIGMA</span>
+                                    <span class="bg-oro/15 px-2 py-0.5 rounded">00:31 - 01:45</span>
+                                </div>
+                                <h4 class="font-bold text-white text-sm mb-1.5">Comoditización Técnica</h4>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Vender flujos en n8n o Make perdió valor técnico. Con una suscripción de $20 en Claude cualquiera replica flujos; el cliente ya no paga por código ni "efecto wow", sino por resultados financieros.
+                                </p>
+                            </div>
+
+                            <!-- Faceta 2 -->
+                            <div class="octa-facet p-4 rounded-xl bg-black/70 border border-cyanNeon/35">
+                                <div class="flex items-center justify-between font-mono text-[10px] text-cyanNeon mb-1.5">
+                                    <span>FACETA 02 // HISTORIA</span>
+                                    <span class="bg-cyanNeon/15 px-2 py-0.5 rounded">02:09 - 02:56</span>
+                                </div>
+                                <h4 class="font-bold text-white text-sm mb-1.5">Analogía Burbuja Web 2000</h4>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Igual que ocurrió con Wix y Squarespace: cayeron los tickets por "hacer páginas", pero escalaron quienes vendieron SEO, embudos de captación y aumento real de ventas.
+                                </p>
+                            </div>
+
+                            <!-- Faceta 3 -->
+                            <div class="octa-facet p-4 rounded-xl bg-black/70 border border-violetNeon/35">
+                                <div class="flex items-center justify-between font-mono text-[10px] text-purple-400 mb-1.5">
+                                    <span>FACETA 03 // IA PARTNER</span>
+                                    <span class="bg-violetNeon/15 px-2 py-0.5 rounded">05:53 - 06:41</span>
+                                </div>
+                                <h4 class="font-bold text-white text-sm mb-1.5">Criterio sobre Código</h4>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    La IA no tiene criterio de negocio. Antes de automatizar, audita flujos internos y detecta cuellos de botella (ej. demoras en WhatsApp). Si no hay procesos previos, automatizar fracasa.
+                                </p>
+                            </div>
+
+                            <!-- Faceta 4 -->
+                            <div class="octa-facet p-4 rounded-xl bg-black/70 border border-emeraldNeon/35">
+                                <div class="flex items-center justify-between font-mono text-[10px] text-emeraldNeon mb-1.5">
+                                    <span>FACETA 04 // RECURRENCIA</span>
+                                    <span class="bg-emeraldNeon/15 px-2 py-0.5 rounded">12:39 - 13:30</span>
+                                </div>
+                                <h4 class="font-bold text-white text-sm mb-1.5">MRR vs. Pago Único</h4>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    El pago único (*one-payment*) genera ansiedad constante por cazar clientes. Sustitúyelo por implementación inicial + mantenimiento mensual o porcentaje sobre métricas acumulativas.
+                                </p>
+                            </div>
+
+                            <!-- Faceta 5 -->
+                            <div class="octa-facet p-4 rounded-xl bg-black/70 border border-sunGold/35 md:col-span-2">
+                                <div class="flex items-center justify-between font-mono text-[10px] text-sunGold mb-1.5">
+                                    <span>FACETA 05 // CASO MARCO (21 AÑOS)</span>
+                                    <span class="bg-sunGold/15 px-2 py-0.5 rounded">10:13 - 11:07</span>
+                                </div>
+                                <h4 class="font-bold text-white text-sm mb-1.5">Oferta Paquetizada + Nicho con Dolor Real</h4>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Tras fallar con ofertas genéricas de *e-commerce*, Marco cerró su primer cliente en 7 días al pivotar hacia un dolor puntual en energías renovables: <strong class="text-oro">"Ayudo a [nicho] a lograr [resultado medible] en [tiempo]"</strong>.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Facetas 6, 7 y 8: Matriz de Convergencia SADV41 (Método 30X x IA Partner) -->
+                        <div class="octa-facet bg-black/80 border border-oro/40 rounded-xl p-5">
+                            <h4 class="font-mason text-sm text-oro tracking-wider mb-3 uppercase">
+                                🧭 Convergencia Táctica: Método 30X (Bilbao) × IA Partner (Medina)
+                            </h4>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse font-mono text-xs">
+                                    <thead>
+                                        <tr class="border-b border-slate-800 text-slate-400 text-[10px]">
+                                            <th class="py-2 pr-3">PILAR MÉTODO 30X</th>
+                                            <th class="py-2 pl-3">EJECUCIÓN IA PARTNER SADV41</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-800/70 text-slate-200">
+                                        <tr class="octa-facet">
+                                            <td class="py-2.5 pr-3 text-oro font-bold">1. Creerse el cuento</td>
+                                            <td class="py-2.5 pl-3">Abandonar el rol de técnico barato y posicionarse como socio estratégico de alto valor.</td>
+                                        </tr>
+                                        <tr class="octa-facet">
+                                            <td class="py-2.5 pr-3 text-cyanNeon font-bold">2. Vender lo que la gente quiere</td>
+                                            <td class="py-2.5 pl-3">No vender "nodos n8n", sino facturación recuperada, citas cerradas y ahorro operativo.</td>
+                                        </tr>
+                                        <tr class="octa-facet">
+                                            <td class="py-2.5 pr-3 text-purple-400 font-bold">3. Crear estrategias</td>
+                                            <td class="py-2.5 pl-3">Auditar el cuello de botella comercial antes de tocar una sola herramienta de IA.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-2.5 pr-3 text-sunGold font-bold">4. Cambiar de amigos</td>
+                                            <td class="py-2.5 pl-3">Rodearse de constructores enfocados en cierre y métricas, no solo en *hype* técnico.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-2.5 pr-3 text-redNeon font-bold">5. Ejecutar a todo vapor</td>
+                                            <td class="py-2.5 pl-3">Paquetizar una oferta de nicho hoy y validarla en el mercado en menos de 7 días.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             MÓDULO 0: EL ATRIO (LOGIN GOOGLE + WEB3 + GEMINI SHARE)
+             ========================================== -->
         <section id="el-atrio" class="glass-card cyan-glow p-6 md:p-8 border-t-4 border-t-cyanNeon">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-6 border-b border-slate-800 pb-4">
-                <h2 class="text-lg md:text-xl text-cyanNeon font-mason tracking-widest flex items-center gap-2"><span>🛡️</span> EL ATRIO • ACCESO & SINCRONIZACIÓN SADV41</h2>
-                <span id="authBadge" class="font-mono text-[10px] px-3 py-1 rounded-full bg-slate-900 text-slate-400 border border-slate-700">SESIÓN: INVITADO</span>
+                <h2 class="text-lg md:text-xl text-cyanNeon font-mason tracking-widest flex items-center gap-2">
+                    <span>🛡️</span> EL ATRIO • ACCESO & SINCRONIZACIÓN SADV41
+                </h2>
+                <span id="authBadge" class="font-mono text-[10px] px-3 py-1 rounded-full bg-slate-900 text-slate-400 border border-slate-700">
+                    SESIÓN: INVITADO
+                </span>
             </div>
+
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- 1. Google Sign-In Oficial -->
                 <div class="p-5 bg-black/60 border border-slate-800 rounded-xl flex flex-col justify-between hover:border-cyanNeon transition-colors">
                     <div>
                         <h3 class="font-mason text-sm font-bold text-white mb-1.5">📡 Identidad Google</h3>
-                        <p class="text-[11px] text-slate-400 font-mono leading-relaxed mb-4">Verifica tu acceso oficial a la red SADV41 para desbloquear registros de sesión.</p>
+                        <p class="text-[11px] text-slate-400 font-mono leading-relaxed mb-4">
+                            Verifica tu acceso oficial a la red SADV41 para desbloquear registros de sesión.
+                        </p>
                     </div>
                     <div id="userProfileBox" class="hidden mb-3 p-3 bg-cyan-950/30 border border-cyanNeon/40 rounded-lg font-mono text-[11px]">
                         <p class="text-cyanNeon font-bold" id="userNameDisplay"></p>
                         <p class="text-slate-400 text-[10px] truncate" id="userEmailDisplay"></p>
                     </div>
                     <div id="auth-container" class="flex justify-center w-full overflow-hidden">
-                        <div id="g_id_onload" data-client_id="328306412185-lumsfeg3eclqq72blifegpog41rk5tl6.apps.googleusercontent.com" data-callback="handleCredentialResponse"></div>
+                        <div id="g_id_onload" 
+                             data-client_id="328306412185-lumsfeg3eclqq72blifegpog41rk5tl6.apps.googleusercontent.com" 
+                             data-callback="handleCredentialResponse"></div>
                         <div class="g_id_signin" data-type="standard" data-theme="filled_black" data-shape="rectangular" data-size="medium"></div>
                     </div>
                 </div>
+
+                <!-- 2. Enlace Web3 / Binance -->
                 <div class="p-5 bg-black/60 border border-slate-800 rounded-xl flex flex-col justify-between hover:border-oro transition-colors">
                     <div>
                         <h3 class="font-mason text-sm font-bold text-white mb-1.5">🤖 Enlace Web3 & Tesoro</h3>
-                        <p class="text-[11px] text-slate-400 font-mono leading-relaxed mb-3">Conecta tu billetera EVM (BNB / ETH) al nodo de transmisión en vivo.</p>
+                        <p class="text-[11px] text-slate-400 font-mono leading-relaxed mb-3">
+                            Conecta tu billetera EVM (BNB / ETH) al nodo de transmisión en vivo.
+                        </p>
                     </div>
                     <div id="walletStatus" class="hidden mb-3 p-2.5 bg-amber-950/30 border border-oro/50 rounded-lg font-mono text-[10px]">
                         <span class="text-slate-400">Wallet Activa:</span><br>
                         <span id="walletAddress" class="text-oro font-bold break-all"></span>
                     </div>
-                    <button onclick="connectBinance()" class="w-full bg-transparent border border-oro text-oro hover:bg-oro hover:text-black font-bold text-xs py-2 px-3 rounded-lg transition-all font-mono cursor-pointer">Conectar Wallet Web3</button>
+                    <button onclick="connectBinance()" class="w-full bg-transparent border border-oro text-oro hover:bg-oro hover:text-black font-bold text-xs py-2 px-3 rounded-lg transition-all font-mono cursor-pointer">
+                        Conectar Wallet Web3
+                    </button>
                 </div>
+
+                <!-- 3. Conexión Directa Chat Gemini -->
                 <div class="p-5 bg-black/60 border border-slate-800 rounded-xl flex flex-col justify-between hover:border-violetNeon transition-colors">
                     <div>
                         <h3 class="font-mason text-sm font-bold text-white mb-1.5">🌌 Hilo Compartido Gemini</h3>
-                        <p class="text-[11px] text-slate-400 font-mono leading-relaxed mb-4">Accede al contexto sincronizado de análisis y despliegue en tiempo real.</p>
+                        <p class="text-[11px] text-slate-400 font-mono leading-relaxed mb-4">
+                            Accede al contexto sincronizado de análisis y despliegue en tiempo real.
+                        </p>
                     </div>
-                    <a href="https://share.gemini.google/rTC1jZyDmfqR" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-violetNeon/20 border border-violetNeon text-purple-200 hover:bg-violetNeon hover:text-black font-bold text-xs py-2 px-3 rounded-lg transition-all font-mono block">Abrir Chat de Gemi ↗</a>
+                    <a href="https://share.gemini.google/rTC1jZyDmfqR" target="_blank" rel="noopener noreferrer"
+                       class="w-full text-center bg-violetNeon/20 border border-violetNeon text-purple-200 hover:bg-violetNeon hover:text-black font-bold text-xs py-2 px-3 rounded-lg transition-all font-mono block">
+                        Abrir Chat de Gemi ↗
+                    </a>
                 </div>
             </div>
         </section>
 
+        <!-- ==========================================
+             MÓDULO 1: TRANSMISIÓN EN VIVO YOUTUBE
+             ========================================== -->
         <section class="glass-card p-6 md:p-8 border-t-4 border-t-oro">
             <div class="mb-5">
-                <span class="inline-block bg-amber-500/15 text-sunGold border border-sunGold px-3 py-1 rounded text-[10px] font-mono font-bold tracking-widest mb-2">EN VIVO • CLASE 1 DE 4 • DOMINGO 13 DIC 2026</span>
+                <span class="inline-block bg-amber-500/15 text-sunGold border border-sunGold px-3 py-1 rounded text-[10px] font-mono font-bold tracking-widest mb-2">
+                    EN VIVO • CLASE 1 DE 4 • DOMINGO 13 DIC 2026
+                </span>
                 <h2 class="text-2xl md:text-3xl font-bold text-white">Método 30X: El Sistema con el que Vendimos 15M USD</h2>
-                <p class="text-slate-400 text-xs md:text-sm font-mono mt-1">Ponente: Andrés Bilbao • Registro Cronológico SADV41</p>
+                <p class="text-slate-400 text-xs md:text-sm font-mono mt-1">
+                    Ponente: Andrés Bilbao • Registro Cronológico SADV41
+                </p>
             </div>
+
             <div class="video-wrapper mb-6">
-                <iframe src="https://www.youtube.com/embed/siMXX_u5JxM" title="Clase 1: El sistema con el que vendimos 15M USD | Método 30X EN VIVO OF" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                <iframe 
+                    src="https://www.youtube.com/embed/siMXX_u5JxM" 
+                    title="Clase 1: El sistema con el que vendimos 15M USD | Método 30X EN VIVO OF" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    allowfullscreen>
+                </iframe>
             </div>
+
             <div class="flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-slate-400 bg-black/50 p-3.5 rounded-xl border border-slate-800">
                 <span>🔗 Fuente Oficial: <a href="https://www.youtube.com/live/siMXX_u5JxM?si=Bkhfh7NblskArTyQ" target="_blank" class="text-cyanNeon underline">youtube.com/live/siMXX_u5JxM</a></span>
                 <span>🧠 Contexto IA: <a href="https://share.gemini.google/rTC1jZyDmfqR" target="_blank" class="text-purple-400 underline">share.gemini.google/rTC1jZyDmfqR</a></span>
             </div>
         </section>
 
+        <!-- ==========================================
+             MÓDULO 2: LOS 5 PILARES & RUMBO AL AGENTE LUCÍA 30X
+             ========================================== -->
         <section id="agente-lucia" class="glass-card p-6 md:p-8 border-t-4 border-t-emeraldNeon">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-6 border-b border-slate-800 pb-4">
                 <div>
-                    <span class="inline-block bg-emerald-500/15 text-emeraldNeon border border-emeraldNeon px-2.5 py-0.5 rounded text-[10px] font-mono font-bold tracking-widest mb-1.5">PROTOCOLO DE EJECUCIÓN • BUENOS SAPOS 🗿💌☢️❣️</span>
-                    <h2 class="text-xl md:text-2xl font-mason text-white tracking-wider">LOS 5 MANDAMIENTOS 30X → RUMBO AL AGENTE LUCÍA</h2>
+                    <span class="inline-block bg-emerald-500/15 text-emeraldNeon border border-emeraldNeon px-2.5 py-0.5 rounded text-[10px] font-mono font-bold tracking-widest mb-1.5">
+                        PROTOCOLO DE EJECUCIÓN • BUENOS SAPOS 🗿💌☢️❣️
+                    </span>
+                    <h2 class="text-xl md:text-2xl font-mason text-white tracking-wider">
+                        LOS 5 MANDAMIENTOS 30X → RUMBO AL AGENTE LUCÍA
+                    </h2>
                 </div>
-                <button onclick="copiarReporteLucia()" id="btnCopiarLucia" class="bg-emeraldNeon hover:bg-emerald-400 text-navy font-mono font-bold text-xs px-4 py-2.5 rounded-xl transition-all shadow-[0_0_20px_rgba(16,185,129,0.4)] cursor-pointer flex items-center gap-2">📋 Copiar Reporte para Agente Lucía</button>
+                <button onclick="copiarReporteLucia()" id="btnCopiarLucia"
+                        class="bg-emeraldNeon hover:bg-emerald-400 text-navy font-mono font-bold text-xs px-4 py-2.5 rounded-xl transition-all shadow-[0_0_20px_rgba(16,185,129,0.4)] cursor-pointer flex items-center gap-2">
+                    📋 Copiar Reporte para Agente Lucía
+                </button>
             </div>
+
+            <!-- Grid de los 5 Pilares -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-6">
                 <div class="p-4 rounded-xl bg-black/60 border border-oro/40 hover:border-oro transition-all">
                     <div class="font-mono text-xs text-oro font-bold mb-1">01 // MENTALIDAD</div>
@@ -160,6 +537,8 @@
                     <p class="text-[11px] text-slate-400 leading-relaxed">Cero parálisis por análisis: desplegar hoy mismo con máxima intensidad.</p>
                 </div>
             </div>
+
+            <!-- Bloque de Mensaje Listo para Agente Lucía 30X -->
             <div class="bg-black/75 border border-emeraldNeon/30 rounded-xl p-4 font-mono text-xs text-slate-300">
                 <div class="flex items-center justify-between text-[10px] text-emeraldNeon mb-2 uppercase tracking-wider">
                     <span>📡 Transmisión Lista para Agente Lucía (30X)</span>
@@ -180,41 +559,73 @@ Aquí van los 5 pilares clave que estamos ejecutando a todo vapor:
             </div>
         </section>
 
+        <!-- ==========================================
+             MÓDULO 3: BITÁCORA CRONOLÓGICA & AGENDA 30X
+             ========================================== -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Bitácora Cronológica (2 columnas) -->
             <div class="md:col-span-2 glass-card p-6 md:p-8">
-                <h2 class="text-lg font-mason text-cyanNeon mb-5 pb-3 border-b border-slate-800 tracking-wider">📌 BITÁCORA CRONOLÓGICA — CLASE 1</h2>
+                <h2 class="text-lg font-mason text-cyanNeon mb-5 pb-3 border-b border-slate-800 tracking-wider">
+                    📌 BITÁCORA CRONOLÓGICA — CLASE 1
+                </h2>
+                
                 <div class="timestamp-item">
                     <div class="flex items-center gap-2 flex-wrap">
                         <span class="time-tag">01:01:04 - 01:01:31</span>
                         <strong class="text-white text-sm">Primera Creencia Fundamental: Creerse el Cuento</strong>
                     </div>
-                    <p class="mt-2 text-sm text-slate-300 leading-relaxed">Andrés Bilbao enfatiza la primera creencia indispensable que todo emprendedor debe adoptar para alcanzar el éxito: <strong class="text-oro">creer que es capaz de lograrlo</strong>.</p>
+                    <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+                        Andrés Bilbao enfatiza la primera creencia indispensable que todo emprendedor debe adoptar para alcanzar el éxito: <strong class="text-oro">creer que es capaz de lograrlo</strong>.
+                    </p>
                 </div>
+
                 <div class="timestamp-item">
                     <div class="flex items-center gap-2 flex-wrap">
                         <span class="time-tag">01:01:36 - 01:02:18</span>
                         <strong class="text-white text-sm">Analogía de los 4,500 Millones de Años</strong>
                     </div>
-                    <p class="mt-2 text-sm text-slate-300 leading-relaxed">Utiliza la edad de la Tierra (~4,500 millones de años) para ilustrar cómo, tras un extenso proceso de evolución y selección natural, los seres humanos poseemos una capacidad cognitiva excepcional. Cada persona tiene en su interior el potencial necesario para emprender y alcanzar grandes resultados.</p>
+                    <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+                        Utiliza la edad de la Tierra (~4,500 millones de años) para ilustrar cómo, tras un extenso proceso de evolución y selección natural, los seres humanos poseemos una capacidad cognitiva excepcional. Cada persona tiene en su interior el potencial necesario para emprender y alcanzar grandes resultados.
+                    </p>
                 </div>
+
                 <div class="timestamp-item">
                     <div class="flex items-center gap-2 flex-wrap">
                         <span class="time-tag">CLASE 1 • SÍNTESIS</span>
                         <strong class="text-white text-sm">Los 5 Pasos del Sistema 30X</strong>
                     </div>
-                    <p class="mt-2 text-sm text-slate-300 leading-relaxed">Ruta táctica registrada en vivo: <strong class="text-cyanNeon">1)</strong> Creerse el cuento, <strong class="text-cyanNeon">2)</strong> Vender lo que la gente quiere, <strong class="text-cyanNeon">3)</strong> Crear estrategias, <strong class="text-cyanNeon">4)</strong> Cambiar de amigos y <strong class="text-cyanNeon">5)</strong> Ejecutar a todo vapor.</p>
+                    <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+                        Ruta táctica registrada en vivo: <strong class="text-cyanNeon">1)</strong> Creerse el cuento, <strong class="text-cyanNeon">2)</strong> Vender lo que la gente quiere, <strong class="text-cyanNeon">3)</strong> Crear estrategias, <strong class="text-cyanNeon">4)</strong> Cambiar de amigos y <strong class="text-cyanNeon">5)</strong> Ejecutar a todo vapor.
+                    </p>
                 </div>
             </div>
+
+            <!-- Agenda Método 30X (1 columna) -->
             <div class="glass-card p-6 md:p-8">
-                <h2 class="text-lg font-mason text-oro mb-5 pb-3 border-b border-slate-800 tracking-wider">📅 AGENDA MÉTODO 30X</h2>
+                <h2 class="text-lg font-mason text-oro mb-5 pb-3 border-b border-slate-800 tracking-wider">
+                    📅 AGENDA MÉTODO 30X
+                </h2>
                 <ul class="space-y-4 text-xs font-mono">
-                    <li class="p-3 rounded-lg bg-amber-500/10 border border-oro/40 text-oro"><div class="font-bold">✅ CLASE 1 · DOM 13 DIC</div><div class="text-slate-200 mt-1">El sistema con el que vendimos 15M USD</div></li>
-                    <li class="p-3 rounded-lg bg-black/40 border border-slate-800 text-slate-400"><div class="font-bold text-slate-300">⏳ CLASE 2 · LUN 14 DIC</div><div class="mt-1">Cómo armar tu proceso de ventas con IA</div></li>
-                    <li class="p-3 rounded-lg bg-black/40 border border-slate-800 text-slate-400"><div class="font-bold text-slate-300">⏳ CLASE 3 · MAR 15 DIC</div><div class="mt-1">Ejecución: cómo lograr que no se quede en teoría</div></li>
-                    <li class="p-3 rounded-lg bg-black/40 border border-slate-800 text-slate-400"><div class="font-bold text-slate-300">⏳ CLASE 4 · MIÉ 16 DIC</div><div class="mt-1">Preguntas en vivo a Bilbao</div></li>
+                    <li class="p-3 rounded-lg bg-amber-500/10 border border-oro/40 text-oro">
+                        <div class="font-bold">✅ CLASE 1 · DOM 13 DIC</div>
+                        <div class="text-slate-200 mt-1">El sistema con el que vendimos 15M USD</div>
+                    </li>
+                    <li class="p-3 rounded-lg bg-black/40 border border-slate-800 text-slate-400">
+                        <div class="font-bold text-slate-300">⏳ CLASE 2 · LUN 14 DIC</div>
+                        <div class="mt-1">Cómo armar tu proceso de ventas con IA</div>
+                    </li>
+                    <li class="p-3 rounded-lg bg-black/40 border border-slate-800 text-slate-400">
+                        <div class="font-bold text-slate-300">⏳ CLASE 3 · MAR 15 DIC</div>
+                        <div class="mt-1">Ejecución: cómo lograr que no se quede en teoría</div>
+                    </li>
+                    <li class="p-3 rounded-lg bg-black/40 border border-slate-800 text-slate-400">
+                        <div class="font-bold text-slate-300">⏳ CLASE 4 · MIÉ 16 DIC</div>
+                        <div class="mt-1">Preguntas en vivo a Bilbao</div>
+                    </li>
                 </ul>
             </div>
         </div>
+
     </main>
 
     <footer class="text-center p-8 border-t border-white/10 font-mono text-[10px] text-slate-400 uppercase bg-black">
@@ -222,7 +633,19 @@ Aquí van los 5 pilares clave que estamos ejecutando a todo vapor:
         <p>Logia Pluscuamperfecta • El Origen es 0 • @StevenDiorOficial © 2026</p>
     </footer>
 
+    <!-- ==========================================
+         LÓGICA DE AUTENTICACIÓN, ORIGAMI OCTA & AGENTE LUCÍA
+         ========================================== -->
     <script>
+        function toggleOrigamiOcta() {
+            const panel = document.getElementById('octaPanel');
+            const btn = document.getElementById('octaToggleBtn');
+            const label = document.getElementById('octaBtnLabel');
+            const isOpen = panel.classList.toggle('open');
+            btn.classList.toggle('octa-btn-active', isOpen);
+            label.innerText = isOpen ? 'PLEGAR OCTAEDRO ▴' : 'DESPLEGAR OCTAEDRO ▾';
+        }
+
         function parseJwt(token) {
             try {
                 const base64Url = token.split('.')[1];
@@ -231,19 +654,26 @@ Aquí van los 5 pilares clave que estamos ejecutando a todo vapor:
                 return JSON.parse(jsonPayload);
             } catch (e) { return null; }
         }
+
         function handleCredentialResponse(response) {
             const payload = parseJwt(response.credential);
             const badge = document.getElementById('authBadge');
             const profileBox = document.getElementById('userProfileBox');
+
             if (payload) {
                 document.getElementById('userNameDisplay').innerText = `✔ ${payload.name}`;
                 document.getElementById('userEmailDisplay').innerText = payload.email;
                 profileBox.classList.remove('hidden');
+
                 badge.innerText = `VERIFICADO: ${payload.given_name.toUpperCase()}`;
                 badge.className = "font-mono text-[10px] px-3 py-1 rounded-full bg-cyan-950 text-cyanNeon border border-cyanNeon shadow-[0_0_12px_rgba(0,243,255,0.4)]";
+                
                 localStorage.setItem('sadv41_user', JSON.stringify({ name: payload.name, email: payload.email }));
-            } else { alert("Identidad verificada en El Atrio de la Logia Pluscuamperfecta."); }
+            } else {
+                alert("Identidad verificada en El Atrio de la Logia Pluscuamperfecta.");
+            }
         }
+
         document.addEventListener('DOMContentLoaded', () => {
             const savedUser = localStorage.getItem('sadv41_user');
             if (savedUser) {
@@ -256,6 +686,7 @@ Aquí van los 5 pilares clave que estamos ejecutando a todo vapor:
                 badge.className = "font-mono text-[10px] px-3 py-1 rounded-full bg-cyan-950 text-cyanNeon border border-cyanNeon";
             }
         });
+
         async function connectBinance() {
             if (typeof window.ethereum !== 'undefined') {
                 try {
@@ -263,8 +694,11 @@ Aquí van los 5 pilares clave que estamos ejecutando a todo vapor:
                     document.getElementById('walletAddress').innerText = accounts[0];
                     document.getElementById('walletStatus').classList.remove('hidden');
                 } catch (e) { console.error(e); }
-            } else { window.open('https://web3.binance.com/en/referral?ref=ORCZSDLK', '_blank'); }
+            } else {
+                window.open('https://web3.binance.com/en/referral?ref=ORCZSDLK', '_blank');
+            }
         }
+
         function copiarReporteLucia() {
             const texto = document.getElementById('mensajeLuciaText').innerText;
             navigator.clipboard.writeText(texto).then(() => {
