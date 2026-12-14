@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SADV41 · AMÉRICA VULCÁNICA</title>
+
+  <!-- MapLibre GL JS (mismo motor que AMÉRICA GEOLÓGICA) -->
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+
+  <style>
+    :root {
+      --bg-void: #0a0f14;
+      --bg-panel: rgba(15, 25, 35, 0.94);
+      --border-subtle: #1c2733;
+      --border-active: #2a3a4d;
+      --cyan-sadv: #32d4ff;
+      --fire: #ff7a3c;
+      --text-main: #e8eef5;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; width: 100%; background: var(--bg-void); color: var(--text-main); font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; overflow: hidden; }
+
+    #header {
+      position: fixed; top: 0; left: 0; right: 0; min-height: 56px;
+      background: rgba(10, 15, 20, 0.92);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 14px 8px 215px;
+      gap: 10px; flex-wrap: wrap;
+      backdrop-filter: blur(10px);
+    }
+    @media (max-width: 768px) {
+      #header { padding: 38px 12px 8px; }
+    }
+    .brand-group { display: flex; align-items: center; gap: 10px; }
+    .badge-live { display: inline-flex; align-items: center; gap: 6px; background: rgba(255, 122, 60, 0.1); border: 1px solid var(--fire); color: var(--fire); font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .pulse-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--fire); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.3); } }
+    .title { font-weight: 900; color: #fff; font-size: 14px; letter-spacing: -0.02em; white-space: nowrap; }
+    .title span { color: var(--fire); }
+
+    .controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    select, .btn-region {
+      background: #1c2733; color: var(--text-main);
+      border: 1px solid var(--border-active);
+      border-radius: 10px; padding: 5px 10px;
+      font-size: 11px; font-weight: 700; outline: none; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    select:hover, .btn-region:hover { background: #233243; border-color: var(--fire); }
+    .btn-region.active { background: var(--fire); color: var(--bg-void); border-color: var(--fire); }
+    .btn-region.sis.active { background: var(--cyan-sadv); border-color: var(--cyan-sadv); }
+    .btn-region.pla.active { background: #e2e8f0; border-color: #e2e8f0; }
+    .btn-region.ley { background: transparent; }
+
+    #status {
+      font-size: 11px; font-weight: 700; padding: 4px 12px;
+      border-radius: 999px; background: #0f1923;
+      color: var(--cyan-sadv); border: 1px solid var(--border-active);
+      white-space: nowrap; font-family: ui-monospace, monospace;
+    }
+
+    #map { position: absolute; top: 56px; bottom: 34px; left: 0; right: 0; width: 100%; }
+
+    #leyenda {
+      display: none; position: fixed; right: 12px; bottom: 46px; z-index: 1002;
+      width: min(290px, calc(100vw - 24px));
+      background: var(--bg-panel); border: 1px solid var(--border-active);
+      border-radius: 14px; padding: 12px 14px; font-size: 11px; line-height: 1.5;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75); backdrop-filter: blur(12px);
+    }
+    #leyenda.abierta { display: block; }
+    #leyenda h4 { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); margin: 8px 0 4px; }
+    #leyenda h4:first-child { margin-top: 0; }
+    .lg { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; color: var(--text-muted); font-weight: 700; }
+    .lg i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+    .lg i.ring { background: transparent; border: 2px solid; }
+    .lg i.dash { border-radius: 0; height: 0; width: 14px; border-top: 2px dashed #e2e8f0; margin-bottom: 2px; }
+    #leyenda p { color: var(--text-muted); margin-top: 8px; }
+    #leyenda p b { color: var(--text-main); }
+
+    #aviso {
+      position: fixed; left: 0; right: 0; bottom: 0; height: 34px; z-index: 1001;
+      background: #0a0e1a; border-top: 2px solid var(--fire);
+      color: var(--text-muted); font: 600 11px/34px system-ui, sans-serif;
+      text-align: center; padding: 0 12px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    }
+
+    .maplibregl-popup-content {
+      background: #0f1923 !important; color: #e8eef5 !important;
+      border: 1px solid #2a3a4d !important; border-radius: 12px !important;
+      padding: 12px !important; box-shadow: 0 10px 25px rgba(0,0,0,0.8) !important;
+      font-family: system-ui, sans-serif; max-width: 270px !important;
+    }
+    .maplibregl-popup-tip { border-top-color: #2a3a4d !important; border-bottom-color: #2a3a4d !important; }
+    .maplibregl-popup-close-button { color: #94a3b8 !important; font-size: 16px; padding: 4px 8px; }
+    .vinculo { margin-top: 8px; padding-top: 6px; border-top: 1px dashed #2a3a4d; font-size: 11px; color: #94a3b8; }
+    .vinculo b { color: #e8eef5; }
+  </style>
+</head>
+<body>
+
+  <header id="header">
+    <div class="brand-group">
+      <span class="badge-live"><span class="pulse-dot"></span> GVP · EONET · HANS · USGS</span>
+      <div class="title">🌋 SADV41 · <span>AMÉRICA VULCÁNICA</span></div>
+    </div>
+
+    <div class="controls">
+      <select id="regionSelect" title="Sector Geográfico">
+        <option value="AMERICA" selected>🌎 Continente Americano</option>
+        <option value="CENTROAMERICA">🌋 Centroamérica & Caribe</option>
+        <option value="PANAMA">🇵🇦 Istmo de Panamá (Local)</option>
+        <option value="SURAMERICA">🏔️ Cinturón Andino / Suramérica</option>
+        <option value="NORTEAMERICA">🌲 Norteamérica</option>
+      </select>
+
+      <select id="eraSelect" title="Última erupción del catálogo">
+        <option value="2000">Erupción desde 2000</option>
+        <option value="1900" selected>Erupción desde 1900</option>
+        <option value="1800">Erupción desde 1800</option>
+        <option value="-99999">Todo el Holoceno</option>
+      </select>
+
+      <select id="periodSelect" title="Ventana de eventos NASA EONET">
+        <option value="30">Eventos 30 días</option>
+        <option value="90" selected>Eventos 90 días</option>
+        <option value="365">Eventos 1 año</option>
+      </select>
+
+      <select id="magSelect" title="Magnitud mínima de sismos (USGS)">
+        <option value="2.5">Sismos M ≥ 2.5</option>
+        <option value="4.0" selected>Sismos M ≥ 4.0</option>
+        <option value="5.0">Sismos M ≥ 5.0</option>
+        <option value="6.0">Sismos M ≥ 6.0</option>
+      </select>
+
+      <select id="sisDiasSelect" title="Ventana de sismos (USGS)">
+        <option value="7">Sismos 7 días</option>
+        <option value="30" selected>Sismos 30 días</option>
+        <option value="90">Sismos 90 días</option>
+      </select>
+
+      <select id="colorSelect" title="Color de los sismos">
+        <option value="depth" selected>Sismos por profundidad</option>
+        <option value="mag">Sismos por magnitud</option>
+      </select>
+
+      <button class="btn-region active" data-capa="catalogo" title="Catálogo Smithsonian GVP">Catálogo</button>
+      <button class="btn-region active" data-capa="eonet" title="Eventos abiertos NASA EONET">Eventos</button>
+      <button class="btn-region active" data-capa="hans" title="Alertas USGS HANS">Alertas</button>
+      <button class="btn-region sis active" data-capa="sismos" title="Sismos USGS">Sismos</button>
+      <button class="btn-region pla active" data-capa="placas" title="Límites de placas tectónicas">Placas</button>
+      <button class="btn-region ley" id="btnLey" title="Leyenda y lógica">Leyenda</button>
+    </div>
+
+    <div id="status">INICIALIZANDO...</div>
+  </header>
+
+  <div id="map"></div>
+
+  <div id="leyenda">
+    <h4>Sismos por profundidad (anillos)</h4>
+    <div class="lg">
+      <span><i class="ring" style="border-color:#4ade80"></i>0–35 km</span>
+      <span><i class="ring" style="border-color:#60a5fa"></i>35–70 km</span>
+      <span><i class="ring" style="border-color:#a78bfa"></i>70–150 km</span>
+      <span><i class="ring" style="border-color:#ffffff"></i>&gt; 150 km</span>
+    </div>
+    <h4>Volcanes (última erupción)</h4>
+    <div class="lg">
+      <span><i style="background:#ff4d2e"></i>2000+</span>
+      <span><i style="background:#f59e0b"></i>1900–1999</span>
+      <span><i style="background:#32d4ff"></i>1800–1899</span>
+      <span><i style="background:#64748b"></i>antes / sin dato</span>
+      <span><i style="background:#e879f9"></i>Evento NASA</span>
+      <span><i class="dash"></i>Límite de placas</span>
+    </div>
+    <p><b>La lógica:</b> donde una placa se hunde, los sismos se vuelven más profundos tierra adentro. Los volcanes aparecen donde la placa llega a ~100 km. Toca un volcán para ver sismos cercanos y distancia al límite de placas.</p>
+  </div>
+
+  <div id="aviso">Datos de Smithsonian GVP, NASA EONET, USGS HANS y USGS sismos · Placas: PB2002 · Información de referencia, no es un boletín oficial ni un pronóstico</div>
+
+  <script>
+    // Regiones (mismas que AMÉRICA GEOLÓGICA)
+    const REGIONES = {
+      AMERICA:       { center: [-82.0, 12.0], zoom: 2.3, bbox: { minlat: -58.0, maxlat: 72.0, minlon: -170.0, maxlon: -32.0 } },
+      CENTROAMERICA: { center: [-85.5, 13.0], zoom: 5.0, bbox: { minlat: 5.0,   maxlat: 22.0, minlon: -96.0,  maxlon: -75.0 } },
+      PANAMA:        { center: [-80.2, 8.3],  zoom: 6.8, bbox: { minlat: 5.0,   maxlat: 11.0, minlon: -84.5,  maxlon: -76.0 } },
+      SURAMERICA:    { center: [-68.0, -18.0],zoom: 3.1, bbox: { minlat: -58.0, maxlat: 13.0, minlon: -85.0,  maxlon: -34.0 } },
+      NORTEAMERICA:  { center: [-105.0, 38.0],zoom: 3.2, bbox: { minlat: 14.0,  maxlat: 72.0, minlon: -170.0, maxlon: -52.0 } }
+    };
+
+    const URL_EONET = 'https://eonet.gsfc.nasa.gov/api/v3/events/geojson?status=open&category=volcanoes&limit=200';
+    const URL_HANS = 'https://volcanoes.usgs.gov/hans-public/api/volcano/getElevatedVolcanoes';
+    const URL_PLACAS = 'https://raw.githubusercontent.com/fraxen/tectonicplates/master/GeoJSON/PB2002_boundaries.json';
+    const URL_USGS = (b, mag, dias) => `https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=${new Date(Date.now() - dias * 86400000).toISOString()}&minmagnitude=${mag}&minlatitude=${b.minlat}&maxlatitude=${b.maxlat}&minlongitude=${b.minlon}&maxlongitude=${b.maxlon}&orderby=time&limit=3500`;
+    const LIMITE_USGS = 3500;
+    const RADIO_KM = 100;
+
+    // Ajusta el mapa a la altura real del encabezado (que cambia según el ancho)
+    const headerEl = document.getElementById('header');
+    const mapEl = document.getElementById('map');
+    function ajustarMapa() {
+      mapEl.style.top = headerEl.offsetHeight + 'px';
+      if (window.map) map.resize();
+    }
+
+    const CARTO_KEY = 'cb1_4ne6_1_3c19f375f3946685db2cfede';
+    const map = new maplibregl.Map({
+      container: 'map',
+      style: `https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json?key=${CARTO_KEY}`,
+      center: REGIONES.AMERICA.center,
+      zoom: REGIONES.AMERICA.zoom
+    });
+    window.map = map;
+    ajustarMapa();
+    if (window.ResizeObserver) new ResizeObserver(ajustarMapa).observe(headerEl);
+    window.addEventListener('resize', ajustarMapa);
+
+    map.addControl(new maplibregl.NavigationControl(), 'top-left');
+    try { if (maplibregl.GlobeControl) map.addControl(new maplibregl.GlobeControl(), 'top-left'); } catch (e) {}
+
+    // Utilidades
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
+    const fmtFecha = t => new Date(t).toLocaleString('es-PA', { timeZone: 'America/Panama', dateStyle: 'short', timeStyle: 'short' });
+    const ALERT_COLORS = { GREEN: '#22c55e', YELLOW: '#eab308', ORANGE: '#f97316', RED: '#ef4444' };
+    const ALERT_ES = { NORMAL: 'Normal', ADVISORY: 'Aviso', WATCH: 'Vigilancia', WARNING: 'Alerta' };
+
+    function yearOf(v) {
+      if (v == null) return null;
+      const s = String(v);
+      const m = s.match(/-?\d+/);
+      if (!m) return null;
+      let y = parseInt(m[0], 10);
+      if (/BCE/i.test(s)) y = -Math.abs(y);
+      return y;
+    }
+    const colorByYear = y => y == null ? '#64748b' : y >= 2000 ? '#ff4d2e' : y >= 1900 ? '#f59e0b' : y >= 1800 ? '#32d4ff' : '#64748b';
+    const colorByDepth = d => d < 35 ? '#4ade80' : d < 70 ? '#60a5fa' : d < 150 ? '#a78bfa' : '#ffffff';
+    const colorByMag = m => m >= 7 ? '#dc2626' : m >= 6 ? '#ef4444' : m >= 5 ? '#f97316' : m >= 4 ? '#facc15' : m >= 3 ? '#fde68a' : '#cbd5e1';
+
+    async function getJSON(url) {
+      const ctl = new AbortController();
+      const t = setTimeout(() => ctl.abort(), 25000);
+      try {
+        const r = await fetch(url, { signal: ctl.signal });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return await r.json();
+      } finally { clearTimeout(t); }
+    }
+
+    // ---- Geometría para el vínculo sismo-volcán-placa ----
+    const R_TIERRA = 6371;
+    const rad = x => x * Math.PI / 180;
+    function distKm(lon1, lat1, lon2, lat2) {
+      const dLat = rad(lat2 - lat1), dLon = rad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return 2 * R_TIERRA * Math.asin(Math.min(1, Math.sqrt(a)));
+    }
+    // Distancia del punto al segmento AB, con proyección local plana (válida a cientos de km)
+    function distSegKm(lon, lat, a, b) {
+      const k = Math.cos(rad(lat)) * 111.32, h = 110.57;
+      const norm = d => d > 180 ? d - 360 : d < -180 ? d + 360 : d;
+      const ax = norm(a[0] - lon) * k, ay = (a[1] - lat) * h;
+      const bx = norm(b[0] - lon) * k, by = (b[1] - lat) * h;
+      const dx = bx - ax, dy = by - ay;
+      const l2 = dx * dx + dy * dy;
+      let t = l2 ? -(ax * dx + ay * dy) / l2 : 0;
+      t = Math.max(0, Math.min(1, t));
+      return Math.hypot(ax + t * dx, ay + t * dy);
+    }
+    function limiteCercano(lon, lat) {
+      let best = Infinity, name = '';
+      for (const ln of placaLineas) {
+        const c = ln.coords;
+        for (let i = 0; i < c.length - 1; i++) {
+          if (Math.abs(c[i][1] - lat) > 12 && Math.abs(c[i + 1][1] - lat) > 12) continue;
+          const d = distSegKm(lon, lat, c[i], c[i + 1]);
+          if (d < best) { best = d; name = ln.name; }
+        }
+      }
+      return best === Infinity ? null : { km: best, name };
+    }
+    function vinculoHtml(lon, lat) {
+      let partes = [];
+      if (sismosActuales.length || sismosOk) {
+        const cerca = sismosActuales.filter(q => distKm(lon, lat, q.lon, q.lat) <= RADIO_KM);
+        if (cerca.length) {
+          const mx = Math.max(...cerca.map(q => q.mag));
+          const pm = Math.round(cerca.reduce((s, q) => s + q.depth, 0) / cerca.length);
+          partes.push(`Sismos a ≤${RADIO_KM} km (${esc(ventanaSis)}): <b>${cerca.length}</b> · mayor M${mx.toFixed(1)} · prof. media ${pm} km`);
+        } else {
+          partes.push(`Sismos a ≤${RADIO_KM} km (${esc(ventanaSis)}): <b>0</b>`);
+        }
+      }
+      if (placaLineas.length) {
+        const l = limiteCercano(lon, lat);
+        if (l) partes.push(`Límite de placas más cercano: <b>${Math.round(l.km)} km</b> (${esc(l.name)})`);
+      }
+      return partes.length ? `<div class="vinculo">${partes.join('<br>')}</div>` : '';
+    }
+
+    const EMPTY = { type: 'FeatureCollection', features: [] };
+    const CAPAS = {
+      catalogo: ['vol-catalog'],
+      eonet: ['vol-eonet-halo', 'vol-eonet'],
+      hans: ['vol-hans'],
+      sismos: ['sismos-core'],
+      placas: ['placas-line']
+    };
+    const cache = { eonet: null, hans: null, placas: null, sismos: {} };
+    let placaLineas = [];
+    let sismosActuales = [];
+    let sismosOk = false;
+    let ventanaSis = '';
+
+    map.on('load', () => {
+      map.addSource('pla-src', { type: 'geojson', data: EMPTY });
+      map.addSource('sis-src', { type: 'geojson', data: EMPTY });
+      map.addSource('cat-src', { type: 'geojson', data: EMPTY });
+      map.addSource('eon-src', { type: 'geojson', data: EMPTY });
+      map.addSource('hans-src', { type: 'geojson', data: EMPTY });
+
+      // Fondo: límites de placas
+      map.addLayer({
+        id: 'placas-line', type: 'line', source: 'pla-src',
+        layout: { 'line-cap': 'round' },
+        paint: { 'line-color': '#e2e8f0', 'line-opacity': 0.55, 'line-width': 1.4, 'line-dasharray': [2, 2] }
+      });
+      // Sismos: anillos, para no confundirlos con los puntos de volcanes
+      map.addLayer({
+        id: 'sismos-core', type: 'circle', source: 'sis-src',
+        paint: {
+          'circle-radius': ['interpolate', ['linear'], ['get', 'mag'], 2, 2.5, 4, 5, 6, 11, 8, 22],
+          'circle-color': ['get', 'cDepth'],
+          'circle-opacity': 0.28,
+          'circle-stroke-width': 1.3,
+          'circle-stroke-color': ['get', 'cDepth'],
+          'circle-stroke-opacity': 0.9
+        }
+      });
+      map.addLayer({
+        id: 'vol-catalog', type: 'circle', source: 'cat-src',
+        paint: {
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 2, 2.5, 6, 5, 10, 9],
+          'circle-color': ['get', 'color'],
+          'circle-stroke-width': 1, 'circle-stroke-color': '#0a0f14',
+          'circle-opacity': 0.9
+        }
+      });
+      map.addLayer({
+        id: 'vol-eonet-halo', type: 'circle', source: 'eon-src',
+        paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 2, 10, 8, 22], 'circle-color': '#e879f9', 'circle-opacity': 0.22 }
+      });
+      map.addLayer({
+        id: 'vol-eonet', type: 'circle', source: 'eon-src',
+        paint: {
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 2, 4, 8, 9],
+          'circle-color': '#e879f9', 'circle-stroke-width': 1.5, 'circle-stroke-color': '#ffffff', 'circle-opacity': 0.95
+        }
+      });
+      map.addLayer({
+        id: 'vol-hans', type: 'circle', source: 'hans-src',
+        paint: {
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 2, 8, 8, 16],
+          'circle-color': 'rgba(0,0,0,0)',
+          'circle-stroke-width': 3, 'circle-stroke-color': ['get', 'color']
+        }
+      });
+
+      map.on('click', (e) => {
+        const feats = map.queryRenderedFeatures(e.point, { layers: ['vol-hans', 'vol-eonet', 'vol-catalog', 'sismos-core'] });
+        if (!feats.length) return;
+        const f = feats[0];
+        const p = f.properties;
+        const coords = f.geometry.coordinates.slice();
+        let html = '';
+        if (f.layer.id === 'vol-hans') {
+          const lv = ALERT_ES[p.alert] || p.alert;
+          html = `<div style="font-size:12px;line-height:1.45;">
+            <b style="font-size:14px;color:${esc(p.color)};">Alerta ${esc(lv)} · ${esc(p.code)}</b>
+            <div style="font-weight:700;color:#fff;margin:4px 0;">${esc(p.name)}</div>
+            <div style="font-size:11px;color:#94a3b8;">${esc(p.obs)}</div>
+            <div style="font-size:11px;color:#94a3b8;">🕒 ${esc(p.sent)}</div>
+            ${safeUrl(p.url) ? `<a href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;color:#32d4ff;font-weight:700;text-decoration:none;">Ver aviso USGS ↗</a>` : ''}
+            ${vinculoHtml(coords[0], coords[1])}
+          </div>`;
+        } else if (f.layer.id === 'vol-eonet') {
+          html = `<div style="font-size:12px;line-height:1.45;">
+            <b style="font-size:13px;color:#e879f9;">Evento NASA EONET</b>
+            <div style="font-weight:700;color:#fff;margin:4px 0;">${esc(p.title)}</div>
+            <div style="font-size:11px;color:#94a3b8;">🕒 ${esc(p.fecha)} (Hora PA)</div>
+            ${safeUrl(p.link) ? `<a href="${esc(safeUrl(p.link))}" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;color:#32d4ff;font-weight:700;text-decoration:none;">Ver evento ↗</a>` : ''}
+            ${vinculoHtml(coords[0], coords[1])}
+          </div>`;
+        } else if (f.layer.id === 'vol-catalog') {
+          html = `<div style="font-size:12px;line-height:1.45;">
+            <b style="font-size:14px;color:${esc(p.color)};">${esc(p.name)}</b>
+            <div style="font-size:11px;color:#94a3b8;margin:3px 0;">${esc(p.pais)} · ${esc(p.tipo)}</div>
+            <div style="font-size:11px;color:#94a3b8;">Última erupción: <b style="color:#e8eef5;">${esc(p.ultima || 'sin dato')}</b></div>
+            ${p.elev ? `<div style="font-size:11px;color:#94a3b8;">Elevación: ${esc(p.elev)} m</div>` : ''}
+            <a href="${esc(p.gvp)}" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;color:#32d4ff;font-weight:700;text-decoration:none;">Ficha Smithsonian GVP ↗</a>
+            ${vinculoHtml(coords[0], coords[1])}
+          </div>`;
+        } else {
+          html = `<div style="font-size:12px;line-height:1.45;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
+              <b style="font-size:15px;color:${esc(p.cDepth)};">Sismo M ${Number(p.mag).toFixed(1)}</b>
+              <span style="font-size:10px;background:#1c2733;padding:2px 6px;border-radius:6px;color:#94a3b8;">Prof: ${Math.round(p.depth)} km</span>
+            </div>
+            <div style="font-weight:700;color:#fff;margin-bottom:4px;">${esc(p.place)}</div>
+            <div style="font-size:11px;color:#94a3b8;">🕒 ${esc(p.fecha)} (Hora PA)</div>
+            ${safeUrl(p.url) ? `<a href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;color:#32d4ff;font-weight:700;text-decoration:none;">Ver ficha USGS ↗</a>` : ''}
+          </div>`;
+        }
+        new maplibregl.Popup().setLngLat(coords).setHTML(html).addTo(map);
+      });
+
+      ['vol-hans', 'vol-eonet', 'vol-catalog', 'sismos-core'].forEach(id => {
+        map.on('mouseenter', id, () => map.getCanvas().style.cursor = 'pointer');
+        map.on('mouseleave', id, () => map.getCanvas().style.cursor = '');
+      });
+
+      cargarDatos(true);
+    });
+
+    function aplicarColorSismos() {
+      const modo = document.getElementById('colorSelect').value;
+      const prop = modo === 'mag' ? 'cMag' : 'cDepth';
+      map.setPaintProperty('sismos-core', 'circle-color', ['get', prop]);
+      map.setPaintProperty('sismos-core', 'circle-stroke-color', ['get', prop]);
+    }
+
+    async function cargarDatos(volar = false) {
+      const regionKey = document.getElementById('regionSelect').value;
+      const era = parseInt(document.getElementById('eraSelect').value, 10);
+      const dias = parseInt(document.getElementById('periodSelect').value, 10);
+      const minMag = document.getElementById('magSelect').value;
+      const sisDias = parseInt(document.getElementById('sisDiasSelect').value, 10);
+      const statusEl = document.getElementById('status');
+      const reg = REGIONES[regionKey];
+      const bb = reg.bbox;
+      const inBox = (lon, lat) => lat >= bb.minlat && lat <= bb.maxlat && lon >= bb.minlon && lon <= bb.maxlon;
+
+      if (volar) map.flyTo({ center: reg.center, zoom: reg.zoom, essential: true, duration: 1200 });
+      statusEl.textContent = 'SINCRONIZANDO...';
+
+      const tGVP = (cache.gvpAll ? Promise.resolve(cache.gvpAll) : getJSON('./volcanes.geojson').then(d => (cache.gvpAll = d.features || [])))
+        .then(fs => fs.filter(f => f.geometry && f.geometry.coordinates && inBox(f.geometry.coordinates[0], f.geometry.coordinates[1])));
+      const tEON = cache.eonet ? Promise.resolve(cache.eonet) : getJSON(URL_EONET).then(d => (cache.eonet = d.features || []));
+      const tHANS = cache.hans ? Promise.resolve(cache.hans) : getJSON(URL_HANS).then(d => (cache.hans = Array.isArray(d) ? d : []));
+      const tPLA = cache.placas ? Promise.resolve(cache.placas) : getJSON(URL_PLACAS).then(d => (cache.placas = d.features || []));
+      const kSis = `${regionKey}|${minMag}|${sisDias}`;
+      const tSIS = cache.sismos[kSis] ? Promise.resolve(cache.sismos[kSis]) : getJSON(URL_USGS(bb, minMag, sisDias)).then(d => (cache.sismos[kSis] = d.features || []));
+
+      const [rG, rE, rH, rP, rS] = await Promise.allSettled([tGVP, tEON, tHANS, tPLA, tSIS]);
+      const mark = r => r.status === 'fulfilled' ? '✓' : '✗';
+
+      // Límites de placas (se guardan también para medir distancias)
+      const plaFeatures = rP.status === 'fulfilled' ? rP.value : [];
+      placaLineas = [];
+      plaFeatures.forEach(f => {
+        if (!f.geometry) return;
+        const nm = (f.properties && (f.properties.Name || f.properties.name)) || 'límite';
+        const g = f.geometry;
+        const lines = g.type === 'LineString' ? [g.coordinates] : g.type === 'MultiLineString' ? g.coordinates : [];
+        lines.forEach(c => placaLineas.push({ name: nm, coords: c }));
+      });
+
+      // Sismos
+      sismosOk = rS.status === 'fulfilled';
+      const sisRaw = sismosOk ? rS.value : [];
+      sismosActuales = [];
+      const sisFeatures = [];
+      sisRaw.forEach(f => {
+        if (!f.geometry || !f.geometry.coordinates) return;
+        const [lon, lat, dep] = f.geometry.coordinates;
+        const pr = f.properties || {};
+        const mag = pr.mag || 0;
+        const depth = dep == null ? 0 : dep;
+        sismosActuales.push({ lon, lat, mag, depth });
+        sisFeatures.push({
+          type: 'Feature', geometry: { type: 'Point', coordinates: [lon, lat] },
+          properties: {
+            mag, depth, place: pr.place || 'Región Americana', url: pr.url,
+            fecha: pr.time ? fmtFecha(pr.time) : '',
+            cDepth: colorByDepth(depth), cMag: colorByMag(mag)
+          }
+        });
+      });
+      ventanaSis = `últimos ${sisDias} días, M≥${minMag}`;
+
+      // Catálogo GVP + alertas HANS (cruce por número de volcán)
+      const gvp = rG.status === 'fulfilled' ? rG.value : [];
+      const hansList = rH.status === 'fulfilled' ? rH.value : [];
+      const hansByVnum = {};
+      hansList.forEach(h => { hansByVnum[String(h.vnum)] = h; });
+
+      const catFeatures = [];
+      const hansFeatures = [];
+      gvp.forEach(f => {
+        if (!f.geometry || !f.geometry.coordinates) return;
+        const [lon, lat] = f.geometry.coordinates;
+        const p = f.properties || {};
+        const vnum = String(p.Volcano_Number);
+        const y = yearOf(p.Last_Eruption_Year);
+
+        const h = hansByVnum[vnum];
+        if (h) {
+          hansFeatures.push({
+            type: 'Feature', geometry: { type: 'Point', coordinates: [lon, lat] },
+            properties: {
+              name: h.volcano_name || p.Volcano_Name, alert: h.alert_level, code: h.color_code,
+              color: ALERT_COLORS[h.color_code] || '#94a3b8', obs: h.obs_fullname,
+              sent: h.sent_utc ? h.sent_utc + ' UTC' : '', url: h.notice_url
+            }
+          });
+        }
+
+        if (era > -99999 && (y == null || y < era)) return;
+        catFeatures.push({
+          type: 'Feature', geometry: { type: 'Point', coordinates: [lon, lat] },
+          properties: {
+            name: p.Volcano_Name, pais: p.Country, tipo: p.Primary_Volcano_Type,
+            ultima: p.Last_Eruption_Year, elev: p.Elevation_m != null ? p.Elevation_m : (p.Elevation != null ? p.Elevation : ''),
+            color: colorByYear(y), gvp: `https://volcano.si.edu/volcano.cfm?vn=${encodeURIComponent(vnum)}`
+          }
+        });
+      });
+
+      // Eventos EONET
+      const desde = Date.now() - dias * 86400000;
+      const eonFeatures = [];
+      (rE.status === 'fulfilled' ? rE.value : []).forEach(f => {
+        if (!f.geometry || f.geometry.type !== 'Point') return;
+        const [lon, lat] = f.geometry.coordinates;
+        if (!inBox(lon, lat)) return;
+        const p = f.properties || {};
+        const t = new Date(p.date).getTime();
+        if (!isNaN(t) && t < desde) return;
+        eonFeatures.push({
+          type: 'Feature', geometry: { type: 'Point', coordinates: [lon, lat] },
+          properties: { title: p.title, link: p.link, fecha: isNaN(t) ? '' : fmtFecha(t) }
+        });
+      });
+
+      map.getSource('pla-src').setData({ type: 'FeatureCollection', features: plaFeatures });
+      map.getSource('sis-src').setData({ type: 'FeatureCollection', features: sisFeatures });
+      map.getSource('cat-src').setData({ type: 'FeatureCollection', features: catFeatures });
+      map.getSource('eon-src').setData({ type: 'FeatureCollection', features: eonFeatures });
+      map.getSource('hans-src').setData({ type: 'FeatureCollection', features: hansFeatures });
+      aplicarColorSismos();
+
+      const todoOk = [rG, rE, rH, rP, rS].every(r => r.status === 'fulfilled');
+      const truncado = sismosOk && sisRaw.length >= LIMITE_USGS ? ' (recortado: sube la magnitud)' : '';
+      statusEl.textContent = `${todoOk ? '● ' : '⚠ '}GVP ${mark(rG)} · EONET ${mark(rE)} · HANS ${mark(rH)} · USGS ${mark(rS)} ${sismosOk ? sisFeatures.length : ''} · PLACAS ${mark(rP)}${truncado}`;
+    }
+
+    ['regionSelect'].forEach(id => document.getElementById(id).addEventListener('change', () => cargarDatos(true)));
+    ['eraSelect', 'periodSelect', 'magSelect', 'sisDiasSelect'].forEach(id => document.getElementById(id).addEventListener('change', () => cargarDatos(false)));
+    document.getElementById('colorSelect').addEventListener('change', aplicarColorSismos);
+
+    // Interruptores de capas
+    document.querySelectorAll('.btn-region[data-capa]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('active');
+        const vis = btn.classList.contains('active') ? 'visible' : 'none';
+        CAPAS[btn.dataset.capa].forEach(id => map.setLayoutProperty(id, 'visibility', vis));
+      });
+    });
+
+    // Leyenda
+    document.getElementById('btnLey').addEventListener('click', () => {
+      document.getElementById('leyenda').classList.toggle('abierta');
+    });
+
+    // Refresco de eventos, alertas y sismos cada 10 minutos
+    setInterval(() => { cache.eonet = null; cache.hans = null; cache.sismos = {}; cargarDatos(false); }, 600000);
+  </script>
+</body>
+</html>

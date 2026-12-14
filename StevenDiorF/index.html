@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StevenDiorF — StevenDior FACTOS'RY × Llantería TurboTire | Panamá</title>
+  <meta
+    name="description"
+    content="StevenDiorF (StevenDior FACTOS'RY) en alianza con Llantería TurboTire en Panamá. Llantas, rines, suspensiones, accesorios 4x4 al 6326-3403 y productos o servicios personalizados al 6936-2166 (@Steven507oficial)."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --carbon: #141615;
+      --carbon-elevated: #1b1e1c;
+      --forest: #2C352D;
+      --mist: #7A7467;
+      --light: #D8D5CE;
+      --light-muted: rgba(216, 213, 206, 0.76);
+      --border-subtle: rgba(216, 213, 206, 0.16);
+      --border-strong: rgba(216, 213, 206, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--carbon);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(44, 53, 45, 0.55) 0%, transparent 48%),
+        radial-gradient(circle at 85% 24%, rgba(122, 116, 103, 0.16) 0%, transparent 44%),
+        linear-gradient(180deg, #141615 0%, #171b18 55%, #141615 100%);
+      color: var(--light);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(20, 22, 21, 0.88);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand-mark {
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--light-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--light);
+    }
+
+    /* Hero */
+    header.hero {
+      padding: 76px 0 64px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--light-muted);
+      border: 1px solid var(--border-subtle);
+      background: rgba(44, 53, 45, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.5rem, 6vw, 4.4rem);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      line-height: 1.08;
+      margin-bottom: 14px;
+    }
+
+    .factos-ry {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.35rem, 2.8vw, 2rem);
+      color: var(--light-muted);
+      margin-bottom: 22px;
+      display: block;
+    }
+
+    .hero-copy {
+      max-width: 780px;
+      font-size: 1.02rem;
+      color: var(--light-muted);
+      margin-bottom: 30px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid var(--border-strong);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--forest);
+      color: var(--light);
+    }
+
+    .btn-primary:hover {
+      background: #374338;
+      border-color: var(--light);
+    }
+
+    .btn-secondary {
+      background: rgba(27, 30, 28, 0.85);
+      color: var(--light);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(122, 116, 103, 0.24);
+      border-color: var(--light);
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-head {
+      margin-bottom: 32px;
+    }
+
+    .section-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--light-muted);
+      margin-bottom: 4px;
+    }
+
+    h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    /* Lines Split */
+    .lines-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: linear-gradient(160deg, rgba(44, 53, 45, 0.32) 0%, rgba(27, 30, 28, 0.92) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .card-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--light-muted);
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    .phone-highlight {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--light);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--light-muted);
+      font-size: 0.95rem;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: var(--light);
+    }
+
+    .feature-list li::before {
+      content: "• ";
+      color: var(--light-muted);
+      margin-right: 6px;
+    }
+
+    /* Catalog Filter & Cards */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      background: var(--carbon-elevated);
+      color: var(--light-muted);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--forest);
+      color: var(--light);
+      border-color: var(--border-strong);
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .item-card {
+      background: rgba(27, 30, 28, 0.88);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .item-card[hidden] {
+      display: none;
+    }
+
+    .item-meta {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--light-muted);
+      margin-bottom: 6px;
+    }
+
+    .item-card h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .item-card p {
+      font-size: 0.9rem;
+      color: var(--light-muted);
+    }
+
+    /* Official Channel Box */
+    .channel-box {
+      background: rgba(44, 53, 45, 0.26);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .channel-copy h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .channel-copy p {
+      color: var(--light-muted);
+      font-size: 0.94rem;
+      max-width: 640px;
+    }
+
+    footer {
+      padding: 40px 0 52px;
+      font-size: 0.86rem;
+      color: var(--light-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--forest);
+      color: var(--light);
+      border: 1px solid var(--border-strong);
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Navegación principal">
+    <div class="container topbar-inner">
+      <a class="brand-mark" href="#inicio">STEVENDIOR FACTOS'RY</a>
+      <div class="nav-links">
+        <a href="#lineas">Líneas Directas</a>
+        <a href="#catalogo">Catálogo &amp; 4x4</a>
+        <a href="#canal">@Steven507oficial</a>
+      </div>
+    </div>
+  </nav>
+
+  <header id="inicio" class="hero">
+    <div class="container">
+      <span class="eyebrow">STEVENDIOR FACTOS'RY • PANAMÁ 🇵🇦 • TIME MAKE SPACE!</span>
+      <h1>StevenDiorF</h1>
+      <span class="factos-ry">StevenDior FACTOS'RY × Llantería TurboTire</span>
+      <p class="hero-copy">
+        Escaparate creativo y comercial en Panamá nacido de la alianza entre
+        <strong>StevenDior FACTOS'RY</strong> y <strong>Llantería TurboTire</strong>.
+        Conectamos el rendimiento automotriz y el espíritu 4x4 con productos y servicios
+        personalizados de estándar internacional, bajo el sello <strong>@Steven507oficial</strong>.
+      </p>
+      <div class="cta-row">
+        <a
+          class="btn btn-primary"
+          href="https://wa.me/50763263403?text=Hola%20%40Steven507oficial%2C%20quiero%20informaci%C3%B3n%20sobre%20llantas%2C%20rines%2C%20suspensiones%2C%20accesorios%20o%20eventos%204x4%20en%20Llanter%C3%ADa%20TurboTire."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Llantas, Rines y 4x4 • 6326-3403
+        </a>
+        <a
+          class="btn btn-secondary"
+          href="https://wa.me/50769362166?text=Hola%20%40Steven507oficial%2C%20quiero%20consultar%20por%20productos%20y%20servicios%20personalizados%20de%20StevenDior%20FACTOS%27RY."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Personalizados • 6936-2166
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="lineas">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Atención directa por WhatsApp</div>
+          <h2>Líneas de Contacto Especializadas</h2>
+        </div>
+
+        <div class="lines-grid">
+          <article class="card">
+            <div>
+              <div class="card-tag">Alianza StevenDior × Llantería TurboTire</div>
+              <h3>Automotriz, Rines, Suspensiones y 4x4</h3>
+              <div class="phone-highlight">6326-3403</div>
+              <p>
+                Línea dedicada a llantas, rines, suspensiones y accesorios para tu auto,
+                además de convocatorias, rutas y novedades de eventos 4x4.
+              </p>
+              <ul class="feature-list">
+                <li>Llantas y rines para uso diario, ruta y off-road</li>
+                <li>Suspensiones y accesorios seleccionados para tu vehículo</li>
+                <li>Información y cobertura de eventos 4x4</li>
+              </ul>
+            </div>
+            <div class="cta-row">
+              <a
+                class="btn btn-primary"
+                href="https://wa.me/50763263403?text=Hola%20%40Steven507oficial%2C%20escribo%20al%206326-3403%20por%20llantas%2C%20rines%2C%20suspensiones%2C%20accesorios%20o%20eventos%204x4."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Escribir al 6326-3403
+              </a>
+              <button class="btn btn-secondary" type="button" data-copy="6326-3403">
+                Copiar 6326-3403
+              </button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-tag">StevenDior FACTOS'RY</div>
+              <h3>Productos y Servicios Personalizados</h3>
+              <div class="phone-highlight">6936-2166</div>
+              <p>
+                Línea dedicada a pedidos a medida, piezas personalizadas, selección
+                editorial y atención directa bajo la firma de StevenDior FACTOS'RY.
+              </p>
+              <ul class="feature-list">
+                <li>Productos y acabados personalizados a tu estilo</li>
+                <li>Servicios creativos y asesoría comercial directa</li>
+                <li>Cotizaciones y coordinación personalizada</li>
+              </ul>
+            </div>
+            <div class="cta-row">
+              <a
+                class="btn btn-primary"
+                href="https://wa.me/50769362166?text=Hola%20%40Steven507oficial%2C%20escribo%20al%206936-2166%20por%20productos%20y%20servicios%20personalizados."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Escribir al 6936-2166
+              </a>
+              <button class="btn btn-secondary" type="button" data-copy="6936-2166">
+                Copiar 6936-2166
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogo">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Selección activa</div>
+          <h2>Catálogo de Enfoque</h2>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filtrar categorías">
+          <button class="filter-btn active" type="button" data-filter="all">Todo</button>
+          <button class="filter-btn" type="button" data-filter="automotriz">Automotriz &amp; 4x4 (6326-3403)</button>
+          <button class="filter-btn" type="button" data-filter="personalizado">Personalizados (6936-2166)</button>
+        </div>
+
+        <div class="catalog-grid">
+          <article class="item-card" data-category="automotriz">
+            <div>
+              <div class="item-meta">Línea 6326-3403 • Llantería TurboTire</div>
+              <h4>Llantas y Rines</h4>
+              <p>Opciones de tracción, medida y diseño de rines para respuesta firme en ciudad, carretera y trocha.</p>
+            </div>
+            <a
+              class="btn btn-secondary"
+              href="https://wa.me/50763263403?text=Hola%20%40Steven507oficial%2C%20busco%20cotizaci%C3%B3n%20de%20llantas%20y%20rines%20en%20Llanter%C3%ADa%20TurboTire."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Consultar al 6326-3403
+            </a>
+          </article>
+
+          <article class="item-card" data-category="automotriz">
+            <div>
+              <div class="item-meta">Línea 6326-3403 • Llantería TurboTire</div>
+              <h4>Suspensiones, Accesorios y Eventos 4x4</h4>
+              <p>Componentes de suspensión, accesorios para tu auto y agenda de salidas o eventos 4x4.</p>
+            </div>
+            <a
+              class="btn btn-secondary"
+              href="https://wa.me/50763263403?text=Hola%20%40Steven507oficial%2C%20quiero%20informaci%C3%B3n%20de%20suspensiones%2C%20accesorios%20y%20eventos%204x4."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Consultar al 6326-3403
+            </a>
+          </article>
+
+          <article class="item-card" data-category="personalizado">
+            <div>
+              <div class="item-meta">Línea 6936-2166 • StevenDior FACTOS'RY</div>
+              <h4>Productos y Servicios Personalizados</h4>
+              <p>Piezas, detalles y servicios hechos a medida con identidad StevenDior FACTOS'RY para tu estilo diario.</p>
+            </div>
+            <a
+              class="btn btn-secondary"
+              href="https://wa.me/50769362166?text=Hola%20%40Steven507oficial%2C%20quiero%20solicitar%20un%20producto%20o%20servicio%20personalizado."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Consultar al 6936-2166
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="canal">
+      <div class="container">
+        <div class="channel-box">
+          <div class="channel-copy">
+            <h3>Identificador Oficial: @Steven507oficial</h3>
+            <p>
+              Accede a las vías directas vinculadas a <strong>@Steven507oficial</strong> para
+              atención automotriz y 4x4 (<strong>6326-3403</strong>) o productos y servicios
+              personalizados (<strong>6936-2166</strong>).
+            </p>
+          </div>
+          <div class="cta-row">
+            <a
+              class="btn btn-primary"
+              href="https://wa.me/50763263403?text=Hola%20%40Steven507oficial%20(6326-3403)"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp 6326-3403
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="https://wa.me/50769362166?text=Hola%20%40Steven507oficial%20(6936-2166)"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp 6936-2166
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="https://www.instagram.com/steven507oficial/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Instagram @Steven507oficial
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>StevenDiorF</strong> — StevenDior FACTOS'RY × Llantería TurboTire • Time make space!
+      </div>
+      <div>
+        6326-3403 (Llantas, Rines, Suspensiones, Accesorios y 4x4) • 6936-2166 (Personalizados) • @Steven507oficial
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const catalogCards = document.querySelectorAll('.item-card');
+    const toast = document.getElementById('toast');
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2400);
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        catalogCards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          card.hidden = filter !== 'all' && filter !== category;
+        });
+      });
+    });
+
+    document.querySelectorAll('[data-copy]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const value = button.getAttribute('data-copy');
+        try {
+          await navigator.clipboard.writeText(value);
+          showToast(`Copiado: ${value}`);
+        } catch {
+          showToast(`Número: ${value}`);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

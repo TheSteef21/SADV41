@@ -1,0 +1,51 @@
+name: SADV41 Volcanes GVP Diario
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 9 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: volcanes-gvp
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Descargar catalogo GVP
+        run: |
+          curl -sfL --retry 3 --retry-delay 10 "https://webservices.volcano.si.edu/geoserver/GVP-VOTW/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=GVP-VOTW:Smithsonian_VOTW_Holocene_Volcanoes&outputFormat=application/json" -o /tmp/gvp.json
+
+      - name: Validar y normalizar
+        run: |
+          python3 - <<'PY'
+          import json
+          d = json.load(open('/tmp/gvp.json', encoding='utf-8'))
+          fs = d.get('features', [])
+          assert len(fs) >= 1000, f'Pocos volcanes: {len(fs)}'
+          for k in ('Volcano_Number', 'Volcano_Name', 'Last_Eruption_Year'):
+              assert k in fs[0]['properties'], f'Falta el campo {k}'
+          d.pop('timeStamp', None)
+          with open('AMERICA/VULKANICA/volcanes.geojson', 'w', encoding='utf-8') as f:
+              json.dump(d, f, ensure_ascii=False, separators=(',', ':'))
+          print('Volcanes:', len(fs))
+          PY
+
+      - name: Guardar si hubo cambios
+        run: |
+          git config user.name "SADV41 Bot"
+          git config user.email "bot@sadv41.local"
+          git add AMERICA/VULKANICA/volcanes.geojson
+          if git diff --cached --quiet; then
+            echo "Sin cambios en el catalogo"
+            exit 0
+          fi
+          git commit -m "Actualizacion diaria del catalogo GVP"
+          git pull --rebase
+          git push
