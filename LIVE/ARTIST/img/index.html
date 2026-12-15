@@ -1,1 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SADV41 LIVE | ARTIST — Xtev3nDi0r</title>
+<style>
+  :root {
+    --bg: #060b14;
+    --card: #0c1524;
+    --border: #1e314d;
+    --cyan: #00e5ff;
+    --gold: #d4af37;
+    --green: #00ff66;
+    --text: #e6eef8;
+    --muted: #8fa3bf;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+    padding: 16px;
+    background-image:
+      radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.08), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(0, 229, 255, 0.08), transparent 40%);
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+  header {
+    border: 1px solid var(--border);
+    background: linear-gradient(145deg, #0b1322, #070d18);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 0 25px rgba(0, 229, 255, 0.06);
+  }
+  .brand h1 {
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .brand p { color: var(--muted); font-size: 0.85rem; font-family: monospace; }
+  .badge-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .badge {
+    font-family: monospace;
+    font-size: 0.78rem;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    background: rgba(0, 229, 255, 0.07);
+    cursor: pointer;
+    transition: 0.2s;
+    text-decoration: none;
+  }
+  .badge:hover { background: rgba(0, 229, 255, 0.18); }
+  .badge.gold { border-color: var(--gold); color: var(--gold); background: rgba(212, 175, 55, 0.08); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card h2 {
+    font-size: 1.05rem;
+    color: var(--gold);
+    margin-bottom: 8px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+  .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
+  .btn {
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    font-family: monospace;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--cyan);
+    color: var(--bg);
+    background: var(--cyan);
+    transition: 0.2s;
+    cursor: pointer;
+  }
+  .btn:hover { filter: brightness(1.1); }
+  .btn.outline {
+    background: transparent;
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+  .btn.outline:hover { background: rgba(212, 175, 55, 0.12); }
+  .matrix-box {
+    background: #080f1c;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    font-family: monospace;
+    font-size: 0.82rem;
+    color: var(--green);
+    margin-bottom: 12px;
+    word-break: break-all;
+  }
+  details {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+  }
+  summary {
+    cursor: pointer;
+    font-family: monospace;
+    font-weight: 700;
+    color: var(--cyan);
+    font-size: 0.95rem;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "[+] "; color: var(--gold); }
+  details[open] summary::before { content: "[-] "; }
+  .status-bar {
+    margin-top: 10px;
+    font-family: monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .gallery figure {
+    background: #070c16;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: center;
+  }
+  .gallery img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+  .gallery figcaption {
+    padding: 8px;
+    font-size: 0.76rem;
+    font-family: monospace;
+    color: var(--muted);
+    word-break: break-all;
+  }
+  .qr-panel {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    margin-top: 14px;
+  }
+  #qrCanvas {
+    background: #ffffff;
+    padding: 8px;
+    border-radius: 8px;
+    border: 2px solid var(--cyan);
+  }
+  footer {
+    text-align: center;
+    font-family: monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+    padding: 16px 0 8px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="brand">
+      <h1>SADV41 // LIVE ARTIST</h1>
+      <p>NODO: /SADV41/LIVE/ARTIST &bull; CÓDIGO INVERSO ACTIVO</p>
+    </div>
+    <div class="badge-group">
+      <button class="badge gold" onclick="copiarCodigo()">ID: Xtev3nDi0r</button>
+      <a class="badge" href="../">← NIVEL SUPERIOR (LIVE)</a>
+    </div>
+  </header>
 
+  <div class="grid">
+    <section class="card">
+      <div>
+        <h2>Linkin Park x Dickies</h2>
+        <p>Cápsula colaborativa oficial y exhibición visual en nodo SADV41. Acceso directo al catálogo oficial de la colección.</p>
+      </div>
+      <a class="btn" href="https://lprk.co/dickies" target="_blank" rel="noopener noreferrer">ABRIR LPRK.CO/DICKIES ↗</a>
+    </section>
+
+    <section class="card">
+      <div>
+        <h2>Identificador Inverso: Xtev3nDi0r</h2>
+        <p>Clave artística que entremezcla la firma vocal con el vector X30 en modo de respaldo autónomo.</p>
+        <div class="matrix-box" id="cipherDisplay">Xtev3nDi0r ⇄ r0iDn3vetX [X30-SYNC]</div>
+      </div>
+      <button class="btn outline" onclick="alternarCifrado()">INVERTIR VECTOR</button>
+    </section>
+
+    <section class="card">
+      <div>
+        <h2>Track &amp; Bitácora 4x4</h2>
+        <p>Categoría 6 Cilindros &bull; 1er Lugar Semifinal Campeonato Nacional 4x4 de Panamá (Pista La Cañada, Ocú).</p>
+      </div>
+      <a class="btn outline" href="../../">RAÍZ SADV41</a>
+    </section>
+  </div>
+
+  <details>
+    <summary>CARPETA ./img/ — LECTURA AUTOMÁTICA DESDE REPOSITORIO</summary>
+    <p class="status-bar" id="imgStatus">Cargando índice de ./img/...</p>
+    <div class="gallery" id="imgGallery"></div>
+  </details>
+
+  <details>
+    <summary>ENLACE ORBITAL &amp; CÓDIGO QR DE ACCESO DIRECTO</summary>
+    <div class="qr-panel">
+      <canvas id="qrCanvas" width="140" height="140"></canvas>
+      <div>
+        <p style="font-size:0.88rem; color:var(--text); margin-bottom:6px;"><strong>URL Verificada:</strong> https://thesteef21.github.io/SADV41/LIVE/ARTIST</p>
+        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">Firma de enlace activo con código inverso <code>Xtev3nDi0r</code>.</p>
+        <button class="badge" onclick="copiarUrl()">COPIAR ENLACE DEL NODO</button>
+      </div>
+    </div>
+  </details>
+
+  <footer>
+    SIEMPRE SEREMOS SADV41 &bull; SEIS CAMINOS REALES &bull; Xtev3nDi0r
+  </footer>
+</div>
+
+<script>
+  let invertido = false;
+  function alternarCifrado() {
+    const box = document.getElementById('cipherDisplay');
+    invertido = !invertido;
+    box.textContent = invertido
+      ? 'r0iDn3vetX [03X-INV] ⇄ Xtev3nDi0r'
+      : 'Xtev3nDi0r ⇄ r0iDn3vetX [X30-SYNC]';
+  }
+
+  function copiarCodigo() {
+    navigator.clipboard.writeText('Xtev3nDi0r');
+    alert('Código inverso copiado: Xtev3nDi0r');
+  }
+
+  function copiarUrl() {
+    navigator.clipboard.writeText('https://thesteef21.github.io/SADV41/LIVE/ARTIST');
+    alert('Enlace copiado al portapapeles.');
+  }
+
+  // Lee manifest.json y descarta automáticamente archivos inexistentes en img/
+  (async function cargarCarpetaImg() {
+    const gallery = document.getElementById('imgGallery');
+    const status = document.getElementById('imgStatus');
+    const fallbackNombres = ['1.jpg', '2.jpg', '3.jpg', '4.jpg', '5.jpg', '6.jpg', '1.png', '2.png', '3.png', '4.png'];
+    let lista = fallbackNombres;
+
+    try {
+      const res = await fetch('./manifest.json?t=' + Date.now(), { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          lista = data;
+        }
+      }
+    } catch (_) {}
+
+    let cargadas = 0;
+    gallery.innerHTML = '';
+
+    for (const item of lista) {
+      const archivo = typeof item === 'string' ? item : (item && item.file);
+      if (!archivo) continue;
+      const limpia = archivo.replace(/^(\.\/|img\/)+/i, '');
+      const ruta = 'img/' + limpia;
+      const etiqueta = (typeof item === 'object' && item.label) ? item.label : limpia;
+
+      const fig = document.createElement('figure');
+      const img = document.createElement('img');
+      img.loading = 'lazy';
+      img.alt = etiqueta;
+      img.src = ruta;
+
+      const cap = document.createElement('figcaption');
+      cap.textContent = etiqueta;
+
+      img.onload = () => {
+        cargadas++;
+        status.textContent = `Archivos activos detectados en ./img/: ${cargadas}`;
+      };
+      img.onerror = () => {
+        fig.remove();
+        if (cargadas === 0) {
+          status.textContent = 'Sin archivos cargados aún en ./img/ (edita manifest.json con tus nombres exactos).';
+        }
+      };
+
+      fig.appendChild(img);
+      fig.appendChild(cap);
+      gallery.appendChild(fig);
+    }
+  })();
+
+  // Matriz visual determinista basada en Xtev3nDi0r + URL
+  (function dibujarMatriz() {
+    const canvas = document.getElementById('qrCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const size = 21;
+    const cell = canvas.width / size;
+    const seedStr = 'Xtev3nDi0r|https://thesteef21.github.io/SADV41/LIVE/ARTIST';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#060b14';
+
+    function finder(ox, oy) {
+      ctx.fillRect(ox * cell, oy * cell, 7 * cell, 7 * cell);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect((ox + 1) * cell, (oy + 1) * cell, 5 * cell, 5 * cell);
+      ctx.fillStyle = '#060b14';
+      ctx.fillRect((ox + 2) * cell, (oy + 2) * cell, 3 * cell, 3 * cell);
+    }
+    finder(0, 0);
+    finder(size - 7, 0);
+    finder(0, size - 7);
+
+    let hash = 2166136261;
+    for (let i = 0; i < seedStr.length; i++) {
+      hash ^= seedStr.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const inTopLeft = x < 8 && y < 8;
+        const inTopRight = x >= size - 8 && y < 8;
+        const inBottomLeft = x < 8 && y >= size - 8;
+        if (inTopLeft || inTopRight || inBottomLeft) continue;
+        hash = (Math.imul(hash ^ (x * 31 + y * 17), 1664525) + 1013904223) >>> 0;
+        if ((hash & 1) === 1) {
+          ctx.fillRect(x * cell, y * cell, cell, cell);
+        }
+      }
+    }
+  })();
+</script>
+</body>
+</html>
