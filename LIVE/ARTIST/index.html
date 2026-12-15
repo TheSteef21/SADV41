@@ -59,6 +59,7 @@
     background: rgba(0, 229, 255, 0.07);
     cursor: pointer;
     transition: 0.2s;
+    text-decoration: none;
   }
   .badge:hover { background: rgba(0, 229, 255, 0.18); }
   .badge.gold { border-color: var(--gold); color: var(--gold); background: rgba(212, 175, 55, 0.08); }
@@ -136,9 +137,15 @@
   summary::-webkit-details-marker { display: none; }
   summary::before { content: "[+] "; color: var(--gold); }
   details[open] summary::before { content: "[-] "; }
+  .status-bar {
+    margin-top: 10px;
+    font-family: monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
   .gallery {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
     gap: 12px;
     margin-top: 14px;
   }
@@ -157,9 +164,10 @@
   }
   .gallery figcaption {
     padding: 8px;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-family: monospace;
     color: var(--muted);
+    word-break: break-all;
   }
   .qr-panel {
     display: flex;
@@ -225,25 +233,9 @@
   </div>
 
   <details>
-    <summary>CATÁLOGO VISUAL: LINKIN PARK x DICKIES (SADV41 EDITION)</summary>
-    <div class="gallery">
-      <figure>
-        <img src="img/lp-dickies-jacket-01.jpg" alt="Chaqueta Linkin Park x Dickies edición piedra rúnica" loading="lazy">
-        <figcaption>WORK JACKET // EDICIÓN RÚNICA</figcaption>
-      </figure>
-      <figure>
-        <img src="img/lp-dickies-jacket-02.jpg" alt="Chaqueta Linkin Park x Dickies con bolsillo táctico" loading="lazy">
-        <figcaption>WORK JACKET // BOLSILLO FRONTAL</figcaption>
-      </figure>
-      <figure>
-        <img src="img/lp-dickies-capsula-01.jpg" alt="Cápsula completa Linkin Park x Dickies" loading="lazy">
-        <figcaption>CAPSULE SET // HOODIE &amp; TEES</figcaption>
-      </figure>
-      <figure>
-        <img src="img/lp-dickies-capsula-02.jpg" alt="Colección completa Linkin Park x Dickies" loading="lazy">
-        <figcaption>FULL DROP // WORKWEAR LINE</figcaption>
-      </figure>
-    </div>
+    <summary>CARPETA ./img/ — LECTURA AUTOMÁTICA DESDE REPOSITORIO</summary>
+    <p class="status-bar" id="imgStatus">Cargando índice de ./img/...</p>
+    <div class="gallery" id="imgGallery"></div>
   </details>
 
   <details>
@@ -282,6 +274,59 @@
     navigator.clipboard.writeText('https://thesteef21.github.io/SADV41/LIVE/ARTIST');
     alert('Enlace copiado al portapapeles.');
   }
+
+  // Lee manifest.json y descarta automáticamente archivos inexistentes en img/
+  (async function cargarCarpetaImg() {
+    const gallery = document.getElementById('imgGallery');
+    const status = document.getElementById('imgStatus');
+    const fallbackNombres = ['1.jpg', '2.jpg', '3.jpg', '4.jpg', '5.jpg', '6.jpg', '1.png', '2.png', '3.png', '4.png'];
+    let lista = fallbackNombres;
+
+    try {
+      const res = await fetch('./manifest.json?t=' + Date.now(), { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          lista = data;
+        }
+      }
+    } catch (_) {}
+
+    let cargadas = 0;
+    gallery.innerHTML = '';
+
+    for (const item of lista) {
+      const archivo = typeof item === 'string' ? item : (item && item.file);
+      if (!archivo) continue;
+      const limpia = archivo.replace(/^(\.\/|img\/)+/i, '');
+      const ruta = 'img/' + limpia;
+      const etiqueta = (typeof item === 'object' && item.label) ? item.label : limpia;
+
+      const fig = document.createElement('figure');
+      const img = document.createElement('img');
+      img.loading = 'lazy';
+      img.alt = etiqueta;
+      img.src = ruta;
+
+      const cap = document.createElement('figcaption');
+      cap.textContent = etiqueta;
+
+      img.onload = () => {
+        cargadas++;
+        status.textContent = `Archivos activos detectados en ./img/: ${cargadas}`;
+      };
+      img.onerror = () => {
+        fig.remove();
+        if (cargadas === 0) {
+          status.textContent = 'Sin archivos cargados aún en ./img/ (edita manifest.json con tus nombres exactos).';
+        }
+      };
+
+      fig.appendChild(img);
+      fig.appendChild(cap);
+      gallery.appendChild(fig);
+    }
+  })();
 
   // Matriz visual determinista basada en Xtev3nDi0r + URL
   (function dibujarMatriz() {
