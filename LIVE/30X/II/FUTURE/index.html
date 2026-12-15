@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SADV41 • 30X FUTURE</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body{margin:0;background:#020306;color:#f8fafc;font-family:system-ui,sans-serif}
+#c{position:fixed;inset:0;width:100vw;height:100vh;z-index:0}
+.w{position:relative;z-index:10;max-width:960px;margin:0 auto;padding:16px}
+.card{background:rgba(4,7,15,.82);backdrop-filter:blur(14px);border:1px solid rgba(212,175,55,.28);border-radius:16px;padding:16px;margin-bottom:14px}
+.tab{padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);cursor:pointer;font-weight:700;font-size:13px;background:transparent;color:#f8fafc}
+.tab.on{background:#d4af37;color:#000}
+.p{display:none}.p.on{display:block}
+.g{color:#d4af37}.c{color:#00f3ff}.e{color:#10b981}
+</style></head>
+<body>
+<canvas id="c"></canvas>
+<div class="w">
+  <div class="card">
+    <h1 class="g text-xl font-black tracking-widest">SADV41 • 30X FUTURE</h1>
+    <p class="text-xs text-slate-400">Día 1 + Día 2 + Día 3 en un solo sistema • Burunga, Panamá 🇵🇦</p>
+    <div class="flex flex-wrap gap-2 mt-3">
+      <button class="tab on" onclick="show(1,this)">Día 1</button>
+      <button class="tab" onclick="show(2,this)">Día 2</button>
+      <button class="tab" onclick="show(3,this)">Día 3</button>
+      <a class="tab" href="../">← Día 2 solo</a>
+      <a class="tab" href="../../../30XDEC2026/">← Nodo I</a>
+    </div>
+  </div>
+
+  <div id="p1" class="p on card">
+    <h2 class="g font-bold">DÍA 1 • Los 5 pilares</h2>
+    <ol class="list-decimal ml-5 mt-2 space-y-1 text-sm">
+      <li>Creerse el cuento.</li>
+      <li>Vender lo que la gente quiere.</li>
+      <li>Crear estrategias.</li>
+      <li>Cambiar de amigos (elevar el entorno).</li>
+      <li>Ejecutar a todo vapor.</li>
+    </ol>
+  </div>
+
+  <div id="p2" class="p card">
+    <h2 class="g font-bold">DÍA 2 • Oferta irresistible y modelo híbrido</h2>
+    <p class="text-sm text-slate-300 mt-1">Complejidad = Backend (Steven, almacén) • Simpleza = Frontend (Dior, marca). Vender el resultado final, no el parche.</p>
+    <div class="grid grid-cols-3 gap-2 my-3 text-center">
+      <div class="card !mb-0"><div class="text-[10px] text-slate-400">BRUTO ANUAL</div><div id="gross" class="c font-bold">$86,100</div></div>
+      <div class="card !mb-0"><div class="text-[10px] text-slate-400">NETO ANUAL</div><div id="net" class="e font-bold">$77,100</div></div>
+      <div class="card !mb-0"><div class="text-[10px] text-slate-400">MARGEN</div><div id="mar" class="g font-bold">89.5%</div></div>
+    </div>
+    <label class="block text-xs">Clientes: <b id="vC">5</b><input id="iC" type="range" min="1" max="30" value="5" class="w-full" oninput="recalc()"></label>
+    <label class="block text-xs mt-2">Setup: $<b id="vS">1500</b><input id="iS" type="range" min="0" max="10000" step="250" value="1500" class="w-full" oninput="recalc()"></label>
+    <label class="block text-xs mt-2">Fee mensual: $<b id="vF">800</b><input id="iF" type="range" min="100" max="5000" step="100" value="800" class="w-full" oninput="recalc()"></label>
+    <label class="block text-xs mt-2">Cumplimiento KPI (bono máx $600): <b id="vH">85</b>%<input id="iH" type="range" min="0" max="150" step="5" value="85" class="w-full" oninput="recalc()"></label>
+    <p class="text-[11px] text-slate-400 mt-3">Supuestos: costo operativo $150 por cliente por mes; el setup se cuenta completo como ingreso; no incluye impuestos.</p>
+  </div>
+
+  <div id="p3" class="p card">
+    <h2 class="g font-bold">DÍA 3 • Clase del 15 de diciembre</h2>
+    <p class="text-sm text-slate-300 mt-1">Pendiente: se llena después de la clase.</p>
+    <textarea id="d3" rows="6" class="w-full mt-3 p-2 rounded bg-black/60 border border-white/20 text-sm" placeholder="Apuntes del Día 3..." oninput="save()"></textarea>
+    <p class="text-[11px] text-slate-400">Los apuntes se guardan solo en este navegador.</p>
+  </div>
+
+  <div class="card">
+    <div class="flex justify-between items-center mb-2">
+      <b class="g text-sm">📡 Mensaje para Lucía</b>
+      <button id="cp" class="tab on" onclick="copyMsg()">Copiar</button>
+    </div>
+    <pre id="msg" class="whitespace-pre-wrap text-[11px] text-slate-200"></pre>
+  </div>
+  <p class="text-[10px] text-slate-500 text-center pb-6">thesteef21.github.io/SADV41/LIVE/30X/II/FUTURE/ • SADV41 • 2026</p>
+</div>
+
+<script>
+function show(n,b){for(let i=1;i<=3;i++)document.getElementById('p'+i).classList.toggle('on',i===n);document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));b.classList.add('on');}
+let energy=1;
+function recalc(){
+  const c=+iC.value,s=+iS.value,f=+iF.value,h=+iH.value,bonus=600*h/100,t=f+bonus;
+  const g=c*(s+12*t),n=c*(s+12*(t-150)),m=g>0?(n/g*100).toFixed(1):'0.0';
+  vC.innerText=c;vS.innerText=s;vF.innerText=f;vH.innerText=h;
+  gross.innerText='$'+g.toLocaleString();net.innerText='$'+n.toLocaleString();mar.innerText=m+'%';
+  energy=0.7+c/15+h/120;
+  msg.innerText=`¡Hola Lucía! Sistema Vivo SADV41 (Burunga, Panamá 🇵🇦) — Método 30X, Días 1-3.
+https://thesteef21.github.io/SADV41/LIVE/30X/II/FUTURE/
+
+• Día 1: Creerse el cuento / Vender lo que quieren / Crear estrategias / Cambiar de amigos / Ejecutar a todo vapor
+• Día 2: Complejidad = Backend (Steven) | Simpleza = Frontend (Dior)
+• Oferta: $${s} setup + $${f}/mes + bono KPI $${bonus.toFixed(0)}/mes (${h}%)
+• Proyección 12m (${c} clientes): $${n.toLocaleString()} neto (${m}%, costo operativo supuesto $150/mes por cliente)`;
+}
+function copyMsg(){navigator.clipboard.writeText(msg.innerText).then(()=>{cp.innerText='✔ Copiado';setTimeout(()=>cp.innerText='Copiar',2000)})}
+function save(){try{localStorage.setItem('d3',d3.value)}catch(e){}}
+try{d3.value=localStorage.getItem('d3')||''}catch(e){}
+const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H,t=0;
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}addEventListener('resize',rs);rs();
+const V=[[0,-1.5,0],[0,1.5,0],[-1.2,0,-1.2],[1.2,0,-1.2],[1.2,0,1.2],[-1.2,0,1.2]];
+const E=[[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,3],[3,4],[4,5],[5,2]];
+const P=Array.from({length:60},()=>({a:Math.random()*6.28,r:130+Math.random()*240,s:(Math.random()-.5)*.012}));
+function pr([a,b,c],ry,rx,sc){let x1=a*Math.cos(ry)-c*Math.sin(ry),z1=c*Math.cos(ry)+a*Math.sin(ry),y2=b*Math.cos(rx)-z1*Math.sin(rx),z2=z1*Math.cos(rx)+b*Math.sin(rx),f=520/(520+z2*110+340);return[W/2+x1*sc*f,H/2+y2*sc*f]}
+function loop(){t+=.014*energy;x.fillStyle='rgba(2,3,6,.25)';x.fillRect(0,0,W,H);
+  P.forEach((p,i)=>{p.a+=p.s*energy;x.fillStyle=i%2?'rgba(0,243,255,.5)':'rgba(212,175,55,.5)';x.beginPath();x.arc(W/2+Math.cos(p.a)*p.r,H/2+Math.sin(p.a*1.3)*p.r*.45,2,0,6.28);x.fill()});
+  const sc=Math.min(W,H)*.24*(1+Math.sin(t*2.2)*.07),pj=V.map(v=>pr(v,t*.55,Math.sin(t*.4)*.35,sc));
+  x.strokeStyle='rgba(212,175,55,.65)';x.lineWidth=1.6;E.forEach(([a,b])=>{x.beginPath();x.moveTo(...pj[a]);x.lineTo(...pj[b]);x.stroke()});
+  requestAnimationFrame(loop)}
+recalc();loop();
+</script></body></html>
