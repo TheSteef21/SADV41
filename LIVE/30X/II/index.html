@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SADV41 • ENTIDAD VIVA [30X // II]</title>
+  <title>SADV41 • SISTEMA VIVO [30X // II]</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;600;800&display=swap" rel="stylesheet" />
   <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -25,7 +25,6 @@
     .font-mason { font-family: 'Cinzel', serif; }
     .font-mono { font-family: 'JetBrains Mono', monospace; }
 
-    /* Lienzo de la Entidad Viva 3D */
     #entity-canvas {
       position: fixed;
       inset: 0;
@@ -35,7 +34,6 @@
       pointer-events: auto;
     }
 
-    /* Capa de Interfaz Flotante Translúcida */
     .hud-layer {
       position: relative;
       z-index: 10;
@@ -43,16 +41,16 @@
     }
     .hud-interactive {
       pointer-events: auto;
-      background: rgba(4, 7, 15, 0.72);
+      background: rgba(4, 7, 15, 0.78);
       backdrop-filter: blur(18px);
       border: 1px solid rgba(212, 175, 55, 0.28);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), inset 0 0 25px rgba(0, 243, 255, 0.06);
+      transition: border-color 0.3s ease;
     }
     .hud-interactive:hover {
       border-color: rgba(0, 243, 255, 0.55);
     }
 
-    /* Pulso de vida */
     @keyframes pulseRing {
       0% { transform: scale(0.95); opacity: 0.7; }
       50% { transform: scale(1.08); opacity: 1; }
@@ -65,22 +63,22 @@
 </head>
 <body class="selection:bg-[#d4af37] selection:text-black">
 
-  <!-- MOTOR VISUAL 3D EN TIEMPO REAL -->
+  <!-- MOTOR GEOMÉTRICO 3D EN TIEMPO REAL -->
   <canvas id="entity-canvas"></canvas>
 
-  <!-- INTERFAZ DE INMERSIÓN (HUD) -->
-  <div class="hud-layer min-h-screen flex flex-col justify-between p-4 md:p-8 max-w-6xl mx-auto space-y-8">
+  <!-- INTERFAZ DE INMERSIÓN (FRONTEND SIMPLE) -->
+  <div class="hud-layer min-h-screen flex flex-col justify-between p-4 md:p-8 max-w-6xl mx-auto space-y-6">
 
-    <!-- BARRA SUPERIOR DE ESTADO -->
+    <!-- BARRA SUPERIOR -->
     <header class="hud-interactive rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3">
         <span class="live-dot inline-block w-3 h-3 rounded-full bg-[#00f3ff] shadow-[0_0_15px_#00f3ff]"></span>
         <div>
           <h1 class="font-mason text-lg md:text-xl font-black tracking-widest text-[#d4af37]">
-            SADV41 • ENTIDAD [II]
+            SADV41 • SISTEMA VIVO [II]
           </h1>
           <p class="font-mono text-[10px] text-slate-400 uppercase tracking-widest">
-            Ver y Ver Ser • Xt3venDi0r // Burunga, Panamá 🇵🇦
+            Complejidad = Backend • Simpleza = Frontend // Panamá 🇵🇦
           </p>
         </div>
       </div>
@@ -88,7 +86,7 @@
       <div class="flex flex-wrap items-center gap-2">
         <button id="audioToggle" onclick="toggleHarmonicField()"
                 class="font-mono text-[11px] font-bold px-3.5 py-1.5 rounded-xl bg-[#00f3ff]/15 text-[#00f3ff] border border-[#00f3ff]/50 hover:bg-[#00f3ff] hover:text-black transition-all cursor-pointer">
-          🔊 Activar Frecuencia 432Hz
+          🔊 Frecuencia 432Hz
         </button>
         <a href="../30XDEC2026/"
            class="font-mono text-[11px] font-bold px-3 py-1.5 rounded-xl bg-white/5 text-slate-300 border border-white/15 hover:border-[#d4af37] transition-all">
@@ -101,34 +99,90 @@
       </div>
     </header>
 
-    <!-- NÚCLEO CENTRAL: PROYECCIÓN DE IDENTIDAD & SISTEMA -->
+    <!-- FICHA EJECUTIVA DE TRANSPARENCIA EN 3 EJES (AUDITABLE EN 15 SEGUNDOS) -->
+    <section class="hud-interactive rounded-2xl p-5 md:p-6 border-t-2 border-t-[#00f3ff]">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-white/10">
+        <div>
+          <span class="font-mono text-[10px] text-[#00f3ff] uppercase tracking-widest">
+            SINGLE SOURCE OF TRUTH • TRAZABILIDAD INTEGRAL SADV41
+          </span>
+          <h2 class="font-mason text-base md:text-lg font-bold text-white mt-0.5">
+            Arquitectura Transparente: Complejidad en Backend, Simpleza en Frontend
+          </h2>
+        </div>
+        <span class="font-mono text-[10px] px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/40">
+          ESTADO: VERIFICADO & OPERATIVO
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
+        <div class="p-4 rounded-xl bg-black/65 border border-[#d4af37]/35">
+          <div class="text-[10px] text-[#d4af37] font-bold mb-1">01 // EJE FINANCIERO Y FISCAL</div>
+          <p class="text-[11px] text-slate-300 leading-relaxed">
+            Consultoría tecnológica IA Partner, marketing y servicios comerciales en Panamá con contratos auditables (Setup + Fee Mensual + KPIs).
+          </p>
+        </div>
+        <div class="p-4 rounded-xl bg-black/65 border border-[#00f3ff]/35">
+          <div class="text-[10px] text-[#00f3ff] font-bold mb-1">02 // EJE TÉCNICO ABIERTO</div>
+          <p class="text-[11px] text-slate-300 leading-relaxed">
+            Código frontend público y trazable en GitHub Pages (`SADV41/LIVE/`), simuladores matemáticos transparentes y visualizaciones 3D/432Hz.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl bg-black/65 border border-emerald-400/35">
+          <div class="text-[10px] text-emerald-400 font-bold mb-1">03 // EJE ÉTICO & LOS 4 CENTINELAS</div>
+          <p class="text-[11px] text-slate-300 leading-relaxed">
+            Compromiso civil y comunitario comprobado (recaudación social Nutrehogar + Protocolo de Seguridad y Orden Civil SADV41).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NÚCLEO CENTRAL -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-      <!-- COLUMNA IZQUIERDA (5 cols): TRIADA DE IDENTIDAD & SISTEMA -->
+      <!-- COLUMNA IZQUIERDA (5 cols): SISTEMA DE 4 FASES + TRIADA DE IDENTIDAD -->
       <div class="lg:col-span-5 space-y-5">
         <div class="hud-interactive rounded-2xl p-6">
-          <div class="font-mono text-[10px] text-[#00f3ff] tracking-widest uppercase mb-2">
-            ARQUITECTURA DEL SER // MÉTODO 30X [II]
+          <div class="font-mono text-[10px] text-[#d4af37] tracking-widest uppercase mb-1">
+            ANATOMÍA DEL SISTEMA // MÉTODO 30X
           </div>
-          <h2 class="font-mason text-2xl font-bold text-white leading-snug mb-3">
-            No ser el producto. Ser el Sistema que lo crea.
-          </h2>
-          <p class="text-xs text-slate-300 leading-relaxed mb-5">
-            Toca o arrastra el núcleo 3D en el fondo para alterar su geometría. Cada vértice representa la fusión entre infraestructura real, posicionamiento y ejecución automática.
-          </p>
+          <h3 class="font-mason text-xl font-bold text-white mb-3">
+            Entradas → Proceso → Salidas → Feedback
+          </h3>
 
-          <div class="space-y-3 font-mono text-xs">
+          <!-- 4 Etapas del Sistema -->
+          <div class="grid grid-cols-2 gap-2 mb-5 font-mono text-[10px]">
+            <div class="p-2.5 rounded-lg bg-black/70 border border-white/10">
+              <span class="text-[#00f3ff] font-bold block">1. ENTRADAS</span>
+              <span class="text-slate-400">Leads, datos y dolores reales de negocio.</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-black/70 border border-white/10">
+              <span class="text-[#d4af37] font-bold block">2. BACKEND</span>
+              <span class="text-slate-400">Criterio, flujos IA y reglas de negocio.</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-black/70 border border-white/10">
+              <span class="text-emerald-400 font-bold block">3. FRONTEND</span>
+              <span class="text-slate-400">Oferta irresistible y citas/ventas cerradas.</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-black/70 border border-white/10">
+              <span class="text-purple-400 font-bold block">4. FEEDBACK</span>
+              <span class="text-slate-400">KPIs auditables y mejora continua.</span>
+            </div>
+          </div>
+
+          <!-- Triada Operativa -->
+          <div class="space-y-2.5 font-mono text-xs">
             <div class="p-3 rounded-xl bg-black/60 border-l-2 border-[#d4af37]">
-              <span class="text-[#d4af37] font-bold">STEVEN // EL ALMACÉN (PANAMÁ 🇵🇦)</span>
-              <p class="text-[11px] text-slate-400 mt-1">Infraestructura, inventario técnico, código y capacidad real de entrega sin vender horas crudas.</p>
+              <span class="text-[#d4af37] font-bold">STEVEN // ALMACÉN (BACKEND PANAMÁ 🇵🇦)</span>
+              <p class="text-[11px] text-slate-400 mt-1">Infraestructura, inventario técnico y capacidad de entrega sin vender horas crudas.</p>
             </div>
             <div class="p-3 rounded-xl bg-black/60 border-l-2 border-[#00f3ff]">
-              <span class="text-[#00f3ff] font-bold">DIOR // LA MARCA Y ESTÁNDAR</span>
-              <p class="text-[11px] text-slate-400 mt-1">Positivismo ofertativo: vender "el toque final" y estatus, no simplemente "quitar malos olores".</p>
+              <span class="text-[#00f3ff] font-bold">DIOR // MARCA (FRONTEND DE DESEO)</span>
+              <p class="text-[11px] text-slate-400 mt-1">Positivismo ofertativo: vender "el toque final" y estatus, no parches reactivos.</p>
             </div>
             <div class="p-3 rounded-xl bg-black/60 border-l-2 border-emerald-400">
               <span class="text-emerald-400 font-bold">XT3VENDI0R // ALTER EGO EJECUTIVO</span>
-              <p class="text-[11px] text-slate-400 mt-1">Validado en campo (+B/. 200.00 recaudados en solitario para Nutrehogar). Diseña la solución y escala por recurrencia.</p>
+              <p class="text-[11px] text-slate-400 mt-1">Arquitecto de la solución recurrente (+B/. 200.00 validados en campo para Nutrehogar).</p>
             </div>
           </div>
         </div>
@@ -152,9 +206,9 @@
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-white/10">
             <div>
               <span class="font-mono text-[10px] text-emerald-400 uppercase tracking-widest">
-                MOTOR DE UTILIDAD ANUAL • RETAINER + PERFORMANCE
+                INGENIERÍA DE UTILIDAD ANUAL • RETAINER + PERFORMANCE
               </span>
-              <h3 class="font-mason text-lg font-bold text-white">
+              <h3 className="font-mason text-lg font-bold text-white">
                 Proyección de Valor Acumulativo (12 Meses)
               </h3>
             </div>
@@ -163,7 +217,6 @@
             </span>
           </div>
 
-          <!-- Métricas Principales -->
           <div class="grid grid-cols-3 gap-3 mb-5 font-mono">
             <div class="p-3.5 rounded-xl bg-black/65 border border-white/10">
               <div class="text-[10px] text-slate-400">BRUTO ANUAL</div>
@@ -179,7 +232,6 @@
             </div>
           </div>
 
-          <!-- Controles Interactivos que también deforman la Entidad 3D -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 font-mono text-xs">
             <label class="p-3 rounded-xl bg-black/55 border border-white/10 block">
               <div class="flex justify-between mb-1">
@@ -215,7 +267,7 @@
           </div>
         </div>
 
-        <!-- TRANSMISIÓN EN VIVO AGENTE LUCÍA 30X -->
+        <!-- TRANSMISIÓN AGENTE LUCÍA 30X -->
         <div class="hud-interactive rounded-2xl p-6">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <span class="font-mono text-xs font-bold text-[#d4af37]">
@@ -231,7 +283,7 @@
       </div>
     </section>
 
-    <!-- FOOTER MINIMALISTA -->
+    <!-- FOOTER -->
     <footer class="hud-interactive rounded-2xl px-5 py-4 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-slate-400">
       <span class="text-[#d4af37]">https://thesteef21.github.io/SADV41/LIVE/30X/II/</span>
       <span>SADV41 • XT3VENDI0R • BURUNGA, PANAMÁ 🇵🇦 • 2026</span>
@@ -239,9 +291,6 @@
   </div>
 
   <script>
-    // ==========================================
-    // 1. MOTOR FINANCIERO & TRANSMISIÓN
-    // ==========================================
     let energyFactor = 1.0;
 
     function recalc() {
@@ -272,14 +321,14 @@
       energyFactor = 0.7 + (clients / 15) + (hit / 120);
 
       document.getElementById('luciaMsg').innerText =
-`¡Hola Lucía! Reportándonos desde el Nodo Vivo SADV41 [II] (Burunga, Panamá 🇵🇦) en la Clase 2 del Método 30X. 🗿💌☢️❣️
+`¡Hola Lucía! Reportándonos desde el Sistema Vivo SADV41 [II] (Burunga, Panamá 🇵🇦) en la Clase 2 del Método 30X. 🗿💌☢️❣️
 
-Entidad Activa: https://thesteef21.github.io/SADV41/LIVE/30X/II/
-• Arquitectura: Steven (Almacén) × Dior (Marca) × Xt3venDi0r (Solución)
+Sistema Activo: https://thesteef21.github.io/SADV41/LIVE/30X/II/
+• Axioma: Complejidad = Backend (Steven Almacén) | Simpleza = Frontend (Dior Marca)
 • Oferta Híbrida: $${setup} Setup + $${fee}/mes Fee + $${earnedBonus.toFixed(0)}/mes Bono KPI (${hit}%)
 • Proyección 12m (${clients} clientes): $${netAnnual.toLocaleString()} Utilidad Neta (${margin}% margen)
 
-¡Ejecutando a todo vapor! 🚀`;
+¡Ejecutando a todo vapor con trazabilidad total! 🚀`;
     }
 
     function copyTransmission() {
@@ -291,7 +340,6 @@ Entidad Activa: https://thesteef21.github.io/SADV41/LIVE/30X/II/
       });
     }
 
-    // Google Auth
     function onGoogleAuth(response) {
       try {
         const payload = JSON.parse(atob(response.credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
@@ -299,12 +347,8 @@ Entidad Activa: https://thesteef21.github.io/SADV41/LIVE/30X/II/
       } catch (e) {}
     }
 
-    // ==========================================
-    // 2. SINTETIZADOR ARMÓNICO 432 Hz (WEB AUDIO)
-    // ==========================================
-    let audioCtx = null;
-    let osc1 = null, osc2 = null, gainNode = null;
-    let audioActive = false;
+    // Sintetizador 432 Hz
+    let audioCtx = null, osc1 = null, osc2 = null, gainNode = null, audioActive = false;
 
     function toggleHarmonicField() {
       const btn = document.getElementById('audioToggle');
@@ -313,17 +357,14 @@ Entidad Activa: https://thesteef21.github.io/SADV41/LIVE/30X/II/
         osc1 = audioCtx.createOscillator();
         osc2 = audioCtx.createOscillator();
         gainNode = audioCtx.createGain();
-
         osc1.type = 'sine';
-        osc1.frequency.setValueAtTime(432, audioCtx.currentTime); // 432 Hz base
+        osc1.frequency.setValueAtTime(432, audioCtx.currentTime);
         osc2.type = 'triangle';
-        osc2.frequency.setValueAtTime(216, audioCtx.currentTime); // Sub-armónico
-
+        osc2.frequency.setValueAtTime(216, audioCtx.currentTime);
         gainNode.gain.setValueAtTime(0.04, audioCtx.currentTime);
         osc1.connect(gainNode);
         osc2.connect(gainNode);
         gainNode.connect(audioCtx.destination);
-
         osc1.start();
         osc2.start();
         audioActive = true;
@@ -334,14 +375,12 @@ Entidad Activa: https://thesteef21.github.io/SADV41/LIVE/30X/II/
         if (osc2) osc2.stop();
         if (audioCtx) audioCtx.close();
         audioActive = false;
-        btn.innerText = '🔊 Activar Frecuencia 432Hz';
+        btn.innerText = '🔊 Frecuencia 432Hz';
         btn.classList.remove('bg-[#00f3ff]', 'text-black');
       }
     }
 
-    // ==========================================
-    // 3. ENTIDAD GEOMÉTRICA VIVA 3D (CANVAS)
-    // ==========================================
+    // Entidad Geométrica 3D
     const canvas = document.getElementById('entity-canvas');
     const ctx = canvas.getContext('2d');
     let W, H, mouseX = 0, mouseY = 0, targetRotX = 0, targetRotY = 0, time = 0;
@@ -358,7 +397,6 @@ Entidad Activa: https://thesteef21.github.io/SADV41/LIVE/30X/II/
       mouseY = (e.clientY / H - 0.5) * 2;
     });
 
-    // Vértices de un Octaedro Estrellado (Merkaba / Doble Tetraedro)
     const baseVertices = [
       [0, -1.6, 0], [0, 1.6, 0],
       [-1.3, 0, -1.3], [1.3, 0, -1.3], [1.3, 0, 1.3], [-1.3, 0, 1.3],
@@ -381,18 +419,14 @@ Entidad Activa: https://thesteef21.github.io/SADV41/LIVE/30X/II/
       angle: Math.random() * Math.PI * 2,
       radius: 130 + Math.random() * 260,
       speed: (Math.random() - 0.5) * 0.012,
-      yOffset: (Math.random() - 0.5) * 260,
       size: 1 + Math.random() * 2.2
     }));
 
     function project([x, y, z], rotX, rotY, scale) {
-      // Rotación Y
       let x1 = x * Math.cos(rotY) - z * Math.sin(rotY);
       let z1 = z * Math.cos(rotY) + x * Math.sin(rotY);
-      // Rotación X
       let y2 = y * Math.cos(rotX) - z1 * Math.sin(rotX);
       let z2 = z1 * Math.cos(rotX) + y * Math.sin(rotX);
-
       const fov = 520;
       const factor = fov / (fov + z2 * 110 + 340);
       return [W / 2 + x1 * scale * factor, H / 2 + y2 * scale * factor, factor];
@@ -410,7 +444,6 @@ Entidad Activa: https://thesteef21.github.io/SADV41/LIVE/30X/II/
       const rotX = Math.sin(time * 0.4) * 0.35 + targetRotX;
       const pulseScale = (Math.min(W, H) * 0.24) * (1 + Math.sin(time * 2.2) * 0.07 * energyFactor);
 
-      // Partículas orbitales
       particles.forEach((p, idx) => {
         p.angle += p.speed * energyFactor;
         const px = W / 2 + Math.cos(p.angle) * p.radius;
@@ -421,13 +454,11 @@ Entidad Activa: https://thesteef21.github.io/SADV41/LIVE/30X/II/
         ctx.fill();
       });
 
-      // Proyectar vértices de la Entidad Octaédrica
       const projected = baseVertices.map((v, i) => {
         const breathe = 1 + Math.sin(time * 3 + i) * 0.06;
         return project([v[0] * breathe, v[1] * breathe, v[2] * breathe], rotX, rotY, pulseScale);
       });
 
-      // Dibujar aristas luminosas
       edges.forEach(([a, b], i) => {
         const [x1, y1] = projected[a];
         const [x2, y2] = projected[b];
@@ -443,7 +474,6 @@ Entidad Activa: https://thesteef21.github.io/SADV41/LIVE/30X/II/
         ctx.stroke();
       });
 
-      // Dibujar nodos energéticos
       projected.forEach(([x, y, f], i) => {
         ctx.fillStyle = i < 2 ? '#ffffff' : i < 6 ? '#d4af37' : '#00f3ff';
         ctx.beginPath();
