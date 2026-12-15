@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SADV41 • ENTIDAD VIVA [30X // II]</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;600;800&display=swap" rel="stylesheet" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    :root {
+      --oro: #d4af37;
+      --cyan: #00f3ff;
+      --emerald: #10b981;
+      --void: #020306;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--void);
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .font-mason { font-family: 'Cinzel', serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Lienzo de la Entidad Viva 3D */
+    #entity-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: auto;
+    }
+
+    /* Capa de Interfaz Flotante Translúcida */
+    .hud-layer {
+      position: relative;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .hud-interactive {
+      pointer-events: auto;
+      background: rgba(4, 7, 15, 0.72);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), inset 0 0 25px rgba(0, 243, 255, 0.06);
+    }
+    .hud-interactive:hover {
+      border-color: rgba(0, 243, 255, 0.55);
+    }
+
+    /* Pulso de vida */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.7; }
+    }
+    .live-dot {
+      animation: pulseRing 2.2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="selection:bg-[#d4af37] selection:text-black">
+
+  <!-- MOTOR VISUAL 3D EN TIEMPO REAL -->
+  <canvas id="entity-canvas"></canvas>
+
+  <!-- INTERFAZ DE INMERSIÓN (HUD) -->
+  <div class="hud-layer min-h-screen flex flex-col justify-between p-4 md:p-8 max-w-6xl mx-auto space-y-8">
+
+    <!-- BARRA SUPERIOR DE ESTADO -->
+    <header class="hud-interactive rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="live-dot inline-block w-3 h-3 rounded-full bg-[#00f3ff] shadow-[0_0_15px_#00f3ff]"></span>
+        <div>
+          <h1 class="font-mason text-lg md:text-xl font-black tracking-widest text-[#d4af37]">
+            SADV41 • ENTIDAD [II]
+          </h1>
+          <p class="font-mono text-[10px] text-slate-400 uppercase tracking-widest">
+            Ver y Ver Ser • Xt3venDi0r // Burunga, Panamá 🇵🇦
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="audioToggle" onclick="toggleHarmonicField()"
+                class="font-mono text-[11px] font-bold px-3.5 py-1.5 rounded-xl bg-[#00f3ff]/15 text-[#00f3ff] border border-[#00f3ff]/50 hover:bg-[#00f3ff] hover:text-black transition-all cursor-pointer">
+          🔊 Activar Frecuencia 432Hz
+        </button>
+        <a href="../30XDEC2026/"
+           class="font-mono text-[11px] font-bold px-3 py-1.5 rounded-xl bg-white/5 text-slate-300 border border-white/15 hover:border-[#d4af37] transition-all">
+          ← Nodo I
+        </a>
+        <a href="https://share.gemini.google/rTC1jZyDmfqR" target="_blank" rel="noopener noreferrer"
+           class="font-mono text-[11px] font-bold px-3 py-1.5 rounded-xl bg-purple-500/20 text-purple-300 border border-purple-500/50 hover:bg-purple-500 hover:text-black transition-all">
+          ✦ Gemini Sync
+        </a>
+      </div>
+    </header>
+
+    <!-- NÚCLEO CENTRAL: PROYECCIÓN DE IDENTIDAD & SISTEMA -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- COLUMNA IZQUIERDA (5 cols): TRIADA DE IDENTIDAD & SISTEMA -->
+      <div class="lg:col-span-5 space-y-5">
+        <div class="hud-interactive rounded-2xl p-6">
+          <div class="font-mono text-[10px] text-[#00f3ff] tracking-widest uppercase mb-2">
+            ARQUITECTURA DEL SER // MÉTODO 30X [II]
+          </div>
+          <h2 class="font-mason text-2xl font-bold text-white leading-snug mb-3">
+            No ser el producto. Ser el Sistema que lo crea.
+          </h2>
+          <p class="text-xs text-slate-300 leading-relaxed mb-5">
+            Toca o arrastra el núcleo 3D en el fondo para alterar su geometría. Cada vértice representa la fusión entre infraestructura real, posicionamiento y ejecución automática.
+          </p>
+
+          <div class="space-y-3 font-mono text-xs">
+            <div class="p-3 rounded-xl bg-black/60 border-l-2 border-[#d4af37]">
+              <span class="text-[#d4af37] font-bold">STEVEN // EL ALMACÉN (PANAMÁ 🇵🇦)</span>
+              <p class="text-[11px] text-slate-400 mt-1">Infraestructura, inventario técnico, código y capacidad real de entrega sin vender horas crudas.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-black/60 border-l-2 border-[#00f3ff]">
+              <span class="text-[#00f3ff] font-bold">DIOR // LA MARCA Y ESTÁNDAR</span>
+              <p class="text-[11px] text-slate-400 mt-1">Positivismo ofertativo: vender "el toque final" y estatus, no simplemente "quitar malos olores".</p>
+            </div>
+            <div class="p-3 rounded-xl bg-black/60 border-l-2 border-emerald-400">
+              <span class="text-emerald-400 font-bold">XT3VENDI0R // ALTER EGO EJECUTIVO</span>
+              <p class="text-[11px] text-slate-400 mt-1">Validado en campo (+B/. 200.00 recaudados en solitario para Nutrehogar). Diseña la solución y escala por recurrencia.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACCESO RÁPIDO ATRIO -->
+        <div class="hud-interactive rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="font-mono text-[10px] text-slate-400 uppercase">Identidad Google / Web3</div>
+            <div id="userStatusText" class="font-mono text-xs text-[#d4af37] font-bold mt-0.5">Modo Observador Activo</div>
+          </div>
+          <div id="g_id_onload"
+               data-client_id="328306412185-lumsfeg3eclqq72blifegpog41rk5tl6.apps.googleusercontent.com"
+               data-callback="onGoogleAuth"></div>
+          <div class="g_id_signin" data-type="standard" data-theme="filled_black" data-shape="pill" data-size="medium"></div>
+        </div>
+      </div>
+
+      <!-- COLUMNA DERECHA (7 cols): MOTOR FINANCIERO VIVO + TRANSMISIÓN LUCÍA -->
+      <div class="lg:col-span-7 space-y-5">
+        <div class="hud-interactive rounded-2xl p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-white/10">
+            <div>
+              <span class="font-mono text-[10px] text-emerald-400 uppercase tracking-widest">
+                MOTOR DE UTILIDAD ANUAL • RETAINER + PERFORMANCE
+              </span>
+              <h3 class="font-mason text-lg font-bold text-white">
+                Proyección de Valor Acumulativo (12 Meses)
+              </h3>
+            </div>
+            <span id="marginBadge" class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/40">
+              MARGEN: 88.6%
+            </span>
+          </div>
+
+          <!-- Métricas Principales -->
+          <div class="grid grid-cols-3 gap-3 mb-5 font-mono">
+            <div class="p-3.5 rounded-xl bg-black/65 border border-white/10">
+              <div class="text-[10px] text-slate-400">BRUTO ANUAL</div>
+              <div id="grossOut" class="text-lg md:text-2xl font-bold text-[#00f3ff] mt-1">$86,100</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-black/65 border border-emerald-500/40">
+              <div class="text-[10px] text-slate-400">UTILIDAD NETA</div>
+              <div id="netOut" class="text-lg md:text-2xl font-bold text-emerald-400 mt-1">$77,100</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-black/65 border border-[#d4af37]/40">
+              <div class="text-[10px] text-slate-400">TICKET / MES</div>
+              <div id="ticketOut" class="text-lg md:text-2xl font-bold text-[#d4af37] mt-1">$1,310</div>
+            </div>
+          </div>
+
+          <!-- Controles Interactivos que también deforman la Entidad 3D -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 font-mono text-xs">
+            <label class="p-3 rounded-xl bg-black/55 border border-white/10 block">
+              <div class="flex justify-between mb-1">
+                <span>Clientes Activos</span>
+                <span id="valClients" class="text-[#d4af37] font-bold">5</span>
+              </div>
+              <input id="inClients" type="range" min="1" max="30" value="5" class="w-full accent-[#d4af37]" oninput="recalc()" />
+            </label>
+
+            <label class="p-3 rounded-xl bg-black/55 border border-white/10 block">
+              <div class="flex justify-between mb-1">
+                <span>Setup Inicial</span>
+                <span id="valSetup" class="text-[#d4af37] font-bold">$1,500</span>
+              </div>
+              <input id="inSetup" type="range" min="0" max="10000" step="250" value="1500" class="w-full accent-[#d4af37]" oninput="recalc()" />
+            </label>
+
+            <label class="p-3 rounded-xl bg-black/55 border border-white/10 block">
+              <div class="flex justify-between mb-1">
+                <span>Fee Gestión Mensual</span>
+                <span id="valFee" class="text-[#00f3ff] font-bold">$800</span>
+              </div>
+              <input id="inFee" type="range" min="100" max="5000" step="100" value="800" class="w-full accent-[#00f3ff]" oninput="recalc()" />
+            </label>
+
+            <label class="p-3 rounded-xl bg-black/55 border border-white/10 block">
+              <div class="flex justify-between mb-1">
+                <span>Bono Máx KPI ($600 × <span id="valHit">85</span>%)</span>
+                <span id="valBonus" class="text-emerald-400 font-bold">$510</span>
+              </div>
+              <input id="inHit" type="range" min="0" max="150" step="5" value="85" class="w-full accent-emerald-400" oninput="recalc()" />
+            </label>
+          </div>
+        </div>
+
+        <!-- TRANSMISIÓN EN VIVO AGENTE LUCÍA 30X -->
+        <div class="hud-interactive rounded-2xl p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="font-mono text-xs font-bold text-[#d4af37]">
+              📡 TRANSMISIÓN CLASE 2 → AGENTE LUCÍA 30X
+            </span>
+            <button onclick="copyTransmission()" id="copyBtn"
+                    class="font-mono text-xs font-bold px-3.5 py-1.5 rounded-xl bg-emerald-400 text-black hover:bg-emerald-300 transition-all cursor-pointer">
+              📋 Copiar Mensaje
+            </button>
+          </div>
+          <pre id="luciaMsg" class="whitespace-pre-wrap font-mono text-[11px] text-slate-200 bg-black/70 p-4 rounded-xl border border-white/10 leading-relaxed"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER MINIMALISTA -->
+    <footer class="hud-interactive rounded-2xl px-5 py-4 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-slate-400">
+      <span class="text-[#d4af37]">https://thesteef21.github.io/SADV41/LIVE/30X/II/</span>
+      <span>SADV41 • XT3VENDI0R • BURUNGA, PANAMÁ 🇵🇦 • 2026</span>
+    </footer>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. MOTOR FINANCIERO & TRANSMISIÓN
+    // ==========================================
+    let energyFactor = 1.0;
+
+    function recalc() {
+      const clients = +document.getElementById('inClients').value;
+      const setup = +document.getElementById('inSetup').value;
+      const fee = +document.getElementById('inFee').value;
+      const hit = +document.getElementById('inHit').value;
+      const maxBonus = 600;
+      const opCost = 150;
+
+      const earnedBonus = maxBonus * (hit / 100);
+      const monthlyTicket = fee + earnedBonus;
+      const grossAnnual = clients * (setup + 12 * monthlyTicket);
+      const netAnnual = clients * (setup + 12 * (monthlyTicket - opCost));
+      const margin = grossAnnual > 0 ? ((netAnnual / grossAnnual) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('valClients').innerText = clients;
+      document.getElementById('valSetup').innerText = '$' + setup.toLocaleString();
+      document.getElementById('valFee').innerText = '$' + fee.toLocaleString();
+      document.getElementById('valHit').innerText = hit;
+      document.getElementById('valBonus').innerText = '$' + earnedBonus.toFixed(0);
+
+      document.getElementById('grossOut').innerText = '$' + grossAnnual.toLocaleString();
+      document.getElementById('netOut').innerText = '$' + netAnnual.toLocaleString();
+      document.getElementById('ticketOut').innerText = '$' + monthlyTicket.toFixed(0);
+      document.getElementById('marginBadge').innerText = `MARGEN: ${margin}%`;
+
+      energyFactor = 0.7 + (clients / 15) + (hit / 120);
+
+      document.getElementById('luciaMsg').innerText =
+`¡Hola Lucía! Reportándonos desde el Nodo Vivo SADV41 [II] (Burunga, Panamá 🇵🇦) en la Clase 2 del Método 30X. 🗿💌☢️❣️
+
+Entidad Activa: https://thesteef21.github.io/SADV41/LIVE/30X/II/
+• Arquitectura: Steven (Almacén) × Dior (Marca) × Xt3venDi0r (Solución)
+• Oferta Híbrida: $${setup} Setup + $${fee}/mes Fee + $${earnedBonus.toFixed(0)}/mes Bono KPI (${hit}%)
+• Proyección 12m (${clients} clientes): $${netAnnual.toLocaleString()} Utilidad Neta (${margin}% margen)
+
+¡Ejecutando a todo vapor! 🚀`;
+    }
+
+    function copyTransmission() {
+      const txt = document.getElementById('luciaMsg').innerText;
+      navigator.clipboard.writeText(txt).then(() => {
+        const btn = document.getElementById('copyBtn');
+        btn.innerText = '✔ ¡Copiado!';
+        setTimeout(() => { btn.innerText = '📋 Copiar Mensaje'; }, 2500);
+      });
+    }
+
+    // Google Auth
+    function onGoogleAuth(response) {
+      try {
+        const payload = JSON.parse(atob(response.credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+        document.getElementById('userStatusText').innerText = `✔ ${payload.name} (${payload.email})`;
+      } catch (e) {}
+    }
+
+    // ==========================================
+    // 2. SINTETIZADOR ARMÓNICO 432 Hz (WEB AUDIO)
+    // ==========================================
+    let audioCtx = null;
+    let osc1 = null, osc2 = null, gainNode = null;
+    let audioActive = false;
+
+    function toggleHarmonicField() {
+      const btn = document.getElementById('audioToggle');
+      if (!audioActive) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        osc1 = audioCtx.createOscillator();
+        osc2 = audioCtx.createOscillator();
+        gainNode = audioCtx.createGain();
+
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(432, audioCtx.currentTime); // 432 Hz base
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(216, audioCtx.currentTime); // Sub-armónico
+
+        gainNode.gain.setValueAtTime(0.04, audioCtx.currentTime);
+        osc1.connect(gainNode);
+        osc2.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        osc1.start();
+        osc2.start();
+        audioActive = true;
+        btn.innerText = '🔇 Silenciar 432Hz';
+        btn.classList.add('bg-[#00f3ff]', 'text-black');
+      } else {
+        if (osc1) osc1.stop();
+        if (osc2) osc2.stop();
+        if (audioCtx) audioCtx.close();
+        audioActive = false;
+        btn.innerText = '🔊 Activar Frecuencia 432Hz';
+        btn.classList.remove('bg-[#00f3ff]', 'text-black');
+      }
+    }
+
+    // ==========================================
+    // 3. ENTIDAD GEOMÉTRICA VIVA 3D (CANVAS)
+    // ==========================================
+    const canvas = document.getElementById('entity-canvas');
+    const ctx = canvas.getContext('2d');
+    let W, H, mouseX = 0, mouseY = 0, targetRotX = 0, targetRotY = 0, time = 0;
+
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    window.addEventListener('pointermove', (e) => {
+      mouseX = (e.clientX / W - 0.5) * 2;
+      mouseY = (e.clientY / H - 0.5) * 2;
+    });
+
+    // Vértices de un Octaedro Estrellado (Merkaba / Doble Tetraedro)
+    const baseVertices = [
+      [0, -1.6, 0], [0, 1.6, 0],
+      [-1.3, 0, -1.3], [1.3, 0, -1.3], [1.3, 0, 1.3], [-1.3, 0, 1.3],
+      [0, -0.85, -1.4], [1.4, -0.85, 0], [0, -0.85, 1.4], [-1.4, -0.85, 0],
+      [0, 0.85, -1.4], [1.4, 0.85, 0], [0, 0.85, 1.4], [-1.4, 0.85, 0]
+    ];
+
+    const edges = [
+      [0,2],[0,3],[0,4],[0,5],
+      [1,2],[1,3],[1,4],[1,5],
+      [2,3],[3,4],[4,5],[5,2],
+      [6,7],[7,8],[8,9],[9,6],
+      [10,11],[11,12],[12,13],[13,10],
+      [6,11],[7,12],[8,13],[9,10],
+      [0,6],[0,7],[0,8],[0,9],
+      [1,10],[1,11],[1,12],[1,13]
+    ];
+
+    const particles = Array.from({ length: 75 }, () => ({
+      angle: Math.random() * Math.PI * 2,
+      radius: 130 + Math.random() * 260,
+      speed: (Math.random() - 0.5) * 0.012,
+      yOffset: (Math.random() - 0.5) * 260,
+      size: 1 + Math.random() * 2.2
+    }));
+
+    function project([x, y, z], rotX, rotY, scale) {
+      // Rotación Y
+      let x1 = x * Math.cos(rotY) - z * Math.sin(rotY);
+      let z1 = z * Math.cos(rotY) + x * Math.sin(rotY);
+      // Rotación X
+      let y2 = y * Math.cos(rotX) - z1 * Math.sin(rotX);
+      let z2 = z1 * Math.cos(rotX) + y * Math.sin(rotX);
+
+      const fov = 520;
+      const factor = fov / (fov + z2 * 110 + 340);
+      return [W / 2 + x1 * scale * factor, H / 2 + y2 * scale * factor, factor];
+    }
+
+    function animate() {
+      time += 0.014 * energyFactor;
+      ctx.fillStyle = 'rgba(2, 3, 6, 0.24)';
+      ctx.fillRect(0, 0, W, H);
+
+      targetRotY += (mouseX * 1.4 - targetRotY) * 0.04;
+      targetRotX += (mouseY * 1.1 - targetRotX) * 0.04;
+
+      const rotY = time * 0.55 + targetRotY;
+      const rotX = Math.sin(time * 0.4) * 0.35 + targetRotX;
+      const pulseScale = (Math.min(W, H) * 0.24) * (1 + Math.sin(time * 2.2) * 0.07 * energyFactor);
+
+      // Partículas orbitales
+      particles.forEach((p, idx) => {
+        p.angle += p.speed * energyFactor;
+        const px = W / 2 + Math.cos(p.angle) * p.radius;
+        const py = H / 2 + Math.sin(p.angle * 1.3) * (p.radius * 0.45) + Math.sin(time + idx) * 18;
+        ctx.fillStyle = idx % 2 === 0 ? 'rgba(0, 243, 255, 0.55)' : 'rgba(212, 175, 55, 0.55)';
+        ctx.beginPath();
+        ctx.arc(px, py, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Proyectar vértices de la Entidad Octaédrica
+      const projected = baseVertices.map((v, i) => {
+        const breathe = 1 + Math.sin(time * 3 + i) * 0.06;
+        return project([v[0] * breathe, v[1] * breathe, v[2] * breathe], rotX, rotY, pulseScale);
+      });
+
+      // Dibujar aristas luminosas
+      edges.forEach(([a, b], i) => {
+        const [x1, y1] = projected[a];
+        const [x2, y2] = projected[b];
+        ctx.strokeStyle = i < 12
+          ? 'rgba(212, 175, 55, 0.65)'
+          : i < 24
+            ? 'rgba(0, 243, 255, 0.55)'
+            : 'rgba(16, 185, 129, 0.45)';
+        ctx.lineWidth = i < 12 ? 1.8 : 1.1;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      });
+
+      // Dibujar nodos energéticos
+      projected.forEach(([x, y, f], i) => {
+        ctx.fillStyle = i < 2 ? '#ffffff' : i < 6 ? '#d4af37' : '#00f3ff';
+        ctx.beginPath();
+        ctx.arc(x, y, Math.max(2, 5.5 * f), 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      requestAnimationFrame(animate);
+    }
+
+    recalc();
+    animate();
+  </script>
+</body>
+</html>
