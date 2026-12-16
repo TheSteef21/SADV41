@@ -1,72 +1,154 @@
-<style id="sadv41-30x-nba-web3-style">
-  #sadv41-30x-nba-web3 { max-width: 100%; overflow-wrap: anywhere; word-break: break-word; }
-  #sadv41-30x-nba-web3 ul { padding-left: 0; list-style: none; }
-  #sadv41-30x-nba-web3 li { margin-bottom: 8px; }
+<style id="sadv41-30x-brand-style">
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=JetBrains+Mono:wght@400;700;800&family=Pirata+One&display=swap');
+  #sadv41-30x-nba-web3 {
+    position: relative;
+    max-width: 100%;
+    margin: 2rem auto;
+    padding: 1.5rem;
+    border-radius: 20px;
+    background:
+      radial-gradient(circle at 12% 15%, rgba(212, 175, 55, 0.16), transparent 45%),
+      radial-gradient(circle at 88% 85%, rgba(0, 243, 255, 0.14), transparent 45%),
+      linear-gradient(155deg, rgba(6, 9, 20, 0.96), rgba(14, 18, 34, 0.94));
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    box-shadow:
+      0 0 35px rgba(212, 175, 55, 0.18),
+      0 0 55px rgba(0, 243, 255, 0.12),
+      inset 0 0 28px rgba(212, 175, 55, 0.06);
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  #sadv41-30x-nba-web3::before {
+    content: "@SADV41 // NODO VIVO";
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    color: rgba(0, 243, 255, 0.45);
+    pointer-events: none;
+  }
+  .sadv41-brand-title {
+    font-family: 'Pirata One', 'Cinzel', cursive;
+    letter-spacing: 0.06em;
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.45);
+  }
+  .sadv41-mason-sub {
+    font-family: 'Cinzel', serif;
+  }
+  .sadv41-subcard {
+    background: rgba(2, 5, 14, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 1rem;
+    transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .sadv41-subcard:hover {
+    border-color: rgba(0, 243, 255, 0.55);
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.12);
+  }
+  #sadv41-30x-nba-web3 ul {
+    padding-left: 0;
+    margin: 0;
+    list-style: none;
+  }
+  @media (max-width: 640px) {
+    #sadv41-30x-nba-web3 {
+      padding: 1rem;
+      border-radius: 16px;
+    }
+  }
 </style>
 <!-- ==========================================
      MÓDULO ADITIVO: 30X #1 (225 PTS) & BINANCE WEB3 NBA SQUAD
      ========================================== -->
-<section id="sadv41-30x-nba-web3" class="glass-card cyan-glow p-6 md:p-8 border-t-4 border-t-sunGold my-8">
-    <div class="flex flex-wrap items-center justify-between gap-2 mb-5 border-b border-slate-800 pb-4">
-        <div>
-            <span class="inline-block bg-amber-500/15 text-sunGold border border-sunGold px-3 py-0.5 rounded text-[10px] font-mono font-bold tracking-widest mb-1.5">
-                SISTEMA 30X • #1 LUGAR · 225 PTS • COLABORADOR CON SISTEMA VIVO
-            </span>
-            <h2 class="text-xl md:text-2xl font-mason text-white tracking-wider">
-                🏀 BINANCE WEB3 PREDICTION & EQUIPO <span class="text-sunGold">CHAOBAO</span> (1/5)
-            </h2>
-        </div>
-        <span class="font-mono text-xs px-3 py-1 rounded-full bg-emerald-950/60 text-emerald-400 border border-emerald-500/40 font-bold">
-            ● REGISTRO 02:58:30 → 11:01
+<!-- ==========================================
+     MÓDULO ADITIVO @SADV41: 30X #1 (225 PTS) & BINANCE WEB3 NBA SQUAD
+     ========================================== -->
+<section id="sadv41-30x-nba-web3" aria-label="SADV41 Sistema 30X y Binance Web3 NBA">
+  <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-[#d4af37]/30">
+    <div>
+      <div class="flex flex-wrap items-center gap-2 mb-2">
+        <span class="inline-block px-3 py-0.5 rounded-full text-[10px] font-extrabold tracking-widest uppercase bg-[#d4af37]/15 text-[#d4af37] border border-[#d4af37]/60">
+          @SADV41 • SISTEMA 30X #1 (225 PTS)
         </span>
+        <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-[#00f3ff]/10 text-[#00f3ff] border border-[#00f3ff]/40">
+          COLABORADOR CON SISTEMA VIVO
+        </span>
+      </div>
+      <h2 class="sadv41-brand-title text-2xl sm:text-3xl text-white leading-tight">
+        @SADV41 LIVE • <span class="text-[#d4af37]">BINANCE WEB3 NBA</span> &amp; EQUIPO <span class="text-[#00f3ff]">CHAOBAO</span> (1/5)
+      </h2>
+      <p class="sadv41-mason-sub text-[11px] text-slate-300 tracking-widest uppercase mt-1">
+        @StevenDiorOficial • Logia Pluscuamperfecta • El Origen es 0
+      </p>
+    </div>
+    <span class="text-[11px] font-bold px-3 py-1.5 rounded-xl bg-emerald-950/70 text-emerald-300 border border-emerald-400/40">
+      ● 02:58:30 → 11:01 LIVE
+    </span>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5 text-xs">
+    <div class="sadv41-subcard border-t-2 border-t-[#d4af37]">
+      <div class="text-[#d4af37] font-extrabold tracking-wider uppercase mb-1.5">
+        🏆 @SADV41 • PRIMER LUGAR 30X (225 PTS)
+      </div>
+      <p class="text-slate-200 leading-relaxed">
+        Liderazgo registrado en <strong class="text-[#d4af37]">30X</strong> con <strong class="text-white">225 puntos</strong>, trazabilidad desde las <strong class="text-[#00f3ff]">02:58:30</strong> y conexión en vivo con la comunidad.
+      </p>
+      <div class="mt-3 pt-2.5 border-t border-white/10 text-[11px] tracking-wider leading-relaxed">
+        🇵🇦🇻🇪🇨🇳🇵🇪🇨🇴🇺🇸🇧🇷⭐️🇲🇽🇷🇺🇰🇵🇩🇪🇹🇼🇮🇱💌🇮🇷🇰🇷🇯🇵🇮🇳🌌
+      </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5 font-mono text-xs">
-        <div class="p-4 rounded-xl bg-black/65 border border-slate-800">
-            <div class="text-sunGold font-bold mb-1">🏆 LOGRO SISTEMA 30X</div>
-            <p class="text-slate-200 leading-relaxed">
-                Primer lugar con <strong>225 puntos</strong> (trazabilidad desde las <strong>02:58:30</strong>).
-            </p>
-            <div class="mt-3 text-[11px] tracking-wider break-all">
-                🇵🇦🇻🇪🇨🇳🇵🇪🇨🇴🇺🇸🇧🇷⭐️🇲🇽🇷🇺🇰🇵🇩🇪🇹🇼🇮🇱💌🇮🇷🇰🇷🇯🇵🇮🇳🌌
-            </div>
+    <div class="sadv41-subcard border-t-2 border-t-[#00f3ff] flex flex-col justify-between">
+      <div>
+        <div class="text-[#00f3ff] font-extrabold tracking-wider uppercase mb-1.5">
+          ⚡ @SADV41 × BINANCE WEB3 • NBA BALLER SQUAD
         </div>
-
-        <div class="p-4 rounded-xl bg-black/65 border border-cyanNeon/40 flex flex-col justify-between">
-            <div>
-                <div class="text-cyanNeon font-bold mb-1">⚡ BINANCE WEB3 • NBA BALLER SQUAD</div>
-                <p class="text-slate-300 leading-relaxed mb-3">
-                    Predicciones activas en <strong>Gana puntos</strong> · Equipo <strong>ChaoBao (1/5 jugadores)</strong>.
-                </p>
-            </div>
-            <a href="https://app.binance.com/uni-qr/web3-prediction-home?utm_medium=share&url=aHR0cHM6Ly93ZWIzLmJpbmFuY2UuY29tL2FjdGl2aXR5L25iYS1iYWxsZXItc3F1YWQ_ZnJvbT1zaGFyZQ"
-               target="_blank" rel="noopener noreferrer"
-               class="w-full text-center bg-oro hover:bg-amber-400 text-navy font-bold text-xs py-2.5 px-3 rounded-lg transition-all block">
-                Abrir Predicción NBA en Binance Web3 ↗
-            </a>
-        </div>
+        <p class="text-slate-300 leading-relaxed mb-3">
+          Módulo <strong class="text-white">Gana puntos</strong> en <strong class="text-[#d4af37]">Binance Web3</strong> • Plantilla <strong class="text-[#00f3ff]">ChaoBao (1/5 jugadores)</strong> sincronizada en el nodo deportivo.
+        </p>
+      </div>
+      <a href="https://app.binance.com/uni-qr/web3-prediction-home?utm_medium=share&url=aHR0cHM6Ly93ZWIzLmJpbmFuY2UuY29tL2FjdGl2aXR5L25iYS1iYWxsZXItc3F1YWQ_ZnJvbT1zaGFyZQ"
+         target="_blank" rel="noopener noreferrer"
+         class="w-full text-center font-extrabold text-xs py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#d4af37] to-[#f59e0b] hover:brightness-110 text-black transition-all shadow-[0_0_20px_rgba(212,175,55,0.35)] block">
+        @SADV41 • ABRIR BINANCE WEB3 NBA ↗
+      </a>
     </div>
+  </div>
 
-    <div class="p-4 rounded-xl bg-black/50 border border-slate-800 font-mono text-xs">
-        <div class="text-[10px] text-slate-400 uppercase tracking-widest mb-2.5">
-            📋 Partidas Registradas (Vol. $1.00 / Selección)
-        </div>
-        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-slate-200">
-            <li class="p-2.5 rounded-lg bg-slate-950/90 border border-slate-800">
-                <span class="text-slate-400">Cavaliers vs Spurs</span> · Vol: <strong class="text-slate-400">--</strong> · Res: <strong class="text-slate-400">--</strong>
-            </li>
-            <li class="p-2.5 rounded-lg bg-emerald-950/20 border border-emerald-500/40">
-                <span class="text-emerald-400 font-bold">DIC. 16 · 04:00 GMT (En curso)</span><br>
-                Trail Blazers vs Nuggets · Vol: <strong>$1.00</strong> · Res: <strong class="text-oro">DEN</strong>
-            </li>
-            <li class="p-2.5 rounded-lg bg-slate-950/90 border border-slate-800">
-                <span class="text-cyanNeon font-bold">Jue., Dic. 17 · 00:00 GMT</span><br>
-                Boston Celtics vs Washington Wizards · Vol: <strong>$1.00</strong> · Res: <strong class="text-oro">WAS</strong>
-            </li>
-            <li class="p-2.5 rounded-lg bg-slate-950/90 border border-slate-800">
-                <span class="text-cyanNeon font-bold">Jue., Dic. 17 · 00:00 GMT</span><br>
-                Hornets vs Clippers · Vol: <strong>$1.00</strong> · Res: <strong class="text-oro">LAC</strong>
-            </li>
-        </ul>
+  <div class="sadv41-subcard mb-4 text-xs">
+    <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] text-[#d4af37] font-bold uppercase tracking-widest mb-3">
+      <span>📋 PARTIDAS NBA REGISTRADAS • VOLUMEN $1.00 / SELECCIÓN</span>
+      <span class="text-slate-400">@SADV41 // SPORTS</span>
     </div>
+    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-slate-200">
+      <li class="p-3 rounded-xl bg-slate-950/90 border border-white/10">
+        <div class="font-bold text-white">Cavaliers vs Spurs</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">Mi vol. de trading: <strong class="text-slate-300">--</strong> · Resultado: <strong class="text-slate-300">--</strong></div>
+      </li>
+      <li class="p-3 rounded-xl bg-emerald-950/25 border border-emerald-400/45">
+        <div class="font-bold text-emerald-300">DIC. 16 · 04:00 GMT · EN CURSO</div>
+        <div class="text-[11px] text-slate-200 mt-0.5">Trail Blazers vs Nuggets · Vol: <strong class="text-white">$1.00</strong> · Res: <strong class="text-[#d4af37]">DEN</strong></div>
+      </li>
+      <li class="p-3 rounded-xl bg-slate-950/90 border border-[#00f3ff]/35">
+        <div class="font-bold text-[#00f3ff]">Jue., Dic. 17 · 00:00 GMT</div>
+        <div class="text-[11px] text-slate-200 mt-0.5">Boston Celtics vs Washington Wizards · Vol: <strong class="text-white">$1.00</strong> · Res: <strong class="text-[#d4af37]">WAS</strong></div>
+      </li>
+      <li class="p-3 rounded-xl bg-slate-950/90 border border-[#9d4edd]/40">
+        <div class="font-bold text-purple-300">Jue., Dic. 17 · 00:00 GMT</div>
+        <div class="text-[11px] text-slate-200 mt-0.5">Hornets vs Clippers · Vol: <strong class="text-white">$1.00</strong> · Res: <strong class="text-[#d4af37]">LAC</strong></div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="flex flex-wrap items-center justify-between gap-2 pt-2 text-[10px] text-slate-400">
+    <span class="text-[#d4af37] font-bold tracking-widest uppercase">@SADV41 • @StevenDiorOficial</span>
+    <span>thesteef21.github.io/SADV41/LIVE/SPORTS/</span>
+  </div>
 </section>
+
