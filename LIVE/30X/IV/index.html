@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SADV41 LIVE | Método 30X · Clase 4 — Preguntas en Vivo a Bilbao (16 Dic 2026)</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=JetBrains+Mono:wght@300;400;700&family=Inter:wght@300;400;600;800&family=Pirata+One&display=swap" rel="stylesheet">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.7.0/ethers.umd.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#020617',
+                        obsidiana: '#030305',
+                        oro: '#d4af37',
+                        sunGold: '#f59e0b',
+                        cyanNeon: '#00f3ff',
+                        violetNeon: '#9d4edd',
+                        redNeon: '#FB542B',
+                        emeraldNeon: '#10b981',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mason: ['Cinzel', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        pirate: ['Pirata One', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --oro: #d4af37;
+            --sun-gold: #f59e0b;
+            --obsidiana: #030305;
+            --card-bg: rgba(12, 16, 26, 0.92);
+            --cyan: #00f3ff;
+            --violet: #9d4edd;
+        }
+        body {
+            background-color: var(--obsidiana);
+            color: #f8fafc;
+            font-family: 'Inter', system-ui, sans-serif;
+            overflow-x: hidden;
+        }
+        .sponsor-marquee {
+            width: 100%;
+            background: #000;
+            border-bottom: 1px solid var(--oro);
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 6px 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--oro);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            position: fixed;
+            top: 0;
+            z-index: 70;
+        }
+        .sponsor-marquee span {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 26s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+        .grand-line-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 15%, rgba(212, 175, 55, 0.13) 0%, transparent 60%),
+                        radial-gradient(circle at 85% 80%, rgba(0, 243, 255, 0.08) 0%, transparent 50%),
+                        #030305;
+            pointer-events: none;
+        }
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.88);
+        }
+        .cyan-glow {
+            border-color: rgba(0, 243, 255, 0.45);
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.12);
+        }
+        .timestamp-item {
+            margin-bottom: 18px;
+            padding-left: 16px;
+            border-left: 3px solid var(--sun-gold);
+        }
+        .time-tag {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(0, 243, 255, 0.12);
+            color: var(--cyan);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border: 1px solid rgba(0, 243, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-oro selection:text-navy">
+
+    <div class="sponsor-marquee">
+        <span>MISIÓN SADV41 LIVE • MÉTODO 30X CLASE 4 (MIÉ 16 DIC 2026) • PREGUNTAS EN VIVO A BILBAO • NODO LIVE/30X/IV/ • @StevenDiorOficial // Burunga, Panamá 🇵🇦</span>
+    </div>
+
+    <div class="grand-line-bg"></div>
+
+    <header class="fixed top-[28px] left-0 w-full z-40 bg-black/85 backdrop-blur-xl border-b border-oro/30 px-4 md:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+            <span class="text-2xl">🎚️</span>
+            <div>
+                <h1 class="font-pirate text-xl md:text-2xl tracking-wider text-oro">SADV41 LIVE • MÉTODO 30X [IV]</h1>
+                <p class="text-[9px] text-slate-400 font-mono tracking-widest uppercase">Clase 4 · Mié 16 Dic 2026 • Preguntas en Vivo a Bilbao</p>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 md:gap-3">
+            <a href="../III/" class="bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 font-mono font-bold text-[11px] px-3 py-1.5 rounded-lg transition-all">
+                ← Día 3
+            </a>
+            <a href="https://share.gemini.google/rTC1jZyDmfqR" target="_blank" rel="noopener noreferrer"
+               class="bg-violetNeon/20 hover:bg-violetNeon hover:text-black text-purple-300 border border-violetNeon font-mono font-bold text-[11px] px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5">
+                ✦ Bitácora IA Gemini
+            </a>
+            <button onclick="connectBinance()"
+                    class="bg-oro hover:bg-amber-400 text-navy font-mono font-bold text-[11px] px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5">
+                ⚡ Tesoro Web3
+            </button>
+        </div>
+    </header>
+
+    <main class="pt-32 pb-20 px-4 md:px-8 max-w-5xl mx-auto space-y-8">
+
+        <!-- MÓDULO 0: EL ATRIO -->
+        <section id="el-atrio" class="glass-card cyan-glow p-6 md:p-8 border-t-4 border-t-cyanNeon">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-6 border-b border-slate-800 pb-4">
+                <h2 class="text-lg md:text-xl text-cyanNeon font-mason tracking-widest flex items-center gap-2">
+                    <span>🛡️</span> EL ATRIO • ACCESO & SINCRONIZACIÓN SADV41
+                </h2>
+                <span id="authBadge" class="font-mono text-[10px] px-3 py-1 rounded-full bg-slate-900 text-slate-400 border border-slate-700">
+                    SESIÓN: INVITADO
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="p-5 bg-black/60 border border-slate-800 rounded-xl flex flex-col justify-between hover:border-cyanNeon transition-colors">
+                    <div>
+                        <h3 class="font-mason text-sm font-bold text-white mb-1.5">📡 Identidad Google</h3>
+                        <p class="text-[11px] text-slate-400 font-mono leading-relaxed mb-4">
+                            Verifica tu acceso oficial a la red SADV41 para desbloquear registros de sesión.
+                        </p>
+                    </div>
+                    <div id="userProfileBox" class="hidden mb-3 p-3 bg-cyan-950/30 border border-cyanNeon/40 rounded-lg font-mono text-[11px]">
+                        <p class="text-cyanNeon font-bold" id="userNameDisplay"></p>
+                        <p class="text-slate-400 text-[10px] truncate" id="userEmailDisplay"></p>
+                    </div>
+                    <div id="auth-container" class="flex justify-center w-full overflow-hidden">
+                        <div id="g_id_onload"
+                             data-client_id="328306412185-lumsfeg3eclqq72blifegpog41rk5tl6.apps.googleusercontent.com"
+                             data-callback="handleCredentialResponse"></div>
+                        <div class="g_id_signin" data-type="standard" data-theme="filled_black" data-shape="rectangular" data-size="medium"></div>
+                    </div>
+                </div>
+
+                <div class="p-5 bg-black/60 border border-slate-800 rounded-xl flex flex-col justify-between hover:border-oro transition-colors">
+                    <div>
+                        <h3 class="font-mason text-sm font-bold text-white mb-1.5">🤖 Enlace Web3 & Tesoro</h3>
+                        <p class="text-[11px] text-slate-400 font-mono leading-relaxed mb-3">
+                            Conecta tu billetera EVM (BNB / ETH) al nodo de transmisión en vivo.
+                        </p>
+                    </div>
+                    <div id="walletStatus" class="hidden mb-3 p-2.5 bg-amber-950/30 border border-oro/50 rounded-lg font-mono text-[10px]">
+                        <span class="text-slate-400">Wallet Activa:</span><br>
+                        <span id="walletAddress" class="text-oro font-bold break-all"></span>
+                    </div>
+                    <button onclick="connectBinance()" class="w-full bg-transparent border border-oro text-oro hover:bg-oro hover:text-black font-bold text-xs py-2 px-3 rounded-lg transition-all font-mono cursor-pointer">
+                        Conectar Wallet Web3
+                    </button>
+                </div>
+
+                <div class="p-5 bg-black/60 border border-slate-800 rounded-xl flex flex-col justify-between hover:border-violetNeon transition-colors">
+                    <div>
+                        <h3 class="font-mason text-sm font-bold text-white mb-1.5">🌌 Hilo Compartido Gemini</h3>
+                        <p class="text-[11px] text-slate-400 font-mono leading-relaxed mb-4">
+                            Accede al contexto sincronizado de análisis y despliegue en tiempo real.
+                        </p>
+                    </div>
+                    <a href="https://share.gemini.google/rTC1jZyDmfqR" target="_blank" rel="noopener noreferrer"
+                       class="w-full text-center bg-violetNeon/20 border border-violetNeon text-purple-200 hover:bg-violetNeon hover:text-black font-bold text-xs py-2 px-3 rounded-lg transition-all font-mono block">
+                        Abrir Chat de Gemi ↗
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- MÓDULO 1: PREPARACIÓN CLASE 4 -->
+        <section class="glass-card p-6 md:p-8 border-t-4 border-t-oro">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="inline-block bg-amber-500/15 text-sunGold border border-sunGold px-3 py-1 rounded text-[10px] font-mono font-bold tracking-widest">
+                    NODO PREPARADO • CLASE 4 · MIÉ 16 DIC 2026
+                </span>
+                <span class="font-mono text-xs text-cyanNeon">LIVE/30X/IV/</span>
+            </div>
+
+            <h2 class="text-2xl md:text-3xl font-bold text-white">Preguntas en Vivo a Bilbao</h2>
+            <p class="text-slate-400 text-xs md:text-sm font-mono mt-1 mb-6">
+                Base lista para registrar marcas de tiempo, preguntas en directo y respuestas durante la sesión del miércoles 16 de diciembre de 2026.
+            </p>
+
+            <div class="p-4 rounded-xl bg-black/60 border border-slate-800 font-mono text-xs text-slate-300 space-y-2">
+                <div class="text-oro font-bold">🎯 Ejes de Seguimiento Listos para la Clase 4:</div>
+                <p>• Cierre y ejecución real tras los 5 pilares del Método 30X y los 4 pasos ("Del Sueño al Hecho").</p>
+                <p>• Oferta paquetizada, recurrencia (Fee + Bonos por KPI) y apalancamiento sostenible.</p>
+                <p>• Espacio reservado para las preguntas exactas y respuestas en vivo de la sesión.</p>
+            </div>
+        </section>
+
+        <!-- MÓDULO 2: BITÁCORA EN VIVO & AGENDA 30X -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="md:col-span-2 glass-card p-6 md:p-8">
+                <h2 class="text-lg font-mason text-cyanNeon mb-5 pb-3 border-b border-slate-800 tracking-wider">
+                    📌 BITÁCORA EN VIVO — CLASE 4 (PENDIENTE DE SESIÓN)
+                </h2>
+
+                <div class="timestamp-item">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="time-tag">PRE-SESIÓN • 16 DIC 2026</span>
+                        <strong class="text-white text-sm">Nodo LIVE/30X/IV/ Habilitado</strong>
+                    </div>
+                    <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+                        Estructura inicial creada y sincronizada en GitHub Pages para recibir los apuntes y marcas de tiempo de la transmisión en vivo.
+                    </p>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 md:p-8">
+                <h2 class="text-lg font-mason text-oro mb-5 pb-3 border-b border-slate-800 tracking-wider">
+                    📅 AGENDA MÉTODO 30X
+                </h2>
+                <ul class="space-y-4 text-xs font-mono">
+                    <li class="p-3 rounded-lg bg-amber-500/10 border border-oro/40 text-oro">
+                        <div class="font-bold">✅ CLASE 1 · DOM 13 DIC</div>
+                        <div class="text-slate-200 mt-1">El sistema con el que vendimos 15M USD</div>
+                    </li>
+                    <li class="p-3 rounded-lg bg-cyanNeon/10 border border-cyanNeon/40 text-cyanNeon">
+                        <div class="font-bold">✅ CLASE 2 · LUN 14 DIC</div>
+                        <div class="text-slate-200 mt-1">Cómo armar tu proceso de ventas con IA</div>
+                    </li>
+                    <li class="p-3 rounded-lg bg-emeraldNeon/15 border border-emeraldNeon text-emeraldNeon">
+                        <div class="font-bold">✅ CLASE 3 · MAR 15 DIC</div>
+                        <div class="text-white mt-1">Ejecución: cómo lograr que no se quede en teoría</div>
+                    </li>
+                    <li class="p-3 rounded-lg bg-amber-500/15 border border-oro text-oro shadow-[0_0_15px_rgba(212,175,55,0.2)]">
+                        <div class="font-bold">🔥 CLASE 4 · MIÉ 16 DIC</div>
+                        <div class="text-white mt-1">Preguntas en vivo a Bilbao</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="text-center p-8 border-t border-white/10 font-mono text-[10px] text-slate-400 uppercase bg-black">
+        <p class="text-oro mb-1">SADV41 LIVE • https://thesteef21.github.io/SADV41/LIVE/30X/IV/</p>
+        <p>Logia Pluscuamperfecta • Burunga, Panamá 🇵🇦 • @StevenDiorOficial © 2026</p>
+    </footer>
+
+    <script>
+        function parseJwt(token) {
+            try {
+                const base64Url = token.split('.')[1];
+                const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+                const jsonPayload = decodeURIComponent(window.atob(base64).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+                return JSON.parse(jsonPayload);
+            } catch (e) { return null; }
+        }
+        function handleCredentialResponse(response) {
+            const payload = parseJwt(response.credential);
+            const badge = document.getElementById('authBadge');
+            const profileBox = document.getElementById('userProfileBox');
+            if (payload) {
+                document.getElementById('userNameDisplay').innerText = `✔ ${payload.name}`;
+                document.getElementById('userEmailDisplay').innerText = payload.email;
+                profileBox.classList.remove('hidden');
+                badge.innerText = `VERIFICADO: ${payload.given_name.toUpperCase()}`;
+                badge.className = "font-mono text-[10px] px-3 py-1 rounded-full bg-cyan-950 text-cyanNeon border border-cyanNeon shadow-[0_0_12px_rgba(0,243,255,0.4)]";
+                localStorage.setItem('sadv41_user', JSON.stringify({ name: payload.name, email: payload.email }));
+            }
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedUser = localStorage.getItem('sadv41_user');
+            if (savedUser) {
+                const u = JSON.parse(savedUser);
+                document.getElementById('userNameDisplay').innerText = `✔ ${u.name}`;
+                document.getElementById('userEmailDisplay').innerText = u.email;
+                document.getElementById('userProfileBox').classList.remove('hidden');
+                const badge = document.getElementById('authBadge');
+                badge.innerText = `VERIFICADO: ${u.name.split(' ')[0].toUpperCase()}`;
+                badge.className = "font-mono text-[10px] px-3 py-1 rounded-full bg-cyan-950 text-cyanNeon border border-cyanNeon";
+            }
+        });
+        async function connectBinance() {
+            if (typeof window.ethereum !== 'undefined') {
+                try {
+                    const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+                    document.getElementById('walletAddress').innerText = accounts[0];
+                    document.getElementById('walletStatus').classList.remove('hidden');
+                } catch (e) { console.error(e); }
+            } else {
+                window.open('https://web3.binance.com/en/referral?ref=ORCZSDLK', '_blank');
+            }
+        }
+    </script>
+</body>
+</html>
