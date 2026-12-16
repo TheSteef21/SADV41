@@ -1,0 +1,38 @@
+{
+  "protocolo": "BOCHINCHE_BIEN_CONTAO",
+  "version": "1.0.0-SADV41",
+  "tipo": "protocolo_federativo_informativo_promociones_institucionales",
+  "principios": [
+    "Veracidad antes que ruido: toda promocion o anuncio institucional exige fuente verificable y estado explicito.",
+    "Trazabilidad federativa: cada nodo o canal conserva el identificador de origen, fecha/hora y sello de integridad.",
+    "Claridad publica: separa hechos confirmados, comunicados oficiales en curso y borradores no divulgables."
+  ],
+  "estados_verificacion": {
+    "OFICIAL_CONFIRMADO": "Respaldado por comunicacion institucional directa o fuente primaria verificada.",
+    "EN_VERIFICACION": "Dato reportado en campo o canal secundario; pendiente de validacion formal antes de difundirse como cierre.",
+    "BORRADOR_INTERNO": "En preparacion o revision; bloqueado para publicacion externa."
+  },
+  "esquema_despacho_institucional": {
+    "id_despacho": "string (ej. BBC-2026-001)",
+    "timestamp_iso": "string (ISO-8601)",
+    "nodo_emisor": "string (identificador del canal o unidad federada)",
+    "entidad_o_promocion": "string (institucion, programa, convocatoria o promocion)",
+    "categoria": "PROMOCION_INSTITUCIONAL | CONVOCATORIA | AVISO_SERVICIO | ACTUALIZACION",
+    "estado_verificacion": "OFICIAL_CONFIRMADO | EN_VERIFICACION | BORRADOR_INTERNO",
+    "resumen_hechos": "string (version limpia, directa y sin especulacion)",
+    "fuentes_respaldo": [
+      "string (referencia, enlace o documento verificable)"
+    ],
+    "restricciones_difusion": {
+      "anonimizar_datos_sensibles": true,
+      "prohibido_alterar_cifras_o_fechas": true,
+      "requiere_rectificacion_si_cambia": true
+    }
+  },
+  "reglas_federacion": [
+    "Al recibir un reporte, asignar un id_despacho unico y registrar timestamp_iso.",
+    "Si estado_verificacion es BORRADOR_INTERNO, no emitir boletin publico.",
+    "Si estado_verificacion es EN_VERIFICACION, etiquetar explicitamente como pendiente de confirmacion institucional.",
+    "Si una promocion o convocatoria cambia de fecha, cupo o base legal, emitir un nuevo despacho enlazado al id_despacho anterior en lugar de borrar el historial."
+  ]
+}
