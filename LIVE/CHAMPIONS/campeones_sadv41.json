@@ -1,7 +1,7 @@
 {
   "proyecto": "Campeones Panameños - Misión SADV41",
   "version": "2.0",
-  "ultima_actualizacion": "2026-12-16",
+  "ultima_actualizacion": "2026-12-17",
   "marca": "@sadv41",
   "artista_oficial": "@StevenDiorOficial",
   "portal_artista": "https://thesteef21.github.io/SADV41/Artist.html",
@@ -19,6 +19,15 @@
     "total_monedas": 3396
   },
   "campeones": [
+    {
+      "id": "champ-005",
+      "name": "@StevenDiorOficial x Binance Web3",
+      "category": "Comunidad SADV41",
+      "badge": "Web3 Prediction Home • @sadv41",
+      "message": "Enlace Web3 de Binance integrado en LIVE/CHAMPIONS para @sadv41 y @StevenDiorOficial.",
+      "web3_share_url": "https://app.binance.com/uni-qr/web3-prediction-home?utm_medium=share&url=aHR0cHM6Ly93ZWIzLmJpbmFuY2UuY29tL2FjdGl2aXR5L25iYS1iYWxsZXItc3F1YWQ_ZnJvbT1zaGFyZQ",
+      "fecha_registro": "2026-12-17"
+    },
     {
       "id": "champ-001",
       "name": "Josimar Burker (\"TheCocolin\")",
@@ -65,12 +74,11 @@
     "activo": true,
     "marca": "@sadv41",
     "artista": "@StevenDiorOficial",
-    "portal_artista": "https://thesteef21.github.io/SADV41/Artist.html",
     "contacto": "+507 6936-2166",
     "share_url": "https://app.binance.com/uni-qr/web3-prediction-home?utm_medium=share&url=aHR0cHM6Ly93ZWIzLmJpbmFuY2UuY29tL2FjdGl2aXR5L25iYS1iYWxsZXItc3F1YWQ_ZnJvbT1zaGFyZQ",
     "utm_medium": "share",
     "encoded_url_b64": "aHR0cHM6Ly93ZWIzLmJpbmFuY2UuY29tL2FjdGl2aXR5L25iYS1iYWxsZXItc3F1YWQ_ZnJvbT1zaGFyZQ",
-    "decode_status": "fallback:Non-base64 digit found",
-    "actualizado_utc": "2026-12-17 02:43:09 UTC"
+    "decode_status": "fallback:Only base64 data is allowed",
+    "actualizado_utc": "2026-12-17 02:47:14 UTC"
   }
 }
