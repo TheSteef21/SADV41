@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SADV41 | LIVE CHAMPIONS - Conciertos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #090A0F;
@@ -13,13 +16,7 @@
       --text: #F5F7FA;
       --muted: #9BA3B4;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
@@ -27,38 +24,30 @@
       min-height: 100vh;
       padding: 2rem 1rem;
     }
-
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
+    .container { max-width: 900px; margin: 0 auto; }
+    .top-nav { margin-bottom: 1.25rem; }
+    .btn-home {
+      display: inline-block;
+      color: var(--accent-cyan);
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      letter-spacing: 1px;
+      transition: background 0.2s ease;
     }
-
+    .btn-home:hover { background: rgba(0, 240, 255, 0.12); }
     header {
       text-align: center;
       margin-bottom: 2.5rem;
       border-bottom: 1px solid rgba(0, 240, 255, 0.25);
       padding-bottom: 1.5rem;
     }
-
-    header h1 {
-      font-size: 2rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--text);
-    }
-
-    header p {
-      color: var(--accent-cyan);
-      font-size: 0.9rem;
-      margin-top: 0.5rem;
-      letter-spacing: 1px;
-    }
-
-    .concert-list {
-      display: grid;
-      gap: 1.25rem;
-    }
-
+    header h1 { font-size: 2rem; letter-spacing: 2px; text-transform: uppercase; }
+    header p { color: var(--accent-cyan); font-size: 0.9rem; margin-top: 0.5rem; letter-spacing: 1px; }
+    .concert-list { display: grid; gap: 1.25rem; }
     .concert-card {
       background: var(--card);
       border: 1px solid rgba(255, 30, 66, 0.35);
@@ -71,7 +60,6 @@
       align-items: center;
       gap: 1rem;
     }
-
     .concert-badge {
       display: inline-block;
       background: rgba(255, 30, 66, 0.15);
@@ -83,19 +71,10 @@
       margin-bottom: 0.45rem;
       letter-spacing: 1px;
     }
-
-    .concert-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .concert-meta {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 0.25rem;
-    }
-
+    .concert-title { font-size: 1.25rem; font-weight: 700; }
+    .concert-when { font-size: 0.9rem; color: var(--accent-cyan); margin-top: 0.3rem; font-weight: 600; }
+    .concert-when.pending { color: var(--muted); font-weight: 400; font-style: italic; }
+    .concert-meta { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
     .btn-ticket {
       display: inline-block;
       background: var(--accent-red);
@@ -107,43 +86,78 @@
       border-radius: 6px;
       transition: background 0.2s ease;
     }
-
-    .btn-ticket:hover {
-      background: #e01738;
-    }
+    .btn-ticket:hover { background: #e01738; }
+    footer { text-align: center; color: var(--muted); font-size: 0.75rem; margin-top: 2.5rem; }
   </style>
 </head>
 <body>
   <main class="container">
+    <nav class="top-nav">
+      <a class="btn-home" href="../">← INICIO</a>
+    </nav>
+
     <header>
       <h1>SADV41 • LIVE CHAMPIONS</h1>
-      <p>Registro Oficial de Conciertos (Total: <span id="total-concerts">1</span>)</p>
+      <p>Registro Oficial de Conciertos (Total: <span id="total-concerts">0</span>)</p>
     </header>
 
-    <section class="concert-list" id="concert-list">
-      <!-- CONCIERTO #1 -->
-      <article class="concert-card" data-concert-number="1">
-        <div>
-          <span class="concert-badge">CONCIERTO #1</span>
-          <h2 class="concert-title">Satin Jackets</h2>
-          <p class="concert-meta">Fuente: Ticketmaster NL • ID Evento: 1806144909</p>
-        </div>
-        <a
-          class="btn-ticket"
-          href="https://www.ticketmaster.nl/event/satin-jackets-tickets/1806144909"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Ver entradas
-        </a>
-      </article>
-    </section>
+    <section class="concert-list" id="concert-list"></section>
+
+    <footer>SADV41 · Sinceridad A Disposición Vívida · 4 Evangelios · 1 Cristo</footer>
   </main>
 
   <script>
-    // Mantiene el contador sincronizado automáticamente al agregar nuevas tarjetas
-    const total = document.querySelectorAll('.concert-card').length;
-    document.getElementById('total-concerts').textContent = total;
+    // ================================================
+    // AGREGA NUEVOS CONCIERTOS AQUÍ (uno por línea).
+    // date / venue / city son opcionales: si faltan, la tarjeta dice "por confirmar".
+    // El número (#) y el contador se calculan solos.
+    // ================================================
+    const CONCERTS = [
+      {
+        artist: "Satin Jackets",
+        source: "Ticketmaster NL",
+        eventId: "1806144909",
+        url: "https://www.ticketmaster.nl/event/satin-jackets-tickets/1806144909",
+        date: "",   // ej: "Sáb 20 feb 2027"
+        venue: "",  // ej: "Melkweg"
+        city: ""    // ej: "Ámsterdam"
+      }
+    ];
+
+    const list = document.getElementById('concert-list');
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    CONCERTS.forEach((c, i) => {
+      const card = el('article', 'concert-card');
+      card.dataset.concertNumber = i + 1;
+
+      const info = document.createElement('div');
+      info.appendChild(el('span', 'concert-badge', 'CONCIERTO #' + (i + 1)));
+      info.appendChild(el('h2', 'concert-title', c.artist));
+
+      const where = [c.venue, c.city].filter(Boolean).join(' · ');
+      const when = [c.date, where].filter(Boolean).join(' — ');
+      info.appendChild(el('p', 'concert-when' + (when ? '' : ' pending'), when || 'Fecha y sede por confirmar'));
+
+      info.appendChild(el('p', 'concert-meta', 'Fuente: ' + c.source + (c.eventId ? ' • ID Evento: ' + c.eventId : '')));
+
+      const btn = el('a', 'btn-ticket', 'Ver entradas');
+      btn.href = c.url;
+      btn.target = '_blank';
+      btn.rel = 'noopener noreferrer';
+
+      card.appendChild(info);
+      card.appendChild(btn);
+      list.appendChild(card);
+    });
+
+    document.getElementById('total-concerts').textContent = CONCERTS.length;
   </script>
 </body>
 </html>
