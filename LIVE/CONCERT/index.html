@@ -107,23 +107,9 @@
   </main>
 
   <script>
-    // ================================================
-    // AGREGA NUEVOS CONCIERTOS AQUÍ (uno por línea).
-    // date / venue / city son opcionales: si faltan, la tarjeta dice "por confirmar".
-    // El número (#) y el contador se calculan solos.
-    // ================================================
-    const CONCERTS = [
-      {
-        artist: "Satin Jackets",
-        source: "Ticketmaster NL",
-        eventId: "1806144909",
-        url: "https://www.ticketmaster.nl/event/satin-jackets-tickets/1806144909",
-        date: "",   // ej: "Sáb 20 feb 2027"
-        venue: "",  // ej: "Melkweg"
-        city: ""    // ej: "Ámsterdam"
-      }
-    ];
-
+    // Los conciertos viven en index.json (misma carpeta).
+    // Para agregar uno, añade un objeto al arreglo "conciertos" del JSON.
+    // fecha / sede / ciudad / notas son opcionales.
     const list = document.getElementById('concert-list');
 
     function el(tag, className, text) {
@@ -133,31 +119,42 @@
       return node;
     }
 
-    CONCERTS.forEach((c, i) => {
-      const card = el('article', 'concert-card');
-      card.dataset.concertNumber = i + 1;
+    function render(data) {
+      const concerts = Array.isArray(data.conciertos) ? data.conciertos : [];
+      list.textContent = '';
+      concerts.forEach((c, i) => {
+        const card = el('article', 'concert-card');
+        card.dataset.concertNumber = c.id || (i + 1);
 
-      const info = document.createElement('div');
-      info.appendChild(el('span', 'concert-badge', 'CONCIERTO #' + (i + 1)));
-      info.appendChild(el('h2', 'concert-title', c.artist));
+        const info = document.createElement('div');
+        info.appendChild(el('span', 'concert-badge', 'CONCIERTO #' + (c.id || (i + 1))));
+        info.appendChild(el('h2', 'concert-title', c.artista));
 
-      const where = [c.venue, c.city].filter(Boolean).join(' · ');
-      const when = [c.date, where].filter(Boolean).join(' — ');
-      info.appendChild(el('p', 'concert-when' + (when ? '' : ' pending'), when || 'Fecha y sede por confirmar'));
+        const where = [c.sede, c.ciudad].filter(Boolean).join(' · ');
+        const when = [c.fecha, where].filter(Boolean).join(' — ');
+        info.appendChild(el('p', 'concert-when' + (when ? '' : ' pending'), when || 'Fecha y sede por confirmar'));
 
-      info.appendChild(el('p', 'concert-meta', 'Fuente: ' + c.source + (c.eventId ? ' • ID Evento: ' + c.eventId : '')));
+        info.appendChild(el('p', 'concert-meta', 'Fuente: ' + c.fuente + (c.eventId ? ' • ID Evento: ' + c.eventId : '')));
+        if (c.notas) info.appendChild(el('p', 'concert-meta', c.notas));
 
-      const btn = el('a', 'btn-ticket', 'Ver entradas');
-      btn.href = c.url;
-      btn.target = '_blank';
-      btn.rel = 'noopener noreferrer';
+        const btn = el('a', 'btn-ticket', 'Ver entradas');
+        btn.href = c.url;
+        btn.target = '_blank';
+        btn.rel = 'noopener noreferrer';
 
-      card.appendChild(info);
-      card.appendChild(btn);
-      list.appendChild(card);
-    });
+        card.appendChild(info);
+        card.appendChild(btn);
+        list.appendChild(card);
+      });
+      document.getElementById('total-concerts').textContent = concerts.length;
+    }
 
-    document.getElementById('total-concerts').textContent = CONCERTS.length;
+    fetch('index.json', { cache: 'no-store' })
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(render)
+      .catch(() => {
+        list.appendChild(el('p', 'concert-meta', 'No se pudo cargar index.json (debe estar en la misma carpeta y abrirse desde GitHub Pages, no como archivo local).'));
+      });
   </script>
 </body>
 </html>
