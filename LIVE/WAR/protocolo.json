@@ -2,6 +2,7 @@
   "protocolo": "BOCHINCHE_BIEN_CONTAO",
   "version": "1.0.0-SADV41",
   "tipo": "protocolo_federativo_informativo_promociones_institucionales",
+  "ruta_objetivo": "https://thesteef21.github.io/SADV41/LIVE/WAR",
   "principios": [
     "Veracidad antes que ruido: toda promocion o anuncio institucional exige fuente verificable y estado explicito.",
     "Trazabilidad federativa: cada nodo o canal conserva el identificador de origen, fecha/hora y sello de integridad.",
@@ -34,5 +35,31 @@
     "Si estado_verificacion es BORRADOR_INTERNO, no emitir boletin publico.",
     "Si estado_verificacion es EN_VERIFICACION, etiquetar explicitamente como pendiente de confirmacion institucional.",
     "Si una promocion o convocatoria cambia de fecha, cupo o base legal, emitir un nuevo despacho enlazado al id_despacho anterior en lugar de borrar el historial."
+  ],
+  "despachos_registrados": [
+    {
+      "id_despacho": "BBC-2026-001",
+      "timestamp_iso": "2026-12-17T00:26:00-05:00",
+      "nodo_emisor": "SADV41 / LIVE-WAR (stevendioroficial)",
+      "entidad_o_promocion": "Registro de mensajeria, difusion y restriccion temporal de 6 dias",
+      "categoria": "ACTUALIZACION",
+      "estado_verificacion": "EN_VERIFICACION",
+      "resumen_hechos": "Se documentan 8 capturas con reloj visible a las 12:27, mensaje a las 12:26 A.M. dirigido a BlackRock Inc. citando el 26 de octubre de 2023, hilo con policiadeparama sobre campeonato 4x4 y territorios mencionados, reenvio de publicacion de foxnews sobre G20 MIAMI 2026, aviso de bloqueo de 6 dias para enviar mensajes y estados de error al enviar o enviando en hilos y contactos anonimizados.",
+      "fuentes_respaldo": [
+        "1797485301651.jpeg",
+        "1797485301958.jpeg",
+        "1797485302354.jpeg",
+        "1797485302668.jpeg",
+        "1797485303025.jpeg",
+        "1797485303437.jpeg",
+        "1797485304401.jpeg",
+        "1797485304905.jpeg"
+      ],
+      "restricciones_difusion": {
+        "anonimizar_datos_sensibles": true,
+        "prohibido_alterar_cifras_o_fechas": true,
+        "requiere_rectificacion_si_cambia": true
+      }
+    }
   ]
 }
