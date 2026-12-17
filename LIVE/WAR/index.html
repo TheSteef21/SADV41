@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SADV41 | LIVE/WAR — Bitácora de Evidencia y Estado de Envío</title>
+  <style>
+    :root {
+      --bg: #090a0f;
+      --surface: #11141d;
+      --surface-alt: #171b27;
+      --border: #252c3d;
+      --text: #f5f7fa;
+      --muted: #9aa3b8;
+      --red: #ff1e42;
+      --cyan: #00f0ff;
+      --amber: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--red);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.65rem;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.4rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 0.25rem;
+      color: var(--text);
+    }
+
+    .stat-value.alert {
+      color: var(--red);
+    }
+
+    .stat-value.cyan {
+      color: var(--cyan);
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      color: var(--cyan);
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .event-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .event-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .event-meta {
+      font-size: 0.82rem;
+      color: var(--cyan);
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    blockquote {
+      border-left: 3px solid var(--red);
+      padding-left: 0.9rem;
+      color: var(--text);
+      margin: 0.5rem 0;
+      font-size: 0.95rem;
+    }
+
+    .status-list {
+      list-style: none;
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .status-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.7rem 0.95rem;
+      font-size: 0.9rem;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    .badge-err {
+      color: #fecdd3;
+      background: rgba(255, 30, 66, 0.2);
+      border: 1px solid rgba(255, 30, 66, 0.45);
+    }
+
+    .badge-pend {
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .badge-verif {
+      color: #a5f3fc;
+      background: rgba(0, 240, 255, 0.14);
+      border: 1px solid rgba(0, 240, 255, 0.38);
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 0.75rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="tag">SADV41 • LIVE/WAR • BOCHINCHE_BIEN_CONTAO v1.0.0-SADV41</span>
+      <h1>Registro Operativo de Mensajería y Restricción</h1>
+      <p class="subtitle">
+        Ruta objetivo: <code>https://thesteef21.github.io/SADV41/LIVE/WAR</code> • Cuenta observada: <code>stevendioroficial</code> • Marca de reloj visible: <code>12:27</code> • Despacho: <code>BBC-2026-001</code>
+      </p>
+    </header>
+
+    <div class="grid">
+      <div class="stat">
+        <div class="stat-label">Capturas Auditadas</div>
+        <div class="stat-value cyan">8 registros</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Restricción Mostrada</div>
+        <div class="stat-value alert">6 días sin enviar</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Hora de Mensaje Marcada</div>
+        <div class="stat-value">12:26 A.M.</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Estado del Despacho</div>
+        <div class="stat-value cyan">EN_VERIFICACION</div>
+      </div>
+    </div>
+
+    <section>
+      <h2>1. Cronología y Evidencia Documentada</h2>
+
+      <div class="event-box">
+        <div class="event-meta">Captura 1 • Hilo con policiadeparama (Chat con negocio)</div>
+        <blockquote>
+          "Ésta es la gran victoria: Victoria de Burunga, Cáceres, Arraiján, Panamá Oeste... Y fue en Chiriquí (Catalogado por grandes estudiosos como otro país dentro de un país con su propia producción, ecosistema, economía, flora y fauna extraordinaria)... Por supuesto, un campeón que lleva sangre extranjera pero tan Panameña como en gran nivel de hazaña. Una conexión entre el Sur y el Norte, éste fue el campeonato de 4x4"
+        </blockquote>
+        <p class="note">
+          Incluye reenvío de publicación de <code>foxnews</code> con imagen de líderes mundiales bajo el emblema <code>G20 MIAMI 2026</code> y mensaje marcado a las <strong>12:26 A.M.</strong> dirigido a <code>BlackRock Inc.</code> mencionando el <strong>26 de octubre 2023</strong>.
+        </p>
+      </div>
+
+      <div class="event-box">
+        <div class="event-meta">Captura 1 • Aviso de Restricción en Pantalla</div>
+        <p>
+          Se registra aviso de modo descanso y bloqueo temporal de envío durante <strong>6 días</strong> por presunto incumplimiento de Normas comunitarias en un chat.
+        </p>
+      </div>
+
+      <div class="event-box">
+        <div class="event-meta">Capturas 7 y 8 • Publicación G20 MIAMI 2026 y Alertas Superiores</div>
+        <p>
+          Se observa tarjeta de <code>foxnews</code> (<em>JUST IN: President Trump hosts world leaders at Trump Nati...</em>, 3,680 me gusta, 559 reposteos) junto con notificaciones superiores de error al enviar mensajes.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Estados de Envío Registrados (Anonimizados)</h2>
+      <ul class="status-list">
+        <li class="status-item">
+          <span>Canales / Hilos temáticos visibles (incl. <code>War Department</code> y salas de difusión)</span>
+          <span class="badge badge-err">Error al enviar · ahora</span>
+        </li>
+        <li class="status-item">
+          <span>Cuentas institucionales / públicas listadas en capturas</span>
+          <span class="badge badge-err">Error al enviar · ahora</span>
+        </li>
+        <li class="status-item">
+          <span>Terceros individuales no autorizados en salida pública</span>
+          <span class="badge badge-err">Omitidos por privacidad</span>
+        </li>
+        <li class="status-item">
+          <span>Destinatarios y grupos en cola de transmisión</span>
+          <span class="badge badge-pend">Enviando...</span>
+        </li>
+      </ul>
+      <p class="note">
+        Nota de integridad: Los nombres propios de terceros particulares se omiten intencionalmente en esta vista pública conforme al protocolo de anonimización.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. Trazabilidad del Protocolo y Lagunas Pendientes</h2>
+      <ul class="status-list">
+        <li class="status-item">
+          <span>Despacho activo: <code>BBC-2026-001</code> • Categoría: <code>ACTUALIZACION</code></span>
+          <span class="badge badge-verif">EN_VERIFICACION</span>
+        </li>
+      </ul>
+      <p class="note">
+        Las capturas muestran el estado visual de la interfaz y los errores de envío, pero no detallan el contenido exacto de cada mensaje en cola ni la notificación específica de moderación más allá del aviso de 6 días.
+      </p>
+    </section>
+
+    <footer>
+      SADV41 • Ruta LIVE/WAR • Par JSON + HTML • Trazabilidad Documental en Tres Ejes
+    </footer>
+  </div>
+</body>
+</html>
