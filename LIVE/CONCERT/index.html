@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SADV41 | LIVE CHAMPIONS - Conciertos</title>
+  <style>
+    :root {
+      --bg: #090A0F;
+      --card: #11131C;
+      --accent-red: #FF1E42;
+      --accent-cyan: #00F0FF;
+      --text: #F5F7FA;
+      --muted: #9BA3B4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(0, 240, 255, 0.25);
+      padding-bottom: 1.5rem;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    header p {
+      color: var(--accent-cyan);
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+      letter-spacing: 1px;
+    }
+
+    .concert-list {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .concert-card {
+      background: var(--card);
+      border: 1px solid rgba(255, 30, 66, 0.35);
+      border-left: 4px solid var(--accent-red);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .concert-badge {
+      display: inline-block;
+      background: rgba(255, 30, 66, 0.15);
+      color: var(--accent-red);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      margin-bottom: 0.45rem;
+      letter-spacing: 1px;
+    }
+
+    .concert-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .concert-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .btn-ticket {
+      display: inline-block;
+      background: var(--accent-red);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.7rem 1.2rem;
+      border-radius: 6px;
+      transition: background 0.2s ease;
+    }
+
+    .btn-ticket:hover {
+      background: #e01738;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>SADV41 • LIVE CHAMPIONS</h1>
+      <p>Registro Oficial de Conciertos (Total: <span id="total-concerts">1</span>)</p>
+    </header>
+
+    <section class="concert-list" id="concert-list">
+      <!-- CONCIERTO #1 -->
+      <article class="concert-card" data-concert-number="1">
+        <div>
+          <span class="concert-badge">CONCIERTO #1</span>
+          <h2 class="concert-title">Satin Jackets</h2>
+          <p class="concert-meta">Fuente: Ticketmaster NL • ID Evento: 1806144909</p>
+        </div>
+        <a
+          class="btn-ticket"
+          href="https://www.ticketmaster.nl/event/satin-jackets-tickets/1806144909"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Ver entradas
+        </a>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    // Mantiene el contador sincronizado automáticamente al agregar nuevas tarjetas
+    const total = document.querySelectorAll('.concert-card').length;
+    document.getElementById('total-concerts').textContent = total;
+  </script>
+</body>
+</html>
