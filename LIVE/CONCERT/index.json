@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "titulo": "SADV41 | LIVE CHAMPIONS - Registro Oficial de Conciertos",
+  "actualizado": "2026-12-17",
+  "conciertos": [
+    {
+      "id": 1,
+      "artista": "Satin Jackets",
+      "fuente": "Ticketmaster NL",
+      "eventId": "1806144909",
+      "url": "https://www.ticketmaster.nl/event/satin-jackets-tickets/1806144909",
+      "fecha": "",
+      "sede": "",
+      "ciudad": "",
+      "notas": ""
+    }
+  ]
+}
