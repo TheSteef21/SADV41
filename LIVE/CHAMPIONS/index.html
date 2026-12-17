@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Campeones Panameños 🇵🇦⭐️ | SADV41</title>
+    <title>Campeones Panameños 🇵🇦⭐️ | @sadv41 & @StevenDiorOficial</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter y Orbitron para toques épicos -->
@@ -67,7 +67,7 @@
             box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
         }
 
-        /* Brillo neón estilo "THANK YOU" de la imagen */
+        /* Brillo neón estilo "THANK YOU" */
         .neon-thank-you {
             font-family: 'Orbitron', sans-serif;
             background: linear-gradient(180deg, #ffffff 0%, #e9d5ff 45%, #c084fc 100%);
@@ -86,7 +86,7 @@
             }
         }
 
-        /* Tarjetas flotantes inclinadas (imitan los 4 marcos de la imagen) */
+        /* Tarjetas flotantes inclinadas */
         .live-frame {
             transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.45s ease;
             transform-style: preserve-3d;
@@ -150,27 +150,38 @@
     <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
 
         <!-- BARRA SUPERIOR / BADGE -->
-        <header class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-10">
-            <div class="flex items-center gap-3 glass-card px-4 py-2 rounded-full">
-                <span class="w-2.5 h-2.5 rounded-full bg-red-500 live-dot"></span>
-                <span class="text-xs sm:text-sm font-semibold tracking-wider uppercase text-purple-200">
-                    Misión Oficial • <span class="text-champGold font-bold">SADV41</span>
-                </span>
+        <header class="flex flex-col md:flex-row items-center justify-between gap-4 mb-10">
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <a href="https://thesteef21.github.io/SADV41/Artist.html" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 glass-card px-4 py-2 rounded-full hover:border-champGold/60 transition-all">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-500 live-dot"></span>
+                    <span class="text-xs sm:text-sm font-semibold tracking-wider uppercase text-purple-200">
+                        Marca Oficial • <span class="text-champGold font-bold">@sadv41</span>
+                    </span>
+                </a>
+                <a href="https://thesteef21.github.io/SADV41/Artist.html" target="_blank" rel="noopener noreferrer" class="glass-card px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-neonCyan border border-neonCyan/30 hover:bg-cyan-500/15 transition-all">
+                    🎵 @StevenDiorOficial
+                </a>
             </div>
 
-            <button 
-                id="support-btn-top"
-                onclick="triggerSupport()"
-                class="group relative inline-flex items-center gap-2 px-6 py-2.5 rounded-full font-bold text-sm sm:text-base text-white bg-gradient-to-r from-panamaBlue via-purple-600 to-panamaRed shadow-[0_0_20px_rgba(168,85,247,0.45)] hover:shadow-[0_0_30px_rgba(251,191,36,0.7)] hover:scale-105 active:scale-95 transition-all duration-300 border border-white/25">
-                <span>¡Enviar Apoyo!</span>
-                <span class="text-lg group-hover:animate-bounce">🎁</span>
-            </button>
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+                <a href="https://wa.me/50769362166?text=Hola%20%40StevenDiorOficial%20(%40sadv41)%2C%20quiero%20enviar%20mi%20postulaci%C3%B3n%20para%20Campeones%20Paname%C3%B1os" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full font-bold text-xs sm:text-sm text-emerald-200 bg-emerald-600/20 border border-emerald-400/40 hover:bg-emerald-600/35 transition-all">
+                    <span>📲</span>
+                    <span>6936-2166</span>
+                </a>
+                <button 
+                    id="support-btn-top"
+                    onclick="triggerSupport()"
+                    class="group relative inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-xs sm:text-sm text-white bg-gradient-to-r from-panamaBlue via-purple-600 to-panamaRed shadow-[0_0_20px_rgba(168,85,247,0.45)] hover:shadow-[0_0_30px_rgba(251,191,36,0.7)] hover:scale-105 active:scale-95 transition-all duration-300 border border-white/25">
+                    <span>¡Enviar Apoyo!</span>
+                    <span class="text-base group-hover:animate-bounce">🎁</span>
+                </button>
+            </div>
         </header>
 
         <!-- SECCIÓN HERO -->
         <section class="text-center mb-14 sm:mb-16">
             <div class="inline-block px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs sm:text-sm font-medium text-blue-100 mb-5 backdrop-blur-md">
-                📅 Semana 9 – 15 dic 2026 • Misión SADV41
+                📅 Semana 9 – 15 dic 2026 • Misión <strong class="text-champGold">@sadv41</strong>
             </div>
 
             <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight mb-4 leading-tight">
@@ -180,33 +191,35 @@
                 <span class="inline-block ml-1">🇵🇦⭐️</span>
             </h1>
 
-            <!-- Gran texto THANK YOU estilo la imagen -->
+            <!-- Gran texto THANK YOU -->
             <div class="my-6">
                 <h2 class="neon-thank-you text-5xl sm:text-7xl lg:text-8xl font-black tracking-widest uppercase">
                     THANK YOU
                 </h2>
             </div>
 
-            <!-- Badge / Perfil destacado de @Steven Gómez Serrano y SADV41 -->
+            <!-- Badge / Perfil destacado de @StevenDiorOficial y @sadv41 -->
             <div class="mt-8 flex flex-col items-center justify-center gap-4">
-                <p class="text-xl sm:text-2xl font-bold text-white tracking-wide drop-shadow-[0_0_12px_rgba(255,255,255,0.4)]">
-                    @Steven Gómez Serrano
+                <a href="https://thesteef21.github.io/SADV41/Artist.html" target="_blank" rel="noopener noreferrer" class="group text-xl sm:text-2xl font-bold text-white hover:text-champGold tracking-wide drop-shadow-[0_0_12px_rgba(255,255,255,0.4)] transition-colors">
+                    @StevenDiorOficial <span class="text-neonCyan text-sm font-semibold align-middle">↗ Portal Artista</span>
+                </a>
+                <p class="text-xs sm:text-sm text-slate-300">
+                    Steven Gómez Serrano • Marca Oficial <strong class="text-champGold">@sadv41</strong> • WhatsApp: <a href="https://wa.me/50769362166" target="_blank" rel="noopener noreferrer" class="text-emerald-300 font-bold hover:underline">6936-2166</a>
                 </p>
 
-                <!-- Dos insignias circulares juntas como en la imagen -->
+                <!-- Dos insignias circulares juntas -->
                 <div class="flex items-center justify-center -space-x-4 mt-1">
                     <!-- Insignia SADV41 -->
-                    <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full sadv-ring shadow-[0_0_30px_rgba(168,85,247,0.6)]">
+                    <a href="https://thesteef21.github.io/SADV41/Artist.html" target="_blank" rel="noopener noreferrer" class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full sadv-ring shadow-[0_0_30px_rgba(168,85,247,0.6)] hover:scale-105 transition-transform">
                         <div class="w-full h-full rounded-full bg-[#0a0b1e] flex flex-col items-center justify-center relative overflow-hidden" style="animation: none;">
-                            <!-- Mitad azul y mitad roja sutil estilo bandera -->
                             <div class="absolute inset-0 opacity-40" style="background: linear-gradient(135deg, #005293 0%, #005293 48%, #ffffff 48%, #ffffff 52%, #D21034 52%, #D21034 100%);"></div>
                             <span class="relative z-10 text-champGold text-lg sm:text-xl leading-none mb-0.5">⭐️</span>
                             <span class="relative z-10 font-display font-black text-base sm:text-lg tracking-wider text-white drop-shadow-md">SADV41</span>
-                            <span class="relative z-10 text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-blue-200">PANAMÁ</span>
+                            <span class="relative z-10 text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-blue-200">@sadv41</span>
                         </div>
-                    </div>
+                    </a>
 
-                    <!-- Insignia Campeón (@Steven) -->
+                    <!-- Insignia Campeón (@thecocolinpa) -->
                     <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full p-[3px] bg-gradient-to-tr from-white via-champGold to-panamaRed shadow-[0_0_30px_rgba(251,191,36,0.45)]">
                         <div class="w-full h-full rounded-full bg-gradient-to-b from-slate-100 to-slate-300 flex flex-col items-center justify-center text-slate-900 overflow-hidden relative">
                             <span class="text-3xl sm:text-4xl leading-none">🏆</span>
@@ -283,7 +296,7 @@
                             Registro de Donaciones TikTok — <span class="text-champGold">Apoyo en Vivo</span>
                         </h3>
                         <p class="text-sm text-slate-300 mt-1">
-                            Desglose exacto del respaldo recibido por <strong>@Steven Gómez Serrano</strong> (9 – 15 dic 2026).
+                            Desglose exacto del respaldo recibido por <strong>@StevenDiorOficial</strong> (<strong class="text-champGold">@sadv41</strong>) • 9 – 15 dic 2026.
                         </p>
                     </div>
                     <div class="glass-card px-5 py-3 rounded-2xl border border-champGold/50 text-center shrink-0">
@@ -316,7 +329,7 @@
                         </div>
                         <p class="text-2xl font-black text-white mb-1">+199 <span class="text-xs font-semibold text-purple-200">monedas</span></p>
                         <p class="text-xs text-slate-300">
-                            Regalo en 1 canción original de @Steven Gómez Serrano
+                            Regalo en 1 canción original de @StevenDiorOficial
                         </p>
                     </div>
 
@@ -328,7 +341,7 @@
                         </div>
                         <p class="text-2xl font-black text-white mb-1">+199 <span class="text-xs font-semibold text-purple-200">monedas</span></p>
                         <p class="text-xs text-slate-300">
-                            Regalo en 2da canción original de @Steven Gómez Serrano
+                            Regalo en 2da canción original de @StevenDiorOficial
                         </p>
                     </div>
 
@@ -355,13 +368,13 @@
                         <span class="font-black text-champGold">3,396 monedas totales</span>
                     </div>
                     <div class="text-slate-300 font-medium text-center sm:text-right">
-                        Resumen de captura: <strong class="text-white">3 regalos</strong> • <strong class="text-white">1 día</strong> • <strong class="text-white">0 h 12 min</strong>
+                        Resumen: <strong class="text-white">3 regalos</strong> • <strong class="text-white">1 día</strong> • <strong class="text-white">0 h 12 min</strong>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- FICHA BIOGRÁFICA DESTACADA: JOSIMAR BURKER ("THECOCOLIN") -->
+        <!-- FICHA BIOGRÁFICA DESTACADA: JOSIMAR BURKER ("THECOCOLIN" / @thecocolinpa) -->
         <section id="cocolin-spotlight" class="glass-card rounded-3xl p-6 sm:p-10 mb-16 border border-champGold/40 relative overflow-hidden">
             <div class="absolute -top-24 -right-24 w-72 h-72 bg-neonPurple/20 rounded-full blur-3xl pointer-events-none"></div>
             <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-panamaBlue/25 rounded-full blur-3xl pointer-events-none"></div>
@@ -371,9 +384,9 @@
                 <div class="flex flex-col items-center text-center shrink-0">
                     <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-3xl p-[3px] bg-gradient-to-tr from-panamaBlue via-champGold to-panamaRed shadow-[0_0_35px_rgba(251,191,36,0.4)]">
                         <div class="w-full h-full rounded-[21px] bg-[#090b1e] flex flex-col items-center justify-center px-2">
-                            <span class="text-4xl mb-1">👑</span>
-                            <span class="font-display font-black text-sm sm:text-base tracking-wider text-champGold">THECOCOLIN</span>
-                            <span class="text-[10px] font-bold uppercase tracking-widest text-blue-200 mt-0.5">PANAMÁ 🇵🇦⭐️</span>
+                            <span class="text-4xl mb-1">🥥</span>
+                            <span class="font-display font-black text-xs sm:text-sm tracking-wider text-champGold">THECOCOLIN</span>
+                            <span class="text-[10px] font-bold tracking-widest text-blue-200 mt-0.5">@thecocolinpa</span>
                         </div>
                     </div>
                     <span class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 border border-champGold/40 text-champGold">
@@ -387,11 +400,11 @@
                     </span>
                 </div>
 
-                <!-- Contenido Biográfico -->
+                <!-- Contenido Biográfico + Métricas de TikTok -->
                 <div class="flex-1 text-center lg:text-left">
                     <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-2">
                         <span class="text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-purple-600/30 border border-purple-400/40 text-purple-200">
-                            Perfil Estelar Panameño
+                            Cocolin 🥥🇵🇦 • @thecocolinpa
                         </span>
                         <span class="text-xs font-semibold text-slate-300">
                             Nacido el 19 de enero de 1995 • Panamá
@@ -402,8 +415,24 @@
                         Josimar Alexis Burker Hall <span class="text-champGold">("TheCocolin")</span>
                     </h3>
 
+                    <!-- Métricas Reales del Canal @thecocolinpa -->
+                    <div class="grid grid-cols-3 gap-3 max-w-md mx-auto lg:mx-0 my-4">
+                        <div class="rounded-xl bg-black/40 border border-white/15 py-2.5 px-2 text-center">
+                            <p class="text-base sm:text-lg font-black text-white">85</p>
+                            <p class="text-[10px] uppercase tracking-wider text-slate-400">Siguiendo</p>
+                        </div>
+                        <div class="rounded-xl bg-black/40 border border-champGold/40 py-2.5 px-2 text-center">
+                            <p class="text-base sm:text-lg font-black text-champGold">694,9 mil</p>
+                            <p class="text-[10px] uppercase tracking-wider text-amber-200/80">Seguidores</p>
+                        </div>
+                        <div class="rounded-xl bg-black/40 border border-neonCyan/40 py-2.5 px-2 text-center">
+                            <p class="text-base sm:text-lg font-black text-neonCyan">20,2 mill.</p>
+                            <p class="text-[10px] uppercase tracking-wider text-cyan-200/80">Me gusta</p>
+                        </div>
+                    </div>
+
                     <p class="text-sm sm:text-base text-slate-200 leading-relaxed mb-5">
-                        Mediocampista panameño con trayectoria en <strong>Alianza FC</strong>, <strong>Sporting SM</strong> y campeón de la <strong>LPF Clausura 2019 con CA Independiente</strong>. Reconocido creador de contenido, cantante y figura emblemática de <strong>Calle 7 Panamá</strong> —con pasos por las temporadas <strong>19, 20, 21, 24, 25 y 26</strong>—, donde brilló como <strong>capitán de la Fiebre Amarilla</strong> y se consagró <strong>campeón de la 24.ª temporada</strong>.
+                        Mediocampista panameño con trayectoria en <strong>Alianza FC</strong>, <strong>Sporting SM</strong> y campeón de la <strong>LPF Clausura 2019 con CA Independiente</strong>. Creador de contenido y líder de la <strong>Thecocolinpa CREW</strong> (TikTok e IG: <strong>@thecocolinpa</strong>), cantante y figura emblemática de <strong>Calle 7 Panamá</strong> (temporadas <strong>19, 20, 21, 24, 25 y 26</strong>), donde brilló como <strong>capitán de la Fiebre Amarilla</strong> y se consagró <strong>campeón de la 24.ª temporada</strong>.
                     </p>
 
                     <!-- Hitos Clave en Mini-Píldoras -->
@@ -417,8 +446,8 @@
                             <p class="text-xs text-slate-200">Campeón LPF Clausura 2019 (CAI) • Ex-Alianza FC y Sporting SM.</p>
                         </div>
                         <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5">
-                            <p class="text-[11px] uppercase tracking-wider font-bold text-purple-300 mb-0.5">Música & Redes</p>
-                            <p class="text-xs text-slate-200">Creador de contenido y cantante • Conectando con @Steven Gómez Serrano y SADV41.</p>
+                            <p class="text-[11px] uppercase tracking-wider font-bold text-purple-300 mb-0.5">Crew & @sadv41</p>
+                            <p class="text-xs text-slate-200">Bio: <em>"Dios 🇵🇦"</em> • Thecocolinpa CREW • Respaldando a @StevenDiorOficial.</p>
                         </div>
                     </div>
 
@@ -426,147 +455,54 @@
                         <button 
                             onclick="openBioModal()"
                             class="px-5 py-2.5 rounded-xl font-bold text-sm text-spaceDark bg-gradient-to-r from-champGold to-amber-300 hover:brightness-110 active:scale-95 transition-all shadow-[0_0_20px_rgba(251,191,36,0.35)]">
-                            Ver Ficha Completa & Trayectoria 📋
+                            Ver Ficha Completa 📋
                         </button>
-                        <button 
-                            onclick="filterByCategory('Calle 7'); document.getElementById('salon-campeones').scrollIntoView({ behavior: 'smooth' });"
+                        <a 
+                            href="https://www.tiktok.com/@thecocolinpa" target="_blank" rel="noopener noreferrer"
                             class="px-5 py-2.5 rounded-xl font-bold text-sm text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-all">
-                            Filtrar Hitos de Calle 7 🔥
-                        </button>
+                            Canal @thecocolinpa ↗
+                        </a>
+                        <a 
+                            href="https://thesteef21.github.io/SADV41/Artist.html" target="_blank" rel="noopener noreferrer"
+                            class="px-5 py-2.5 rounded-xl font-bold text-sm text-neonCyan bg-cyan-500/15 hover:bg-cyan-500/25 border border-neonCyan/40 transition-all">
+                            Portal @StevenDiorOficial 🎵
+                        </a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- GALERÍA / MURO DE CAMPEONES (4 MARCOS FLOTANTES) -->
-        <section class="mb-20">
-            <div class="text-center mb-10">
-                <h3 class="text-2xl sm:text-4xl font-black tracking-tight text-white mb-2">
-                    Muro de Momentos <span class="text-neonPurple">LIVE</span> ⚡
-                </h3>
-                <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
-                    Toca cualquiera de los 4 marcos de pantalla dividida para leer el reconocimiento especial de esta semana.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-6 lg:gap-8 items-center py-4 px-2">
-                
-                <!-- Tarjeta 1 -->
-                <div onclick="openModal(0)" class="live-frame tilt-1 cursor-pointer glass-card rounded-3xl overflow-hidden border border-purple-400/30 group">
-                    <div class="bg-black/80 px-3 py-2 flex items-center justify-between border-b border-white/10">
-                        <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-white bg-red-600 px-2 py-0.5 rounded-full">
-                            <span class="w-1.5 h-1.5 rounded-full bg-white live-dot"></span> LIVE
-                        </span>
-                        <span class="text-[11px] font-semibold text-purple-200">#1</span>
-                    </div>
-                    <!-- Simulación de pantalla dividida -->
-                    <div class="grid grid-cols-2 h-44 bg-gradient-to-br from-slate-900 to-purple-950">
-                        <div class="flex flex-col items-center justify-center p-2 border-r border-white/20 bg-gradient-to-b from-blue-900/40 to-black/60">
-                            <span class="text-3xl mb-1">🎙️</span>
-                            <span class="text-[10px] font-bold text-blue-200 text-center">Steven</span>
-                        </div>
-                        <div class="flex flex-col items-center justify-center p-2 bg-gradient-to-b from-purple-900/60 to-black/70">
-                            <span class="text-3xl mb-1">⚔️</span>
-                            <span class="text-[10px] font-bold text-purple-200 text-center">Duelo</span>
-                        </div>
-                    </div>
-                    <div class="p-4 bg-black/70">
-                        <h4 class="font-bold text-base text-white group-hover:text-champGold transition-colors">Duelo Táctico #1</h4>
-                        <p class="text-xs text-slate-300 mt-1">Estrategia y liderazgo en vivo</p>
-                    </div>
-                </div>
-
-                <!-- Tarjeta 2 -->
-                <div onclick="openModal(1)" class="live-frame tilt-2 cursor-pointer glass-card rounded-3xl overflow-hidden border border-blue-400/30 group">
-                    <div class="bg-black/80 px-3 py-2 flex items-center justify-between border-b border-white/10">
-                        <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-white bg-red-600 px-2 py-0.5 rounded-full">
-                            <span class="w-1.5 h-1.5 rounded-full bg-white live-dot"></span> LIVE
-                        </span>
-                        <span class="text-[11px] font-semibold text-blue-200">#2</span>
-                    </div>
-                    <div class="grid grid-cols-2 h-44">
-                        <div class="flex flex-col items-center justify-center p-2 border-r border-white/20 bg-gradient-to-b from-panamaBlue/50 to-black/70">
-                            <span class="text-3xl mb-1">🇵🇦</span>
-                            <span class="text-[10px] font-bold text-white text-center">SADV41</span>
-                        </div>
-                        <div class="flex flex-col items-center justify-center p-2 bg-gradient-to-b from-amber-500/40 to-black/70">
-                            <span class="text-3xl mb-1">🌟</span>
-                            <span class="text-[10px] font-bold text-amber-200 text-center">Invitada</span>
-                        </div>
-                    </div>
-                    <div class="p-4 bg-black/70">
-                        <h4 class="font-bold text-base text-white group-hover:text-champGold transition-colors">Conexión Panamá #2</h4>
-                        <p class="text-xs text-slate-300 mt-1">Uniendo corazones de todo el país</p>
-                    </div>
-                </div>
-
-                <!-- Tarjeta 3 -->
-                <div onclick="openModal(2)" class="live-frame tilt-3 cursor-pointer glass-card rounded-3xl overflow-hidden border border-pink-400/30 group">
-                    <div class="bg-black/80 px-3 py-2 flex items-center justify-between border-b border-white/10">
-                        <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-white bg-red-600 px-2 py-0.5 rounded-full">
-                            <span class="w-1.5 h-1.5 rounded-full bg-white live-dot"></span> LIVE
-                        </span>
-                        <span class="text-[11px] font-semibold text-pink-200">#3</span>
-                    </div>
-                    <div class="grid grid-cols-2 h-44">
-                        <div class="flex flex-col items-center justify-center p-2 border-r border-white/20 bg-gradient-to-b from-indigo-900/50 to-black/70">
-                            <span class="text-3xl mb-1">🔥</span>
-                            <span class="text-[10px] font-bold text-indigo-200 text-center">Estilo</span>
-                        </div>
-                        <div class="flex flex-col items-center justify-center p-2 bg-gradient-to-b from-panamaRed/50 to-black/70">
-                            <span class="text-3xl mb-1">🌺</span>
-                            <span class="text-[10px] font-bold text-rose-200 text-center">Energía</span>
-                        </div>
-                    </div>
-                    <div class="p-4 bg-black/70">
-                        <h4 class="font-bold text-base text-white group-hover:text-champGold transition-colors">Energía & Estilo #3</h4>
-                        <p class="text-xs text-slate-300 mt-1">La mejor vibra de la transmisión</p>
-                    </div>
-                </div>
-
-                <!-- Tarjeta 4 -->
-                <div onclick="openModal(3)" class="live-frame tilt-4 cursor-pointer glass-card rounded-3xl overflow-hidden border border-champGold/30 group">
-                    <div class="bg-black/80 px-3 py-2 flex items-center justify-between border-b border-white/10">
-                        <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-white bg-red-600 px-2 py-0.5 rounded-full">
-                            <span class="w-1.5 h-1.5 rounded-full bg-white live-dot"></span> LIVE
-                        </span>
-                        <span class="text-[11px] font-semibold text-amber-200">#4</span>
-                    </div>
-                    <div class="grid grid-cols-2 h-44">
-                        <div class="flex flex-col items-center justify-center p-2 border-r border-white/20 bg-gradient-to-b from-emerald-900/50 to-black/70">
-                            <span class="text-3xl mb-1">🎧</span>
-                            <span class="text-[10px] font-bold text-emerald-200 text-center">Equipo</span>
-                        </div>
-                        <div class="flex flex-col items-center justify-center p-2 bg-gradient-to-b from-amber-600/40 to-black/70">
-                            <span class="text-3xl mb-1">🤝</span>
-                            <span class="text-[10px] font-bold text-amber-200 text-center">Respaldo</span>
-                        </div>
-                    </div>
-                    <div class="p-4 bg-black/70">
-                        <h4 class="font-bold text-base text-white group-hover:text-champGold transition-colors">Respaldo Real #4</h4>
-                        <p class="text-xs text-slate-300 mt-1">Lealtad firme en cada batalla</p>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- PODIO / SALÓN DE CAMPEONES PANAMEÑOS (LOCALSTORAGE + FILTROS) -->
+        <!-- PODIO / SALÓN DE CAMPEONES PANAMEÑOS (JSON AUTOALIMENTABLE + LOCALSTORAGE + FILTROS) -->
         <section id="salon-campeones" class="glass-card rounded-3xl p-6 sm:p-10 mb-16 border border-white/15">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
                 <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-neonCyan/15 border border-neonCyan/40 text-neonCyan mb-2">
+                        <span>💾</span> Base JSON Autoalimentable (`campeones_sadv41.json`)
+                    </div>
                     <h3 class="text-2xl sm:text-3xl font-black text-white flex items-center gap-2">
                         <span>🏆</span> Salón de Campeones Panameños
                     </h3>
                     <p class="text-sm text-slate-300 mt-1">
-                        Explora los hitos de <strong>Josimar Burker ("TheCocolin")</strong> y la comunidad <strong>SADV41</strong>, o nomina a tu campeón. ¡Se guarda automáticamente en tu navegador!
+                        Cada nuevo campeón que agregas se guarda automáticamente en el JSON local. Puedes descargar el archivo actualizado o enviarlo por WhatsApp al <strong class="text-emerald-300">6936-2166</strong> / <strong class="text-champGold">@StevenDiorOficial</strong>.
                     </p>
                 </div>
-                <button 
-                    onclick="clearDedications()" 
-                    class="text-xs text-slate-400 hover:text-red-300 transition-colors self-start md:self-auto underline underline-offset-4">
-                    Restaurar lista inicial
-                </button>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button 
+                        onclick="downloadJSON()" 
+                        class="px-4 py-2 rounded-xl text-xs font-bold text-spaceDark bg-gradient-to-r from-neonCyan to-cyan-300 hover:brightness-110 transition-all shadow-[0_0_15px_rgba(0,229,255,0.3)]">
+                        ⬇ Descargar .JSON
+                    </button>
+                    <button 
+                        onclick="sendJSONToWhatsApp()" 
+                        class="px-4 py-2 rounded-xl text-xs font-bold text-emerald-100 bg-emerald-600/30 border border-emerald-400/50 hover:bg-emerald-600/50 transition-all">
+                        📲 Enviar al 6936-2166
+                    </button>
+                    <button 
+                        onclick="clearDedications()" 
+                        class="text-xs text-slate-400 hover:text-red-300 transition-colors px-2 underline underline-offset-4">
+                        Restaurar
+                    </button>
+                </div>
             </div>
 
             <!-- Pestañas / Filtros de Categoría -->
@@ -581,7 +517,7 @@
                     Fútbol LPF ⚽
                 </button>
                 <button type="button" data-filter="Comunidad SADV41" onclick="filterByCategory('Comunidad SADV41')" class="filter-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all bg-white/10 text-slate-200 hover:bg-white/20 border border-white/15">
-                    Comunidad SADV41 ⭐
+                    Comunidad @sadv41 ⭐
                 </button>
             </div>
 
@@ -593,7 +529,7 @@
                         type="text" 
                         id="champ-name" 
                         required
-                        placeholder="Ej: @TuNombrePTY o TheCocolin"
+                        placeholder="Ej: @TuNombrePTY o @thecocolinpa"
                         class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-neonPurple">
                 </div>
                 <div>
@@ -601,7 +537,7 @@
                     <select 
                         id="champ-category"
                         class="w-full px-4 py-2.5 rounded-xl bg-[#11142a] border border-white/20 text-white text-sm focus:outline-none focus:ring-2 focus:ring-neonPurple">
-                        <option value="Comunidad SADV41">Comunidad SADV41 ⭐</option>
+                        <option value="Comunidad SADV41">Comunidad @sadv41 ⭐</option>
                         <option value="Calle 7">Calle 7 🔥</option>
                         <option value="Fútbol LPF">Fútbol LPF ⚽</option>
                     </select>
@@ -626,24 +562,39 @@
                         <button 
                             type="submit"
                             class="px-6 py-2.5 rounded-xl font-bold text-sm text-spaceDark bg-gradient-to-r from-champGold to-amber-300 hover:brightness-110 active:scale-95 transition-all shadow-[0_0_20px_rgba(251,191,36,0.4)] whitespace-nowrap">
-                            + Agregar Campeón
+                            + Agregar al JSON
                         </button>
                     </div>
                 </div>
             </form>
 
             <!-- Grid de tarjetas de campeones -->
-            <div id="champions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div id="champions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-8">
                 <!-- Generado dinámicamente por JS -->
             </div>
+
+            <!-- Visor en vivo del JSON autoalimentable -->
+            <details class="rounded-2xl bg-black/50 border border-white/15 overflow-hidden">
+                <summary class="cursor-pointer px-4 py-3 text-xs sm:text-sm font-bold text-neonCyan hover:bg-white/5 transition-colors flex items-center justify-between">
+                    <span>📄 Ver / Copiar JSON en tiempo real (campeones_sadv41.json)</span>
+                    <button type="button" onclick="event.stopPropagation(); copyJSON();" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs">Copiar JSON</button>
+                </summary>
+                <pre id="json-preview" class="p-4 text-[11px] sm:text-xs text-emerald-300 overflow-x-auto max-h-72 font-mono border-t border-white/10"></pre>
+            </details>
         </section>
 
         <!-- BOTÓN FINAL DE APOYO -->
-        <div class="text-center mb-14">
+        <div class="text-center mb-14 flex flex-wrap items-center justify-center gap-4">
+            <a 
+                href="https://thesteef21.github.io/SADV41/Artist.html" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-3 px-7 py-4 rounded-full font-black text-base text-white bg-white/10 hover:bg-white/20 border border-neonCyan/40 hover:scale-105 transition-all">
+                <span>Visitar @StevenDiorOficial</span>
+                <span class="text-xl">🎵</span>
+            </a>
             <button 
                 onclick="triggerSupport()"
-                class="inline-flex items-center gap-3 px-8 py-4 rounded-full font-black text-lg text-white bg-gradient-to-r from-panamaBlue via-purple-600 to-panamaRed shadow-[0_0_30px_rgba(168,85,247,0.5)] hover:shadow-[0_0_45px_rgba(251,191,36,0.75)] hover:scale-105 active:scale-95 transition-all border border-white/30">
-                <span>¡Enviar Apoyo a SADV41!</span>
+                class="inline-flex items-center gap-3 px-8 py-4 rounded-full font-black text-base sm:text-lg text-white bg-gradient-to-r from-panamaBlue via-purple-600 to-panamaRed shadow-[0_0_30px_rgba(168,85,247,0.5)] hover:shadow-[0_0_45px_rgba(251,191,36,0.75)] hover:scale-105 active:scale-95 transition-all border border-white/30">
+                <span>¡Enviar Apoyo a @sadv41!</span>
                 <span class="text-2xl">🎁</span>
             </button>
         </div>
@@ -651,10 +602,10 @@
         <!-- FOOTER -->
         <footer class="border-t border-white/10 pt-8 pb-6 text-center">
             <p class="font-display font-bold text-base sm:text-lg tracking-wider text-white mb-2">
-                SADV41 & TheCocolin • Orgullo Panameño 🇵🇦⭐️
+                <a href="https://thesteef21.github.io/SADV41/Artist.html" target="_blank" rel="noopener noreferrer" class="hover:text-champGold transition-colors">@sadv41</a> & @thecocolinpa • Orgullo Panameño 🇵🇦⭐️
             </p>
             <p class="text-xs text-slate-400">
-                Reconocimiento especial para @Steven Gómez Serrano y Josimar Burker • Semana 9 – 15 dic 2026
+                Portal Oficial de <a href="https://thesteef21.github.io/SADV41/Artist.html" target="_blank" rel="noopener noreferrer" class="text-neonCyan hover:underline">@StevenDiorOficial</a> • Contacto / Envíos: <a href="https://wa.me/50769362166" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:underline">6936-2166</a> • Semana 9 – 15 dic 2026
             </p>
         </footer>
     </div>
@@ -671,17 +622,17 @@
 
             <div class="flex flex-col sm:flex-row sm:items-center gap-4 mb-5">
                 <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-panamaBlue via-champGold to-panamaRed flex items-center justify-center text-3xl shrink-0 shadow-lg">
-                    👑
+                    🥥
                 </div>
                 <div>
                     <span class="inline-block px-3 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-500/25 border border-champGold/40 text-champGold mb-1">
-                        Ficha Biográfica Oficial • Panamá 🇵🇦⭐️
+                        Ficha Biográfica Oficial • @thecocolinpa 🇵🇦
                     </span>
                     <h4 class="text-2xl font-black text-white">
                         Josimar Alexis Burker Hall ("TheCocolin")
                     </h4>
                     <p class="text-xs text-slate-300">
-                        Nacimiento: 19 de enero de 1995 • Mediocampista • Calle 7 • Música & Redes
+                        694,9 mil seguidores • 20,2 mill. Me gusta • IG: @thecocolinpa
                     </p>
                 </div>
             </div>
@@ -690,21 +641,21 @@
                 <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
                     <h5 class="font-bold text-champGold mb-1">🔥 Calle 7 Panamá — Capitanía & Título de la 24.ª Temporada</h5>
                     <p>
-                        Figura destacada con participaciones en las temporadas <strong>19, 20, 21, 24, 25 y 26</strong>. Asumió la capitanía de la <strong>Fiebre Amarilla</strong> con el objetivo de llevar a su escuadra a la Etapa Verde y se consagró <strong>campeón de la 24.ª temporada</strong>.
+                        Figura destacada con participaciones en las temporadas <strong>19, 20, 21, 24, 25 y 26</strong>. Asumió la capitanía de la <strong>Fiebre Amarilla</strong> y se consagró <strong>campeón de la 24.ª temporada</strong>.
                     </p>
                 </div>
 
                 <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
                     <h5 class="font-bold text-blue-300 mb-1">⚽ Fútbol Profesional — LPF Clausura 2019</h5>
                     <p>
-                        Mediocampista con recorrido en <strong>Alianza FC</strong> y <strong>Sporting SM</strong>, que regresó tras superar adversidades para coronarse <strong>campeón del Torneo Clausura 2019 de la LPF con el Club Atlético Independiente (CAI)</strong>.
+                        Mediocampista con recorrido en <strong>Alianza FC</strong> y <strong>Sporting SM</strong>, campeón del <strong>Torneo Clausura 2019 de la LPF con el Club Atlético Independiente (CAI)</strong>.
                     </p>
                 </div>
 
                 <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
-                    <h5 class="font-bold text-purple-300 mb-1">🎙️ Creador de Contenido, Cantante & Conexión SADV41</h5>
+                    <h5 class="font-bold text-purple-300 mb-1">🎙️ Creador de Contenido, Cantante & Conexión @sadv41</h5>
                     <p>
-                        Conocido como <strong>@thecocolin</strong>, combina música, humor y transmisiones en vivo con el respaldo y la fraternidad de la comunidad <strong>SADV41</strong> y el homenaje a <strong>@Steven Gómez Serrano</strong> (9 – 15 dic 2026).
+                        Líder de <strong>Thecocolinpa CREW</strong>, combinando música, humor y transmisiones en vivo junto a la comunidad <strong>@sadv41</strong> y <strong>@StevenDiorOficial</strong> (9 – 15 dic 2026).
                     </p>
                 </div>
             </div>
@@ -724,36 +675,10 @@
         </div>
     </div>
 
-    <!-- MODAL DE RECONOCIMIENTO PARA LAS 4 TARJETAS -->
-    <div id="moment-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-        <div class="glass-card rounded-3xl max-w-md w-full p-6 sm:p-8 border border-champGold/50 relative transform transition-all scale-95 opacity-0" id="modal-box">
-            <button 
-                onclick="closeModal()"
-                class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-lg transition-colors">
-                ✕
-            </button>
-            <div id="modal-icon" class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-panamaBlue to-neonPurple flex items-center justify-center text-3xl mb-4 shadow-lg">
-                ⭐
-            </div>
-            <span id="modal-badge" class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-red-600/80 text-white mb-2">
-                LIVE • Momento Destacado
-            </span>
-            <h4 id="modal-title" class="text-2xl font-black text-white mb-3">Título</h4>
-            <p id="modal-desc" class="text-slate-200 text-sm sm:text-base leading-relaxed mb-6">
-                Descripción
-            </p>
-            <button 
-                onclick="closeModal(); triggerSupport();"
-                class="w-full py-3 rounded-xl font-bold text-sm text-spaceDark bg-gradient-to-r from-champGold to-amber-300 hover:brightness-110 transition-all">
-                ¡Celebrar con un regalo! 🎁
-            </button>
-        </div>
-    </div>
-
     <!-- TOAST DE NOTIFICACIÓN -->
     <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
         <div class="glass-card px-5 py-3 rounded-full border border-champGold/60 text-sm font-bold text-champGold shadow-[0_0_25px_rgba(251,191,36,0.4)] whitespace-nowrap">
-            ¡Apoyo enviado! Gracias por sumar a SADV41 🇵🇦⭐️
+            ¡Apoyo enviado! Gracias por sumar a @sadv41 🇵🇦⭐️
         </div>
     </div>
 
@@ -773,7 +698,6 @@
         window.addEventListener('resize', resizeCanvas);
         resizeCanvas();
 
-        // Crear estrellas de fondo
         for (let i = 0; i < 140; i++) {
             stars.push({
                 x: Math.random() * canvas.width,
@@ -784,8 +708,7 @@
             });
         }
 
-        // Colores de confeti (Bandera de Panamá + Dorado + Púrpura Neón)
-        const confettiColors = ['#fbbf24', '#a855f7', '#005293', '#D21034', '#ffffff'];
+        const confettiColors = ['#fbbf24', '#a855f7', '#005293', '#D21034', '#ffffff', '#00E5FF'];
 
         function launchConfetti(amount = 65) {
             const originX = canvas.width / 2;
@@ -825,8 +748,6 @@
 
         function animateCanvas() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            // Estrellas parpadeantes
             stars.forEach(s => {
                 s.alpha += s.speed;
                 if (s.alpha > 1 || s.alpha < 0.1) s.speed *= -1;
@@ -836,12 +757,11 @@
                 ctx.fill();
             });
 
-            // Confeti / estrellas de apoyo
             for (let i = confetti.length - 1; i >= 0; i--) {
                 const c = confetti[i];
                 c.x += c.vx;
                 c.y += c.vy;
-                c.vy += 0.22; // gravedad
+                c.vy += 0.22;
                 c.alpha -= 0.012;
                 c.rotation += c.rotSpeed;
 
@@ -862,7 +782,6 @@
                     ctx.restore();
                 }
             }
-
             requestAnimationFrame(animateCanvas);
         }
 
@@ -879,7 +798,6 @@
             function update(currentTime) {
                 const elapsed = currentTime - startTime;
                 const progress = Math.min(elapsed / duration, 1);
-                // Ease out cubic
                 const ease = 1 - Math.pow(1 - progress, 3);
                 const val = Math.floor(start + (target - start) * ease);
                 el.textContent = useFormat ? val.toLocaleString('en-US') : val;
@@ -897,7 +815,7 @@
             localStorage.setItem('sadv41_gifts', currentGifts);
             document.getElementById('stat-gifts').textContent = currentGifts;
             launchConfetti(70);
-            showToast('¡Apoyo enviado! Regalos totales: ' + currentGifts + ' 🎁🇵🇦');
+            showToast('¡Apoyo enviado a @sadv41! Regalos totales: ' + currentGifts + ' 🎁🇵🇦');
         }
 
         let toastTimer;
@@ -912,70 +830,7 @@
         }
 
         /* =========================================================
-           3. MODAL DE LOS 4 MOMENTOS LIVE
-        ========================================================= */
-        const momentsData = [
-            {
-                icon: '⚔️',
-                badge: 'LIVE • Duelo Táctico #1',
-                title: 'Duelo Táctico #1',
-                desc: '¡Gran demostración de enfoque y liderazgo! @Steven Gómez Serrano mantuvo a toda la comunidad conectada y lista para cada reto en vivo.'
-            },
-            {
-                icon: '🇵🇦',
-                badge: 'LIVE • Conexión Panamá #2',
-                title: 'Conexión Panamá #2',
-                desc: 'Más allá de la pantalla, esta transmisión unió voces y sonrisas con el verdadero orgullo panameño. ¡Gracias por representar a SADV41!'
-            },
-            {
-                icon: '🔥',
-                badge: 'LIVE • Energía & Estilo #3',
-                title: 'Energía & Estilo #3',
-                desc: 'Autenticidad, carisma y la mejor vibra en cada minuto de la semana del 9 al 15 de diciembre de 2026.'
-            },
-            {
-                icon: '🤝',
-                badge: 'LIVE • Respaldo Real #4',
-                title: 'Respaldo Real #4',
-                desc: 'Un campeón nunca camina solo. Este reconocimiento celebra la lealtad y el apoyo firme de todo el equipo en cada batalla.'
-            }
-        ];
-
-        function openModal(index) {
-            const data = momentsData[index];
-            document.getElementById('modal-icon').textContent = data.icon;
-            document.getElementById('modal-badge').textContent = data.badge;
-            document.getElementById('modal-title').textContent = data.title;
-            document.getElementById('modal-desc').textContent = data.desc;
-
-            const modal = document.getElementById('moment-modal');
-            const box = document.getElementById('modal-box');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            setTimeout(() => {
-                box.classList.remove('scale-95', 'opacity-0');
-                box.classList.add('scale-100', 'opacity-100');
-            }, 10);
-        }
-
-        function closeModal() {
-            const modal = document.getElementById('moment-modal');
-            const box = document.getElementById('modal-box');
-            box.classList.remove('scale-100', 'opacity-100');
-            box.classList.add('scale-95', 'opacity-0');
-            setTimeout(() => {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }, 200);
-        }
-
-        // Cerrar modal al hacer clic fuera de la caja
-        document.getElementById('moment-modal').addEventListener('click', (e) => {
-            if (e.target.id === 'moment-modal') closeModal();
-        });
-
-        /* =========================================================
-           3B. MODAL EXPANDIDO DE JOSIMAR BURKER ("THECOCOLIN")
+           3. MODAL EXPANDIDO DE JOSIMAR BURKER ("THECOCOLIN")
         ========================================================= */
         function openBioModal() {
             const modal = document.getElementById('bio-modal');
@@ -1004,44 +859,114 @@
         });
 
         /* =========================================================
-           4. SALÓN DE CAMPEONES (LOCALSTORAGE + FILTROS)
+           4. SALÓN DE CAMPEONES (JSON AUTOALIMENTABLE + LOCALSTORAGE)
         ========================================================= */
         let activeCategoryFilter = 'Todos';
 
         const defaultChampions = [
             {
+                id: 'champ-001',
                 name: 'Josimar Burker ("TheCocolin")',
+                handle: '@thecocolinpa',
                 category: 'Calle 7',
                 badge: 'Campeón Temp. 24 • Capitán Fiebre Amarilla',
-                message: 'Liderazgo en la Fiebre Amarilla, presencia en las temporadas 19, 20, 21, 24, 25 y 26, y corona de campeón en la 24.ª temporada de Calle 7 Panamá.'
+                message: 'Liderazgo en la Fiebre Amarilla, presencia en las temporadas 19, 20, 21, 24, 25 y 26, y corona de campeón en la 24.ª temporada de Calle 7 Panamá.',
+                fecha_registro: '2026-12-16'
             },
             {
+                id: 'champ-002',
                 name: 'Josimar Burker — LPF Clausura 2019',
+                handle: '@thecocolinpa',
                 category: 'Fútbol LPF',
                 badge: 'Campeón LPF con CAI • Ex-Alianza & Sporting',
-                message: 'Superación, disciplina y gloria en la Liga Panameña de Fútbol coronándose campeón del Torneo Clausura 2019 con CA Independiente.'
+                message: 'Superación, disciplina y gloria en la Liga Panameña de Fútbol coronándose campeón del Torneo Clausura 2019 con CA Independiente.',
+                fecha_registro: '2026-12-16'
             },
             {
-                name: '@Steven Gómez Serrano',
+                id: 'champ-003',
+                name: '@StevenDiorOficial (Steven Gómez Serrano)',
+                handle: '@StevenDiorOficial',
                 category: 'Comunidad SADV41',
-                badge: 'MVP de la Semana • 9–15 Dic 2026',
-                message: 'Gracias por tu tiempo, energía y por llevar en alto la bandera de SADV41. ¡Campeón indiscutible!'
+                badge: 'Artista Oficial @sadv41 • 9–15 Dic 2026',
+                message: 'Gracias por tu tiempo, música y por llevar en alto la bandera de @sadv41. ¡Respaldo en vivo: 3,396 monedas TikTok!',
+                fecha_registro: '2026-12-16'
             },
             {
-                name: 'Equipo SADV41 & TheCocolin',
+                id: 'champ-004',
+                name: 'Equipo @sadv41 & @thecocolinpa',
+                handle: '@sadv41',
                 category: 'Comunidad SADV41',
                 badge: 'Respaldo Real • Música & Redes 🇵🇦',
-                message: 'Uniendo la música, el contenido en vivo y el orgullo panameño con la comunidad SADV41.'
+                message: 'Uniendo la música de @StevenDiorOficial, el contenido en vivo de @thecocolinpa y el orgullo panameño.',
+                fecha_registro: '2026-12-16'
             }
         ];
 
+        function buildJSONPayload(list) {
+            return {
+                proyecto: 'Campeones Panameños - Misión @sadv41',
+                marca: '@sadv41',
+                artista_oficial: '@StevenDiorOficial',
+                portal_artista: 'https://thesteef21.github.io/SADV41/Artist.html',
+                contacto_whatsapp: '+507 6936-2166',
+                ultima_actualizacion: new Date().toISOString().split('T')[0],
+                total_campeones: list.length,
+                campeones: list
+            };
+        }
+
         function getChampions() {
             try {
-                const stored = localStorage.getItem('sadv41_champions_v2');
+                const stored = localStorage.getItem('sadv41_champions_json_v3');
                 return stored ? JSON.parse(stored) : defaultChampions;
             } catch {
                 return defaultChampions;
             }
+        }
+
+        function updateJSONPreview(list) {
+            const preview = document.getElementById('json-preview');
+            if (preview) {
+                preview.textContent = JSON.stringify(buildJSONPayload(list), null, 2);
+            }
+        }
+
+        function downloadJSON() {
+            const payload = buildJSONPayload(getChampions());
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'campeones_sadv41.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('campeones_sadv41.json descargado ⬇');
+        }
+
+        function copyJSON() {
+            const text = JSON.stringify(buildJSONPayload(getChampions()), null, 2);
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('JSON copiado al portapapeles 📋');
+            }).catch(() => {
+                showToast('No se pudo copiar automáticamente.');
+            });
+        }
+
+        function sendJSONToWhatsApp() {
+            const list = getChampions();
+            const latest = list[0];
+            const msg = `Hola @StevenDiorOficial (@sadv41) 🇵🇦⭐️
+Envío registro actualizado de Campeones Panameños:
+
+🏆 Último campeón: ${latest.name}
+📂 Categoría: ${latest.category}
+🎖 Distinción: ${latest.badge || 'Destacado'}
+💬 Mensaje: "${latest.message}"
+
+Total registrados en JSON: ${list.length}`;
+            window.open(`https://wa.me/50769362166?text=${encodeURIComponent(msg)}`, '_blank');
         }
 
         function filterByCategory(category) {
@@ -1061,6 +986,8 @@
         function renderChampions() {
             const grid = document.getElementById('champions-grid');
             const list = getChampions();
+            updateJSONPreview(list);
+
             const filteredList = activeCategoryFilter === 'Todos'
                 ? list
                 : list.filter(champ => champ.category === activeCategoryFilter);
@@ -1115,18 +1042,20 @@
             const badgeInput = document.getElementById('champ-badge');
             const messageInput = document.getElementById('champ-message');
 
+            const list = getChampions();
             const newChamp = {
+                id: 'champ-' + String(list.length + 1).padStart(3, '0'),
                 name: nameInput.value.trim(),
                 category: categoryInput.value,
                 badge: badgeInput.value.trim() || 'Campeón Destacado • 🇵🇦',
-                message: messageInput.value.trim()
+                message: messageInput.value.trim(),
+                fecha_registro: new Date().toISOString().split('T')[0]
             };
 
             if (!newChamp.name || !newChamp.message) return;
 
-            const list = getChampions();
             list.unshift(newChamp);
-            localStorage.setItem('sadv41_champions_v2', JSON.stringify(list));
+            localStorage.setItem('sadv41_champions_json_v3', JSON.stringify(list));
 
             nameInput.value = '';
             badgeInput.value = '';
@@ -1139,13 +1068,13 @@
             }
 
             launchConfetti(45);
-            showToast('¡Nuevo campeón agregado al Salón SADV41! 🏆');
+            showToast('¡Campeón guardado en JSON! Envía al 6936-2166 si deseas 🏆');
         });
 
         function clearDedications() {
-            localStorage.removeItem('sadv41_champions_v2');
+            localStorage.removeItem('sadv41_champions_json_v3');
             filterByCategory('Todos');
-            showToast('Lista restaurada a los campeones iniciales.');
+            showToast('JSON restaurado a los campeones iniciales.');
         }
 
         /* =========================================================
