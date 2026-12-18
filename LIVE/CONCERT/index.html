@@ -88,6 +88,50 @@
     }
     .btn-ticket:hover { background: #e01738; }
     footer { text-align: center; color: var(--muted); font-size: 0.75rem; margin-top: 2.5rem; }
+    .lema {
+      margin: 0.9rem auto 0;
+      max-width: 520px;
+      padding-left: 1rem;
+      border-left: 3px solid var(--accent-cyan);
+      color: var(--muted);
+      font-style: italic;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+    .section-title {
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin: 3rem 0 1.25rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid rgba(0, 240, 255, 0.25);
+    }
+    .section-title small { display: block; color: var(--muted); font-size: 0.75rem; letter-spacing: 1px; text-transform: none; font-weight: 400; margin-top: 0.3rem; }
+    .memory-card {
+      background: var(--card);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      border-left: 4px solid var(--accent-cyan);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+    }
+    .memory-badge {
+      display: inline-block;
+      background: rgba(0, 240, 255, 0.12);
+      color: var(--accent-cyan);
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      margin-bottom: 0.45rem;
+      letter-spacing: 1px;
+    }
+    .memory-card dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1rem; margin: 0.8rem 0; font-size: 0.85rem; }
+    .memory-card dt { color: var(--muted); }
+    .memory-card dd { margin: 0; }
+    .memory-card a { color: var(--accent-cyan); }
+    .memory-card code { font-size: 0.8rem; color: var(--accent-cyan); word-break: break-all; }
+    .memory-list { display: grid; gap: 1.25rem; }
+    @media (max-width: 520px) { .memory-card dl { grid-template-columns: 1fr; gap: 0.1rem; } .memory-card dd { margin-bottom: 0.5rem; } }
   </style>
 </head>
 <body>
@@ -99,9 +143,13 @@
     <header>
       <h1>SADV41 • LIVE CHAMPIONS</h1>
       <p>Registro Oficial de Conciertos (Total: <span id="total-concerts">0</span>)</p>
+      <blockquote class="lema" id="lema">Olvidar no es vivir. Recordar lo es.</blockquote>
     </header>
 
     <section class="concert-list" id="concert-list"></section>
+
+    <h2 class="section-title">Bitácora de Memoria<small>Eventos pasados y álbumes que se quedan en el archivo.</small></h2>
+    <section class="memory-list" id="memory-list"></section>
 
     <footer>SADV41 · Sinceridad A Disposición Vívida · 4 Evangelios · 1 Cristo</footer>
   </main>
@@ -110,13 +158,59 @@
     // Los conciertos viven en index.json (misma carpeta).
     // Para agregar uno, añade un objeto al arreglo "conciertos" del JSON.
     // fecha / sede / ciudad / notas son opcionales.
+    // La bitácora de memoria vive en el arreglo "memorias" del mismo JSON.
     const list = document.getElementById('concert-list');
+    const memList = document.getElementById('memory-list');
 
     function el(tag, className, text) {
       const node = document.createElement(tag);
       if (className) node.className = className;
       if (text !== undefined) node.textContent = text;
       return node;
+    }
+
+    function dl(rows) {
+      const d = document.createElement('dl');
+      rows.filter(r => r[1]).forEach(([k, v]) => {
+        d.appendChild(el('dt', '', k));
+        d.appendChild(el('dd', '', v));
+      });
+      return d;
+    }
+
+    function renderMemories(data) {
+      const items = Array.isArray(data.memorias) ? data.memorias : [];
+      memList.textContent = '';
+      items.forEach(m => {
+        const card = el('article', 'memory-card');
+        card.id = m.id;
+        card.dataset.status = m.estado || 'remembered';
+        card.appendChild(el('span', 'memory-badge', 'MEMORIA · ' + (m.tipo || '').toUpperCase() + ' · ' + (m.estado || '').toUpperCase()));
+        card.appendChild(el('h2', 'concert-title', m.titulo));
+        const acceso = m.incluyeAccesoConcierto === false ? 'No incluye boleto de concierto (requiere entrada aparte)' : '';
+        card.appendChild(dl([
+          ['Artista', m.artista],
+          ['Organizador', m.organizador],
+          ['Fecha y hora', [m.fechaTexto, m.horario].filter(Boolean).join(', ')],
+          ['Recinto', m.recinto],
+          ['Dirección', [m.direccion, m.zona].filter(Boolean).join(' · ')],
+          ['Modalidad', m.modalidad],
+          ['Acceso', acceso],
+          ['Reembolsos', m.reembolsos],
+          ['Spotify Album ID', m.spotifyAlbumId],
+          ['Fuente', m.fuente]
+        ]));
+        if (m.enlaceSpotify) {
+          const p = el('p', 'concert-meta');
+          const a = el('a', '', m.enlaceTexto || 'Escuchar en Spotify');
+          a.href = m.enlaceSpotify;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          p.appendChild(a);
+          card.appendChild(p);
+        }
+        memList.appendChild(card);
+      });
     }
 
     function render(data) {
@@ -147,6 +241,8 @@
         list.appendChild(card);
       });
       document.getElementById('total-concerts').textContent = concerts.length;
+      renderMemories(data);
+      if (data.lema) document.getElementById('lema').textContent = data.lema;
     }
 
     fetch('index.json', { cache: 'no-store' })
