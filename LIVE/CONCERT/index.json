@@ -1,7 +1,7 @@
 {
   "version": 1,
   "titulo": "SADV41 | LIVE CHAMPIONS - Registro Oficial de Conciertos",
-  "actualizado": "2026-12-17",
+  "actualizado": "2026-12-18",
   "conciertos": [
     {
       "id": 1,
@@ -13,6 +13,40 @@
       "sede": "",
       "ciudad": "",
       "notas": ""
+    }
+  ],
+  "lema": "Olvidar no es vivir. Recordar lo es.",
+  "memorias": [
+    {
+      "id": "farruko-mg-2026",
+      "tipo": "evento",
+      "estado": "archivado",
+      "titulo": "Meet & Greet Farruko — Puerto Rico",
+      "artista": "Farruko",
+      "organizador": "LA 167 LLC",
+      "fecha": "2026-02-14",
+      "fechaTexto": "Sábado, 14 de febrero de 2026",
+      "horario": "6:00 p. m. – 8:00 p. m. AST (2 horas)",
+      "recinto": "Coca-Cola Music Hall of Puerto Rico",
+      "direccion": "250 Boulevard Centro de Convenciones, San Juan, PR 00907",
+      "zona": "Isla Grande / Miramar",
+      "modalidad": "Presencial · Foto y mercancía autografiada",
+      "incluyeAccesoConcierto": false,
+      "reembolsos": "Sin reembolsos",
+      "fuente": "Eventbrite",
+      "enlaceSpotify": "https://open.spotify.com/album/3PtsVImJvWzoEeaCZJA0r4",
+      "enlaceTexto": "The Chainsmokers — Light Year (Spotify)"
+    },
+    {
+      "id": "chainsmokers-light-year",
+      "tipo": "álbum",
+      "estado": "remembered",
+      "titulo": "The Chainsmokers — Light Year",
+      "artista": "The Chainsmokers",
+      "spotifyAlbumId": "3PtsVImJvWzoEeaCZJA0r4",
+      "fuente": "Spotify",
+      "enlaceSpotify": "https://open.spotify.com/album/3PtsVImJvWzoEeaCZJA0r4",
+      "enlaceTexto": "Abrir álbum en Spotify"
     }
   ]
 }
