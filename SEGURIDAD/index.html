@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'self'; form-action 'none';">
+  <title>SADV41 | Protocolo de Seguridad Preventiva</title>
+  <style>
+    :root {
+      --bg-0: #050505;
+      --bg-1: #070A12;
+      --bg-2: #0f172a;
+      --card: rgba(15, 23, 42, 0.88);
+      --border: rgba(212, 175, 55, 0.28);
+      --border-cyan: rgba(0, 229, 255, 0.3);
+      --gold: #FFD700;
+      --gold-soft: #d4af37;
+      --cyan: #00e5ff;
+      --text: #eef2f7;
+      --muted: #94a3b8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --high: #f97316;
+      --crit: #ef4444;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(0, 229, 255, 0.08), transparent 38%),
+        radial-gradient(circle at 88% 5%, rgba(255, 215, 0, 0.09), transparent 35%),
+        linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 45%, var(--bg-0) 100%);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 18px 14px 110px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(7, 10, 18, 0.95));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      border: 1px solid var(--border-cyan);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(1.38rem, 4vw, 2rem);
+      color: var(--gold);
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .notice {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--gold);
+      background: rgba(255, 215, 0, 0.06);
+      border-radius: 8px;
+      font-size: 0.86rem;
+      color: #e2e8f0;
+    }
+
+    .notice-danger {
+      border-left-color: var(--crit);
+      background: rgba(239, 68, 68, 0.1);
+      color: #fecaca;
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    h2 {
+      font-size: 1.08rem;
+      color: var(--gold-soft);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h2 .tag {
+      font-size: 0.72rem;
+      color: var(--cyan);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-bottom: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+    }
+
+    .level-btn {
+      text-align: left;
+      background: rgba(7, 10, 18, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 12px;
+      padding: 12px;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .level-btn:hover { transform: translateY(-2px); }
+
+    .level-btn strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    .level-btn span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .level-btn[data-lvl="1"].active { border-color: var(--ok); box-shadow: 0 0 0 1px var(--ok); }
+    .level-btn[data-lvl="2"].active { border-color: var(--warn); box-shadow: 0 0 0 1px var(--warn); }
+    .level-btn[data-lvl="3"].active { border-color: var(--high); box-shadow: 0 0 0 1px var(--high); }
+    .level-btn[data-lvl="4"].active { border-color: var(--crit); box-shadow: 0 0 0 1px var(--crit); }
+
+    .badge-l1 { color: var(--ok); }
+    .badge-l2 { color: var(--warn); }
+    .badge-l3 { color: var(--high); }
+    .badge-l4 { color: var(--crit); }
+
+    .detail-box {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 10px;
+      background: rgba(5, 5, 5, 0.75);
+      border: 1px solid rgba(0, 229, 255, 0.22);
+      font-size: 0.89rem;
+    }
+
+    .detail-box ul {
+      padding-left: 18px;
+      margin-top: 8px;
+    }
+
+    .detail-box li { margin-bottom: 5px; }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--cyan);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    code.role {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--gold);
+      background: rgba(255, 215, 0, 0.08);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      padding: 2px 6px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--cyan);
+      margin-bottom: 5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg-0);
+      color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.16);
+    }
+
+    textarea { resize: vertical; min-height: 76px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .full { grid-column: 1 / -1; }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    button.action {
+      border: 1px solid var(--border);
+      background: rgba(255, 215, 0, 0.12);
+      color: var(--gold);
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+
+    button.action.cyan {
+      border-color: var(--border-cyan);
+      background: rgba(0, 229, 255, 0.1);
+      color: var(--cyan);
+    }
+
+    button.action.danger {
+      border-color: rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.12);
+      color: #fca5a5;
+    }
+
+    button.action:hover { filter: brightness(1.15); }
+
+    .audit-out {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: rgba(5, 5, 5, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      font-size: 0.83rem;
+    }
+
+    .audit-ok { border-color: rgba(34, 197, 94, 0.45); color: #86efac; }
+    .audit-warn { border-color: rgba(245, 158, 11, 0.55); color: #fde68a; }
+
+    .entry-list {
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .entry-card {
+      background: rgba(5, 5, 5, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-left: 3px solid var(--gold-soft);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.84rem;
+    }
+
+    .entry-card[data-lvl="4"] { border-left-color: var(--crit); }
+    .entry-card[data-lvl="3"] { border-left-color: var(--high); }
+    .entry-card[data-lvl="2"] { border-left-color: var(--warn); }
+    .entry-card[data-lvl="1"] { border-left-color: var(--ok); }
+
+    .entry-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .channels {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .channel-card {
+      background: rgba(5, 5, 5, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .channel-card h3 {
+      font-size: 0.92rem;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .channel-card p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .channel-card .num {
+      display: inline-block;
+      margin-top: 6px;
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-decoration: none;
+    }
+
+    .dock {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(7, 10, 18, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 10px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      user-select: none;
+    }
+
+    .dock-handle {
+      cursor: grab;
+      touch-action: none;
+      color: var(--gold);
+      font-weight: 800;
+      padding: 4px 6px;
+      font-size: 0.9rem;
+    }
+
+    .dock-handle:active { cursor: grabbing; }
+
+    .dock a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .dock a:hover {
+      border-color: var(--border-cyan);
+      color: var(--cyan);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 10px 6px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 72px;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid var(--border-cyan);
+      color: var(--cyan);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 1000;
+    }
+
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 540px) {
+      .dock a { font-size: 0.7rem; padding: 4px 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">SADV41 &bull; Seguridad Preventiva</div>
+      <h1>Centro de Resguardo, Anonimización y Trazabilidad</h1>
+      <p class="lead">
+        Módulo público diseñado sin datos personales reales. Todo registro operativo que introduzcas
+        permanece guardado exclusivamente en el almacenamiento local de este navegador.
+      </p>
+      <div class="notice notice-danger">
+        <strong>Prioridad física:</strong> Ante amenazas activas, violencia o ingreso no deseado,
+        resguarda primero a las personas vulnerables y comunícate de inmediato con la autoridad policial
+        de emergencia. No confrontes ni vigiles por cuenta propia.
+      </div>
+    </header>
+
+    <section id="triaje">
+      <h2><span class="tag">01</span> Triaje de Riesgo (Niveles 1 a 4)</h2>
+      <p class="sub">Selecciona un nivel para revisar la conducta preventiva recomendada.</p>
+      <div class="grid-4" id="triageButtons">
+        <button class="level-btn active" type="button" data-lvl="1">
+          <strong class="badge-l1">Nivel 1 &bull; Convivencia</strong>
+          <span>Fricciones domésticas o vecinales sin riesgo físico inmediato.</span>
+        </button>
+        <button class="level-btn" type="button" data-lvl="2">
+          <strong class="badge-l2">Nivel 2 &bull; Exposición o Acoso</strong>
+          <span>Hostigamiento repetido, tensión laboral o posible filtración.</span>
+        </button>
+        <button class="level-btn" type="button" data-lvl="3">
+          <strong class="badge-l3">Nivel 3 &bull; Riesgo Grave</strong>
+          <span>Reportes de nexos ilícitos o violencia potencial en el entorno.</span>
+        </button>
+        <button class="level-btn" type="button" data-lvl="4">
+          <strong class="badge-l4">Nivel 4 &bull; Peligro Inmediato</strong>
+          <span>Incidente activo en curso con riesgo directo a la integridad.</span>
+        </button>
+      </div>
+      <div class="detail-box" id="triageDetail"></div>
+    </section>
+
+    <section id="privacidad">
+      <h2><span class="tag">02</span> Matriz de Anonimización (Privado vs. Público)</h2>
+      <p class="sub">
+        Reemplaza siempre nombres propios, direcciones, teléfonos y placas por roles funcionales
+        antes de subir o compartir cualquier reporte abierto.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Categoría del dato</th>
+              <th>Uso permitido en privado</th>
+              <th>Reemplazo obligatorio público</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Personas que conviven en el hogar</td>
+              <td>Expediente confidencial para autoridad</td>
+              <td><code class="role">[Coabitante A]</code> <code class="role">[Coabitante B]</code></td>
+            </tr>
+            <tr>
+              <td>Otros familiares mencionados</td>
+              <td>Registro reservado preventivo</td>
+              <td><code class="role">[Familiar Adicional]</code></td>
+            </tr>
+            <tr>
+              <td>Vecinos o personas vinculadas</td>
+              <td>Solo ante requerimiento oficial</td>
+              <td><code class="role">[Tercero Vinculado]</code> <code class="role">[Residente Vecino]</code></td>
+            </tr>
+            <tr>
+              <td>Destinatarios de mensajes externos</td>
+              <td>Verificar identidad y cargo primero</td>
+              <td><code class="role">[Receptor Externo]</code></td>
+            </tr>
+            <tr>
+              <td>Inmuebles y viviendas</td>
+              <td>Ubicación exacta solo en denuncia formal</td>
+              <td><code class="role">[Domicilio Protegido]</code> <code class="role">[Inmueble Referenciado]</code></td>
+            </tr>
+            <tr>
+              <td>Automóviles o placas</td>
+              <td>Descripción verificable solo en expediente</td>
+              <td><code class="role">[Vehículo Reportado]</code></td>
+            </tr>
+            <tr>
+              <td>Entorno o centro de trabajo</td>
+              <td>Bitácora laboral separada por fechas</td>
+              <td><code class="role">[Centro Laboral]</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="auditor">
+      <h2><span class="tag">03</span> Verificador Local de Lenguaje Probatorio y Privacidad</h2>
+      <p class="sub">
+        Revisa un borrador de texto en este dispositivo antes de archivarlo o compartirlo. Detecta
+        posibles teléfonos, correos, cifras sensibles y términos categóricos no verificados.
+      </p>
+      <label for="auditInput">Texto a revisar (no se envía a ningún servidor)</label>
+      <textarea id="auditInput" placeholder="Pega aquí un borrador para comprobar si requiere anonimización o redacción objetiva..."></textarea>
+      <div class="btn-row">
+        <button class="action cyan" type="button" id="btnAudit">Analizar texto</button>
+        <button class="action" type="button" id="btnMask">Ocultar teléfonos y correos</button>
+        <button class="action danger" type="button" id="btnClearAudit">Limpiar borrador</button>
+      </div>
+      <div class="audit-out" id="auditResult">Esperando borrador para verificación local.</div>
+    </section>
+
+    <section id="bitacora">
+      <h2><span class="tag">04</span> Bitácora Anonimizada en Tres Ejes <span id="entryCount">(0)</span></h2>
+      <p class="sub">
+        Guardado exclusivamente en <code>localStorage</code> del navegador. Prohibido ingresar
+        nombres reales, direcciones exactas, placas, documentos o capturas sin censura.
+      </p>
+
+      <form id="logForm">
+        <div class="form-grid">
+          <div>
+            <label for="fFecha">Fecha y hora (local)</label>
+            <input id="fFecha" type="text" required>
+          </div>
+          <div>
+            <label for="fNivel">Nivel de riesgo</label>
+            <select id="fNivel">
+              <option value="1">Nivel 1 - Convivencia y Prevención</option>
+              <option value="2">Nivel 2 - Exposición, Acoso o Filtración</option>
+              <option value="3">Nivel 3 - Riesgo Grave Reportado</option>
+              <option value="4">Nivel 4 - Peligro Inmediato</option>
+            </select>
+          </div>
+          <div>
+            <label for="fRol">Rol genérico asociado</label>
+            <select id="fRol">
+              <option>[Domicilio Protegido]</option>
+              <option>[Coabitante A]</option>
+              <option>[Coabitante B]</option>
+              <option>[Familiar Adicional]</option>
+              <option>[Tercero Vinculado]</option>
+              <option>[Residente Vecino]</option>
+              <option>[Inmueble Referenciado]</option>
+              <option>[Vehículo Reportado]</option>
+              <option>[Receptor Externo]</option>
+              <option>[Centro Laboral]</option>
+            </select>
+          </div>
+          <div>
+            <label for="fEje1">Eje 1: Respaldo visual e integridad</label>
+            <select id="fEje1">
+              <option>Captura completa sin recorte</option>
+              <option>Mensajes salientes (1 check, sin acuse)</option>
+              <option>Audio o video propio continuo</option>
+              <option>Comprobante o documento con folio</option>
+              <option>Sin soporte visual todavía</option>
+            </select>
+          </div>
+          <div>
+            <label for="fEje2">Eje 2: Estado de comunicación</label>
+            <select id="fEje2">
+              <option>Hecho reportado / observación propia</option>
+              <option>Comunicación saliente sin respuesta</option>
+              <option>Acuse oficial con número de folio</option>
+              <option>Pendiente de verificación externa</option>
+            </select>
+          </div>
+          <div class="full">
+            <label for="fResumen">Resumen objetivo (usa "reportado", "presunto", "pendiente de verificación")</label>
+            <textarea id="fResumen" required placeholder="Describe el evento de forma breve y neutral sin nombres ni ubicaciones exactas..."></textarea>
+          </div>
+          <div class="full">
+            <label for="fEje3">Eje 3: Recursos, protección de vulnerables y lagunas faltantes</label>
+            <textarea id="fEje3" placeholder="Ej.: Falta hora exacta de llamada, acuse oficial o testigo. Medida de resguardo aplicada..."></textarea>
+          </div>
+        </div>
+        <div id="liveFormWarn" class="audit-out" style="display:none;"></div>
+        <div class="btn-row">
+          <button class="action" type="submit">Guardar registro local</button>
+          <button class="action cyan" type="button" id="btnCopy">Copiar resumen anonimizado</button>
+          <button class="action cyan" type="button" id="btnExport">Exportar JSON</button>
+          <button class="action danger" type="button" id="btnClearAll">Borrar todo</button>
+        </div>
+      </form>
+
+      <div class="entry-list" id="entryList"></div>
+    </section>
+
+    <section id="canales">
+      <h2><span class="tag">05</span> Canales Oficiales de Atención y Escalamiento (Panamá)</h2>
+      <p class="sub">
+        Un mensaje saliente por chat privado sin respuesta ni folio no sustituye una denuncia formal.
+        Utiliza las vías institucionales correspondientes según el tipo de evento.
+      </p>
+      <div class="channels">
+        <div class="channel-card">
+          <h3>Policía Nacional</h3>
+          <p>Emergencias activas, riesgo físico inmediato, violencia o intrusión en curso.</p>
+          <a class="num" href="tel:104">Línea 104</a>
+        </div>
+        <div class="channel-card">
+          <h3>Centro de Atención Ciudadana</h3>
+          <p>Reportes municipales, alumbrado público, servicios e incidencias comunitarias con número de seguimiento.</p>
+          <a class="num" href="tel:311">Línea 311</a>
+        </div>
+        <div class="channel-card">
+          <h3>Ministerio Público</h3>
+          <p>Denuncias formales y confidenciales por presuntos delitos graves, amenazas o represalias.</p>
+          <span class="num">Canal formal presencial / oficial</span>
+        </div>
+        <div class="channel-card">
+          <h3>Justicia Comunitaria de Paz</h3>
+          <p>Conflictos de convivencia vecinal o doméstica, acuerdos preventivos y constancias locales.</p>
+          <span class="num">Casa de Justicia local</span>
+        </div>
+        <div class="channel-card">
+          <h3>MIDES</h3>
+          <p>Orientación y protección social para adultos mayores y población vulnerable.</p>
+          <span class="num">Atención social oficial</span>
+        </div>
+        <div class="channel-card">
+          <h3>SENNIAF</h3>
+          <p>Protección administrativa y acompañamiento cuando involucre a menores de edad.</p>
+          <span class="num">Atención a niñez y adolescencia</span>
+        </div>
+      </div>
+      <div class="notice">
+        <strong>Aviso legal:</strong> Este recurso es informativo y documental. No reemplaza la
+        representación de un abogado idóneo ni constituye una denuncia oficial ante el Estado.
+        Conserva siempre las evidencias originales en almacenamiento privado fuera de repositorios públicos.
+      </div>
+    </section>
+
+    <footer>
+      SADV41 &bull; Sección Pública de Seguridad Preventiva &bull; Modo local sin rastreo ni envío externo.
+    </footer>
+  </div>
+
+  <nav class="dock" id="floatingDock" aria-label="Navegación rápida">
+    <span class="dock-handle" id="dockHandle" title="Arrastrar">::</span>
+    <a href="#triaje">Triaje</a>
+    <a href="#privacidad">Roles</a>
+    <a href="#auditor">Auditor</a>
+    <a href="#bitacora">Bitácora</a>
+    <a href="#canales">Canales</a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_KEY = "sadv41_sec_log_v1";
+
+      var TRIAGE_DATA = {
+        "1": {
+          title: "Nivel 1 — Convivencia y Prevención",
+          desc: "Situaciones domésticas o vecinales manejables sin violencia ni amenaza activa.",
+          steps: [
+            "Registra fecha, hora y hechos observables de forma neutral en tu bitácora privada.",
+            "Evita discusiones en el calor del momento y prioriza acuerdos por canales formales.",
+            "Si se repite, gestiona orientación o mediación ante Justicia Comunitaria de Paz."
+          ]
+        },
+        "2": {
+          title: "Nivel 2 — Exposición, Acoso o Filtración",
+          desc: "Hostigamiento reiterado, tensión en el entorno laboral o indicios de fuga de datos.",
+          steps: [
+            "Preserva capturas completas sin recortes ni edición en una carpeta privada fuera de la nube pública.",
+            "Limita la información que compartes en chats informales y valida la identidad del receptor.",
+            "Documenta una bitácora separada para el ámbito laboral con fechas y horas exactas."
+          ]
+        },
+        "3": {
+          title: "Nivel 3 — Riesgo Grave o Nexos Reportados",
+          desc: "Posible vinculación de terceros con conductas violentas o ilícitas pendientes de verificación oficial.",
+          steps: [
+            "Evita enviar acusaciones nominales por mensajería privada sin acuse ni respaldo oficial.",
+            "Refuerza el resguardo discreto de coabitantes vulnerables y no expongas direcciones ni vehículos.",
+            "Escala la información de forma confidencial ante el Ministerio Público o asesoría legal idónea."
+          ]
+        },
+        "4": {
+          title: "Nivel 4 — Peligro Inmediato",
+          desc: "Riesgo físico activo en curso contra ti o personas en el domicilio.",
+          steps: [
+            "Ponte a salvo junto con las personas vulnerables antes de intentar grabar o documentar.",
+            "Llama de inmediato a la Policía Nacional (104) e indica ubicación y situación objetiva.",
+            "No confrontes, no persigas y no publiques detalles del evento en redes ni repositorios."
+          ]
+        }
+      };
+
+      var ACCUSATION_RE = /\b(culpable|asesin[oa]|narcotraficante|traficante|sicari[oa]|ladr[oó]n|extorsionador|delincuente|criminal|drogadicto)\b/gi;
+      var PHONE_RE = /(?:\+?\d{1,3}[\s-]?)?\b\d{4}[\s-]?\d{4}\b|\b\d{7,12}\b/g;
+      var EMAIL_RE = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g;
+      var PLATE_RE = /\b[A-Z]{2}\d{4}\b/g;
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function nowLocal() {
+        var d = new Date();
+        function pad(n) { return String(n).padStart(2, "0"); }
+        return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () { el.classList.remove("show"); }, 2200);
+      }
+
+      function renderTriage(lvl) {
+        var data = TRIAGE_DATA[lvl] || TRIAGE_DATA["1"];
+        var box = document.getElementById("triageDetail");
+        var list = data.steps.map(function (s) { return "<li>" + escapeHtml(s) + "</li>"; }).join("");
+        box.innerHTML = "<strong>" + escapeHtml(data.title) + "</strong><p style='margin-top:4px;color:#cbd5e1;'>" +
+          escapeHtml(data.desc) + "</p><ul>" + list + "</ul>";
+        document.querySelectorAll(".level-btn").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-lvl") === String(lvl));
+        });
+      }
+
+      document.getElementById("triageButtons").addEventListener("click", function (e) {
+        var btn = e.target.closest(".level-btn");
+        if (!btn) return;
+        renderTriage(btn.getAttribute("data-lvl"));
+      });
+      renderTriage("1");
+
+      function inspectText(text) {
+        var warnings = [];
+        if (PHONE_RE.test(text)) warnings.push("Posible número telefónico o secuencia larga de dígitos.");
+        PHONE_RE.lastIndex = 0;
+        if (EMAIL_RE.test(text)) warnings.push("Posible correo electrónico visible.");
+        EMAIL_RE.lastIndex = 0;
+        if (PLATE_RE.test(text)) warnings.push("Posible formato de placa o código identificador.");
+        PLATE_RE.lastIndex = 0;
+        var hits = text.match(ACCUSATION_RE);
+        if (hits && hits.length) {
+          warnings.push("Lenguaje categórico detectado (" + Array.from(new Set(hits)).join(", ") + "). Sustituye por 'presunto', 'reportado' o 'pendiente de verificación'.");
+        }
+        return warnings;
+      }
+
+      var auditInput = document.getElementById("auditInput");
+      var auditResult = document.getElementById("auditResult");
+
+      document.getElementById("btnAudit").addEventListener("click", function () {
+        var txt = auditInput.value.trim();
+        if (!txt) {
+          auditResult.className = "audit-out";
+          auditResult.textContent = "Escribe o pega un texto para analizarlo.";
+          return;
+        }
+        var w = inspectText(txt);
+        if (w.length === 0) {
+          auditResult.className = "audit-out audit-ok";
+          auditResult.textContent = "Sin alertas automáticas. Verifica manualmente que no queden nombres propios, parentescos ni ubicaciones exactas.";
+        } else {
+          auditResult.className = "audit-out audit-warn";
+          auditResult.innerHTML = "<strong>Ajustes recomendados:</strong><ul style='padding-left:18px;margin-top:4px;'>" +
+            w.map(function (item) { return "<li>" + escapeHtml(item) + "</li>"; }).join("") + "</ul>";
+        }
+      });
+
+      document.getElementById("btnMask").addEventListener("click", function () {
+        auditInput.value = auditInput.value
+          .replace(EMAIL_RE, "[Correo Reservado]")
+          .replace(PHONE_RE, "[Número Reservado]");
+        showToast("Teléfonos y correos enmascarados");
+      });
+
+      document.getElementById("btnClearAudit").addEventListener("click", function () {
+        auditInput.value = "";
+        auditResult.className = "audit-out";
+        auditResult.textContent = "Borrador limpio.";
+      });
+
+      function loadEntries() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          var parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveEntries(arr) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+      }
+
+      function renderEntries() {
+        var arr = loadEntries();
+        document.getElementById("entryCount").textContent = "(" + arr.length + ")";
+        var list = document.getElementById("entryList");
+        if (!arr.length) {
+          list.innerHTML = "<div class='audit-out'>Sin registros guardados en este dispositivo.</div>";
+          return;
+        }
+        list.innerHTML = arr.map(function (item, idx) {
+          return "<article class='entry-card' data-lvl='" + escapeHtml(item.nivel) + "'>" +
+            "<div class='entry-meta'>" +
+              "<span><strong>Nivel " + escapeHtml(item.nivel) + "</strong> &bull; " + escapeHtml(item.rol) + "</span>" +
+              "<span>" + escapeHtml(item.fechaHora) + "</span>" +
+            "</div>" +
+            "<p><strong>Resumen:</strong> " + escapeHtml(item.resumen) + "</p>" +
+            "<p style='margin-top:4px;color:#cbd5e1;'><strong>Eje 1:</strong> " + escapeHtml(item.eje1) + "</p>" +
+            "<p style='color:#cbd5e1;'><strong>Eje 2:</strong> " + escapeHtml(item.eje2) + "</p>" +
+            (item.eje3 ? "<p style='color:#cbd5e1;'><strong>Eje 3:</strong> " + escapeHtml(item.eje3) + "</p>" : "") +
+            "<div class='btn-row' style='margin-top:8px;'>" +
+              "<button class='action danger' type='button' data-del='" + idx + "'>Eliminar</button>" +
+            "</div>" +
+          "</article>";
+        }).join("");
+      }
+
+      document.getElementById("entryList").addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-del]");
+        if (!btn) return;
+        var idx = Number(btn.getAttribute("data-del"));
+        var arr = loadEntries();
+        arr.splice(idx, 1);
+        saveEntries(arr);
+        renderEntries();
+        showToast("Registro eliminado");
+      });
+
+      var fFecha = document.getElementById("fFecha");
+      var fResumen = document.getElementById("fResumen");
+      var fEje3 = document.getElementById("fEje3");
+      var liveFormWarn = document.getElementById("liveFormWarn");
+      fFecha.value = nowLocal();
+
+      function updateLiveWarning() {
+        var w = inspectText(fResumen.value + " " + fEje3.value);
+        if (!w.length) {
+          liveFormWarn.style.display = "none";
+          return;
+        }
+        liveFormWarn.style.display = "block";
+        liveFormWarn.className = "audit-out audit-warn";
+        liveFormWarn.innerHTML = "<strong>Alerta antes de guardar:</strong> " + escapeHtml(w.join(" | "));
+      }
+      fResumen.addEventListener("input", updateLiveWarning);
+      fEje3.addEventListener("input", updateLiveWarning);
+
+      document.getElementById("logForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var item = {
+          id: Date.now(),
+          fechaHora: fFecha.value.trim() || nowLocal(),
+          nivel: document.getElementById("fNivel").value,
+          rol: document.getElementById("fRol").value,
+          eje1: document.getElementById("fEje1").value,
+          eje2: document.getElementById("fEje2").value,
+          resumen: fResumen.value.trim(),
+          eje3: fEje3.value.trim()
+        };
+        if (!item.resumen) return;
+        var arr = loadEntries();
+        arr.unshift(item);
+        saveEntries(arr);
+        fResumen.value = "";
+        fEje3.value = "";
+        fFecha.value = nowLocal();
+        liveFormWarn.style.display = "none";
+        renderEntries();
+        showToast("Guardado en bitácora local");
+      });
+
+      function buildPlainReport() {
+        var arr = loadEntries();
+        if (!arr.length) return "Bitácora SADV41 (anonimizada): sin registros.";
+        return arr.map(function (it, i) {
+          return [
+            "#" + (i + 1) + " | Nivel " + it.nivel + " | " + it.fechaHora + " | " + it.rol,
+            "Resumen: " + it.resumen,
+            "Eje 1 (Visual): " + it.eje1,
+            "Eje 2 (Estado): " + it.eje2,
+            "Eje 3 (Resguardo/Lagunas): " + (it.eje3 || "Sin observaciones")
+          ].join("\n");
+        }).join("\n\n");
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast("Resumen anonimizado copiado");
+          }).catch(function () { fallbackCopy(text); });
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("Resumen anonimizado copiado");
+        } catch (err) {
+          showToast("No se pudo copiar automáticamente");
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.getElementById("btnCopy").addEventListener("click", function () {
+        copyText(buildPlainReport());
+      });
+
+      document.getElementById("btnExport").addEventListener("click", function () {
+        var arr = loadEntries();
+        var blob = new Blob([JSON.stringify(arr, null, 2)], { type: "application/json" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "sadv41_seguridad_anonima.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("JSON exportado localmente");
+      });
+
+      document.getElementById("btnClearAll").addEventListener("click", function () {
+        if (!loadEntries().length) return;
+        if (confirm("¿Eliminar todos los registros locales de este navegador?")) {
+          localStorage.removeItem(STORAGE_KEY);
+          renderEntries();
+          showToast("Bitácora local borrada");
+        }
+      });
+
+      renderEntries();
+
+      var dock = document.getElementById("floatingDock");
+      var handle = document.getElementById("dockHandle");
+      var dragging = false, offsetX = 0, offsetY = 0;
+
+      handle.addEventListener("pointerdown", function (e) {
+        var rect = dock.getBoundingClientRect();
+        dragging = true;
+        offsetX = e.clientX - rect.left;
+        offsetY = e.clientY - rect.top;
+        dock.style.right = "auto";
+        dock.style.bottom = "auto";
+        dock.style.left = rect.left + "px";
+        dock.style.top = rect.top + "px";
+        handle.setPointerCapture(e.pointerId);
+      });
+
+      handle.addEventListener("pointermove", function (e) {
+        if (!dragging) return;
+        var maxX = window.innerWidth - dock.offsetWidth - 8;
+        var maxY = window.innerHeight - dock.offsetHeight - 8;
+        var x = Math.max(8, Math.min(maxX, e.clientX - offsetX));
+        var y = Math.max(8, Math.min(maxY, e.clientY - offsetY));
+        dock.style.left = x + "px";
+        dock.style.top = y + "px";
+      });
+
+      function endDrag() { dragging = false; }
+      handle.addEventListener("pointerup", endDrag);
+      handle.addEventListener("pointercancel", endDrag);
+
+      window.addEventListener("resize", function () {
+        if (!dock.style.left) return;
+        var maxX = Math.max(8, window.innerWidth - dock.offsetWidth - 8);
+        var maxY = Math.max(8, window.innerHeight - dock.offsetHeight - 8);
+        dock.style.left = Math.min(maxX, Math.max(8, parseFloat(dock.style.left))) + "px";
+        dock.style.top = Math.min(maxY, Math.max(8, parseFloat(dock.style.top))) + "px";
+      });
+    })();
+  </script>
+</body>
+</html>
+
