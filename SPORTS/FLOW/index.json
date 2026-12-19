@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "titulo": "Sistema de seguridad internacional mazónico SADV41 x30",
+  "pais": "🇵🇦⭐️",
+  "actualizado": "2026-12-19",
+  "competentes": [
+    {
+      "id": "whitehouse-story-1",
+      "etiqueta": "WHITE HOUSE 🇺🇸",
+      "titulo": "Historia de Instagram · The White House (1)",
+      "fuente": "Instagram",
+      "url": "https://www.instagram.com/stories/whitehouse/4055749596188946913?utm_source=ig_story_item_share&lqvp=N2Ixa2J3b3UxbGlx",
+      "nota": "Las historias de Instagram caducan; abrir el enlace mientras esté activa."
+    },
+    {
+      "id": "whitehouse-story-2",
+      "etiqueta": "WHITE HOUSE 🇺🇸",
+      "titulo": "Historia de Instagram · The White House (2)",
+      "fuente": "Instagram",
+      "url": "https://www.instagram.com/stories/whitehouse/4055181785481862165?utm_source=ig_story_item_share&hvrq=MWt1Y2QwdzN6MTViOA==",
+      "nota": "Las historias de Instagram caducan; abrir el enlace mientras esté activa."
+    }
+  ],
+  "fifae": {
+    "id": "fifae-finals-2026",
+    "etiqueta": "FIFA · eSPORTS",
+    "titulo": "FIFAe Finals 2026",
+    "lema": "Tres eventos cumbre. Un escenario global.",
+    "sede": "Tokio, Japón",
+    "fechas": "11 – 17 de enero de 2027",
+    "resumen": "Las mejores selecciones nacionales de esports de fútbol se reúnen en Tokio. Tras meses de clasificación en la FIFAe Nations League y los Campeonatos Continentales FIFAe, llegan los equipos de entre 120 asociaciones miembro de la FIFA. Tres selecciones saldrán de Tokio como campeonas del mundo.",
+    "inicio": "Inauguración en directo el 11 de enero a las 13:00 (JST, UTC+9) por los canales de FIFAe en YouTube, Twitch y FIFA.GG.",
+    "inicioPanama": "En Panamá (UTC-5): domingo 10 de enero de 2027, 11:00 p. m.",
+    "competiciones": [
+      { "nombre": "FIFAe World Cup 2026™ ft. Rocket League", "fechas": "11–12 de enero", "naciones": 16 },
+      { "nombre": "FIFAe World Cup 2026™ ft. eFootball™ Console", "fechas": "15–17 de enero", "naciones": 12 },
+      { "nombre": "FIFAe World Cup 2026™ ft. eFootball™ Mobile", "fechas": "16–17 de enero", "naciones": 12 }
+    ],
+    "calendario": [
+      { "dia": "Lun 11", "evento": "Rocket League · Fase de grupos" },
+      { "dia": "Mar 12", "evento": "Rocket League · Playoff, cuartos, semifinales y final" },
+      { "dia": "Mié 13 – Jue 14", "evento": "Sin competencia" },
+      { "dia": "Vie 15", "evento": "eFootball™ Console · Fase de grupos y playoff" },
+      { "dia": "Sáb 16", "evento": "eFootball™ Mobile · Fase de grupos y playoff" },
+      { "dia": "Dom 17", "evento": "eFootball™ Mobile y Console · Cuartos, semifinales y final" }
+    ],
+    "fuente": "FIFA.GG",
+    "url": "https://www.fifa.gg/fifae-finals-2026"
+  },
+  "locales": [
+    {
+      "id": "laestrella-onu",
+      "etiqueta": "MUNDO · AMÉRICA",
+      "titulo": "ONU buscará designar a un secretario general interino ante bloqueo en el Consejo de Seguridad",
+      "fuente": "La Estrella de Panamá",
+      "url": "https://www.laestrella.com.pa/mundo/america/onu-buscara-designar-a-un-secretario-general-interino-ante-bloqueo-en-el-consejo-de-seguridad-CC28083562"
+    },
+    {
+      "id": "laestrella-clima",
+      "etiqueta": "PANAMÁ · INFORMACIÓN ÚTIL",
+      "titulo": "Cómo estará el clima este sábado 19 de diciembre en Panamá",
+      "fuente": "La Estrella de Panamá",
+      "url": "https://www.laestrella.com.pa/panama/informacion-util/como-estara-el-clima-este-sabado-19-de-diciembre-en-panama-DD28090012"
+    },
+    {
+      "id": "laestrella-auxilios",
+      "etiqueta": "PANAMÁ · NACIONAL",
+      "titulo": "Caso auxilios económicos: jueza impone reporte periódico a siete imputados por presunto peculado por extensión",
+      "fuente": "La Estrella de Panamá",
+      "url": "https://www.laestrella.com.pa/panama/nacional/caso-auxilios-economicos-jueza-impone-reporte-periodico-a-siete-imputados-por-presunto-peculado-por-extension-MC28089489"
+    }
+  ]
+}
