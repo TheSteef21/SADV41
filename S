@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSADV41 | Steven + IA == SS ADVENTURES 4+1</title>
+<meta name="description" content="SSADV41: Steven + IA == S+SADV41 == SS ADVENTURES 4+1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;700;900&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#f5f7ff;background:
+radial-gradient(circle at 15% 0%,rgba(255,46,136,.35),transparent 34rem),
+radial-gradient(circle at 90% 12%,rgba(0,229,255,.28),transparent 30rem),
+repeating-linear-gradient(45deg,#0b0d14 0 8px,#111522 8px 16px),#070910}
+a{color:inherit}.wrap{width:min(1120px,94vw);margin:auto;padding:14px 0 96px}
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(5,7,14,.78);border-bottom:1px solid rgba(0,229,255,.35)}
+.topin{width:min(1120px,94vw);margin:auto;display:flex;justify-content:space-between;align-items:center;padding:10px 0;gap:10px}
+.logo{font-family:"Archivo Black";letter-spacing:.04em}.logo b{color:#00e5ff}.logo span{color:#ff2e88}
+button,.btn{border:0;cursor:pointer;font-weight:900;border-radius:999px;padding:11px 16px;background:linear-gradient(90deg,#00e5ff,#7c4dff,#ff2e88);color:#fff;text-decoration:none;display:inline-block;font-family:inherit;font-size:1rem}
+.flow{position:relative;overflow:hidden;display:block;text-align:center;text-decoration:none;margin:18px 0 8px;padding:24px 14px;border-radius:28px;
+background:linear-gradient(100deg,#ff2e88,#ff8a00,#ffe600,#00e5ff,#7c4dff);background-size:260% 100%;animation:flowbg 3.2s linear infinite,pulse 1.6s ease-in-out infinite;
+color:#070910;box-shadow:0 0 34px rgba(255,46,136,.65),0 18px 44px rgba(0,0,0,.45);transform:skewX(-3deg)}
+.flow small{display:block;font-weight:900;letter-spacing:.28em}
+.flow strong{font-family:"Archivo Black";font-size:clamp(2.2rem,9vw,5.6rem);line-height:.95;text-shadow:3px 3px 0 #fff}
+.flow em{display:block;font-style:normal;font-weight:900;margin-top:6px}
+@keyframes flowbg{to{background-position:260% 0}}
+@keyframes pulse{50%{transform:skewX(-3deg) scale(1.018)}}
+.spark{position:absolute;width:8px;height:8px;border-radius:50%;background:#fff;pointer-events:none;animation:spark .75s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+.hero{text-align:center;padding:28px 8px 10px}.kicker{color:#00e5ff;font-weight:900;letter-spacing:.3em}
+h1{font-family:"Archivo Black";font-size:clamp(3.4rem,14vw,8.5rem);line-height:.88;margin:8px 0;transform:skewX(-6deg);
+text-shadow:4px 4px 0 #ff2e88,-3px -3px 0 #00e5ff,0 0 34px rgba(124,77,255,.8)}h1 span{color:#ffe600}
+.formula{font-size:clamp(1rem,3.6vw,1.45rem);font-weight:700}.formula strong{color:#00e5ff}
+nav{display:flex;gap:8px;overflow:auto;padding:14px 2px}
+nav a{white-space:nowrap;text-decoration:none;font-weight:900;padding:9px 13px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.07)}
+section{margin:22px 0;padding:22px;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 44px rgba(0,0,0,.32);opacity:0;transform:translateY(18px);transition:.55s}
+section.show{opacity:1;transform:none}
+h2{font-family:"Archivo Black";font-size:clamp(1.7rem,6vw,3.2rem);line-height:1;margin:0 0 12px;text-transform:uppercase}
+h2 .pink{color:#ff2e88}h2 .cyan{color:#00e5ff}h2 .gold{color:#ffc400}
+p{line-height:1.65;color:#dbe4ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{padding:17px;border-radius:20px;background:rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.14)}
+.card h3{margin:0 0 8px;color:#ffe600}
+figure{margin:0 0 16px}figure img{width:100%;max-height:760px;object-fit:contain;border-radius:22px;background:#000}
+figcaption{font-size:.9rem;color:#aebadd;padding:9px 2px}
+blockquote{font-family:"Archivo Black";font-size:clamp(1.35rem,5vw,2.5rem);line-height:1.12;margin:16px 0;color:#fff}
+.clock{font-family:"JetBrains Mono",monospace;text-align:center;padding:18px;border-radius:22px;background:#02040a;border:1px solid #00e5ff;box-shadow:inset 0 0 28px rgba(0,229,255,.22)}
+.clock .date{text-transform:capitalize;color:#aebadd}
+.clock .time{font-size:clamp(2.3rem,10vw,5rem);font-weight:900;color:#00e5ff;text-shadow:0 0 22px #00e5ff}
+.cosmos{height:250px;border-radius:24px;display:grid;place-items:center;margin:14px 0;background:radial-gradient(circle at 50% 18%,#7ddcff 0 54px,#1756c9 55px 92px,transparent 93px),radial-gradient(circle at 50% 88%,#ffc400,transparent 34%),linear-gradient(#020617,#0b2a5b);font-size:5rem;text-shadow:0 0 34px #ffc400}
+details{margin-top:14px;padding:14px;border-radius:16px;background:rgba(0,0,0,.32)}
+summary{cursor:pointer;font-weight:900;color:#00e5ff}
+label.check{display:flex;gap:10px;align-items:center;padding:11px;border-radius:14px;background:rgba(255,255,255,.06);font-weight:700}
+input[type=checkbox]{width:21px;height:21px;accent-color:#ff2e88}
+.code{font-family:"JetBrains Mono",monospace;word-break:break-all;background:#02040a;padding:14px;border-radius:16px;border:1px dashed #ffc400}
+table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:16px}
+th,td{padding:11px;text-align:left;border-bottom:1px solid rgba(255,255,255,.13)}th{color:#00e5ff}
+input[type=number]{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:#02040a;color:#fff;font-weight:900}
+.messenger{position:fixed;right:16px;bottom:16px;z-index:30;text-decoration:none;font-weight:900;padding:14px 17px;border-radius:999px;background:linear-gradient(90deg,#0084ff,#7c4dff,#ff2e88);box-shadow:0 12px 34px rgba(0,0,0,.5)}
+body.jovial section{animation:bounce 1.8s ease-in-out infinite alternate}
+@keyframes bounce{to{transform:translateY(-4px) rotate(.25deg)}}
+footer{text-align:center;color:#93a2c9;padding:26px}
+.tag{display:inline-block;padding:5px 10px;border-radius:999px;background:rgba(0,229,255,.14);color:#00e5ff;font-weight:900;font-size:.82rem}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+<div class="logo">SS<b>ADV</b><span>41</span></div>
+<button id="jovialBtn" type="button">Modo jovial</button>
+</div></header>
+
+<main class="wrap">
+
+<!-- 1. BOTÓN IRRESISTIBLE -->
+<a class="flow" id="flowBtn" href="https://thesteef21.github.io/SADV41/SPORTS/FLOW">
+<small>ENTRA PRIMERO</small><strong>SPORTS / FLOW</strong><em>Botón principal SSADV41 · toca y entra al flow</em>
+</a>
+
+<div class="hero">
+<p class="kicker">STEVEN + IA</p>
+<h1>SS<span>ADV41</span></h1>
+<p class="formula">Steven + IA == S+SADV41 == <strong>SS ADVENTURES 4+1</strong></p>
+<nav>
+<a href="#badge">Badge de hoy</a>
+<a href="#respeto">Respeto</a>
+<a href="#limpieza">Limpieza</a>
+<a href="#teleton">Teletón</a>
+<a href="#emprende">Emprendedores</a>
+<a href="#lecturas">Lecturas informativas</a>
+</nav>
+</div>
+
+<!-- 2. BADGE DE HOY -->
+<section id="badge">
+<span class="tag">BADGE DE HOY</span>
+<h2>Fan <span class="gold">destacado</span></h2>
+<div class="clock">
+<div class="date" id="fecha">Cargando fecha…</div>
+<div class="time" id="hora">--:--:--</div>
+<div>Hora de Panamá · minutos y segundos en vivo</div>
+</div>
+<div class="cosmos" aria-hidden="true">🧘</div>
+<div class="grid">
+<article class="card"><h3>Registro</h3>
+<p>19 de diciembre de 2026, 5:51 p.m.<br>Ubicación etiquetada: Burunga, Arraiján.<br>Interacción al revisarla: 0 reacciones y 0 comentarios.<br>Hashtags y personas etiquetadas: ninguno.</p></article>
+<article class="card"><h3>Qué muestra</h3>
+<p>Figura masculina dorada, de espaldas, meditando frente a la Tierra, con la Luna visible y la parte baja disolviéndose en energía sobre agua y estrellas. Sin texto, logos ni otros personajes.</p></article>
+</div>
+<details><summary>Lectura simbólica</summary>
+<p>Tono espiritual y cósmico: iluminación, conexión con el universo y trascendencia. La meditación frente a la Tierra funciona como símbolo central. No consta de qué página proviene la insignia, solo que el reconocimiento fue el motivo para compartirla.</p></details>
+</section>
+
+<!-- 3. IMAGEN PRINCIPAL -->
+<section id="respeto">
+<span class="tag">IMAGEN GUÍA</span>
+<h2>Hacerse respetar, ser <span class="pink">jovial</span>, estar preparado</h2>
+<figure><img src="respeto.jpg" alt="No seas el hombre que aparece al final con flores" onerror="this.style.display='none'">
+<figcaption>Imagen guía: respeto, decisión y consciencia.</figcaption></figure>
+<blockquote>No seas el hombre que aparece al final con flores.</blockquote>
+<div class="grid">
+<article class="card"><h3>1. Inteligencia</h3><p>Presta atención. Haz preguntas. Sabe en quién inviertes tu tiempo y tu corazón.</p></article>
+<article class="card"><h3>2. Respeto propio</h3><p>Elige con sabiduría, no solo con emoción, sino con consciencia.</p></article>
+<article class="card"><h3>3. Decisión</h3><p>Un hombre real no compite. Él decide. Y decide jovial, sin perder la calma ni la sonrisa.</p></article>
+</div>
+<h3>Preparado para todo: checklist vivo</h3>
+<div class="grid" id="checklist">
+<label class="check"><input type="checkbox"> Mente fría y sonrisa</label>
+<label class="check"><input type="checkbox"> Batería y datos</label>
+<label class="check"><input type="checkbox"> Agua y comida</label>
+<label class="check"><input type="checkbox"> Herramienta básica</label>
+<label class="check"><input type="checkbox"> Ruta y contacto</label>
+<label class="check"><input type="checkbox"> Reserva pequeña</label>
+</div>
+</section>
+
+<!-- 4. CUCARACHAS + TELETÓN -->
+<section id="limpieza">
+<span class="tag">DATO QUE ENSEÑA</span>
+<h2>Limpiarse la <span class="cyan">suciedad</span></h2>
+<figure><img src="cucarachas.jpg" alt="Cucarachas limpiándose" onerror="this.style.display='none'">
+<figcaption>Publicación de Upsocl Verde / UPSOMEDIA compartida en la captura.</figcaption></figure>
+<p>La publicación dice que las cucarachas son de los insectos más vanidosos: apenas un humano las toca, corren a limpiarse la suciedad.</p>
+<div class="grid">
+<article class="card"><h3>Detecta</h3><p>Nota qué te tocó: comentario, ambiente, prisa o mala vibra.</p></article>
+<article class="card"><h3>Sacúdete</h3><p>No cargues suciedad ajena como si fuera tuya.</p></article>
+<article class="card"><h3>Sigue limpio</h3><p>Respeto propio también es higiene mental, física y digital.</p></article>
+</div>
+</section>
+
+<section id="teleton">
+<span class="tag">EN VIVO / COMUNIDAD</span>
+<h2>Teletón 20-30: <span class="pink">ojo crítico</span></h2>
+<figure><img src="teleton.jpg" alt="Instagram Live de Teletón 20-30" onerror="this.style.display='none'">
+<figcaption>Captura de Instagram Live, 5:23, con 68 espectadores visibles.</figcaption></figure>
+<p>Comentario visible de beba_6904: “Ya ni creemos en esta falsa teleron”. Eso registra desconfianza de parte de la audiencia, no prueba por sí solo ninguna acusación.</p>
+<div class="grid">
+<article class="card"><h3>Verifica</h3><p>Fuente oficial, destino del dinero y comprobante antes de donar o compartir.</p></article>
+<article class="card"><h3>Compara</h3><p>Lo prometido contra resultados públicos y fechas.</p></article>
+<article class="card"><h3>Decide</h3><p>Ayudar con corazón y con consciencia. Las dos cosas.</p></article>
+</div>
+</section>
+
+<!-- 5. EMPRENDEDORES -->
+<section id="emprende">
+<span class="tag">EMPRENDEDORES</span>
+<h2>30X plan para <span class="gold">emprendedores</span></h2>
+<p>Enlace externo de pago en Hotmart. Revisa precio, contenido y condiciones antes de pagar.</p>
+<p><a class="btn" target="_blank" rel="noopener" href="https://pay.hotmart.com/K108966269L?checkoutMode=10&amp;sck=%7Cwhatsapp%7Cgrupos%7Cav">Abrir plan 30X en Hotmart</a></p>
+<h3>Ad code Instagram / Meta / Facebook Ads</h3>
+<p class="code" id="adcode">adcode-Q9jTBBvF5DcTPc71nRgCRFgZZoHdPQ-3itvNeW9664bZH219TofXg4NaUNoT1b2BFg</p>
+<button type="button" data-copy="adcode">Copiar adcode</button>
+</section>
+
+<!-- 6. LECTURAS INFORMATIVAS (DE ÚLTIMO) -->
+<section id="lecturas">
+<span class="tag">DE ÚLTIMO</span>
+<h2>Lecturas <span class="cyan">informativas</span></h2>
+<p>Las noticias y lecturas largas van aquí, al final, para que primero entre el flow, la badge y la acción.</p>
+
+<article class="card">
+<h3>Building an LLM Gateway With Google Antigravity</h3>
+<p><strong>The AI Engineer</strong>, Paolo Perrone, 19 de diciembre. Serie From Spec to Production, parte 4. Idea central: pasaron los 101 tests, pero el tráfico real rompió 3 líneas de la especificación.</p>
+<p>El gateway enruta pedidos entre un modelo rápido, Gemini Hydrogen, y uno de análisis profundo, Gemini Neon. Responde repetidos desde caché, registra costo y latencia, y evalúa respuestas contra casos fijos.</p>
+</article>
+
+<h3>Lo que rompió el tráfico real</h3>
+<div class="grid">
+<article class="card"><h3>Health check</h3><p><code>/healthz</code> recibió 404 en Cloud Run porque la plataforma reserva rutas terminadas en z. Corrección planeada: <code>/health</code>.</p></article>
+<article class="card"><h3>Deadline</h3><p>20 segundos por llamada no alcanzó. Casi la mitad del screening falló. Subieron el límite a 90 segundos.</p></article>
+<article class="card"><h3>Casos duros</h3><p>Buscaban 10 casos que solo pasara el modelo grande. Resultado: 0 entre 135 candidatos limpios. Quedaron 20 casos fáciles.</p></article>
+<article class="card"><h3>Lo que aguantó</h3><p>Dar 8,192 tokens extra para pensar, encima del límite de respuesta. Sin eso, 10 de 10 respuestas salieron vacías.</p></article>
+</div>
+
+<h3>Baseline antes de optimizar</h3>
+<table>
+<tr><th>Métrica</th><th>Resultado</th></tr>
+<tr><td>Solicitudes</td><td>200</td></tr>
+<tr><td>Errores</td><td>23</td></tr>
+<tr><td>p50</td><td>28.6 s</td></tr>
+<tr><td>p99</td><td>172.0 s</td></tr>
+<tr><td>p99 sin caché</td><td>172.0 s</td></tr>
+<tr><td>Costo por solicitud</td><td>$0.0300</td></tr>
+<tr><td>Eval</td><td>19 de 20, 0.95</td></tr>
+</table>
+<p>Screening: 150 candidatos, 135 limpios en todas las corridas, 133 pasados por ambos modelos. Aun así, el enrutamiento automático envió 71 a Neon por pasar de unos 2,000 tokens, pagando el doble sin mejorar respuesta.</p>
+
+<h3>Calculadora baseline SSADV41</h3>
+<div class="grid">
+<label>Solicitudes<input type="number" id="req" value="200"></label>
+<label>Errores<input type="number" id="err" value="23"></label>
+<label>Costo por solicitud<input type="number" id="cost" value="0.03" step="0.001"></label>
+<label>Eval aprobados<input type="number" id="evalOk" value="19"></label>
+<label>Eval total<input type="number" id="evalTotal" value="20"></label>
+</div>
+<p><button type="button" id="calcBtn">Calcular baseline</button></p>
+<p class="code" id="calcOut">Toca calcular.</p>
+
+<details><summary>Lecciones operables</summary>
+<p>1. Los tests prueban tu código contra la spec. El tráfico real prueba la spec.<br>
+2. Lee el plan de cada agente antes de que toque archivos: ahí aparecen los valores que va a inventar.<br>
+3. Los tokens de pensamiento cuentan en límite, tiempo y costo.<br>
+4. Prueba cada ruta en la plataforma real, incluido el health check.<br>
+5. Compara modelo chico y grande con tus propias preguntas antes de pagar el grande.<br>
+6. Registra baseline antes de tunear: p99 sin caché, fallos, costo y eval.</p></details>
+</section>
+
+</main>
+
+<footer>SSADV41 · Steven + IA · SS ADVENTURES 4+1</footer>
+<a class="messenger" target="_blank" rel="noopener" href="https://www.messenger.com/channel/61554018924556">Messenger SADV41</a>
+
+<script>
+const fecha=document.getElementById('fecha'),hora=document.getElementById('hora');
+function tick(){
+  const now=new Date();
+  fecha.textContent=new Intl.DateTimeFormat('es-PA',{timeZone:'America/Panama',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
+  hora.textContent=new Intl.DateTimeFormat('es-PA',{timeZone:'America/Panama',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(now);
+}
+tick();setInterval(tick,250);
+
+document.getElementById('jovialBtn').onclick=function(e){
+  document.body.classList.toggle('jovial');
+  e.target.textContent=document.body.classList.contains('jovial')?'Modo serio':'Modo jovial';
+};
+
+document.querySelectorAll('[data-copy]').forEach(function(btn){
+  btn.onclick=async function(){
+    const text=document.getElementById(btn.dataset.copy).textContent.trim();
+    try{await navigator.clipboard.writeText(text);btn.textContent='Copiado';}
+    catch(e){btn.textContent='Copia manual';}
+    setTimeout(function(){btn.textContent='Copiar adcode';},1600);
+  };
+});
+
+const flow=document.getElementById('flowBtn');
+flow.addEventListener('pointerenter',function(){
+  for(let i=0;i<18;i++){
+    const s=document.createElement('span');
+    s.className='spark';
+    s.style.left=(Math.random()*100)+'%';
+    s.style.top=(Math.random()*100)+'%';
+    s.style.setProperty('--x',(Math.random()*180-90)+'px');
+    s.style.setProperty('--y',(Math.random()*120-60)+'px');
+    flow.appendChild(s);
+    setTimeout(function(){s.remove();},800);
+  }
+});
+
+const boxes=[...document.querySelectorAll('#checklist input')];
+try{
+  const saved=JSON.parse(localStorage.getItem('ssadv41_check')||'[]');
+  boxes.forEach(function(b,i){
+    b.checked=!!saved[i];
+    b.onchange=function(){localStorage.setItem('ssadv41_check',JSON.stringify(boxes.map(function(x){return x.checked;})));};
+  });
+}catch(e){}
+
+document.getElementById('calcBtn').onclick=function(){
+  const req=+document.getElementById('req').value||0;
+  const err=+document.getElementById('err').value||0;
+  const cost=+document.getElementById('cost').value||0;
+  const ok=+document.getElementById('evalOk').value||0;
+  const total=+document.getElementById('evalTotal').value||0;
+  const fail=req?(err/req*100):0;
+  const evalRate=total?(ok/total*100):0;
+  document.getElementById('calcOut').textContent=
+    'Fallos: '+fail.toFixed(1)+'% ('+err+'/'+req+') | Éxito: '+(100-fail).toFixed(1)+'% | Costo estimado total: $'+(req*cost).toFixed(2)+' | Eval: '+evalRate.toFixed(1)+'% ('+ok+'/'+total+')';
+};
+
+const io=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('show');});
+},{threshold:.08});
+document.querySelectorAll('section').forEach(function(s){io.observe(s);});
+</script>
+</body>
+</html>
