@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Primero fiestas y luego: Guerra | SADV41</title>
+  <style>
+    :root {
+      --bg: #080b10;
+      --card: #111722;
+      --card-hover: #172030;
+      --border: #233047;
+      --text: #e8eef7;
+      --muted: #93a4bd;
+      --accent-red: #d93838;
+      --accent-blue: #1d6fe8;
+      --accent-gold: #f0b429;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #131b2a 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 60px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 36px 20px;
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, rgba(217, 56, 56, 0.08), rgba(29, 111, 232, 0.08));
+      border-radius: 14px;
+      margin-bottom: 28px;
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #1b2434;
+      border: 1px solid var(--border);
+      color: var(--accent-gold);
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4.5vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+
+    .manifesto {
+      font-size: 1.08rem;
+      max-width: 720px;
+      margin: 0 auto;
+      color: var(--text);
+    }
+
+    .routes {
+      margin-top: 18px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .routes code {
+      color: #7eb6ff;
+      background: rgba(29, 111, 232, 0.12);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    section {
+      margin-top: 30px;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin-bottom: 14px;
+      padding-left: 10px;
+      border-left: 3px solid var(--accent-red);
+    }
+
+    h2.blue {
+      border-left-color: var(--accent-blue);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    a.card {
+      display: block;
+      text-decoration: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      color: var(--text);
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    a.card:hover {
+      transform: translateY(-2px);
+      background: var(--card-hover);
+      border-color: var(--accent-blue);
+    }
+
+    .source-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: #f4f7fc;
+    }
+
+    .card-url {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .pill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    a.pill {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    a.pill:hover {
+      background: var(--card-hover);
+      border-color: var(--accent-gold);
+    }
+
+    a.pill span.arrow {
+      color: var(--accent-gold);
+      font-size: 1rem;
+    }
+
+    footer {
+      margin-top: 44px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+    }
+  </style>
+</head>
+<body>
+<!-- SALMO46-INJECT -->
+<a href="https://www.bible.com/es/bible/149/PSA.46.1-11.RVR1960" target="_blank" rel="noopener"
+ style="position:fixed;top:8px;left:8px;z-index:2147483647;background:#0a0a0acc;color:#00e5ff;
+ border:1px solid #00e5ff;border-radius:20px;padding:4px 10px;font:600 11px/1.3 system-ui,sans-serif;
+ text-decoration:none;letter-spacing:.04em">📖 Salmos 46 · Dios es nuestro amparo</a>
+<!-- /SALMO46-INJECT -->
+  <div class="container">
+    <header>
+      <div class="badge-row">
+        <span class="badge">SADV41 · SEC/A</span>
+        <span class="badge">SADV41 · LEY/A</span>
+        <span class="badge">19 DIC 2026</span>
+      </div>
+      <h1>Primero fiestas y luego: Guerra</h1>
+      <p class="manifesto">
+        Página de consciencia para recordar que no podemos pasar toda la vida jugando al <strong>juega vivo</strong>; ya somos miles que armamos el contra-sistema a beneficio de acabar con eso. 🇵🇦⭐️
+      </p>
+      <div class="routes">
+        Espejos oficiales: <code>/SADV41/SEC/A</code> y <code>/SADV41/LEY/A</code>
+      </div>
+    </header>
+
+    <section>
+      <h2>Señales Globales — 19 de Diciembre de 2026</h2>
+      <div class="grid">
+        <a class="card" href="https://tn.com.ar/internacional/2026/12/19/estados-unidos-prepara-una-posible-operacion-militar-en-cuba-segun-la-cnn/" target="_blank" rel="noopener noreferrer">
+          <div class="source-tag">TN · Internacional</div>
+          <div class="card-title">Estados Unidos prepara una posible operación militar en Cuba, según la CNN</div>
+          <div class="card-url">tn.com.ar</div>
+        </a>
+
+        <a class="card" href="https://www.reforma.com/caen-3-servidores-por-desaparicion-de-familia-en-sinaloa/ar3335812" target="_blank" rel="noopener noreferrer">
+          <div class="source-tag">Reforma · Seguridad</div>
+          <div class="card-title">Caen 3 servidores públicos por desaparición de familia en Sinaloa</div>
+          <div class="card-url">reforma.com</div>
+        </a>
+
+        <a class="card" href="https://www.elconfidencial.com/tecnologia/2026-12-19/gls-ciberataque-datos-personales-1tps_4488358/" target="_blank" rel="noopener noreferrer">
+          <div class="source-tag">El Confidencial · Ciberseguridad</div>
+          <div class="card-title">Ciberataque a GLS y exposición de datos personales</div>
+          <div class="card-url">elconfidencial.com</div>
+        </a>
+
+        <a class="card" href="https://cadenaser.com/nacional/2026/12/19/estados-unidos-sospecha-que-rusia-esta-detras-de-la-explosion-en-una-fabrica-de-armas-serbia-que-dejo-14-muertos-cadena-ser/" target="_blank" rel="noopener noreferrer">
+          <div class="source-tag">Cadena SER · Geopolítica</div>
+          <div class="card-title">Estados Unidos sospecha que Rusia está detrás de la explosión en una fábrica de armas serbia (14 muertos)</div>
+          <div class="card-url">cadenaser.com</div>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="blue">Red y Nodos SADV41</h2>
+      <div class="pill-grid">
+        <a class="pill" href="https://thesteef21.github.io/SADV41/SEC/A" target="_blank" rel="noopener noreferrer">
+          <span>SEC / A (Este espacio)</span><span class="arrow">↗</span>
+        </a>
+        <a class="pill" href="https://thesteef21.github.io/SADV41/LEY/A" target="_blank" rel="noopener noreferrer">
+          <span>LEY / A (Espejo)</span><span class="arrow">↗</span>
+        </a>
+        <a class="pill" href="https://thesteef21.github.io/SADV41/GORRA/VENTING" target="_blank" rel="noopener noreferrer">
+          <span>GORRA / VENTING</span><span class="arrow">↗</span>
+        </a>
+        <a class="pill" href="https://thesteef21.github.io/SADV41/GORRA/VENTING/FREEFIRE" target="_blank" rel="noopener noreferrer">
+          <span>GORRA / VENTING / FREEFIRE</span><span class="arrow">↗</span>
+        </a>
+        <a class="pill" href="https://thesteef21.github.io/SADV41/VAULT/" target="_blank" rel="noopener noreferrer">
+          <span>VAULT</span><span class="arrow">↗</span>
+        </a>
+        <a class="pill" href="https://thesteef21.github.io/SADV41/S/" target="_blank" rel="noopener noreferrer">
+          <span>SADV41 / S</span><span class="arrow">↗</span>
+        </a>
+        <a class="pill" href="https://thesteef21.github.io/SADV41/LIVE/30X/III/" target="_blank" rel="noopener noreferrer">
+          <span>LIVE / 30X / III</span><span class="arrow">↗</span>
+        </a>
+        <a class="pill" href="https://thesteef21.github.io/SADV41/LIVE/30X/II/FUTURE/" target="_blank" rel="noopener noreferrer">
+          <span>LIVE / 30X / II / FUTURE</span><span class="arrow">↗</span>
+        </a>
+        <a class="pill" href="https://whatsapp.com/channel_status/0029VbDQjGKCsU9VzdA8Iu2x/510" target="_blank" rel="noopener noreferrer">
+          <span>Canal de WhatsApp</span><span class="arrow">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      SADV41 · Consciencia, Orden y Contra-sistema · 🇵🇦⭐️
+    </footer>
+  </div>
+</body>
+</html>
