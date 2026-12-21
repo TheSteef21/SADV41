@@ -3,177 +3,70 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cola de descargas - Threadster</title>
+  <title>Cola Multi-App · SADV41</title>
   <style>
-    :root {
-      color-scheme: dark;
-      --bg: #0f1115;
-      --card: #171a21;
-      --border: #2a2f3a;
-      --text: #eef1f6;
-      --muted: #98a2b3;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
-      --ok: #22c55e;
-      --warn: #f59e0b;
-    }
+    :root { color-scheme: dark; --bg: #0f1115; --card: #171a21; --border: #2a2f3a; --text: #eef1f6; --muted: #98a2b3; --accent: #3b82f6; --accent-hover: #2563eb; --ok: #22c55e; --warn: #f59e0b; --wa: #16a34a; }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 16px;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
-    }
-    .wrap { max-width: 760px; margin: 0 auto; }
+    body { margin: 0; padding: 16px; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; }
+    .wrap { max-width: 780px; margin: 0 auto; }
     h1 { font-size: 1.35rem; margin: 0 0 6px; }
-    .sub { color: var(--muted); font-size: 0.9rem; margin: 0 0 16px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-    .progress-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.9rem;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-    .bar {
-      width: 100%;
-      height: 10px;
-      background: #222630;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .bar > div {
-      height: 100%;
-      width: 0%;
-      background: var(--ok);
-      transition: width 0.25s ease;
-    }
-    .current-url {
-      font-family: ui-monospace, monospace;
-      font-size: 0.85rem;
-      word-break: break-all;
-      background: #0b0d11;
-      border: 1px solid var(--border);
-      padding: 10px;
-      border-radius: 8px;
-      margin: 10px 0 12px;
-    }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    button, a.btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: #222630;
-      color: var(--text);
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    button.primary, a.btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
+    .sub { color: var(--muted); font-size: 0.9rem; margin: 0 0 12px; }
+    .pill { display: inline-block; font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; background: #1e293b; border: 1px solid #334155; color: #cbd5e1; margin-bottom: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+    .progress-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.9rem; margin-bottom: 8px; flex-wrap: wrap; }
+    .bar { width: 100%; height: 10px; background: #222630; border-radius: 999px; overflow: hidden; }
+    .bar > div { height: 100%; width: 0%; background: var(--ok); transition: width 0.25s ease; }
+    .current-url { font-family: ui-monospace, monospace; font-size: 0.85rem; word-break: break-all; background: #0b0d11; border: 1px solid var(--border); padding: 10px; border-radius: 8px; margin: 10px 0 12px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .row-mirror { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+    select { background: #0b0d11; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 0.88rem; max-width: 100%; }
+    button, a.btn { appearance: none; border: 1px solid var(--border); background: #222630; color: var(--text); padding: 9px 13px; border-radius: 8px; font-size: 0.88rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+    button.primary, a.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     button.primary:hover, a.btn.primary:hover { background: var(--accent-hover); }
-    button.ok {
-      background: #14532d;
-      border-color: #166534;
-      color: #dcfce7;
-    }
+    button.ok { background: #14532d; border-color: #166534; color: #dcfce7; }
+    a.btn.wa { background: #14532d; border-color: var(--wa); color: #dcfce7; }
+    button.tab { padding: 6px 11px; font-size: 0.8rem; border-radius: 999px; background: #12151b; color: var(--muted); }
+    button.tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
-    button.sm { padding: 6px 10px; font-size: 0.8rem; }
+    button.sm, a.btn.sm { padding: 6px 10px; font-size: 0.78rem; }
     button.ghost { background: transparent; color: var(--muted); }
-    .toast {
-      margin-top: 10px;
-      font-size: 0.85rem;
-      color: var(--warn);
-      min-height: 1.2em;
-    }
+    .toast { margin-top: 10px; font-size: 0.85rem; color: var(--warn); min-height: 1.2em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px; margin-top: 10px; }
+    .mirror-card { border: 1px solid var(--border); background: #12151b; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .mirror-card.selected { border-color: var(--accent); }
+    .mirror-name { font-weight: 700; font-size: 0.86rem; }
+    .mirror-note { font-size: 0.74rem; color: var(--muted); }
     .list { display: flex; flex-direction: column; gap: 8px; }
-    .item {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #12151b;
-    }
+    .item { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: #12151b; }
     .item.done { opacity: 0.58; border-color: #1f3b2b; }
     .item.active { border-color: var(--accent); }
-    .item-top {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.82rem;
-      font-family: ui-monospace, monospace;
-      word-break: break-all;
-    }
-    .badge {
-      flex-shrink: 0;
-      background: #252b36;
-      color: var(--muted);
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-weight: 700;
-    }
+    .item-top { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; font-family: ui-monospace, monospace; word-break: break-all; }
+    .badge { flex-shrink: 0; background: #252b36; color: var(--muted); padding: 2px 7px; border-radius: 6px; font-weight: 700; }
     .item.done .badge { background: #14532d; color: #86efac; }
-    textarea {
-      width: 100%;
-      min-height: 110px;
-      background: #0b0d11;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px;
-      font-family: ui-monospace, monospace;
-      font-size: 0.82rem;
-      margin: 8px 0;
-    }
-    details summary {
-      cursor: pointer;
-      color: var(--muted);
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
+    .plat { flex-shrink: 0; font-size: 0.7rem; padding: 2px 6px; border-radius: 5px; background: #1e293b; color: #93c5fd; font-family: system-ui, sans-serif; font-weight: 700; text-transform: uppercase; }
+    textarea { width: 100%; min-height: 110px; background: #0b0d11; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-family: ui-monospace, monospace; font-size: 0.82rem; margin: 8px 0; }
+    details summary { cursor: pointer; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .ext-list { margin: 10px 0 0; padding-left: 18px; font-size: 0.84rem; color: var(--muted); display: flex; flex-direction: column; gap: 5px; }
+    .ext-list a { color: #93c5fd; }
   </style>
 </head>
 <body>
-<!-- SALMO46-INJECT -->
-<a href="https://www.bible.com/es/bible/149/PSA.46.1-11.RVR1960" target="_blank" rel="noopener"
- style="position:fixed;top:8px;left:8px;z-index:2147483647;background:#0a0a0acc;color:#00e5ff;
- border:1px solid #00e5ff;border-radius:20px;padding:4px 10px;font:600 11px/1.3 system-ui,sans-serif;
- text-decoration:none;letter-spacing:.04em">📖 Salmos 46 · Dios es nuestro amparo</a>
-<!-- /SALMO46-INJECT -->
   <div class="wrap">
-    <h1>Cola de descargas · Threadster</h1>
-    <p class="sub">Copia cada enlace, abre threadster.app, pega y descarga. Tu progreso se guarda solo en este navegador.</p>
+    <h1>Cola Multi-App · Servidores Paralelos</h1>
+    <p class="sub">Soporta enlaces de Threads, TikTok, Instagram y Telegram. Detecta la app de cada link, copia al portapapeles y te permite rotar entre servidores espejos si alguno falla.</p>
+    <div class="pill" id="modePill">Modo local</div>
 
     <div class="card">
       <div class="progress-row">
-        <span id="progressText">0 / 23 completados</span>
+        <span id="progressText">0 / 0 completados</span>
         <span id="percentText">0%</span>
       </div>
       <div class="bar"><div id="progressBar"></div></div>
+      <div class="actions" style="margin-top: 12px;">
+        <button class="sm primary" id="cloudSaveBtn" type="button">Guardar y crear enlace personal</button>
+        <button class="sm" id="copyShareBtn" type="button" hidden>Copiar mi enlace personal</button>
+        <a class="btn sm wa" id="waBtn" href="https://wa.me/50769362166?text=Hola%2C%20quiero%20descargar%20de%20Threads" target="_blank" rel="noopener noreferrer">WhatsApp 6936-2166</a>
+      </div>
     </div>
 
     <div class="card" id="focusCard">
@@ -182,18 +75,52 @@
         <button class="sm ghost" id="resetBtn" type="button">Reiniciar progreso</button>
       </div>
       <div class="current-url" id="currentUrl"></div>
+      <div class="row-mirror" id="mirrorControls">
+        <span class="plat" id="currentPlatBadge">THREADS</span>
+        <select id="activeServerSelect" aria-label="Servidor paralelo"></select>
+        <button class="sm" id="rotateServerBtn" type="button">Rotar espejo</button>
+      </div>
       <div class="actions">
-        <button class="primary" id="copyOpenBtn" type="button">1. Copiar y abrir Threadster</button>
+        <button class="primary" id="copyOpenBtn" type="button">1. Copiar y abrir servidor</button>
         <button class="ok" id="markNextBtn" type="button">2. Marcar descargado y seguir</button>
         <button id="copyOnlyBtn" type="button">Solo copiar</button>
-        <a class="btn" href="https://threadster.app/" target="_blank" rel="noopener noreferrer">Abrir Threadster</a>
+        <a class="btn" id="openServerLink" href="https://threadster.app/" target="_blank" rel="noopener noreferrer">Abrir espejo</a>
       </div>
       <div class="toast" id="toast"></div>
     </div>
 
     <div class="card">
       <div class="progress-row">
+        <strong>Servidores paralelos por app</strong>
+        <div class="actions" id="serverTabs"></div>
+      </div>
+      <div class="grid" id="mirrorGrid"></div>
+      <details style="margin-top: 12px;">
+        <summary>Apps Android, extensiones y repositorios (de tus capturas)</summary>
+        <ul class="ext-list">
+          <li><strong>Threads (Google Play):</strong> Tget - Descargador de Threads (4.6 ★), Video downloader for Thread (4.3 ★), Video Downloader Threads (3 ★).</li>
+          <li><strong>Telegram (GitHub):</strong> <a href="https://github.com/rfsbraz/telegram-downloader" target="_blank" rel="noopener noreferrer">rfsbraz/telegram-downloader</a> (daemon self-hosted) y <a href="https://github.com/Neet-Nestor/Telegram-Media-Downloader" target="_blank" rel="noopener noreferrer">Neet-Nestor/Telegram-Media-Downloader</a> (script Telegram Web).</li>
+          <li><strong>Telegram (App/Extensiones):</strong> Descargador de Medios TG (Google Play, 4 ★), TG Media Downloader (Edge Add-ons), Telegram Video Downloader - TG Downloader (Chrome Web Store) y extensiones Telegram Downloader (Firefox / Mozilla Add-ons).</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="card">
+      <details id="bulkDetails">
+        <summary>Cargar o agregar enlaces (Threads, TikTok, Instagram, Telegram)</summary>
+        <textarea id="bulkInput" placeholder="Pega enlaces de threads.com, tiktok.com, instagram.com o t.me (uno por línea)..."></textarea>
+        <div class="actions">
+          <button class="sm primary" id="replaceBtn" type="button">Reemplazar lista</button>
+          <button class="sm" id="appendBtn" type="button">Añadir sin duplicar</button>
+          <button class="sm ghost" id="newQueueBtn" type="button">Empezar cola vacía</button>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="progress-row">
         <strong>Lista completa</strong>
+        <div class="actions" id="filterTabs"></div>
         <div class="actions">
           <button class="sm" id="copyPendingBtn" type="button">Copiar pendientes</button>
           <button class="sm" id="exportTxtBtn" type="button">Descargar .txt</button>
@@ -201,123 +128,284 @@
       </div>
       <div class="list" id="urlList"></div>
     </div>
-
-    <div class="card">
-      <details>
-        <summary>Cargar otro lote de enlaces</summary>
-        <textarea id="bulkInput" placeholder="Pega aquí tus enlaces de threads.com (uno por línea)..."></textarea>
-        <div class="actions">
-          <button class="sm primary" id="replaceBtn" type="button">Reemplazar lista</button>
-          <button class="sm" id="appendBtn" type="button">Añadir sin duplicar</button>
-          <button class="sm ghost" id="restoreDefaultBtn" type="button">Restaurar 23 iniciales</button>
-        </div>
-      </details>
-    </div>
   </div>
 
   <script>
+    const API_BASE = "__WORKER_URL__";
+    const API_READY = /^https:\/\/.+/i.test(API_BASE) && !API_BASE.includes("TU-SUBDOMINIO");
+    const WA_NUMBER = "50769362166";
+
+    const PLATFORMS = {
+      threads: { label: "Threads", servers: [
+        { name: "Threadster", url: "https://threadster.app/", note: "Principal · HD, fotos y GIF" },
+        { name: "Threads Downloader", url: "https://threadsdownloader.com/", note: "MP4 y HD (posts públicos)" },
+        { name: "ThreadsDL", url: "https://threadsdl.app/", note: "Video HD en navegador" },
+        { name: "Posthero", url: "https://posthero.ai/threads-video-downloader", note: "Threads.net sin cuenta" },
+        { name: "Throk", url: "https://throk.ai/", note: "Calidad original (dominio base)" },
+        { name: "Savethr", url: "https://savethr.com/", note: "HD, 1080p o 4K sin login" },
+        { name: "SaveFrom", url: "https://en1.savefrom.net/", note: "Web · dominio base" },
+        { name: "PostCopilot", url: "https://postcopilot.ai/", note: "Sin marca (dominio base)" }
+      ]},
+      tiktok: { label: "TikTok", servers: [
+        { name: "SSSTik", url: "https://ssstik.io/", note: "Sin marca / MP3" },
+        { name: "SnapTik (.app)", url: "https://snaptik.app/en3", note: "HD sin marca" },
+        { name: "SnapTik (.fi)", url: "https://snaptik.fi/en", note: "1080p MP4 sin marca" },
+        { name: "SaveTT", url: "https://savett.cc/en1", note: "Con o sin marca" },
+        { name: "TikDown", url: "https://tikdown.com/en", note: "Web HD sin marca" },
+        { name: "TikSav", url: "https://tiksav.app/", note: "HD sin marca" },
+        { name: "TikConv", url: "https://tikconv.com/", note: "MP4 alta calidad" },
+        { name: "TikTock", url: "https://tiktock.dev/", note: "HD sin anuncios" },
+        { name: "TikTokDownloader.com", url: "https://tiktokdownloader.com/", note: "MP4 HD sin marca" },
+        { name: "TikDownloader.io", url: "https://tikdownloader.io/", note: "Dominio base" },
+        { name: "TikTokDownloader.net", url: "https://tiktokdownloader.net/", note: "Web MP4 sin marca" },
+        { name: "Savefrominternet", url: "https://savefrominternet.com/", note: "1080p/4K (dominio base)" }
+      ]},
+      instagram: { label: "Instagram", servers: [
+        { name: "InstDown", url: "https://instdown.net/", note: "1080p MP4 (dominio base)" },
+        { name: "SaveFrom", url: "https://en1.savefrom.net/", note: "Reels/fotos (dominio base)" },
+        { name: "Squidlr", url: "https://www.squidlr.com/", note: "Sugerencia en Reddit" }
+      ]},
+      telegram: { label: "Telegram", servers: [
+        { name: "TG Video Downloader", url: "https://tgvideodownloader.org/", note: "Canales públicos · sin cuenta" },
+        { name: "TelegramDownloadMedia", url: "https://telegramdownloadmedia.com/", note: "Extensión Chrome/Edge (privados)" },
+        { name: "GitHub: rfsbraz", url: "https://github.com/rfsbraz/telegram-downloader", note: "Daemon self-hosted" },
+        { name: "GitHub: Neet-Nestor", url: "https://github.com/Neet-Nestor/Telegram-Media-Downloader", note: "Script para Telegram Web" }
+      ]}
+    };
+
+    const SUPPORTED_HOSTS = new Set([
+      "threads.com","www.threads.com","threads.net","www.threads.net",
+      "tiktok.com","www.tiktok.com","vm.tiktok.com","vt.tiktok.com","m.tiktok.com",
+      "instagram.com","www.instagram.com","instagr.am",
+      "t.me","www.t.me","telegram.me","web.telegram.org"
+    ]);
+
     const DEFAULT_URLS = [
-      "https://www.threads.com/share/GjMCV6MJN",
-      "https://www.threads.com/share/GoYlNLeCt",
-      "https://www.threads.com/share/Bpjp2W-BTi",
-      "https://www.threads.com/share/JuEteb7R8",
-      "https://www.threads.com/share/IUhnB1Cuj",
-      "https://www.threads.com/share/Ds5JWKegW",
-      "https://www.threads.com/share/FhPM8eOSK",
-      "https://www.threads.com/share/F2kpD_RfB",
-      "https://www.threads.com/share/Gn-i_7KpS",
-      "https://www.threads.com/share/GZdSE6kJ3",
-      "https://www.threads.com/share/Gq2fNBhsU",
-      "https://www.threads.com/share/GnDiBT0-e",
-      "https://www.threads.com/share/GCytTDEFP",
-      "https://www.threads.com/share/GeNzgJLdd",
-      "https://www.threads.com/share/EFxTZlx4K",
-      "https://www.threads.com/share/JYkg7u4-M",
-      "https://www.threads.com/share/LQWpUrDH5",
-      "https://www.threads.com/share/EH38O0PGk",
-      "https://www.threads.com/share/IKEXB5sFb",
-      "https://www.threads.com/share/HQsnkfiU-",
-      "https://www.threads.com/share/HOMxq2VBr",
-      "https://www.threads.com/share/DzQSkp6l0",
+      "https://www.threads.com/share/GjMCV6MJN","https://www.threads.com/share/GoYlNLeCt",
+      "https://www.threads.com/share/Bpjp2W-BTi","https://www.threads.com/share/JuEteb7R8",
+      "https://www.threads.com/share/IUhnB1Cuj","https://www.threads.com/share/Ds5JWKegW",
+      "https://www.threads.com/share/FhPM8eOSK","https://www.threads.com/share/F2kpD_RfB",
+      "https://www.threads.com/share/Gn-i_7KpS","https://www.threads.com/share/GZdSE6kJ3",
+      "https://www.threads.com/share/Gq2fNBhsU","https://www.threads.com/share/GnDiBT0-e",
+      "https://www.threads.com/share/GCytTDEFP","https://www.threads.com/share/GeNzgJLdd",
+      "https://www.threads.com/share/EFxTZlx4K","https://www.threads.com/share/JYkg7u4-M",
+      "https://www.threads.com/share/LQWpUrDH5","https://www.threads.com/share/EH38O0PGk",
+      "https://www.threads.com/share/IKEXB5sFb","https://www.threads.com/share/HQsnkfiU-",
+      "https://www.threads.com/share/HOMxq2VBr","https://www.threads.com/share/DzQSkp6l0",
       "https://www.threads.com/share/ERVrKBseP"
     ];
 
-    const STORE_KEY = "threadster_queue_v1";
-    const THREADSTER_URL = "https://threadster.app/";
+    const params = new URLSearchParams(location.search);
+    let cloudId = params.get("id") || "";
+    const isNewMode = params.get("nuevo") === "1";
+    let activeServerTab = "threads";
+    let activeFilter = "all";
+
+    const SERVER_PREF_KEY = "threadster_servers_v1";
+    let serverPrefs = { threads: 0, tiktok: 0, instagram: 0, telegram: 0 };
+    try {
+      const sp = JSON.parse(localStorage.getItem(SERVER_PREF_KEY));
+      if (sp && typeof sp === "object") serverPrefs = { ...serverPrefs, ...sp };
+    } catch (_) {}
+    function saveServerPrefs() { try { localStorage.setItem(SERVER_PREF_KEY, JSON.stringify(serverPrefs)); } catch (_) {} }
+    function getServer(plat) {
+      const list = PLATFORMS[plat]?.servers || PLATFORMS.threads.servers;
+      const idx = (serverPrefs[plat] || 0) % list.length;
+      return { idx, list, server: list[idx] };
+    }
+
+    function detectPlatform(raw) {
+      try {
+        const h = new URL(raw).hostname.toLowerCase();
+        if (h.endsWith("threads.com") || h.endsWith("threads.net")) return "threads";
+        if (h.endsWith("tiktok.com")) return "tiktok";
+        if (h.endsWith("instagram.com") || h === "instagr.am") return "instagram";
+        if (h === "t.me" || h.endsWith(".t.me") || h === "telegram.me" || h === "web.telegram.org") return "telegram";
+      } catch (_) {}
+      return "threads";
+    }
+
+    function storeKey() {
+      if (cloudId) return `threadster_cloud_${cloudId}`;
+      return isNewMode ? "threadster_new_v1" : "threadster_queue_v1";
+    }
 
     function normalizeLines(raw) {
-      const seen = new Set();
-      const out = [];
+      const seen = new Set(), out = [];
       for (const line of raw) {
-        const cleaned = line.trim().replace(/^https?:\/\//i, (m) => m.toLowerCase());
-        if (!cleaned || !/^https?:\/\//i.test(cleaned)) continue;
-        if (!seen.has(cleaned)) {
-          seen.add(cleaned);
-          out.push(cleaned);
-        }
+        const cleaned = String(line || "").trim().replace(/[.,;:!?]+$/g, "").replace(/^http:\/\//i, "https://");
+        if (!/^https:\/\//i.test(cleaned)) continue;
+        try {
+          const parsed = new URL(cleaned);
+          if (parsed.protocol !== "https:" || !SUPPORTED_HOSTS.has(parsed.hostname.toLowerCase())) continue;
+          const norm = parsed.toString();
+          if (!seen.has(norm)) { seen.add(norm); out.push(norm); }
+        } catch (_) {}
       }
       return out;
     }
 
-    function loadState() {
+    function loadLocal() {
       try {
-        const saved = JSON.parse(localStorage.getItem(STORE_KEY));
-        if (saved && Array.isArray(saved.urls) && saved.urls.length > 0) {
-          return {
-            urls: normalizeLines(saved.urls),
-            done: Array.isArray(saved.done) ? saved.done : []
-          };
+        const saved = JSON.parse(localStorage.getItem(storeKey()));
+        if (saved && Array.isArray(saved.urls)) {
+          return { urls: normalizeLines(saved.urls), done: Array.isArray(saved.done) ? saved.done : [] };
         }
       } catch (_) {}
-      return { urls: [...DEFAULT_URLS], done: [] };
+      return (cloudId || isNewMode) ? { urls: [], done: [] } : { urls: [...DEFAULT_URLS], done: [] };
     }
 
-    let state = loadState();
-    const doneSet = new Set(state.done);
-
-    function saveState() {
+    let state = loadLocal();
+    let doneSet = new Set(state.done);
+    function saveLocal() {
       state.done = [...doneSet];
-      try {
-        localStorage.setItem(STORE_KEY, JSON.stringify(state));
-      } catch (_) {}
+      try { localStorage.setItem(storeKey(), JSON.stringify(state)); } catch (_) {}
     }
-
-    function showToast(msg) {
-      document.getElementById("toast").textContent = msg;
-    }
-
+    function showToast(msg) { document.getElementById("toast").textContent = msg; }
     function copySyncFallback(text) {
       const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.left = "-9999px";
-      document.body.appendChild(ta);
-      ta.select();
-      ta.setSelectionRange(0, text.length);
-      let ok = false;
-      try { ok = document.execCommand("copy"); } catch (_) {}
-      document.body.removeChild(ta);
-      return ok;
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.left = "-9999px";
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      let ok = false; try { ok = document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(ta); return ok;
     }
-
     function copyText(text) {
       const ok = copySyncFallback(text);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).catch(() => {});
-      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(() => {});
       return ok;
     }
-
+    function getShareUrl() { return `${location.origin}${location.pathname}?id=${encodeURIComponent(cloudId)}`; }
     function getFirstPendingIndex() {
-      return state.urls.findIndex((u) => !doneSet.has(u));
+      return state.urls.findIndex((u) => !doneSet.has(u) && (activeFilter === "all" || detectPlatform(u) === activeFilter));
+    }
+
+    function updateModeUI() {
+      const pill = document.getElementById("modePill");
+      const saveBtn = document.getElementById("cloudSaveBtn");
+      const copyShareBtn = document.getElementById("copyShareBtn");
+      const waBtn = document.getElementById("waBtn");
+      if (cloudId) {
+        pill.textContent = `Cola en la nube · ID: ${cloudId}`;
+        saveBtn.textContent = "Sincronizar desde la nube";
+        copyShareBtn.hidden = false;
+        waBtn.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Guardo mi cola multi-app (${state.urls.length} enlaces): ${getShareUrl()}`)}`;
+      } else {
+        pill.textContent = isNewMode ? "Cola nueva (pega tus enlaces abajo)" : API_READY ? "Modo local (listo para nube)" : "Modo local (servidores paralelos activos)";
+        saveBtn.textContent = API_READY ? "Guardar y crear enlace personal" : "Nube pendiente (Worker)";
+        copyShareBtn.hidden = true;
+        waBtn.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Hola, quiero descargar de Threads")}`;
+      }
+      saveBtn.disabled = !API_READY;
+    }
+
+    async function patchCloudItem(url, isDone) {
+      if (!cloudId || !API_READY) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/queue/${encodeURIComponent(cloudId)}/item`, {
+          method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url, done: isDone })
+        });
+        if (!res.ok) throw new Error();
+      } catch { showToast("Guardado en este dispositivo. No se pudo sincronizar con la nube."); }
+    }
+
+    async function putCloudQueue(mode, explicitDone) {
+      if (!cloudId || !API_READY || !state.urls.length) return;
+      const payload = { urls: state.urls, mode };
+      if (Array.isArray(explicitDone)) payload.done = explicitDone;
+      try {
+        const res = await fetch(`${API_BASE}/api/queue/${encodeURIComponent(cloudId)}`, {
+          method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error();
+      } catch { showToast("Lista actualizada en local, pero falló la sincronización en la nube."); }
+    }
+
+    async function loadCloudQueue() {
+      if (!cloudId || !API_READY) return;
+      showToast("Cargando cola desde la nube...");
+      try {
+        const res = await fetch(`${API_BASE}/api/queue/${encodeURIComponent(cloudId)}`);
+        if (res.status === 404) return showToast("Esa cola no existe o expiró (30 días). Crea una nueva.");
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        state = { urls: data.urls || [], done: data.done || [] };
+        doneSet = new Set(state.done);
+        saveLocal(); render(); showToast("Cola sincronizada desde la nube.");
+      } catch { showToast("No se pudo conectar al backend; mostrando última copia local."); }
+    }
+
+    function renderMirrorDirectory() {
+      const tabsEl = document.getElementById("serverTabs");
+      tabsEl.innerHTML = "";
+      Object.entries(PLATFORMS).forEach(([key, cfg]) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `tab${activeServerTab === key ? " active" : ""}`;
+        b.textContent = `${cfg.label} (${cfg.servers.length})`;
+        b.onclick = () => { activeServerTab = key; renderMirrorDirectory(); };
+        tabsEl.appendChild(b);
+      });
+
+      const grid = document.getElementById("mirrorGrid");
+      grid.innerHTML = "";
+      const { idx: selectedIdx, list } = getServer(activeServerTab);
+      list.forEach((srv, i) => {
+        const card = document.createElement("div");
+        card.className = `mirror-card${i === selectedIdx ? " selected" : ""}`;
+        const name = document.createElement("div");
+        name.className = "mirror-name";
+        name.textContent = srv.name;
+        const note = document.createElement("div");
+        note.className = "mirror-note";
+        note.textContent = srv.note;
+        const acts = document.createElement("div");
+        acts.className = "actions";
+        const useBtn = document.createElement("button");
+        useBtn.type = "button";
+        useBtn.className = i === selectedIdx ? "sm ok" : "sm";
+        useBtn.textContent = i === selectedIdx ? "Activo" : "Usar";
+        useBtn.onclick = () => {
+          serverPrefs[activeServerTab] = i;
+          saveServerPrefs();
+          render();
+          showToast(`Espejo activo para ${PLATFORMS[activeServerTab].label}: ${srv.name}.`);
+        };
+        const openA = document.createElement("a");
+        openA.className = "btn sm";
+        openA.href = srv.url;
+        openA.target = "_blank";
+        openA.rel = "noopener noreferrer";
+        openA.textContent = "Abrir";
+        acts.append(useBtn, openA);
+        card.append(name, note, acts);
+        grid.appendChild(card);
+      });
+    }
+
+    function renderFilterTabs() {
+      const el = document.getElementById("filterTabs");
+      el.innerHTML = "";
+      const opts = [["all", "Todas"], ...Object.entries(PLATFORMS).map(([k, v]) => [k, v.label])];
+      opts.forEach(([key, label]) => {
+        const count = key === "all" ? state.urls.length : state.urls.filter((u) => detectPlatform(u) === key).length;
+        if (key !== "all" && count === 0) return;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `tab${activeFilter === key ? " active" : ""}`;
+        b.textContent = `${label} (${count})`;
+        b.onclick = () => { activeFilter = key; render(); };
+        el.appendChild(b);
+      });
     }
 
     function render() {
+      updateModeUI();
+      renderMirrorDirectory();
+      renderFilterTabs();
+
       const total = state.urls.length;
       const doneCount = state.urls.filter((u) => doneSet.has(u)).length;
       const pct = total ? Math.round((doneCount / total) * 100) : 0;
-
       document.getElementById("progressText").textContent = `${doneCount} / ${total} completados`;
       document.getElementById("percentText").textContent = `${pct}%`;
       document.getElementById("progressBar").style.width = `${pct}%`;
@@ -328,158 +416,154 @@
       const copyOpenBtn = document.getElementById("copyOpenBtn");
       const markNextBtn = document.getElementById("markNextBtn");
       const copyOnlyBtn = document.getElementById("copyOnlyBtn");
+      const badgeEl = document.getElementById("currentPlatBadge");
+      const selEl = document.getElementById("activeServerSelect");
+      const rotBtn = document.getElementById("rotateServerBtn");
+      const openLink = document.getElementById("openServerLink");
 
-      if (nextIdx === -1) {
-        focusTitle.textContent = "Cola completada";
-        currentUrlEl.textContent = "Todos los enlaces están marcados como descargados.";
-        copyOpenBtn.disabled = true;
-        markNextBtn.disabled = true;
-        copyOnlyBtn.disabled = true;
+      const curPlat = nextIdx !== -1 ? detectPlatform(state.urls[nextIdx]) : activeServerTab;
+      const { idx: srvIdx, list: srvList, server: curSrv } = getServer(curPlat);
+      badgeEl.textContent = PLATFORMS[curPlat].label.toUpperCase();
+      selEl.innerHTML = "";
+      srvList.forEach((s, i) => {
+        const opt = document.createElement("option");
+        opt.value = String(i);
+        opt.textContent = `${s.name} (${i + 1}/${srvList.length})`;
+        if (i === srvIdx) opt.selected = true;
+        selEl.appendChild(opt);
+      });
+      selEl.onchange = () => {
+        serverPrefs[curPlat] = Number(selEl.value) || 0;
+        saveServerPrefs();
+        render();
+      };
+      rotBtn.onclick = () => {
+        serverPrefs[curPlat] = (srvIdx + 1) % srvList.length;
+        saveServerPrefs();
+        const nextSrv = getServer(curPlat).server;
+        render();
+        showToast(`Cambiado a espejo: ${nextSrv.name}.`);
+      };
+      openLink.href = curSrv.url;
+      openLink.textContent = `Abrir ${curSrv.name}`;
+      copyOpenBtn.textContent = `1. Copiar y abrir ${curSrv.name}`;
+
+      if (!total) {
+        focusTitle.textContent = "Cola vacía";
+        currentUrlEl.textContent = "Pega tus enlaces de Threads, TikTok, Instagram o Telegram en el cuadro de abajo.";
+        copyOpenBtn.disabled = markNextBtn.disabled = copyOnlyBtn.disabled = true;
+        document.getElementById("bulkDetails").open = true;
+      } else if (nextIdx === -1) {
+        focusTitle.textContent = activeFilter === "all" ? "Cola completada" : "Sin pendientes en este filtro";
+        currentUrlEl.textContent = activeFilter === "all" ? "Todos los enlaces están marcados como descargados." : "Cambia a 'Todas' para ver los demás enlaces.";
+        copyOpenBtn.disabled = markNextBtn.disabled = copyOnlyBtn.disabled = true;
       } else {
         focusTitle.textContent = `Siguiente pendiente (#${nextIdx + 1} de ${total})`;
         currentUrlEl.textContent = state.urls[nextIdx];
-        copyOpenBtn.disabled = false;
-        markNextBtn.disabled = false;
-        copyOnlyBtn.disabled = false;
+        copyOpenBtn.disabled = markNextBtn.disabled = copyOnlyBtn.disabled = false;
       }
 
       const listEl = document.getElementById("urlList");
       listEl.innerHTML = "";
       state.urls.forEach((url, idx) => {
+        const plat = detectPlatform(url);
+        if (activeFilter !== "all" && plat !== activeFilter) return;
         const isDone = doneSet.has(url);
+        const srv = getServer(plat).server;
         const item = document.createElement("div");
         item.className = `item${isDone ? " done" : ""}${idx === nextIdx ? " active" : ""}`;
-
-        const top = document.createElement("div");
-        top.className = "item-top";
-        const badge = document.createElement("span");
-        badge.className = "badge";
-        badge.textContent = isDone ? `✓ #${idx + 1}` : `#${idx + 1}`;
-        const label = document.createElement("span");
-        label.textContent = url;
-        top.append(badge, label);
-
-        const acts = document.createElement("div");
-        acts.className = "actions";
-
-        const cBtn = document.createElement("button");
-        cBtn.className = "sm";
-        cBtn.type = "button";
-        cBtn.textContent = "Copiar";
-        cBtn.onclick = () => {
-          copyText(url);
-          showToast(`Copiado enlace #${idx + 1}.`);
-        };
-
-        const oBtn = document.createElement("button");
-        oBtn.className = "sm";
-        oBtn.type = "button";
-        oBtn.textContent = "Copiar + abrir";
-        oBtn.onclick = () => {
-          copyText(url);
-          window.open(THREADSTER_URL, "_blank", "noopener,noreferrer");
-          showToast(`Enlace #${idx + 1} copiado. Pégalo en threadster.app.`);
-        };
-
-        const tBtn = document.createElement("button");
-        tBtn.className = isDone ? "sm ghost" : "sm ok";
-        tBtn.type = "button";
-        tBtn.textContent = isDone ? "Desmarcar" : "Marcar hecho";
+        const top = document.createElement("div"); top.className = "item-top";
+        const badge = document.createElement("span"); badge.className = "badge"; badge.textContent = isDone ? `✓ #${idx + 1}` : `#${idx + 1}`;
+        const platEl = document.createElement("span"); platEl.className = "plat"; platEl.textContent = PLATFORMS[plat].label;
+        const label = document.createElement("span"); label.textContent = url;
+        top.append(badge, platEl, label);
+        const acts = document.createElement("div"); acts.className = "actions";
+        const cBtn = document.createElement("button"); cBtn.className = "sm"; cBtn.type = "button"; cBtn.textContent = "Copiar";
+        cBtn.onclick = () => { copyText(url); showToast(`Copiado enlace #${idx + 1}.`); };
+        const oBtn = document.createElement("button"); oBtn.className = "sm"; oBtn.type = "button"; oBtn.textContent = `Copiar + ${srv.name}`;
+        oBtn.onclick = () => { copyText(url); window.open(srv.url, "_blank", "noopener,noreferrer"); showToast(`Enlace #${idx + 1} copiado. Pégalo en ${srv.name}.`); };
+        const tBtn = document.createElement("button"); tBtn.className = isDone ? "sm ghost" : "sm ok"; tBtn.type = "button"; tBtn.textContent = isDone ? "Desmarcar" : "Marcar hecho";
         tBtn.onclick = () => {
-          if (isDone) doneSet.delete(url);
-          else doneSet.add(url);
-          saveState();
-          render();
+          const nextState = !isDone;
+          if (nextState) doneSet.add(url); else doneSet.delete(url);
+          saveLocal(); render(); patchCloudItem(url, nextState);
         };
-
-        acts.append(cBtn, oBtn, tBtn);
-        item.append(top, acts);
-        listEl.appendChild(item);
+        acts.append(cBtn, oBtn, tBtn); item.append(top, acts); listEl.appendChild(item);
       });
     }
 
+    document.getElementById("cloudSaveBtn").onclick = async () => {
+      if (!API_READY) return showToast("Backend aún no configurado.");
+      if (cloudId) return loadCloudQueue();
+      if (!state.urls.length) return showToast("Pega al menos un enlace válido antes de guardar.");
+      showToast("Guardando tu cola en la nube...");
+      try {
+        const res = await fetch(`${API_BASE}/api/queue`, {
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ urls: state.urls, done: [...doneSet] })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Error al guardar");
+        cloudId = data.id;
+        history.replaceState(null, "", `?id=${encodeURIComponent(cloudId)}`);
+        saveLocal(); render(); copyText(getShareUrl());
+        showToast("Cola guardada y enlace personal copiado al portapapeles.");
+      } catch (err) { showToast(err.message || "Error al conectar con el backend."); }
+    };
+
+    document.getElementById("copyShareBtn").onclick = () => { copyText(getShareUrl()); showToast("Enlace personal copiado al portapapeles."); };
     document.getElementById("copyOpenBtn").onclick = () => {
-      const idx = getFirstPendingIndex();
-      if (idx === -1) return;
-      copyText(state.urls[idx]);
-      window.open(THREADSTER_URL, "_blank", "noopener,noreferrer");
-      showToast(`Enlace #${idx + 1} copiado y abierto threadster.app. Si el navegador bloqueó la pestaña, pulsa "Abrir Threadster".`);
+      const idx = getFirstPendingIndex(); if (idx === -1) return;
+      const target = state.urls[idx], srv = getServer(detectPlatform(target)).server;
+      copyText(target); window.open(srv.url, "_blank", "noopener,noreferrer");
+      showToast(`Enlace #${idx + 1} copiado y abierto ${srv.name}.`);
     };
-
     document.getElementById("copyOnlyBtn").onclick = () => {
-      const idx = getFirstPendingIndex();
-      if (idx === -1) return;
-      copyText(state.urls[idx]);
-      showToast(`Enlace #${idx + 1} copiado al portapapeles.`);
+      const idx = getFirstPendingIndex(); if (idx === -1) return;
+      copyText(state.urls[idx]); showToast(`Enlace #${idx + 1} copiado al portapapeles.`);
     };
-
     document.getElementById("markNextBtn").onclick = () => {
-      const idx = getFirstPendingIndex();
-      if (idx === -1) return;
-      doneSet.add(state.urls[idx]);
-      saveState();
-      render();
+      const idx = getFirstPendingIndex(); if (idx === -1) return;
+      const target = state.urls[idx];
+      doneSet.add(target); saveLocal(); render(); patchCloudItem(target, true);
       const next = getFirstPendingIndex();
-      showToast(next === -1 ? "Lista completa terminada." : `Enlace #${idx + 1} completado. Listo el #${next + 1}.`);
+      showToast(next === -1 ? "Pendientes completados." : `Enlace #${idx + 1} listo. Sigue el #${next + 1}.`);
     };
-
-    document.getElementById("resetBtn").onclick = () => {
+    document.getElementById("resetBtn").onclick = async () => {
       if (!confirm("¿Reiniciar todo el progreso guardado?")) return;
-      doneSet.clear();
-      saveState();
-      render();
+      doneSet.clear(); saveLocal(); render();
+      if (cloudId && API_READY && state.urls.length) await putCloudQueue("replace", []);
       showToast("Progreso reiniciado.");
     };
-
     document.getElementById("copyPendingBtn").onclick = () => {
-      const pending = state.urls.filter((u) => !doneSet.has(u));
-      if (!pending.length) {
-        showToast("No quedan enlaces pendientes.");
-        return;
-      }
-      copyText(pending.join("\n"));
-      showToast(`${pending.length} enlace(s) pendiente(s) copiado(s).`);
+      const pending = state.urls.filter((u) => !doneSet.has(u) && (activeFilter === "all" || detectPlatform(u) === activeFilter));
+      if (!pending.length) return showToast("No quedan enlaces pendientes.");
+      copyText(pending.join("\n")); showToast(`${pending.length} enlace(s) pendiente(s) copiado(s).`);
     };
-
     document.getElementById("exportTxtBtn").onclick = () => {
       const blob = new Blob([state.urls.join("\n") + "\n"], { type: "text/plain;charset=utf-8" });
       const blobUrl = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = blobUrl;
-      a.download = "enlaces_threads.txt";
-      a.click();
+      const a = document.createElement("a"); a.href = blobUrl; a.download = "enlaces_multiapp.txt"; a.click();
       setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
     };
-
-    document.getElementById("replaceBtn").onclick = () => {
+    document.getElementById("replaceBtn").onclick = async () => {
       const lines = normalizeLines(document.getElementById("bulkInput").value.split(/\r?\n/));
-      if (!lines.length) return showToast("No se encontraron enlaces válidos.");
-      state.urls = lines;
-      doneSet.clear();
-      saveState();
-      render();
+      if (!lines.length) return showToast("No se encontraron enlaces válidos (Threads, TikTok, Instagram o Telegram).");
+      state.urls = lines; doneSet.clear(); activeFilter = "all"; saveLocal(); render();
+      await putCloudQueue("replace", []);
       showToast(`Lista reemplazada con ${lines.length} enlace(s).`);
     };
-
-    document.getElementById("appendBtn").onclick = () => {
+    document.getElementById("appendBtn").onclick = async () => {
       const extra = normalizeLines(document.getElementById("bulkInput").value.split(/\r?\n/));
       const merged = normalizeLines([...state.urls, ...extra]);
       const added = merged.length - state.urls.length;
-      state.urls = merged;
-      saveState();
-      render();
+      state.urls = merged; saveLocal(); render();
+      await putCloudQueue("append");
       showToast(`Se añadieron ${added} enlace(s) nuevo(s).`);
     };
-
-    document.getElementById("restoreDefaultBtn").onclick = () => {
-      state.urls = [...DEFAULT_URLS];
-      doneSet.clear();
-      saveState();
-      render();
-      showToast("Se restauraron los 23 enlaces iniciales.");
-    };
+    document.getElementById("newQueueBtn").onclick = () => { location.href = `${location.pathname}?nuevo=1`; };
 
     render();
+    if (cloudId && API_READY) loadCloudQueue();
   </script>
 </body>
 </html>
