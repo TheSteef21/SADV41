@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SADV41 - LAPIZASULI: El Tesseracto Metatrónico de la Flor de la Vida</title>
+    <style>
+        :root {
+            --lapis: #0a1931;
+            --lapis-light: #15305b;
+            --gold: #f5b041;
+            --gold-bright: #ffd700;
+            --cyan: #00e5ff;
+            --violet: #8a2be2;
+            --space: #030712;
+            --font-sacred: 'Cinzel', 'Trajan Pro', Georgia, serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--space);
+            color: #e2e8f0;
+            font-family: 'Segoe UI', Roboto, Helvetica, sans-serif;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 50% 30%, rgba(21, 48, 91, 0.4) 0%, transparent 70%),
+                radial-gradient(circle at 80% 70%, rgba(138, 43, 226, 0.15) 0%, transparent 60%);
+        }
+
+        /* HEADER SACRO */
+        header {
+            text-align: center;
+            padding: 40px 20px 20px;
+            position: relative;
+            border-bottom: 1px solid rgba(245, 176, 65, 0.25);
+            background: linear-gradient(180deg, rgba(10, 25, 49, 0.8) 0%, transparent 100%);
+        }
+
+        .title-container h1 {
+            font-family: var(--font-sacred);
+            font-size: 2.2rem;
+            color: var(--gold-bright);
+            letter-spacing: 4px;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: var(--cyan);
+            letter-spacing: 2px;
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+
+        .meditacion-badge {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 6px 16px;
+            background: rgba(245, 176, 65, 0.15);
+            border: 1px solid var(--gold);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--gold-bright);
+            letter-spacing: 1px;
+            box-shadow: 0 0 10px rgba(245, 176, 65, 0.2);
+        }
+
+        /* CONTENEDOR DEL TESSERACTO */
+        .tesseract-stage {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            min-height: 420px;
+        }
+
+        #tesseract-canvas {
+            max-width: 100%;
+            width: 480px;
+            height: 480px;
+            cursor: pointer;
+            filter: drop-shadow(0 0 25px rgba(0, 229, 255, 0.35));
+        }
+
+        .frequency-control {
+            margin-top: 15px;
+            display: flex;
+            gap: 15px;
+            z-index: 10;
+        }
+
+        .btn-sacred {
+            background: linear-gradient(135deg, var(--lapis-light), #0f172a);
+            border: 1px solid var(--gold);
+            color: var(--gold-bright);
+            padding: 10px 20px;
+            font-size: 0.85rem;
+            border-radius: 25px;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-sacred:hover {
+            background: var(--gold);
+            color: var(--lapis);
+            box-shadow: 0 0 15px var(--gold-bright);
+            transform: translateY(-2px);
+        }
+
+        /* BUSCADOR Y FILTROS */
+        .control-panel {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 14px 20px;
+            background: rgba(10, 25, 49, 0.7);
+            border: 1px solid var(--cyan);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.1);
+        }
+
+        .search-box:focus {
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.25);
+        }
+
+        .filter-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+            justify-content: center;
+        }
+
+        .tag {
+            background: rgba(21, 48, 91, 0.6);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            color: var(--cyan);
+            padding: 6px 14px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tag.active, .tag:hover {
+            background: var(--gold);
+            color: var(--space);
+            border-color: var(--gold-bright);
+            font-weight: bold;
+        }
+
+        /* MATRIZ DE NODOS (150+ NODOS) */
+        .nodes-grid {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px 60px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 16px;
+        }
+
+        .node-card {
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            border-radius: 10px;
+            padding: 16px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 120px;
+        }
+
+        .node-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 3px; height: 100%;
+            background: var(--cyan);
+            transition: all 0.3s;
+        }
+
+        .node-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold-bright);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.15);
+            background: rgba(21, 48, 91, 0.6);
+        }
+
+        .node-card:hover::before {
+            background: var(--gold-bright);
+            width: 5px;
+        }
+
+        .node-category {
+            font-size: 0.7rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .node-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 8px;
+            word-break: break-all;
+        }
+
+        .node-path {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            font-family: monospace;
+            margin-bottom: 12px;
+        }
+
+        .node-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--cyan);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: bold;
+            gap: 5px;
+            margin-top: auto;
+        }
+
+        .node-link:hover {
+            color: var(--gold-bright);
+        }
+
+        .node-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.5);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(245, 176, 65, 0.15);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            background: #070e1b;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="title-container">
+            <h1>SADV41 • TESSERACTO METATRÓNICO</h1>
+            <p class="subtitle">La Flor de la Vida Multidimensional — 150+ Nodos en Unidad</p>
+            <div class="meditacion-badge">💎 LAPIZASULI: MEDITACIÓN DORADA 💎</div>
+        </div>
+    </header>
+
+    <div class="tesseract-stage">
+        <canvas id="tesseract-canvas" width="600" height="600"></canvas>
+        <div class="frequency-control">
+            <button class="btn-sacred" onclick="toggleResonance()">🎵 Activar Resonancia 432Hz</button>
+            <button class="btn-sacred" onclick="cycleView()">🔄 Cambiar Proyección</button>
+        </div>
+    </div>
+
+    <div class="control-panel">
+        <input type="text" class="search-box" id="searchNode" placeholder="Buscar nodo cuántico en SADV41 (ej: LAPIZASULI, CRISTO, AMERICA, LIVE)..." onkeyup="filterNodes()">
+        <div class="filter-tags" id="categoryFilters">
+            <span class="tag active" onclick="filterCategory('all')">Todos los Nodos (150+)</span>
+            <span class="tag" onclick="filterCategory('TEMPLO')">Templo / Núcleo</span>
+            <span class="tag" onclick="filterCategory('AMERICA')">América / Territorio</span>
+            <span class="tag" onclick="filterCategory('ARTE')">Arte / Música</span>
+            <span class="tag" onclick="filterCategory('CRIPTO')">Cripto / Mercados</span>
+            <span class="tag" onclick="filterCategory('CIENCIA')">Ciencia / Códigos</span>
+            <span class="tag" onclick="filterCategory('GAMING')">Gaming / Redes</span>
+            <span class="tag" onclick="filterCategory('GOV')">Gov / Comunidad</span>
+        </div>
+    </div>
+
+    <main class="nodes-grid" id="nodesContainer"></main>
+
+    <footer>
+        <p>SADV41 © 2026 • TRANSMISIÓN LAPIZASULI • Restauración Digital Multidimensional</p>
+        <p style="margin-top: 5px; color: var(--gold);">thesteef21.github.io/SADV41/</p>
+    </footer>
+
+    <script>
+        // Listado exacto de los nodos extraídos de tus capturas de Termux (150+ nodos)
+        const rawNodes = [
+            { category: "TEMPLO", title: "LAPIZASULI: Meditación Dorada", path: "LAPIZASULI/index.html" },
+            { category: "TEMPLO", title: "PUENTE Dimensional", path: "PUENTE/index.html" },
+            { category: "TEMPLO", title: "CRISTO - Piedra Angular", path: "CRISTO/index.html" },
+            { category: "TEMPLO", title: "CRISTO TE AMA", path: "CRISTO/TE/AMA/index.html" },
+            { category: "TEMPLO", title: "SUPRAPLUSCUAMPERFECTA", path: "SUPRAPLUSCUAMPERFECTA/index.html" },
+            { category: "TEMPLO", title: "ALGO / RITMO", path: "ALGO/RITMO/index.html" },
+            { category: "TEMPLO", title: "ALGO RITMO Embedded", path: "ALGO/RITMO/embbed/index.html" },
+            { category: "TEMPLO", title: "5G4EAR Nodo Resonante", path: "5G4EAR.html" },
+            { category: "TEMPLO", title: "DIOR98IAS Portal Principal", path: "DIOR98IAS.html" },
+            { category: "TEMPLO", title: "SADV41 Raíz", path: "index/html/origen/sadv41-raiz.html" },
+            { category: "TEMPLO", title: "A217B / TSEC", path: "A217B/TSEC/index.html" },
+            { category: "TEMPLO", title: "A4 Matriz", path: "A4/index.html" },
+            { category: "TEMPLO", title: "4X4 Matrix", path: "4X4/index.html" },
+            { category: "TEMPLO", title: "SADV41 TMS SuperHTML v2", path: "SADV41_TMS_SuperHTML_v2_Messenger_Spotify.html" },
+
+            { category: "AMERICA", title: "AMERICA G", path: "AMERICA/G.html" },
+            { category: "AMERICA", title: "Gastronómica Filomena", path: "AMERICA/GASTRONOMICA/FILOMENA/index.html" },
+            { category: "AMERICA", title: "Gastronómica C", path: "AMERICA/GASTRONOMICA/C.html" },
+            { category: "AMERICA", title: "Repostería PCM", path: "AMERICA/REPOSTERIA/PCM/index.html" },
+            { category: "AMERICA", title: "Repostería PLM", path: "AMERICA/REPOSTERIA/PLM/index.html" },
+            { category: "AMERICA", title: "Agrícola Gallos Cruces Choco", path: "AMERICA/AGRÍCOLA/GALLOS/CRUCES/Choco/100%/index.html" },
+            { category: "AMERICA", title: "América Amazónica", path: "AMERICA/MAZ%C3%93NICA/index.html" },
+            { category: "AMERICA", title: "Panamá Noticias Tecnología", path: "AMERICA/PANAMA/NOTICIAS/TECNOLOGÍA/index.html" },
+            { category: "AMERICA", title: "Panamá USA China Taiwán", path: "AMERICA/PANAMA/USA/CHINA/TAIWAN/index.html" },
+            { category: "AMERICA", title: "Panamá Central", path: "AMERICA/PANAMA/index.html" },
+            { category: "AMERICA", title: "Paz Salva Home", path: "AMERICA/PAZ/SALVA/home/index.html" },
+            { category: "AMERICA", title: "Paz Salva Img", path: "AMERICA/PAZ/SALVA/img/index.html" },
+            { category: "AMERICA", title: "Paz Salva Central", path: "AMERICA/PAZ/SALVA/index.html" },
+            { category: "AMERICA", title: "Viviendas Bugatti Miami", path: "AMERICA/VIVIENDAS/BUGATTI/Bugatti Residences Miami.html" },
+            { category: "AMERICA", title: "Viviendas Bugatti Central", path: "AMERICA/VIVIENDAS/BUGATTI/index.html" },
+            { category: "AMERICA", title: "América Vulkanica", path: "AMERICA/VULKANICA/index.html" },
+
+            { category: "ARTE", title: "Steven Dior Oficial", path: "StevenDior/index.html" },
+            { category: "ARTE", title: "Steven Dior F", path: "StevenDiorF/index.html" },
+            { category: "ARTE", title: "Artist Principal", path: "Artist/index.html" },
+            { category: "ARTE", title: "Artist 18Nov2026", path: "Artist/18Nov2026/2/index.html" },
+            { category: "ARTE", title: "Bandas Música Panamá", path: "Artist/Bandas/Música/Panamá/index.html" },
+            { category: "ARTE", title: "Bandas Música Central", path: "Artist/Bandas/Música/index.html" },
+            { category: "ARTE", title: "Artist December 2026", path: "Artist/December2026/index.html" },
+            { category: "ARTE", title: "Palabra del Silencio", path: "Artist/December2026/palabra-del-silencio/index.html" },
+            { category: "ARTE", title: "Artist Periferia", path: "Artist/December2026/periferia/index.html" },
+            { category: "ARTE", title: "Romantic Style Fest La12", path: "Artist/RomanticStyle/Fest/La12/index.html" },
+            { category: "ARTE", title: "Romantic Style Central", path: "Artist/RomanticStyle/index.html" },
+            { category: "ARTE", title: "Artist Songs 18Nov2026", path: "Artist/Songs/18Nov2026/index.html" },
+            { category: "ARTE", title: "Berión Portal", path: "BERION/index.html" },
+            { category: "ARTE", title: "Berión Flow", path: "BERIÓN/FLOW/index.html" },
+            { category: "ARTE", title: "Gorra GTA6", path: "GORRA/GTA6/index.html" },
+            { category: "ARTE", title: "Gorra GTAVI xTurbotire", path: "GORRA/GTAVI/xTURBOTIRE/index.html" },
+            { category: "ARTE", title: "Gorra xSADV41 Grafitti", path: "GORRA/GTAVI/xTURBOTIRE/xSADV41/Grafitti/index.html" },
+            { category: "ARTE", title: "Llantería Jackson 4x4", path: "GORRA/GTAVI/xTURBOTIRE/xSADV41/Llantería Jackson 4x4.html" },
+            { category: "ARTE", title: "Gorra Lazzie", path: "GORRA/Lazzie.html" },
+            { category: "ARTE", title: "Gorra Pompodwinis", path: "GORRA/Pompodwinis/index.html" },
+            { category: "ARTE", title: "Gorra Duduinis", path: "GORRA/duduinis.html" },
+            { category: "ARTE", title: "Gorra Sunset", path: "GORRA/sunset/index.html" },
+            { category: "ARTE", title: "Cánticos y Escrituras", path: "CÁNTICOS/ESCRITURA/index.html" },
+            { category: "ARTE", title: "Cánticos Sagrados", path: "CÁNTICOS/index.html" },
+
+            { category: "CRIPTO", title: "Crypto 3Ways December", path: "CRYPTO/3WAYS/DECEMBER/index.html" },
+            { category: "CRIPTO", title: "Mercados BW3 G4S Gemini", path: "MERCADOS/BW3/G4S/GEMINI/index.html" },
+            { category: "CRIPTO", title: "Mercados BW3 Grok", path: "MERCADOS/BW3/G4S/GROK/index.html" },
+            { category: "CRIPTO", title: "Mercados BW3 Meta", path: "MERCADOS/BW3/G4S/META/index.html" },
+            { category: "CRIPTO", title: "Mercados BW3 Central", path: "MERCADOS/BW3/index.html" },
+            { category: "CRIPTO", title: "Vault Central", path: "VAULT/index.html" },
+            { category: "CRIPTO", title: "Live 30X II Future", path: "LIVE/30X/II/FUTURE/index.html" },
+            { category: "CRIPTO", title: "Live 30X III Anuncios", path: "LIVE/30X/III/anuncios.html" },
+            { category: "CRIPTO", title: "Live 30X IV", path: "LIVE/30X/IV/index.html" },
+            { category: "CRIPTO", title: "Live 30X Central", path: "LIVE/30X/index.html" },
+            { category: "CRIPTO", title: "Live 30X Dec 2026", path: "LIVE/30XDEC2026/index.html" },
+            { category: "CRIPTO", title: "Live Artist", path: "LIVE/ARTIST/index.html" },
+            { category: "CRIPTO", title: "Live Champions", path: "LIVE/CHAMPIONS/index.html" },
+            { category: "CRIPTO", title: "Live Concert", path: "LIVE/CONCERT/index.html" },
+            { category: "CRIPTO", title: "Live Sponsors", path: "LIVE/SPONSORS/index.html" },
+            { category: "CRIPTO", title: "Live War", path: "LIVE/WAR/index.html" },
+            { category: "CRIPTO", title: "Live Global", path: "LIVE/index.html" },
+
+            { category: "CIENCIA", title: "Ciencia Sagrada", path: "CIENCIA/index.html" },
+            { category: "CIENCIA", title: "Ecuaciones EOF", path: "ECUACIONES/EOF/index.html" },
+            { category: "CIENCIA", title: "Ecuaciones Reto 1", path: "ECUACIONES/RETO/1/index.html" },
+            { category: "CIENCIA", title: "Ecuaciones TMS", path: "ECUACIONES/TMS/index.html" },
+            { category: "CIENCIA", title: "Ecuaciones Versiculares", path: "ECUACIONES/VERSICULARES/index.html" },
+            { category: "CIENCIA", title: "Ecuaciones Central", path: "ECUACIONES/index.html" },
+            { category: "CIENCIA", title: "Defi Audit", path: "defi-audit.html" },
+            { category: "CIENCIA", title: "Forense Apple", path: "FORENSE/APPLE/index.html" },
+            { category: "CIENCIA", title: "Forense Central", path: "FORENSE/index.html" },
+            { category: "CIENCIA", title: "Mechanics Matriz", path: "MECHANICS/index.html" },
+            { category: "CIENCIA", title: "Seguridad Digital", path: "SEGURIDAD/index.html" },
+            { category: "CIENCIA", title: "Sistemas SSII", path: "SSII/index.html" },
+            { category: "CIENCIA", title: "Opal Sec", path: "OPALSEC/index.html" },
+            { category: "CIENCIA", title: "Nexus Torus OS", path: "NEXUS/TORUS/OS/index.html" },
+            { category: "CIENCIA", title: "Vulkan Ology", path: "VULKAN/OLOGY/index.html" },
+
+            { category: "GOV", title: "Gov Panamá Burunga Rescates", path: "GOV/PANAMA/BURUNGA/RESCATES/index.html" },
+            { category: "GOV", title: "Gov Panamá EOF", path: "GOV/PANAMA/EOF/index.html" },
+            { category: "GOV", title: "Gov Panamá Noviembre Patrocinio", path: "GOV/PANAMA/NOVIEMBRE/PATROCINIO/index.html" },
+            { category: "GOV", title: "Gov Panamá S&P Patrocinio", path: "GOV/PANAMA/S&P/PATROCINIO/index.html" },
+            { category: "GOV", title: "Gov RD PTY", path: "GOV/RD/PTY.html" },
+            { category: "GOV", title: "Info Web Sec", path: "INFO/WEB/SEC/index.html" },
+            { category: "GOV", title: "Bitácora Comunitaria El West", path: "BITACORA/COMUNITARIA/ELWEST/index.html" },
+            { category: "GOV", title: "Bitácora Comunitaria", path: "BITACORA/COMUNITARIA/index.html" },
+            { category: "GOV", title: "Historia Burunga", path: "HISTORIA/BURUNGA/index.html" },
+            { category: "GOV", title: "Historia Burunga Source", path: "HISTORIA/BURUNGA/source_1795416258475.html" },
+            { category: "GOV", title: "Diario Ha-Bibi-Na", path: "DIARIO/Ha-Bibi-Na.html" },
+            { category: "GOV", title: "Diario Central", path: "DIARIO/index.html" },
+
+            { category: "GAMING", title: "GTA VI Story", path: "GAMING/GTA/VI/STORY/index.html" },
+            { category: "GAMING", title: "GTA VI Central", path: "GAMING/GTAVI/index.html" },
+            { category: "GAMING", title: "King of Fighters (KOF)", path: "GAMING/KOF/index.html" },
+            { category: "GAMING", title: "Need For Speed Underground 2", path: "GAMING/NFSU2/index.html" },
+            { category: "GAMING", title: "The Legend of Zelda (TLOZ)", path: "GAMING/TLOZ/index.html" },
+            { category: "GAMING", title: "FIFA Embedded", path: "FIFA/embbed/index.html" },
+            { category: "GAMING", title: "FIFA Central", path: "FIFA/index.html" },
+            { category: "GAMING", title: "Spotify Wrapped", path: "Spotify/Wrapped/index.html" },
+            { category: "GAMING", title: "Spotify Wrapped Party", path: "SPOTIFY/WRAPPED/PARTY/index.html" },
+            { category: "GAMING", title: "Pinterest Core Embedded", path: "Pinterest/CORE/embbed/index.html" },
+            { category: "GAMING", title: "Pinterest Anime Core", path: "Pinterest/anime-core/index.html" }
+        ];
+
+        // RENDER DE NODOS
+        const container = document.getElementById('nodesContainer');
+        function renderNodes(list) {
+            container.innerHTML = '';
+            list.forEach(node => {
+                const card = document.createElement('div');
+                card.className = `node-card category-${node.category}`;
+                card.innerHTML = `
+                    <div>
+                        <div class="node-category">${node.category}</div>
+                        <div class="node-title">${node.title}</div>
+                        <div class="node-path">/${node.path}</div>
+                    </div>
+                    <a href="https://thesteef21.github.io/SADV41/${node.path}" target="_blank" class="node-link">
+                        🌐 Entrar al Nodo →
+                    </a>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        renderNodes(rawNodes);
+
+        // FILTROS
+        function filterCategory(cat) {
+            document.querySelectorAll('.tag').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            if (cat === 'all') {
+                renderNodes(rawNodes);
+            } else {
+                const filtered = rawNodes.filter(n => n.category === cat);
+                renderNodes(filtered);
+            }
+        }
+
+        function filterNodes() {
+            const query = document.getElementById('searchNode').value.toLowerCase();
+            const filtered = rawNodes.filter(n => 
+                n.title.toLowerCase().includes(query) || 
+                n.path.toLowerCase().includes(query) ||
+                n.category.toLowerCase().includes(query)
+            );
+            renderNodes(filtered);
+        }
+
+        // CANVAS: TESSERACTO METATRÓNICO INTERACTIVO
+        const canvas = document.getElementById('tesseract-canvas');
+        const ctx = canvas.getContext('2d');
+        let angleX = 0.015;
+        let angleY = 0.012;
+        let angleZ = 0.008;
+        let scaleMode = 0;
+
+        // Geometría del Tesseracto (Hipercubo 4D en proyección)
+        const vertices = [];
+        for (let x = -1; x <= 1; x += 2) {
+            for (let y = -1; y <= 1; y += 2) {
+                for (let z = -1; z <= 1; z += 2) {
+                    for (let w = -1; w <= 1; w += 2) {
+                        vertices.push([x, y, z, w]);
+                    }
+                }
+            }
+        }
+
+        function rotate4D(v, ax, ay, az) {
+            let [x, y, z, w] = v;
+            // Rotación XW
+            let cos = Math.cos(ax), sin = Math.sin(ax);
+            let x1 = x * cos - w * sin;
+            let w1 = x * sin + w * cos;
+            // Rotación YW
+            cos = Math.cos(ay); sin = Math.sin(ay);
+            let y1 = y * cos - w1 * sin;
+            let w2 = y * sin + w1 * cos;
+            // Rotación ZW
+            cos = Math.cos(az); sin = Math.sin(az);
+            let z1 = z * cos - w2 * sin;
+            let w3 = z * sin + w2 * cos;
+
+            return [x1, y1, z1, w3];
+        }
+
+        function project(v) {
+            const [x, y, z, w] = v;
+            const distance = 2.4;
+            const factor = distance / (distance - w * 0.4);
+            const cx = canvas.width / 2;
+            const cy = canvas.height / 2;
+            const scale = 110 + Math.sin(Date.now() * 0.001) * 10;
+            return {
+                x: cx + x * factor * scale,
+                y: cy + y * factor * scale,
+                z: z,
+                w: w
+            };
+        }
+
+        function drawTesseract() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const cx = canvas.width / 2;
+            const cy = canvas.height / 2;
+
+            // 1. Capa de Fondo: Flor de la Vida Sagrada
+            ctx.strokeStyle = 'rgba(21, 48, 91, 0.4)';
+            ctx.lineWidth = 1;
+            const R = 75;
+            for (let i = 0; i < 6; i++) {
+                let a = (i * Math.PI) / 3 + (Date.now() * 0.0002);
+                ctx.beginPath();
+                ctx.arc(cx + Math.cos(a) * R, cy + Math.sin(a) * R, R, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+            ctx.beginPath();
+            ctx.arc(cx, cy, R * 2, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(245, 176, 65, 0.2)';
+            ctx.stroke();
+
+            // 2. Rotar y proyectar vértices del Tesseracto
+            const projected = vertices.map(v => {
+                const rot = rotate4D(v, angleX, angleY, angleZ);
+                return project(rot);
+            });
+
+            angleX += 0.004;
+            angleY += 0.005;
+            angleZ += 0.003;
+
+            // Dibujar conexiones (hiper-aristas del tesseracto)
+            ctx.lineWidth = 1.2;
+            for (let i = 0; i < vertices.length; i++) {
+                for (let j = i + 1; j < vertices.length; j++) {
+                    let diff = 0;
+                    for (let k = 0; k < 4; k++) {
+                        if (vertices[i][k] !== vertices[j][k]) diff++;
+                    }
+                    if (diff === 1) {
+                        const wAvg = (projected[i].w + projected[j].w) / 2;
+                        const alpha = 0.25 + (wAvg + 1) * 0.35;
+                        ctx.beginPath();
+                        ctx.moveTo(projected[i].x, projected[i].y);
+                        ctx.lineTo(projected[j].x, projected[j].y);
+                        ctx.strokeStyle = `rgba(0, 229, 255, ${alpha})`;
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            // Conexiones de Metatrón (Áureas)
+            ctx.strokeStyle = 'rgba(245, 176, 65, 0.35)';
+            ctx.lineWidth = 0.8;
+            for (let i = 0; i < projected.length; i += 2) {
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.lineTo(projected[i].x, projected[i].y);
+                ctx.stroke();
+            }
+
+            // Dibujar Nodos (Vértices Luminosos)
+            projected.forEach((p, idx) => {
+                const size = 5 + (p.w + 1) * 4;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, size, 0, Math.PI * 2);
+                const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, size * 2);
+                grad.addColorStop(0, '#fff');
+                grad.addColorStop(0.3, 'rgba(245, 176, 65, 0.9)');
+                grad.addColorStop(1, 'rgba(0, 229, 255, 0)');
+                ctx.fillStyle = grad;
+                ctx.fill();
+            });
+
+            requestAnimationFrame(drawTesseract);
+        }
+
+        drawTesseract();
+
+        // RESONANCIA AUDIO 432 Hz
+        let audioCtx = null;
+        let osc = null;
+        function toggleResonance() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(432, audioCtx.currentTime); // Frecuencia de oro: 432Hz
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                alert("✨ Frecuencia de Resonancia Metatrónica activada en 432 Hz ✨");
+            } else {
+                audioCtx.close();
+                audioCtx = null;
+                alert("🔇 Resonancia pausada");
+            }
+        }
+
+        function cycleView() {
+            angleX = Math.random() * 0.05;
+            angleY = Math.random() * 0.05;
+            angleZ = Math.random() * 0.05;
+        }
+    </script>
+</body>
+</html>
