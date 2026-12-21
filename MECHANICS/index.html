@@ -1,406 +1,164 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<script src="../sadv41-switch.js"></script>
-
   <meta charset="UTF-8" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="Pragma" content="no-cache" />
-  <meta http-equiv="Expires" content="0" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>SADV41 | Rama Madre EOF &amp; StevenDior</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SADV41 — Mechanics & Comando</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Roboto+Mono:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-main: #030305;
-      --bg-card: #0a0f1c;
-      --bg-panel: #111827;
-      --cyan: #00e5ff;
-      --gold: #d4af37;
-      --emerald: #10b981;
-      --amber: #f59e0b;
-      --spotify: #1db954;
-      --ig: #e1306c;
-      --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
-      --border: rgba(0, 229, 255, 0.22);
+      --mech-black: #111111;
+      --mech-dark-green: #0D2C31;
+      --mech-paper: #F2EFE9;
+      --mech-bronze: #C89B2B;
+      --mech-red: #DF4F43;
+      --mech-blue: #3B7EB6;
+      --cmd-carbon: #11151A;
+      --cmd-slate: #3D525C;
+      --cmd-cyan: #6AD9E6;
+      --cmd-violet: #A86FB5;
+      --cmd-amber: #D89A5B;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; }
-    body { background-color: var(--bg-main); color: var(--text-main); line-height: 1.5; padding: 16px; display: flex; justify-content: center; }
-    .container { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 16px; }
-    header { background: linear-gradient(145deg, #070b14, #0f172a); border: 1px solid var(--border); border-radius: 14px; padding: 18px; position: relative; overflow: hidden; }
-    header::after { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--gold), var(--cyan)); }
-    .badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); background: rgba(212, 175, 55, 0.12); border: 1px solid rgba(212, 175, 55, 0.35); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
-    h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: #ffffff; }
-    .subtitle { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
-    .nav-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .nav-btn { background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main); text-decoration: none; font-size: 10.5px; font-weight: 700; text-align: center; padding: 10px 4px; border-radius: 10px; }
-    .nav-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(212, 175, 55, 0.12); }
-    .tabs { display: flex; gap: 6px; background: var(--bg-card); padding: 5px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.08); }
-    .tab-btn { flex: 1; background: transparent; border: none; color: var(--text-muted); font-size: 12px; font-weight: 700; padding: 8px 4px; border-radius: 7px; cursor: pointer; }
-    .tab-btn.active { background: var(--cyan); color: #030305; }
-    .section { display: none; flex-direction: column; gap: 12px; }
-    .section.active { display: flex; }
-    .card { background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 15px; }
-    .card-title { font-size: 14px; font-weight: 700; color: var(--gold); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
-    .status-pill { font-size: 10px; padding: 2px 8px; border-radius: 999px; font-weight: 700; text-transform: uppercase; }
-    .status-ok { background: rgba(16, 185, 129, 0.15); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.35); }
-    .status-pending { background: rgba(245, 158, 11, 0.15); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.35); }
-    .status-gold { background: rgba(212, 175, 55, 0.15); color: var(--gold); border: 1px solid rgba(212, 175, 55, 0.4); }
-    .eq-box { background: #050811; border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 10px; padding: 12px; font-family: "Courier New", Courier, monospace; font-size: 12.5px; color: var(--cyan); text-align: center; margin-bottom: 10px; }
-    .eq-box span.dot { color: var(--gold); font-weight: 900; font-size: 16px; }
-    .eq-sub { display: block; font-size: 11px; color: var(--text-muted); margin-top: 4px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    .data-row { display: flex; justify-content: space-between; font-size: 12.5px; padding: 7px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
-    .data-row:last-child { border-bottom: none; }
-    .data-label { color: var(--text-muted); }
-    .data-value { font-weight: 600; color: #ffffff; text-align: right; }
-    .sponsor-stack { display: flex; flex-direction: column; gap: 10px; }
-    .contact-label { font-size: 12px; color: var(--text-main); font-weight: 600; margin-top: 4px; }
-    .cta-spotify { display: block; width: 100%; text-align: center; background: linear-gradient(90deg, #15803d, var(--spotify)); color: #ffffff; font-weight: 800; font-size: 12.5px; text-decoration: none; padding: 13px; border-radius: 11px; letter-spacing: 0.02em; }
-    .cta-ig { display: block; width: 100%; text-align: center; background: linear-gradient(90deg, #833ab4, var(--ig), #fd1d1d); color: #ffffff; font-weight: 800; font-size: 12.5px; text-decoration: none; padding: 13px; border-radius: 11px; letter-spacing: 0.02em; }
-    .cta-personal { display: block; width: 100%; text-align: center; background: linear-gradient(90deg, #b45309, var(--gold)); color: #030305; font-weight: 800; font-size: 12.5px; text-decoration: none; padding: 13px; border-radius: 11px; letter-spacing: 0.02em; }
-    .cta-wa { display: block; width: 100%; text-align: center; background: linear-gradient(90deg, #0284c7, #00e5ff); color: #030305; font-weight: 800; font-size: 12.5px; text-decoration: none; padding: 13px; border-radius: 11px; letter-spacing: 0.02em; }
-    .audit-note { font-size: 12px; color: var(--text-muted); background: rgba(255, 255, 255, 0.03); border-left: 3px solid var(--cyan); padding: 10px 12px; border-radius: 0 8px 8px 0; }
-    .bula-note { font-size: 12px; color: var(--text-muted); background: rgba(245, 158, 11, 0.06); border-left: 3px solid var(--amber); padding: 10px 12px; border-radius: 0 8px 8px 0; }
-    footer { text-align: center; font-size: 11px; color: var(--text-muted); padding: 10px 0 20px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(160deg, var(--cmd-carbon) 0%, var(--cmd-slate) 100%);
+      color: var(--mech-paper);
+      line-height: 1.5;
+      padding: 20px 14px 48px;
+      min-height: 100vh;
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+    header {
+      background: var(--mech-dark-green);
+      border-left: 5px solid var(--mech-bronze);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    h1, h2 { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 0.5px; }
+    header h1 { font-size: 1.9rem; color: var(--mech-paper); }
+    header p { color: var(--cmd-cyan); font-size: 0.95rem; margin-top: 4px; }
+    .mono { font-family: 'Roboto Mono', monospace; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .card { background: var(--mech-paper); color: var(--mech-black); border-radius: 10px; padding: 18px; border-top: 4px solid var(--mech-blue); }
+    .card.dark { background: var(--cmd-carbon); color: var(--mech-paper); border-top: 4px solid var(--cmd-violet); }
+    .card h2 { font-size: 1.25rem; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .badge { font-family: 'Roboto Mono', monospace; font-size: 0.72rem; padding: 2px 8px; border-radius: 4px; background: var(--mech-bronze); color: var(--mech-black); font-weight: 700; }
+    .badge.alert { background: var(--mech-red); color: #fff; }
+    .badge.cyan { background: var(--cmd-cyan); color: var(--cmd-carbon); }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin-top: 10px; }
+    .swatch { border-radius: 6px; padding: 8px; font-size: 0.72rem; border: 1px solid rgba(255,255,255,0.12); }
+    .swatch-box { height: 30px; border-radius: 4px; margin-bottom: 6px; border: 1px solid rgba(0,0,0,0.15); }
+    ul.specs { padding-left: 18px; font-size: 0.9rem; margin-top: 6px; }
+    ul.specs li { margin-bottom: 5px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.85rem; background: #fff; color: var(--mech-black); border-radius: 6px; overflow: hidden; }
+    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #ddd; }
+    th { background: var(--mech-blue); color: #fff; font-family: 'Oswald', sans-serif; font-weight: 700; }
+    footer { text-align: center; margin-top: 26px; font-size: 0.8rem; color: rgba(242, 239, 233, 0.72); }
   </style>
 </head>
 <body>
+<!-- SALMO46-INJECT -->
+<a href="https://www.bible.com/es/bible/149/PSA.46.1-11.RVR1960" target="_blank" rel="noopener"
+ style="position:fixed;top:8px;left:8px;z-index:2147483647;background:#0a0a0acc;color:#00e5ff;
+ border:1px solid #00e5ff;border-radius:20px;padding:4px 10px;font:600 11px/1.3 system-ui,sans-serif;
+ text-decoration:none;letter-spacing:.04em">📖 Salmos 46 · Dios es nuestro amparo</a>
+<!-- /SALMO46-INJECT -->
   <div class="container">
     <header>
-      <span class="badge">RAMA MADRE // GOV/PANAMA/EOF</span>
-      <h1>StevenDior — Artista de Superinteligencias Artificiales &amp; Unidad Autónoma</h1>
-      <p class="subtitle">Núcleo central SADV41 en Burunga, Arraiján y Panamá Oeste. Cero intermediarios.</p>
+      <h1>SADV41 — @sadv41_mechanics &amp; @sadv41_comando</h1>
+      <p class="mono">Ficha técnica consolidada: diagnóstico automotriz ECT/IAT + dirección visual nocturna urbana</p>
     </header>
-
-    <nav class="nav-grid" aria-label="Portales SADV41">
-      <a id="nav-eof" class="nav-btn active" href="https://thesteef21.github.io/SADV41/GOV/PANAMA/EOF">EOF (MADRE)</a>
-      <a id="nav-patria" class="nav-btn" href="https://thesteef21.github.io/SADV41/PATRIA">PATRIA</a>
-      <a id="nav-mechanics" class="nav-btn" href="https://thesteef21.github.io/SADV41/MECHANICS/">MECHANICS</a>
-      <a id="nav-rescates" class="nav-btn" href="https://thesteef21.github.io/SADV41/GOV/PANAMA/BURUNGA/RESCATES">RESCATES</a>
-      <a href="https://thesteef21.github.io/SADV41/ENSURANCE/TURBOTIRE/index.html" target="_blank" class="p-3 border border-orange-500/50 bg-orange-500/10 hover:border-orange-400 text-orange-400 transition-all rounded-xl font-bold uppercase tracking-widest text-center text-[10px]">LLANTERÍA TURBOTIRE 🛞</a>
-</nav>
-
-    <!-- ECUACIÓN MAESTRA json.php & ESCALABILIDAD SADV41 -->
-    <div class="card">
-      <div class="card-title">
-        <span>Ecuación json.php // Escalabilidad SADV41</span>
-        <span class="status-pill status-gold">Origen = 0</span>
-      </div>
-      <div class="eq-box">
-        JSON<span class="dot"> . </span>PHP &equiv; [4] &bull; (0,0) &bull; [3] = 7
-        <span class="eq-sub"><strong>J</strong>esús <strong>S</strong>alva <strong>O</strong>riundo <strong>N</strong>azareth &bull; <strong>0 (Origen)</strong> &bull; <strong>P</strong>uro <strong>H</strong>ijo <strong>P</strong>adre</span>
-      </div>
-      <div class="data-row">
-        <span class="data-label">Escalabilidad SADV41</span>
-        <span class="data-value">&Sigma; = ((13 + 2) / 1) + 26 = 41</span>
-      </div>
-      <div class="data-row">
-        <span class="data-label">Equilibrio Operativo (P<sub>terceros</sub> &rarr; 0)</span>
-        <span class="data-value">&Psi;(Visual + Financiero + Nodo) = 1</span>
-      </div>
-      <div class="data-row">
-        <span class="data-label">Rama Madre &amp; Protocolo</span>
-        <span class="data-value">GOV/PANAMA/EOF (EEEEEOOOOO FLOW)</span>
-      </div>
-    </div>
-
-    <!-- DOS VÍAS OFICIALES DE CONTACTO — STEVENDIOR -->
-    <div class="card">
-      <div class="card-title">
-        <span>Vías Oficiales de Contacto — StevenDior</span>
-        <span class="status-pill status-ok">Directo</span>
-      </div>
-      <div class="sponsor-stack">
-        <p class="contact-label">1. Contactar con el artista de superinteligencias artificiales StevenDior:</p>
-        <a class="cta-spotify" href="https://open.spotify.com/artist/5imHnTjivt5qDGTeV2gDMT?si=nyqqH89OSUaFcDx9jc9_lQ&utm_source=copy-link&sci=spotify%3Acard-config%3A0I9NRk2U3fVy4cbKuZm6Xi" target="_blank" rel="noopener">
-          SPOTIFY OFICIAL — STEVENDIOR
-        </a>
-        <a class="cta-ig" href="https://instagram.com/StevenDiorOficial" target="_blank" rel="noopener">
-          INSTAGRAM OFICIAL — @STEVENDIOROFICIAL
-        </a>
-
-        <p class="contact-label" style="margin-top: 6px;">
-          2. O prefieres conocer a la misma persona personalmente, valga la redundancia redundante que no redundas ni en Lambo &#127464;&#127476;&#127470;&#127475;&#127483;&#127466;&#127472;&#127479;&#127463;&#127479;&#128140;&#10004;&#65039;:
-        </p>
-        <a class="cta-personal" href="https://wa.me/stevendioroficial" target="_blank" rel="noopener">
-          WHATSAPP PERSONAL — WA.ME/STEVENDIOROFICIAL
-        </a>
-        <a class="cta-wa" href="https://wa.me/50769362166" target="_blank" rel="noopener">
-          LÍNEA DIRECTA DE ASISTENCIA SADV41 (+507)
-        </a>
-      </div>
-    </div>
-
-    <div class="tabs" role="tablist">
-      <button id="tab-rescates" class="tab-btn active" onclick="switchTab('rescates', this)">Rescates</button>
-      <button id="tab-mechanics" class="tab-btn" onclick="switchTab('mechanics', this)">Nodos &amp; Bitácora</button>
-      <button id="tab-patria" class="tab-btn" onclick="switchTab('patria', this)">Patria</button>
-    </div>
-
-    <section id="rescates" class="section active">
+    <section class="grid">
       <div class="card">
-        <div class="card-title">
-          <span>Protocolo de Asistencia Inmediata</span>
-          <span class="status-pill status-ok">Misión Cumplida</span>
+        <h2>Paleta Mechanics <span class="badge">6 Tonos</span></h2>
+        <div class="swatches">
+          <div class="swatch"><div class="swatch-box" style="background:#111111"></div><strong>Negro Engranaje</strong><div class="mono">#111111</div></div>
+          <div class="swatch"><div class="swatch-box" style="background:#0D2C31"></div><strong>Verde Oscuro</strong><div class="mono">#0D2C31</div></div>
+          <div class="swatch"><div class="swatch-box" style="background:#F2EFE9"></div><strong>Crema Técnico</strong><div class="mono">#F2EFE9</div></div>
+          <div class="swatch"><div class="swatch-box" style="background:#C89B2B"></div><strong>Bronce Sensor</strong><div class="mono">#C89B2B</div></div>
+          <div class="swatch"><div class="swatch-box" style="background:#DF4F43"></div><strong>Rojo Alerta</strong><div class="mono">#DF4F43</div></div>
+          <div class="swatch"><div class="swatch-box" style="background:#3B7EB6"></div><strong>Azul Diagnóstico</strong><div class="mono">#3B7EB6</div></div>
         </div>
-        <p class="audit-note">
-          Despliegue independiente en Burunga, Arraiján y sectores aledaños. Cada intervención se ejecuta, financia y documenta de forma autónoma sin intermediarios.
-        </p>
-        <div style="margin-top: 10px;">
-          <div class="data-row">
-            <span class="data-label">Modalidad Operativa</span>
-            <span class="data-value">Unidad Autónoma (Solitario)</span>
-          </div>
-          <div class="data-row">
-            <span class="data-label">Cierre de Jornada (25/11/2026)</span>
-            <span class="data-value">Misión Cumplida ($13.00 + $2.00 Ruta)</span>
-          </div>
-          <div class="data-row">
-            <span class="data-label">Verificación Comunitaria</span>
-            <span class="data-value">Junta Comunal / MINSA CAPSI</span>
-          </div>
+        <p style="margin-top:12px; font-size:0.84rem;"><strong>Tipografías:</strong> Oswald (700) · Roboto (400) · <span class="mono">Roboto Mono (400)</span></p>
+      </div>
+      <div class="card dark">
+        <h2>Paleta Comando <span class="badge cyan">5 Tonos</span></h2>
+        <div class="swatches">
+          <div class="swatch"><div class="swatch-box" style="background:#11151A"></div><strong>Carbón Nocturno</strong><div class="mono">#11151A</div></div>
+          <div class="swatch"><div class="swatch-box" style="background:#3D525C"></div><strong>Pizarra Lluviosa</strong><div class="mono">#3D525C</div></div>
+          <div class="swatch"><div class="swatch-box" style="background:#6AD9E6"></div><strong>Cian Neón</strong><div class="mono">#6AD9E6</div></div>
+          <div class="swatch"><div class="swatch-box" style="background:#A86FB5"></div><strong>Violeta Bokeh</strong><div class="mono">#A86FB5</div></div>
+          <div class="swatch"><div class="swatch-box" style="background:#D89A5B"></div><strong>Ámbar Urbano</strong><div class="mono">#D89A5B</div></div>
         </div>
+        <ul class="specs" style="margin-top:12px; font-size:0.82rem; color:#d7e0e5;">
+          <li>Iluminación nocturna cinematográfica de bajo perfil y sombras profundas.</li>
+          <li>Ambiente lluvioso con bruma ligera, reflejos húmedos y bokeh urbano.</li>
+          <li>Sin copiar sujeto, texto impreso, marcas de agua ni iluminación plana.</li>
+        </ul>
       </div>
     </section>
-
-    <section id="mechanics" class="section">
+    <section class="grid">
       <div class="card">
-        <div class="card-title">
-          <span>Arquitectura de Red Autónoma</span>
-          <span class="status-pill status-ok">Activo 24/7</span>
-        </div>
-        <div class="data-row"><span class="data-label">Nodo Raíz (Rama Madre)</span><span class="data-value">GOV/PANAMA/EOF</span></div>
-        <div class="data-row"><span class="data-label">Cobertura Territorial</span><span class="data-value">Burunga, Arraiján y Panamá Oeste</span></div>
-        <div class="data-row"><span class="data-label">Estándar de Despliegue</span><span class="data-value">EEEEEOOOOO FLOW (EOF)</span></div>
+        <h2>01. Sensor ECT <span class="badge alert">OBD-II</span></h2>
+        <ul class="specs">
+          <li><strong>Principio:</strong> Termistor NTC en conducto de refrigeración.</li>
+          <li><strong>Pines:</strong> <span class="mono">THW</span> (señal A/D) y <span class="mono">E2</span> (masa hacia <span class="mono">E1</span>).</li>
+          <li><strong>Códigos:</strong> <span class="mono">P0115 · P0116 · P0117 · P0118 · P0119</span></li>
+          <li><strong>Alimentación ECU (ON, desc.):</strong> <span class="mono">4,9 a 5,1 V</span></li>
+          <li><strong>Trabajo (ON):</strong> <span class="mono">2–2,5 V (20 °C)</span> | <span class="mono">0,3–0,6 V (80 °C)</span></li>
+          <li><strong>Resistencia (Ω):</strong> <span class="mono">2–3 kΩ (20 °C)</span> | <span class="mono">0,2–0,4 kΩ (80 °C)</span></li>
+        </ul>
       </div>
-
       <div class="card">
-        <div class="card-title">
-          <span>Trazabilidad Documental Auditada</span>
-          <span class="status-pill status-ok">Verificado</span>
-        </div>
-        <div class="data-row"><span class="data-label">Estatus Operación (25/11/2026)</span><span class="data-value">Misión Cumplida — Unidad Autónoma</span></div>
-        <div class="data-row"><span class="data-label">Folio Transferencia Previa</span><span class="data-value">#947943641 (12:19 p.m.)</span></div>
-        <div class="data-row"><span class="data-label">Acta Unificación SADV41</span><span class="data-value">#GRYCM-42987295 ($1.00 — 1:08 p.m.)</span></div>
-      </div>
-    </section>
-
-    <section id="patria" class="section">
-      <div class="card">
-        <div class="card-title">
-          <span>Identidad Nacional Verificada — República de Panamá</span>
-          <span class="status-pill status-ok">Hechos Verificados</span>
-        </div>
-        <div class="data-row"><span class="data-label">Soberanía e Independencia</span><span class="data-value">10 y 28 de Noviembre de 1821</span></div>
-        <div class="data-row"><span class="data-label">Separación y Consolidación</span><span class="data-value">3 y 5 de Noviembre de 1903</span></div>
-        <div class="data-row"><span class="data-label">Símbolos Patrios</span><span class="data-value">Bandera, Escudo e Himno (4 de Nov.)</span></div>
-        <div class="data-row"><span class="data-label">Jurisdicción Territorial Real</span><span class="data-value">Burunga, Arraiján — Panamá Oeste (Ley 119)</span></div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">
-          <span>Aviso Preventivo &amp; Auditoría</span>
-          <span class="status-pill status-pending">Bula en Red</span>
-        </div>
-        <p class="bula-note">
-          Notificación oficial: toda imagen o referencia gráfica de banda difundida en redes constituye únicamente una bula simbólica de monitoreo preventivo para mantenerse al día frente a modalidades de estafa digital, sin constituir afiliación ni evento oficial.
-        </p>
-        <p class="audit-note" style="margin-top: 10px;">
-          Bitácora auditada bajo estándares de privacidad y protección de identidad: cero exposición de terceros ni entidades externas bajo la gestión autónoma de StevenDior.
-        </p>
+        <h2>02. Sensor IAT <span class="badge alert">OBD-II</span></h2>
+        <ul class="specs">
+          <li><strong>Principio:</strong> Termistor NTC en admisión o purificador de aire.</li>
+          <li><strong>Pines:</strong> <span class="mono">THA</span> (señal A/D) y <span class="mono">E2</span> (masa hacia <span class="mono">E1</span>).</li>
+          <li><strong>Códigos:</strong> <span class="mono">P0110 · P0111 · P0112 · P0113 · P0114</span></li>
+          <li><strong>Alimentación ECU (ON, desc.):</strong> <span class="mono">4,9 a 5,1 V</span></li>
+          <li><strong>Trabajo (ON):</strong> <span class="mono">2–2,5 V (20 °C)</span> | <span class="mono">1,8–2,2 V (30 °C)</span></li>
+          <li><strong>Resistencia (Ω):</strong> <span class="mono">2–3 kΩ (20 °C)</span> | <span class="mono">1,4–2,2 kΩ (30 °C)</span></li>
+        </ul>
       </div>
     </section>
-
-    <footer>
-      SADV41 &bull; Rama Madre GOV/PANAMA/EOF &bull; StevenDior &bull; json.php (0) &bull; 2026
-    </footer>
+    <section class="grid">
+      <div class="card">
+        <h2>Referencia Toyota (ECT)</h2>
+        <table>
+          <thead><tr><th>Temp.</th><th>Resistencia</th><th>Voltaje</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">10 °C</td><td class="mono">3–5 kΩ</td><td class="mono">2,3–2,8 V</td></tr>
+            <tr><td class="mono">20 °C</td><td class="mono">2–3 kΩ</td><td class="mono">2–2,5 V</td></tr>
+            <tr><td class="mono">30 °C</td><td class="mono">1,4–2,2 kΩ</td><td class="mono">1,8–2,2 V</td></tr>
+            <tr><td class="mono">40 °C</td><td class="mono">0,8–1,4 kΩ</td><td class="mono">1,5–1,8 V</td></tr>
+            <tr><td class="mono">50 °C</td><td class="mono">0,6–1,1 kΩ</td><td class="mono">1,2–1,5 V</td></tr>
+            <tr><td class="mono">60 °C</td><td class="mono">0,4–0,7 kΩ</td><td class="mono">0,9–1,2 V</td></tr>
+            <tr><td class="mono">70 °C</td><td class="mono">0,3–0,6 kΩ</td><td class="mono">0,6–0,9 V</td></tr>
+            <tr><td class="mono">80 °C</td><td class="mono">0,2–0,4 kΩ</td><td class="mono">0,3–0,6 V</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>Referencia General (SEÑAL/GND)</h2>
+        <table>
+          <thead><tr><th>Temp.</th><th>Resistencia</th><th>Voltaje</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">0 °C</td><td class="mono">82–100 kΩ</td><td class="mono">3,8–4,1 V</td></tr>
+            <tr><td class="mono">20 °C</td><td class="mono">35–50 kΩ</td><td class="mono">2,8–3,4 V</td></tr>
+            <tr><td class="mono">40 °C</td><td class="mono">15–25 kΩ</td><td class="mono">1,8–2,4 V</td></tr>
+            <tr><td class="mono">60 °C</td><td class="mono">7,5–12 kΩ</td><td class="mono">1,2–1,5 V</td></tr>
+            <tr><td class="mono">80 °C</td><td class="mono">3,3–6,5 kΩ</td><td class="mono">0,6–1,0 V</td></tr>
+            <tr><td class="mono">100 °C</td><td class="mono">2,5–3,0 kΩ</td><td class="mono">0,2–0,5 V</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <footer class="mono">SADV41 · @sadv41_mechanics + @sadv41_comando · Generado desde Termux</footer>
   </div>
-
-  <script>
-    function switchTab(tabId, btn) {
-      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(tabId).classList.add('active');
-      if (btn) btn.classList.add('active');
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      const path = window.location.pathname.toUpperCase();
-      document.querySelectorAll('.nav-btn').forEach(n => n.classList.remove('active'));
-      if (path.includes('/MECHANICS')) {
-        document.getElementById('nav-mechanics').classList.add('active');
-        switchTab('mechanics', document.getElementById('tab-mechanics'));
-      } else if (path.includes('/PATRIA')) {
-        document.getElementById('nav-patria').classList.add('active');
-        switchTab('patria', document.getElementById('tab-patria'));
-      } else if (path.includes('/RESCATES')) {
-        document.getElementById('nav-rescates').classList.add('active');
-        switchTab('rescates', document.getElementById('tab-rescates'));
-      } else {
-        document.getElementById('nav-eof').classList.add('active');
-      }
-    });
-  </script>
-<!-- SADV41 Universal Draggable Floating Engine -->
-<div id="sadv41-floating-container" style="position: fixed; bottom: 20px; right: 20px; z-index: 999999; display: flex; flex-direction: column; align-items: flex-end; font-family: system-ui, -apple-system, sans-serif; touch-action: none; user-select: none;">
-  <div id="sadv41-menu" style="display: none; background: rgba(15, 15, 15, 0.92); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; backdrop-filter: blur(8px); box-shadow: 0 8px 20px rgba(0,0,0,0.4); transition: opacity 0.2s ease;">
-    <a href="https://stevendior-shop.fourthwall.com" target="_blank" rel="noopener noreferrer" style="color: #ffffff; text-decoration: none; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; white-space: nowrap;">
-      🛍️ Tienda oficial
-    </a>
-  </div>
-  <a href="https://thesteef21.github.io/SADV41/Artist.html" id="sadv41-icon-btn" style="display: block; width: 58px; height: 58px; border-radius: 50%; overflow: hidden; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35); background: transparent;">
-    <img src="WEAR/786c8fc4-b682-4133-9832-eaee44f33eff.webp" alt="SADV41 Artist" style="width: 100%; height: 100%; object-fit: contain; pointer-events: none;">
-  </a>
-</div>
-
-<script>
-(function() {
-  function makeElementDraggable(elmnt) {
-    if (!elmnt || elmnt.dataset.sadv41Draggable === "true") return;
-    elmnt.dataset.sadv41Draggable = "true";
-
-    // Asegurar propiedades de posicionamiento sin romper el diseño
-    const style = window.getComputedStyle(elmnt);
-    if (style.position !== 'fixed' && style.position !== 'absolute') {
-      elmnt.style.position = 'fixed';
-    }
-    elmnt.style.touchAction = 'none';
-    elmnt.style.userSelect = 'none';
-
-    let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
-    let isDragging = false;
-
-    elmnt.onmousedown = dragMouseDown;
-    elmnt.addEventListener('touchstart', dragTouchStart, { passive: false });
-
-    function dragMouseDown(e) {
-      e = e || window.event;
-      if (e.target.tagName === 'A' || e.target.tagName === 'BUTTON') return;
-      e.preventDefault();
-      pos3 = e.clientX;
-      pos4 = e.clientY;
-      document.onmouseup = closeDragElement;
-      document.onmousemove = elementDrag;
-    }
-
-    function elementDrag(e) {
-      e = e || window.event;
-      e.preventDefault();
-      isDragging = true;
-      pos1 = pos3 - e.clientX;
-      pos2 = pos4 - e.clientY;
-      pos3 = e.clientX;
-      pos4 = e.clientY;
-      
-      elmnt.style.top = (elmnt.offsetTop - pos2) + "px";
-      elmnt.style.left = (elmnt.offsetLeft - pos1) + "px";
-      elmnt.style.bottom = 'auto';
-      elmnt.style.right = 'auto';
-    }
-
-    function closeDragElement() {
-      document.onmouseup = null;
-      document.onmousemove = null;
-      setTimeout(() => { isDragging = false; }, 50);
-    }
-
-    function dragTouchStart(e) {
-      if (e.touches.length === 1) {
-        if (e.target.tagName === 'A' || e.target.tagName === 'BUTTON') return;
-        let touch = e.touches[0];
-        pos3 = touch.clientX;
-        pos4 = touch.clientY;
-        document.addEventListener('touchend', closeTouchDrag, { passive: false });
-        document.addEventListener('touchmove', elementTouchDrag, { passive: false });
-      }
-    }
-
-    function elementTouchDrag(e) {
-      if (e.touches.length === 1) {
-        let touch = e.touches[0];
-        isDragging = true;
-        pos1 = pos3 - touch.clientX;
-        pos2 = pos4 - touch.clientY;
-        pos3 = touch.clientX;
-        pos4 = touch.clientY;
-
-        elmnt.style.top = (elmnt.offsetTop - pos2) + "px";
-        elmnt.style.left = (elmnt.offsetLeft - pos1) + "px";
-        elmnt.style.bottom = 'auto';
-        elmnt.style.right = 'auto';
-        e.preventDefault();
-      }
-    }
-
-    function closeTouchDrag() {
-      document.removeEventListener('touchend', closeTouchDrag);
-      document.removeEventListener('touchmove', elementTouchDrag);
-      setTimeout(() => { isDragging = false; }, 50);
-    }
-
-    elmnt.addEventListener('click', function(e) {
-      if (isDragging) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
-    }, true);
-  }
-
-  function initUniversalDraggable() {
-    // 1. Contenedores flotantes SADV41
-    const sadvContainer = document.getElementById('sadv41-floating-container');
-    const menu = document.getElementById('sadv41-menu');
-    if (sadvContainer) {
-      makeElementDraggable(sadvContainer);
-      sadvContainer.addEventListener('mouseenter', () => { if (menu) menu.style.display = 'block'; });
-      sadvContainer.addEventListener('mouseleave', () => { if (menu) menu.style.display = 'none'; });
-    }
-
-    // 2. Selección explícita de todos los botones e íconos flotantes
-    // Incluye: Menú lateral, Barra inferior (STEVENDIOR.AI, AGENT HUB, BINANCE ID) y Logo SAT GOB
-    const selectors = [
-      '[class*="-floating"]', '[id*="-floating"]', '[class*="floating-"]',
-      '[class*="dock"]', '[id*="dock"]', '[class*="nav-bottom"]',
-      'img[src*="sat"]', 'img[src*="SAT"]', 'a[href*="BINANCE"]',
-      '.fixed', '#sat-gob-logo', '#agent-hub-bar'
-    ];
-
-    document.querySelectorAll(selectors.join(',')).forEach(el => {
-      // Aplicar al contenedor del elemento flotante si existe
-      const target = el.closest('div') || el;
-      makeElementDraggable(target);
-    });
-
-    // 3. Fallback: Buscar cualquier elemento en el DOM con position: fixed que no sea un header/footer rígido
-    document.querySelectorAll('body *').forEach(el => {
-      const style = window.getComputedStyle(el);
-      if (style.position === 'fixed' && style.zIndex > 10) {
-        makeElementDraggable(el);
-      }
-    });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initUniversalDraggable);
-  } else {
-    initUniversalDraggable();
-  }
-})();
-</script>
-<!-- End SADV41 Universal Draggable Floating Engine -->
-<!-- TESTIMONIO-2012:INI -->
-<style>
-#t2012{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9999;
- max-width:92vw;padding:8px 16px;border-radius:999px;background:#07070dcc;color:#e8c468;
- border:1px solid #e8c46866;font:14px Georgia,serif;text-align:center;text-decoration:none;
- backdrop-filter:blur(6px);opacity:0;animation:t2012in 1.4s ease .6s forwards}
-@keyframes t2012in{to{opacity:1}}
-</style>
-<a id="t2012" href="https://thesteef21.github.io/SADV41/Cristo/">✝️ 2012 · Cristo no me soltó</a>
-<!-- TESTIMONIO-2012:FIN -->
-
-<script src="https://thesteef21.github.io/SADV41/assets/sadv41-snake.js" defer></script>
-  <script src="https://thesteef21.github.io/SADV41/spotify-referral-widget.js" defer></script>
-<script src="https://thesteef21.github.io/SADV41/BERI%C3%93N/FLOW/berion-widget.js"></script>
 </body>
 </html>

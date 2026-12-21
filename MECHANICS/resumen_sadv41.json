@@ -1,0 +1,20 @@
+{
+  "collections": [
+    {
+      "handle": "@sadv41_mechanics",
+      "display_name": "SADV41 MECHANICS",
+      "colors": ["#111111", "#0D2C31", "#F2EFE9", "#C89B2B", "#DF4F43", "#3B7EB6"],
+      "fonts": ["Oswald", "Roboto", "Roboto Mono"],
+      "sensors": {
+        "ECT": { "pins": ["THW", "E2"], "obd2": ["P0115", "P0116", "P0117", "P0118", "P0119"] },
+        "IAT": { "pins": ["THA", "E2"], "obd2": ["P0110", "P0111", "P0112", "P0113", "P0114"] }
+      }
+    },
+    {
+      "handle": "@sadv41_comando",
+      "display_name": "SADV41-COMANDO",
+      "colors": ["#11151A", "#3D525C", "#6AD9E6", "#A86FB5", "#D89A5B"],
+      "aesthetic": "Fotografía cinematográfica nocturna bajo la lluvia, bokeh cian/violeta/ámbar"
+    }
+  ]
+}
