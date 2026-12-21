@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SADV41 · PUENTE IA a IA</title>
+<style>
+:root{--bg:#0f1115;--cd:#171a21;--bd:#2a2f3a;--tx:#eef1f6;--mu:#98a2b3;--ok:#22c55e}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
+.w{max-width:700px;margin:0 auto}
+h1{font-size:1.3rem;margin:0}.sub{color:var(--mu);font-size:.9rem}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:14px 0}
+.badge{display:inline-block;background:#3b2a05;color:#fcd34d;border:1px solid #92400e;border-radius:6px;padding:2px 8px;font-size:.75rem;font-weight:700}
+.ia{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border:1px solid var(--bd);border-radius:10px;margin:8px 0;background:#12151b}
+.ia small{color:var(--mu);display:block}
+button,a.btn{border:1px solid var(--bd);background:#222630;color:#fff;padding:8px 12px;border-radius:8px;font-weight:700;cursor:pointer;font-size:.85rem;text-decoration:none;display:inline-block}
+button.on{background:#14532d;border-color:var(--ok);color:#dcfce7}
+.log{background:#0b0d11;border:1px solid var(--bd);border-radius:8px;padding:10px;font-family:monospace;font-size:.8rem;white-space:pre-wrap;min-height:80px}
+textarea{width:100%;min-height:80px;background:#0b0d11;color:#fff;border:1px solid var(--bd);border-radius:8px;padding:10px;margin:8px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Puente IA a IA 🗿🇵🇦</h1>
+<p class="sub">SADV41 · idea: que las IAs se den permiso entre sí, sin que tú pegues claves.</p>
+<p><span class="badge">SIMULACIÓN</span> <span class="sub">Esta página no conecta con ninguna IA. Los botones muestran cómo se vería el flujo.</span></p>
+
+<div class="card">
+<b>1. Permisos (demo)</b>
+<div id="lista"></div>
+</div>
+
+<div class="card">
+<b>2. Una pregunta para todas</b>
+<textarea id="q" placeholder="Ej: ¿Qué viene en 2028 con PlayStation?"></textarea>
+<div class="row">
+<button onclick="simular()">Simular respuestas</button>
+<button onclick="copiar()">Copiar pregunta</button>
+</div>
+<p class="sub" style="margin-top:10px">Lo real hoy: copia la pregunta y ábrela en cada IA.</p>
+<div class="row">
+<a class="btn" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a>
+<a class="btn" href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>
+<a class="btn" href="https://claude.ai" target="_blank" rel="noopener">Claude</a>
+<a class="btn" href="https://grok.com" target="_blank" rel="noopener">Grok</a>
+</div>
+</div>
+
+<div class="card"><div class="log" id="log">Log del puente:
+> Esperando...</div></div>
+
+<div class="card">
+<b>Cómo funciona de verdad</b>
+<p class="sub">Con una API key das acceso total a quien la tenga. Con OAuth autorizas un permiso acotado y lo revocas cuando quieras. Existen protocolos para que agentes de IA se comuniquen: MCP (Anthropic) conecta una IA con herramientas y datos, y A2A (Google) está pensado para que agentes se hablen entre sí. Hoy la mayoría de los chats de consumidor no ofrecen ese puente entre empresas, por eso esta página es una demo de la idea.</p>
+</div>
+</div>
+<script>
+var IAS=["Meta AI","Gemini","ChatGPT","Claude","Grok"];
+var on={"Meta AI":true};
+function log(t){document.getElementById("log").textContent+="\n"+t}
+function pinta(){
+  var h="";
+  IAS.forEach(function(n,i){
+    var c=on[n];
+    h+='<div class="ia"><div><b>'+n+'</b><small>'+(c?'Permiso simulado activo':'Sin permiso')+'</small></div>'+
+       '<button class="'+(c?'on':'')+'" onclick="tog('+i+')">'+(c?'✓ Revocar':'Dar permiso')+'</button></div>';
+  });
+  document.getElementById("lista").innerHTML=h;
+}
+function tog(i){
+  var n=IAS[i];
+  on[n]=!on[n];
+  log(on[n]?"> (simulado) permiso dado a "+n:"> (simulado) permiso revocado a "+n);
+  pinta();
+}
+function q(){return document.getElementById("q").value.trim()||"¿Qué viene en 2028?"}
+function simular(){
+  var p=q();
+  log("\n> Tú: "+p);
+  var act=IAS.filter(function(n){return on[n]});
+  act.forEach(function(n,i){setTimeout(function(){log("> "+n+": [respuesta simulada]")},400*(i+1))});
+  if(act.length<2)log("> Da permiso a otra IA para comparar.");
+}
+function copiar(){
+  var p=q();
+  if(navigator.clipboard){navigator.clipboard.writeText(p).then(function(){log("> Pregunta copiada.")},function(){log("> No se pudo copiar.")})}
+  else log("> Tu navegador no permite copiar.");
+}
+pinta();
+</script>
+</body>
+</html>

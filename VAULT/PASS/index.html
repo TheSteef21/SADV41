@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SADV41 · VAULT/PASS · Misión Pasaporte</title>
+<style>
+:root{--bg:#0b0e14;--card:#131823;--bd:#252f42;--tx:#e6edf3;--mu:#8b949e;--ac:#3b82f6;--ok:#22c55e;--wn:#f59e0b}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:var(--bg);color:var(--tx);padding:18px;line-height:1.5}
+.w{max-width:720px;margin:0 auto}
+h1{font-size:1.4rem;margin-bottom:4px}
+.sub{color:var(--mu);font-size:.9rem;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+.card h2{font-size:1rem;color:var(--ac);margin-bottom:8px}
+.warn{border-color:rgba(245,158,11,.5);color:#fcd34d;font-size:.88rem}
+.bar{height:10px;background:#0d1117;border:1px solid var(--bd);border-radius:6px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+label{display:flex;gap:10px;align-items:flex-start;margin:7px 0;font-size:.93rem;cursor:pointer}
+input[type=checkbox]{margin-top:4px;width:18px;height:18px;flex:none}
+label.done span{color:var(--mu);text-decoration:line-through}
+.note{color:var(--mu);font-size:.82rem;margin:4px 0 0 28px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td,th{padding:7px 5px;border-bottom:1px solid var(--bd);text-align:left}
+th{color:var(--mu)}
+a{color:#60a5fa}
+button{background:var(--bd);color:var(--tx);border:0;border-radius:8px;padding:8px 12px;font-size:.85rem}
+.src{font-size:.78rem;color:var(--mu)}
+</style>
+</head>
+<body>
+<!-- SALMO46-INJECT -->
+<a href="https://www.bible.com/es/bible/149/PSA.46.1-11.RVR1960" target="_blank" rel="noopener"
+ style="position:fixed;top:8px;left:8px;z-index:2147483647;background:#0a0a0acc;color:#00e5ff;
+ border:1px solid #00e5ff;border-radius:20px;padding:4px 10px;font:600 11px/1.3 system-ui,sans-serif;
+ text-decoration:none;letter-spacing:.04em">📖 Salmos 46 · Dios es nuestro amparo</a>
+<!-- /SALMO46-INJECT -->
+<div class="w">
+<h1>🇵🇦🇺🇸 Misión Pasaporte · SADV41 VAULT/PASS</h1>
+<p class="sub">Primer pasaporte de EE. UU. para adulto, solicitado en persona desde Panamá (Formulario DS-11). Revisado el 19 dic 2026.</p>
+
+<div class="card warn"><strong>OPSEC:</strong> esta página es pública. Aquí no va ningún dato personal: ni cédula, ni número de seguro social, ni fotos, ni el DS-11 lleno. Los documentos reales viven solo en tu teléfono o en papel. Tu progreso se guarda únicamente en este navegador.</div>
+
+<div class="card">
+<h2>Progreso</h2>
+<div class="bar"><i id="pb"></i></div>
+<span class="sub" id="pt">0 de 0</span>
+<button onclick="reset()">Reiniciar checklist</button>
+</div>
+
+<div class="card">
+<h2>Paso 0 · Puerta de entrada</h2>
+<label><input type="checkbox"><span>Soy ciudadano o nacional de EE. UU. y puedo probarlo con un documento (paso 1). Tener otra nacionalidad no basta: sin prueba de ciudadanía estadounidense no se puede solicitar este pasaporte.</span></label>
+<label><input type="checkbox"><span>Es mi primer pasaporte de EE. UU. (o el anterior se perdió, fue robado, dañado, o se emitió siendo menor de 16 años o hace más de 15 años). Por eso uso DS-11 y voy en persona.</span></label>
+</div>
+
+<div class="card">
+<h2>Paso 1 · Prueba de ciudadanía</h2>
+<label><input type="checkbox"><span>Original o copia certificada (con sello y firma del registrador) del acta de nacimiento de EE. UU., o pasaporte previo sin daños, o CRBA, o Certificado de Naturalización o de Ciudadanía.</span></label>
+<p class="note">El acta de EE. UU. debe mostrar ciudad/condado/estado, fecha de inscripción dentro del primer año, sello, firma del registrador y nombres completos de los padres.</p>
+<label><input type="checkbox"><span>Fotocopia del frente (y del reverso si tiene información impresa), en papel blanco carta 8.5"×11", una sola cara, legible.</span></label>
+<p class="note">No se aceptan copias electrónicas del acta de nacimiento. Los documentos originales no dañados se devuelven en un envío aparte.</p>
+<label><input type="checkbox"><span>Si algún documento está en otro idioma: traducción profesional al inglés con carta notarizada del traductor.</span></label>
+</div>
+
+<div class="card">
+<h2>Paso 2 · Prueba de identidad</h2>
+<label><input type="checkbox"><span>Identificación original con foto que se parezca a ti (licencia de conducir, pasaporte de EE. UU. previo, ID militar, ID de empleado gubernamental, Certificado de Naturalización/Ciudadanía con foto, pasaporte extranjero vigente, Green Card, Trusted Traveler).</span></label>
+<label><input type="checkbox"><span>Fotocopia de frente y reverso de esa identificación.</span></label>
+<p class="note">Si no tienes ID primaria, lleva al menos 2 secundarias (tarjeta de Seguro Social, ID de trabajo o estudiante, etc.).</p>
+</div>
+
+<div class="card">
+<h2>Paso 3 · Foto de pasaporte</h2>
+<label><input type="checkbox"><span>Una foto a color, 2×2 pulgadas (51×51 mm), tomada en los últimos 6 meses, impresa en papel fotográfico mate o brillante.</span></label>
+<label><input type="checkbox"><span>De frente, expresión neutral, boca cerrada, ojos abiertos, cabeza centrada con hombros visibles; cabeza de 1 a 1 3/8 pulgadas (barbilla a coronilla).</span></label>
+<label><input type="checkbox"><span>Sin lentes, sin lentes de sol, sin gorra ni sombrero, fondo blanco o crema liso sin sombras. Sin filtros, apps de edición ni IA.</span></label>
+<p class="note">Excepciones solo por motivo religioso o médico documentado, con declaración firmada.</p>
+</div>
+
+<div class="card">
+<h2>Paso 4 · Formulario DS-11</h2>
+<label><input type="checkbox"><span>Llenarlo con tinta negra y letra legible, o en línea e imprimirlo. Si te equivocas, imprime uno nuevo: no se corrige ni se usa corrector.</span></label>
+<label><input type="checkbox"><span>Número de Seguro Social: si te lo emitieron, es obligatorio. Si nunca tuviste uno, se escriben ceros y se adjunta una declaración firmada y fechada indicándolo.</span></label>
+<label><input type="checkbox"><span>NO firmar. La firma es frente al agente consular, que toma el juramento.</span></label>
+<label><input type="checkbox"><span>Elegir libreta (book), tarjeta (card) o ambas. La tarjeta no sirve para viajar en avión.</span></label>
+</div>
+
+<div class="card">
+<h2>Paso 5 · Cita en la Embajada de EE. UU. en Panamá</h2>
+<label><input type="checkbox"><span>Entrar a <a href="https://pa.usembassy.gov/passports/" target="_blank" rel="noopener">pa.usembassy.gov/passports</a> y seguir "Applicants Age 16 or Older (DS-11)" para agendar.</span></label>
+<label><input type="checkbox"><span>Confirmar en esa página los métodos de pago aceptados y el horario, porque cada embajada tiene su propio procedimiento.</span></label>
+<p class="note">Las visitas de la Embajada a Boquete u otras provincias han limitado el servicio de pasaportes a personas que ya tuvieron un pasaporte de EE. UU. Para un primer pasaporte, cuenta con ir a la Embajada.</p>
+<p class="note">Las agencias de pasaportes de EE. UU. cierran el 23, 24 y 25 de diciembre de 2026. El calendario de feriados de la Embajada es propio: revísalo antes de agendar.</p>
+</div>
+
+<div class="card">
+<h2>Paso 6 · Tarifas (adulto, primer pasaporte)</h2>
+<table>
+<tr><th>Concepto</th><th>Monto</th></tr>
+<tr><td>Libreta</td><td>$130</td></tr>
+<tr><td>Tarjeta</td><td>$30</td></tr>
+<tr><td>Libreta + tarjeta</td><td>$160</td></tr>
+<tr><td>Tarifa de ejecución (se paga aparte)</td><td>$35</td></tr>
+<tr><td><strong>Total solo libreta</strong></td><td><strong>$165</strong></td></tr>
+</table>
+<label><input type="checkbox"><span>Tengo el pago listo en la forma que acepta la Embajada. Las tarifas no son reembolsables.</span></label>
+</div>
+
+<div class="card">
+<h2>Paso 7 · Día de la cita</h2>
+<label><input type="checkbox"><span>Llevo: DS-11 sin firmar, foto, prueba de ciudadanía (original + copia), identificación (original + copia), pago.</span></label>
+<label><input type="checkbox"><span>Frente al agente: juro, firmo el DS-11 y pago.</span></label>
+</div>
+
+<div class="card">
+<h2>Paso 8 · Seguimiento y entrega</h2>
+<label><input type="checkbox"><span>Seguir el estado en <a href="https://passportstatus.state.gov" target="_blank" rel="noopener">passportstatus.state.gov</a>.</span></label>
+<label><input type="checkbox"><span>Recibir el pasaporte y, por separado, mis documentos originales. No se envía pasaporte a una dirección privada fuera de EE. UU. o Canadá, así que confirma con la Embajada cómo se entrega en Panamá.</span></label>
+</div>
+
+<div class="card">
+<h2>Fuentes oficiales</h2>
+<p class="src">
+<a href="https://pa.usembassy.gov/passports/" target="_blank" rel="noopener">Embajada de EE. UU. en Panamá · Pasaportes</a><br>
+<a href="https://travel.state.gov/en/passports/apply/help/citizenship-evidence.html" target="_blank" rel="noopener">Travel.State.Gov · Prueba de ciudadanía</a><br>
+<a href="https://travel.state.gov/en/passports/apply/help/photos.html" target="_blank" rel="noopener">Travel.State.Gov · Fotos</a><br>
+<a href="https://travel.state.gov/content/travel/en/passports/need-passport/apply-in-person.html" target="_blank" rel="noopener">Travel.State.Gov · Solicitud de adulto en persona</a><br>
+Las reglas y tarifas cambian: confirma siempre en estos enlaces antes de ir.
+</p>
+</div>
+</div>
+
+<script>
+(function(){
+  var KEY="sadv41_pass_v1";
+  var boxes=[].slice.call(document.querySelectorAll('input[type=checkbox]'));
+  var saved=[];
+  try{saved=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){}
+  function paint(){
+    var n=0;
+    boxes.forEach(function(b){
+      b.parentNode.classList.toggle('done',b.checked);
+      if(b.checked)n++;
+    });
+    document.getElementById('pb').style.width=(100*n/boxes.length)+'%';
+    document.getElementById('pt').textContent=n+' de '+boxes.length;
+  }
+  boxes.forEach(function(b,i){
+    b.checked=saved[i]===1;
+    b.addEventListener('change',function(){
+      try{localStorage.setItem(KEY,JSON.stringify(boxes.map(function(x){return x.checked?1:0})))}catch(e){}
+      paint();
+    });
+  });
+  window.reset=function(){
+    boxes.forEach(function(b){b.checked=false});
+    try{localStorage.removeItem(KEY)}catch(e){}
+    paint();
+  };
+  paint();
+})();
+</script>
+</body>
+</html>
+
