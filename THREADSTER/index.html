@@ -5,68 +5,105 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cola Multi-App · SADV41</title>
   <style>
-    :root { color-scheme: dark; --bg: #0f1115; --card: #171a21; --border: #2a2f3a; --text: #eef1f6; --muted: #98a2b3; --accent: #3b82f6; --accent-hover: #2563eb; --ok: #22c55e; --warn: #f59e0b; --wa: #16a34a; }
+    :root { color-scheme: dark; --bg: #0f1115; --card: #171a21; --border: #2a2f3a; --text: #eef1f6; --muted: #98a2b3; --accent: #3b82f6; --accent-hover: #2563eb; --ok: #22c55e; --warn: #f59e0b; --wa: #16a34a; --danger: #dc2626; }
     * { box-sizing: border-box; }
-    body { margin: 0; padding: 16px; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; padding: 14px 14px 112px; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; }
     .wrap { max-width: 780px; margin: 0 auto; }
-    h1 { font-size: 1.35rem; margin: 0 0 6px; }
-    .sub { color: var(--muted); font-size: 0.9rem; margin: 0 0 12px; }
-    .pill { display: inline-block; font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; background: #1e293b; border: 1px solid #334155; color: #cbd5e1; margin-bottom: 14px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
-    .progress-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.9rem; margin-bottom: 8px; flex-wrap: wrap; }
-    .bar { width: 100%; height: 10px; background: #222630; border-radius: 999px; overflow: hidden; }
+    h1 { font-size: 1.32rem; margin: 0 0 4px; }
+    .sub { color: var(--muted); font-size: 0.88rem; margin: 0 0 10px; }
+    .pill { display: inline-block; font-size: 0.76rem; padding: 4px 10px; border-radius: 999px; background: #1e293b; border: 1px solid #334155; color: #cbd5e1; margin-bottom: 12px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .card.highlight { border-color: #2563eb; box-shadow: 0 0 0 1px rgba(59,130,246,0.2); }
+    .progress-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.88rem; margin-bottom: 8px; flex-wrap: wrap; }
+    .bar { width: 100%; height: 9px; background: #222630; border-radius: 999px; overflow: hidden; }
     .bar > div { height: 100%; width: 0%; background: var(--ok); transition: width 0.25s ease; }
-    .current-url { font-family: ui-monospace, monospace; font-size: 0.85rem; word-break: break-all; background: #0b0d11; border: 1px solid var(--border); padding: 10px; border-radius: 8px; margin: 10px 0 12px; }
+    .current-url { font-family: ui-monospace, monospace; font-size: 0.84rem; word-break: break-all; background: #0b0d11; border: 1px solid var(--border); padding: 10px; border-radius: 8px; margin: 8px 0 10px; }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .row-mirror { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
-    select { background: #0b0d11; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 0.88rem; max-width: 100%; }
-    button, a.btn { appearance: none; border: 1px solid var(--border); background: #222630; color: var(--text); padding: 9px 13px; border-radius: 8px; font-size: 0.88rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+    .list-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .tab-wrap { display: inline-flex; align-items: center; gap: 2px; }
+    input[type="text"], textarea, select { background: #0b0d11; color: var(--text); border: 1px solid var(--border); border-radius: 8px; font-size: 0.86rem; }
+    input[type="text"] { width: 100%; padding: 8px 10px; margin-bottom: 8px; }
+    select { padding: 8px 10px; max-width: 100%; }
+    textarea { width: 100%; min-height: 104px; padding: 10px; font-family: ui-monospace, monospace; font-size: 0.82rem; margin: 4px 0 8px; resize: vertical; }
+    .detect-line { font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; }
+    button, a.btn { appearance: none; border: 1px solid var(--border); background: #222630; color: var(--text); padding: 9px 12px; border-radius: 8px; font-size: 0.86rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
     button.primary, a.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     button.primary:hover, a.btn.primary:hover { background: var(--accent-hover); }
     button.ok { background: #14532d; border-color: #166534; color: #dcfce7; }
     a.btn.wa { background: #14532d; border-color: var(--wa); color: #dcfce7; }
-    button.tab { padding: 6px 11px; font-size: 0.8rem; border-radius: 999px; background: #12151b; color: var(--muted); }
+    button.tab { padding: 6px 11px; font-size: 0.78rem; border-radius: 999px; background: #12151b; color: var(--muted); }
     button.tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.del-tab { padding: 4px 7px; font-size: 0.74rem; border-radius: 999px; background: transparent; color: var(--muted); border-color: transparent; }
+    button.del-tab:hover { color: #fca5a5; }
+    button:disabled { opacity: 0.42; cursor: not-allowed; }
     button.sm, a.btn.sm { padding: 6px 10px; font-size: 0.78rem; }
     button.ghost { background: transparent; color: var(--muted); }
-    .toast { margin-top: 10px; font-size: 0.85rem; color: var(--warn); min-height: 1.2em; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px; margin-top: 10px; }
+    button.danger { background: transparent; border-color: #4b1d1d; color: #fca5a5; }
+    .toast { margin-top: 8px; font-size: 0.84rem; color: var(--warn); min-height: 1.2em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; margin-top: 10px; }
     .mirror-card { border: 1px solid var(--border); background: #12151b; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
     .mirror-card.selected { border-color: var(--accent); }
-    .mirror-name { font-weight: 700; font-size: 0.86rem; }
-    .mirror-note { font-size: 0.74rem; color: var(--muted); }
+    .mirror-name { font-weight: 700; font-size: 0.84rem; }
+    .mirror-note { font-size: 0.73rem; color: var(--muted); }
     .list { display: flex; flex-direction: column; gap: 8px; }
     .item { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: #12151b; }
-    .item.done { opacity: 0.58; border-color: #1f3b2b; }
+    .item.done { opacity: 0.56; border-color: #1f3b2b; }
     .item.active { border-color: var(--accent); }
-    .item-top { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; font-family: ui-monospace, monospace; word-break: break-all; }
+    .item-top { display: flex; align-items: center; gap: 7px; font-size: 0.81rem; font-family: ui-monospace, monospace; word-break: break-all; }
     .badge { flex-shrink: 0; background: #252b36; color: var(--muted); padding: 2px 7px; border-radius: 6px; font-weight: 700; }
     .item.done .badge { background: #14532d; color: #86efac; }
-    .plat { flex-shrink: 0; font-size: 0.7rem; padding: 2px 6px; border-radius: 5px; background: #1e293b; color: #93c5fd; font-family: system-ui, sans-serif; font-weight: 700; text-transform: uppercase; }
-    textarea { width: 100%; min-height: 110px; background: #0b0d11; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-family: ui-monospace, monospace; font-size: 0.82rem; margin: 8px 0; }
-    details summary { cursor: pointer; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
-    .ext-list { margin: 10px 0 0; padding-left: 18px; font-size: 0.84rem; color: var(--muted); display: flex; flex-direction: column; gap: 5px; }
+    .plat { flex-shrink: 0; font-size: 0.69rem; padding: 2px 6px; border-radius: 5px; background: #1e293b; color: #93c5fd; font-family: system-ui, sans-serif; font-weight: 700; text-transform: uppercase; }
+    details summary { cursor: pointer; color: var(--muted); font-size: 0.88rem; font-weight: 600; }
+    .ext-list { margin: 10px 0 0; padding-left: 18px; font-size: 0.82rem; color: var(--muted); display: flex; flex-direction: column; gap: 5px; }
     .ext-list a { color: #93c5fd; }
+    .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(15,17,21,0.96); backdrop-filter: blur(8px); border-top: 1px solid var(--border); padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
+    .dock-inner { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 6px; }
+    .dock-meta { font-size: 0.74rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dock-btns { display: flex; gap: 6px; overflow-x: auto; }
+    .dock-btns button { flex: 1 0 auto; padding: 8px 10px; font-size: 0.8rem; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <h1>Cola Multi-App · Servidores Paralelos</h1>
-    <p class="sub">Soporta enlaces de Threads, TikTok, Instagram y Telegram. Detecta la app de cada link, copia al portapapeles y te permite rotar entre servidores espejos si alguno falla.</p>
+    <h1>Cola Multi-App · Botones Anclados</h1>
+    <p class="sub">Pega cualquier lista de enlaces (Threads, TikTok, Instagram o Telegram) para convertir toda la página en botones anclados al instante.</p>
     <div class="pill" id="modePill">Modo local</div>
+
+    <div class="card highlight" id="pasteBoxCard">
+      <div class="progress-row">
+        <strong>Espacio dinámico · Pega tu lista</strong>
+        <button class="sm ghost" id="clearBoxBtn" type="button">Limpiar caja</button>
+      </div>
+      <input type="text" id="listNameInput" maxlength="40" placeholder="Nombre de la lista (opcional, ej: Nuevos Threads)" />
+      <textarea id="bulkInput" placeholder="Pega aquí links (uno por línea o incluso mensajes de WhatsApp completos con enlaces de threads.com, tiktok.com, instagram.com o t.me)..."></textarea>
+      <div class="detect-line" id="detectLine">Detectados: 0 enlaces válidos.</div>
+      <div class="actions">
+        <button class="primary" id="createFromBoxBtn" type="button">Crear botones y abrir</button>
+        <button id="appendFromBoxBtn" type="button">Añadir a esta lista</button>
+        <button class="sm" id="pasteClipBtn" type="button">Pegar</button>
+        <button class="sm" id="shareHashBtn" type="button">Copiar enlace (#)</button>
+      </div>
+      <div class="toast" id="boxToast"></div>
+    </div>
 
     <div class="card">
       <div class="progress-row">
+        <strong>Listas guardadas</strong>
+        <div class="actions">
+          <button class="sm" id="saveSharedBtn" type="button" hidden>Guardar en mis listas</button>
+          <button class="sm" id="copyShareBtn" type="button" hidden>Copiar enlace nube</button>
+          <button class="sm primary" id="cloudSaveBtn" type="button">Guardar en nube</button>
+          <a class="btn sm wa" id="waBtn" href="https://wa.me/50769362166?text=Hola%2C%20quiero%20descargar%20de%20Threads" target="_blank" rel="noopener noreferrer">WhatsApp 6936-2166</a>
+        </div>
+      </div>
+      <div class="list-tabs" id="listTabs"></div>
+      <div class="progress-row" style="margin-bottom:6px;">
         <span id="progressText">0 / 0 completados</span>
         <span id="percentText">0%</span>
       </div>
       <div class="bar"><div id="progressBar"></div></div>
-      <div class="actions" style="margin-top: 12px;">
-        <button class="sm primary" id="cloudSaveBtn" type="button">Guardar y crear enlace personal</button>
-        <button class="sm" id="copyShareBtn" type="button" hidden>Copiar mi enlace personal</button>
-        <a class="btn sm wa" id="waBtn" href="https://wa.me/50769362166?text=Hola%2C%20quiero%20descargar%20de%20Threads" target="_blank" rel="noopener noreferrer">WhatsApp 6936-2166</a>
-      </div>
     </div>
 
     <div class="card" id="focusCard">
@@ -75,18 +112,30 @@
         <button class="sm ghost" id="resetBtn" type="button">Reiniciar progreso</button>
       </div>
       <div class="current-url" id="currentUrl"></div>
-      <div class="row-mirror" id="mirrorControls">
+      <div class="row-mirror">
         <span class="plat" id="currentPlatBadge">THREADS</span>
         <select id="activeServerSelect" aria-label="Servidor paralelo"></select>
         <button class="sm" id="rotateServerBtn" type="button">Rotar espejo</button>
       </div>
       <div class="actions">
-        <button class="primary" id="copyOpenBtn" type="button">1. Copiar y abrir servidor</button>
-        <button class="ok" id="markNextBtn" type="button">2. Marcar descargado y seguir</button>
+        <button class="primary" id="copyOpenBtn" type="button">1. Copiar y abrir</button>
+        <button class="ok" id="markNextBtn" type="button">2. Marcar y seguir</button>
         <button id="copyOnlyBtn" type="button">Solo copiar</button>
         <a class="btn" id="openServerLink" href="https://threadster.app/" target="_blank" rel="noopener noreferrer">Abrir espejo</a>
       </div>
       <div class="toast" id="toast"></div>
+    </div>
+
+    <div class="card">
+      <div class="progress-row">
+        <strong>Lista activa</strong>
+        <div class="actions" id="filterTabs"></div>
+        <div class="actions">
+          <button class="sm" id="copyPendingBtn" type="button">Copiar pendientes</button>
+          <button class="sm" id="exportTxtBtn" type="button">Descargar .txt</button>
+        </div>
+      </div>
+      <div class="list" id="urlList"></div>
     </div>
 
     <div class="card">
@@ -96,37 +145,26 @@
       </div>
       <div class="grid" id="mirrorGrid"></div>
       <details style="margin-top: 12px;">
-        <summary>Apps Android, extensiones y repositorios (de tus capturas)</summary>
+        <summary>Apps Android, extensiones y repositorios</summary>
         <ul class="ext-list">
           <li><strong>Threads (Google Play):</strong> Tget - Descargador de Threads (4.6 ★), Video downloader for Thread (4.3 ★), Video Downloader Threads (3 ★).</li>
-          <li><strong>Telegram (GitHub):</strong> <a href="https://github.com/rfsbraz/telegram-downloader" target="_blank" rel="noopener noreferrer">rfsbraz/telegram-downloader</a> (daemon self-hosted) y <a href="https://github.com/Neet-Nestor/Telegram-Media-Downloader" target="_blank" rel="noopener noreferrer">Neet-Nestor/Telegram-Media-Downloader</a> (script Telegram Web).</li>
-          <li><strong>Telegram (App/Extensiones):</strong> Descargador de Medios TG (Google Play, 4 ★), TG Media Downloader (Edge Add-ons), Telegram Video Downloader - TG Downloader (Chrome Web Store) y extensiones Telegram Downloader (Firefox / Mozilla Add-ons).</li>
+          <li><strong>Telegram (GitHub):</strong> <a href="https://github.com/rfsbraz/telegram-downloader" target="_blank" rel="noopener noreferrer">rfsbraz/telegram-downloader</a> y <a href="https://github.com/Neet-Nestor/Telegram-Media-Downloader" target="_blank" rel="noopener noreferrer">Neet-Nestor/Telegram-Media-Downloader</a>.</li>
+          <li><strong>Telegram (App/Extensiones):</strong> Descargador de Medios TG (Google Play, 4 ★), TG Media Downloader (Edge), Telegram Video Downloader - TG Downloader (Chrome) y extensiones Telegram Downloader (Firefox).</li>
         </ul>
       </details>
     </div>
+  </div>
 
-    <div class="card">
-      <details id="bulkDetails">
-        <summary>Cargar o agregar enlaces (Threads, TikTok, Instagram, Telegram)</summary>
-        <textarea id="bulkInput" placeholder="Pega enlaces de threads.com, tiktok.com, instagram.com o t.me (uno por línea)..."></textarea>
-        <div class="actions">
-          <button class="sm primary" id="replaceBtn" type="button">Reemplazar lista</button>
-          <button class="sm" id="appendBtn" type="button">Añadir sin duplicar</button>
-          <button class="sm ghost" id="newQueueBtn" type="button">Empezar cola vacía</button>
-        </div>
-      </details>
-    </div>
-
-    <div class="card">
-      <div class="progress-row">
-        <strong>Lista completa</strong>
-        <div class="actions" id="filterTabs"></div>
-        <div class="actions">
-          <button class="sm" id="copyPendingBtn" type="button">Copiar pendientes</button>
-          <button class="sm" id="exportTxtBtn" type="button">Descargar .txt</button>
-        </div>
+  <div class="dock" id="stickyDock">
+    <div class="dock-inner">
+      <div class="dock-meta" id="dockMeta">Listo</div>
+      <div class="dock-btns">
+        <button id="dockCopyBtn" type="button">Copiar</button>
+        <button class="primary" id="dockOpenBtn" type="button">Abrir</button>
+        <button class="ok" id="dockNextBtn" type="button">Hecho →</button>
+        <button id="dockRotBtn" type="button">↻</button>
+        <button id="dockBoxBtn" type="button">Caja ↑</button>
       </div>
-      <div class="list" id="urlList"></div>
     </div>
   </div>
 
@@ -179,8 +217,19 @@
       "instagram.com","www.instagram.com","instagr.am",
       "t.me","www.t.me","telegram.me","web.telegram.org"
     ]);
+    const URL_RE = /https?:\/\/(?:(?:www\.)?threads\.(?:com|net)|(?:(?:www|vm|vt|m)\.)?tiktok\.com|(?:www\.)?instagram\.com|instagr\.am|(?:www\.)?(?:t|telegram)\.me|web\.telegram\.org)\/[^\s<>"'()[\]{}]+/gi;
 
-    const DEFAULT_URLS = [
+    const BATCH_2 = [
+      "https://www.threads.com/share/Bs76SSUpB9",
+      "https://www.threads.com/share/FbJQd6Bmm",
+      "https://www.threads.com/share/If_DlOGO2",
+      "https://www.threads.com/share/DzdUPJogA",
+      "https://www.threads.com/share/GV-vSbVbT",
+      "https://www.threads.com/share/IIldthQKc",
+      "https://www.threads.com/share/EGigKStc4",
+      "https://www.threads.com/share/ERVrKBseP"
+    ];
+    const BATCH_1 = [
       "https://www.threads.com/share/GjMCV6MJN","https://www.threads.com/share/GoYlNLeCt",
       "https://www.threads.com/share/Bpjp2W-BTi","https://www.threads.com/share/JuEteb7R8",
       "https://www.threads.com/share/IUhnB1Cuj","https://www.threads.com/share/Ds5JWKegW",
@@ -194,26 +243,40 @@
       "https://www.threads.com/share/HOMxq2VBr","https://www.threads.com/share/DzQSkp6l0",
       "https://www.threads.com/share/ERVrKBseP"
     ];
+    const ALL_UNIQUE = [...new Set([...BATCH_2, ...BATCH_1])];
+    const BUILTIN_LISTS = [
+      { id: "lote2", name: "Lote 2 · Nuevos", urls: BATCH_2, builtin: true },
+      { id: "lote1", name: "Lote 1 · Iniciales", urls: BATCH_1, builtin: true },
+      { id: "todos", name: "Todos", urls: ALL_UNIQUE, builtin: true }
+    ];
 
-    const params = new URLSearchParams(location.search);
-    let cloudId = params.get("id") || "";
-    const isNewMode = params.get("nuevo") === "1";
-    let activeServerTab = "threads";
-    let activeFilter = "all";
-
+    const CUSTOM_KEY = "threadster_custom_lists_v1";
+    const DONE_KEY = "threadster_done_map_v1";
     const SERVER_PREF_KEY = "threadster_servers_v1";
-    let serverPrefs = { threads: 0, tiktok: 0, instagram: 0, telegram: 0 };
-    try {
-      const sp = JSON.parse(localStorage.getItem(SERVER_PREF_KEY));
-      if (sp && typeof sp === "object") serverPrefs = { ...serverPrefs, ...sp };
-    } catch (_) {}
-    function saveServerPrefs() { try { localStorage.setItem(SERVER_PREF_KEY, JSON.stringify(serverPrefs)); } catch (_) {} }
-    function getServer(plat) {
-      const list = PLATFORMS[plat]?.servers || PLATFORMS.threads.servers;
-      const idx = (serverPrefs[plat] || 0) % list.length;
-      return { idx, list, server: list[idx] };
-    }
 
+    function loadJSON(key, fallback) {
+      try { const v = JSON.parse(localStorage.getItem(key)); return v ?? fallback; } catch (_) { return fallback; }
+    }
+    function saveJSON(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {} }
+
+    function normalizeSingle(raw) {
+      const cleaned = String(raw || "").trim().replace(/[.,;:!?]+$/g, "").replace(/^https?:\/\//i, "https://");
+      if (!/^https:\/\//i.test(cleaned)) return null;
+      try {
+        const parsed = new URL(cleaned);
+        if (parsed.protocol !== "https:" || !SUPPORTED_HOSTS.has(parsed.hostname.toLowerCase())) return null;
+        return parsed.toString();
+      } catch (_) { return null; }
+    }
+    function extractUrls(input) {
+      const seen = new Set(), out = [];
+      const matches = Array.isArray(input) ? input : (String(input || "").match(URL_RE) || []);
+      for (const m of matches) {
+        const n = normalizeSingle(m);
+        if (n && !seen.has(n)) { seen.add(n); out.push(n); }
+      }
+      return out;
+    }
     function detectPlatform(raw) {
       try {
         const h = new URL(raw).hostname.toLowerCase();
@@ -224,44 +287,81 @@
       } catch (_) {}
       return "threads";
     }
-
-    function storeKey() {
-      if (cloudId) return `threadster_cloud_${cloudId}`;
-      return isNewMode ? "threadster_new_v1" : "threadster_queue_v1";
+    function simpleHash(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return (h >>> 0).toString(36);
+    }
+    function encodeShare(name, urls) {
+      const bytes = new TextEncoder().encode(JSON.stringify({ n: name || "Lista compartida", u: urls }));
+      let bin = ""; for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+    }
+    function decodeShare(raw) {
+      try {
+        const b64 = raw.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(raw.length / 4) * 4, "=");
+        const bin = atob(b64);
+        const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+        const d = JSON.parse(new TextDecoder().decode(bytes));
+        const urls = extractUrls(d?.u || []);
+        if (urls.length) return { name: String(d.n || "Lista compartida").slice(0, 40), urls };
+      } catch (_) {}
+      return null;
     }
 
-    function normalizeLines(raw) {
-      const seen = new Set(), out = [];
-      for (const line of raw) {
-        const cleaned = String(line || "").trim().replace(/[.,;:!?]+$/g, "").replace(/^http:\/\//i, "https://");
-        if (!/^https:\/\//i.test(cleaned)) continue;
-        try {
-          const parsed = new URL(cleaned);
-          if (parsed.protocol !== "https:" || !SUPPORTED_HOSTS.has(parsed.hostname.toLowerCase())) continue;
-          const norm = parsed.toString();
-          if (!seen.has(norm)) { seen.add(norm); out.push(norm); }
-        } catch (_) {}
-      }
+    let customLists = loadJSON(CUSTOM_KEY, []);
+    if (!Array.isArray(customLists)) customLists = [];
+    let doneMap = loadJSON(DONE_KEY, {});
+    if (!doneMap || typeof doneMap !== "object") doneMap = {};
+    if (!doneMap.lote1) {
+      const legacy = loadJSON("threadster_queue_v1", null);
+      if (legacy && Array.isArray(legacy.done)) doneMap.lote1 = legacy.done;
+    }
+    let serverPrefs = { threads: 0, tiktok: 0, instagram: 0, telegram: 0, ...(loadJSON(SERVER_PREF_KEY, {}) || {}) };
+
+    const params = new URLSearchParams(location.search);
+    let cloudId = params.get("id") || "";
+    const isNewMode = params.get("nuevo") === "1";
+    let sharedList = null;
+    let cloudList = cloudId ? { id: `cloud_${cloudId}`, name: `Nube (${cloudId.slice(0,6)})`, urls: [], cloud: true } : null;
+
+    if (!cloudId && location.hash.startsWith("#lista=")) {
+      const dec = decodeShare(location.hash.slice(7));
+      if (dec) sharedList = { id: `hash_${simpleHash(location.hash.slice(7))}`, name: dec.name, urls: dec.urls, shared: true };
+    }
+
+    let activeListId = cloudList ? cloudList.id : sharedList ? sharedList.id : isNewMode ? "__empty__" : "lote2";
+    let activeServerTab = "threads";
+    let activeFilter = "all";
+
+    function getAllLists() {
+      const out = [...BUILTIN_LISTS, ...customLists];
+      if (sharedList) out.unshift(sharedList);
+      if (cloudList) out.unshift(cloudList);
       return out;
     }
-
-    function loadLocal() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(storeKey()));
-        if (saved && Array.isArray(saved.urls)) {
-          return { urls: normalizeLines(saved.urls), done: Array.isArray(saved.done) ? saved.done : [] };
-        }
-      } catch (_) {}
-      return (cloudId || isNewMode) ? { urls: [], done: [] } : { urls: [...DEFAULT_URLS], done: [] };
+    function getActiveList() {
+      if (activeListId === "__empty__") return { id: "__empty__", name: "Cola nueva", urls: [], empty: true };
+      return getAllLists().find((l) => l.id === activeListId) || BUILTIN_LISTS[0];
+    }
+    function getDoneSet(listId) {
+      const arr = doneMap[listId];
+      return new Set(Array.isArray(arr) ? arr : []);
+    }
+    function setDoneSet(listId, set) {
+      doneMap[listId] = [...set];
+      saveJSON(DONE_KEY, doneMap);
+    }
+    function saveCustomLists() { saveJSON(CUSTOM_KEY, customLists); }
+    function saveServerPrefs() { saveJSON(SERVER_PREF_KEY, serverPrefs); }
+    function getServer(plat) {
+      const list = PLATFORMS[plat]?.servers || PLATFORMS.threads.servers;
+      const idx = (serverPrefs[plat] || 0) % list.length;
+      return { idx, list, server: list[idx] };
     }
 
-    let state = loadLocal();
-    let doneSet = new Set(state.done);
-    function saveLocal() {
-      state.done = [...doneSet];
-      try { localStorage.setItem(storeKey(), JSON.stringify(state)); } catch (_) {}
-    }
     function showToast(msg) { document.getElementById("toast").textContent = msg; }
+    function showBoxToast(msg) { document.getElementById("boxToast").textContent = msg; }
     function copySyncFallback(text) {
       const ta = document.createElement("textarea");
       ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.left = "-9999px";
@@ -274,123 +374,132 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(() => {});
       return ok;
     }
-    function getShareUrl() { return `${location.origin}${location.pathname}?id=${encodeURIComponent(cloudId)}`; }
-    function getFirstPendingIndex() {
-      return state.urls.findIndex((u) => !doneSet.has(u) && (activeFilter === "all" || detectPlatform(u) === activeFilter));
+    function getCloudShareUrl() { return `${location.origin}${location.pathname}?id=${encodeURIComponent(cloudId)}`; }
+    function getFirstPendingIndex(urls, doneSet) {
+      return urls.findIndex((u) => !doneSet.has(u) && (activeFilter === "all" || detectPlatform(u) === activeFilter));
     }
-
-    function updateModeUI() {
-      const pill = document.getElementById("modePill");
-      const saveBtn = document.getElementById("cloudSaveBtn");
-      const copyShareBtn = document.getElementById("copyShareBtn");
-      const waBtn = document.getElementById("waBtn");
-      if (cloudId) {
-        pill.textContent = `Cola en la nube · ID: ${cloudId}`;
-        saveBtn.textContent = "Sincronizar desde la nube";
-        copyShareBtn.hidden = false;
-        waBtn.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Guardo mi cola multi-app (${state.urls.length} enlaces): ${getShareUrl()}`)}`;
-      } else {
-        pill.textContent = isNewMode ? "Cola nueva (pega tus enlaces abajo)" : API_READY ? "Modo local (listo para nube)" : "Modo local (servidores paralelos activos)";
-        saveBtn.textContent = API_READY ? "Guardar y crear enlace personal" : "Nube pendiente (Worker)";
-        copyShareBtn.hidden = true;
-        waBtn.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Hola, quiero descargar de Threads")}`;
-      }
-      saveBtn.disabled = !API_READY;
+    function updateDetectPreview() {
+      const found = extractUrls(document.getElementById("bulkInput").value);
+      const counts = {};
+      for (const u of found) { const p = detectPlatform(u); counts[p] = (counts[p] || 0) + 1; }
+      const detail = Object.entries(counts).map(([k, v]) => `${PLATFORMS[k].label}: ${v}`).join(", ");
+      document.getElementById("detectLine").textContent = found.length
+        ? `Detectados: ${found.length} enlace(s) único(s) (${detail}).`
+        : "Detectados: 0 enlaces válidos.";
     }
 
     async function patchCloudItem(url, isDone) {
-      if (!cloudId || !API_READY) return;
+      if (!cloudId || !API_READY || activeListId !== cloudList?.id) return;
       try {
         const res = await fetch(`${API_BASE}/api/queue/${encodeURIComponent(cloudId)}/item`, {
           method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url, done: isDone })
         });
         if (!res.ok) throw new Error();
-      } catch { showToast("Guardado en este dispositivo. No se pudo sincronizar con la nube."); }
+      } catch { showToast("Guardado en local. No se pudo sincronizar con la nube."); }
     }
-
-    async function putCloudQueue(mode, explicitDone) {
-      if (!cloudId || !API_READY || !state.urls.length) return;
-      const payload = { urls: state.urls, mode };
+    async function putCloudQueue(urls, mode, explicitDone) {
+      if (!cloudId || !API_READY || !urls.length || activeListId !== cloudList?.id) return;
+      const payload = { urls, mode };
       if (Array.isArray(explicitDone)) payload.done = explicitDone;
       try {
         const res = await fetch(`${API_BASE}/api/queue/${encodeURIComponent(cloudId)}`, {
           method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
         });
         if (!res.ok) throw new Error();
-      } catch { showToast("Lista actualizada en local, pero falló la sincronización en la nube."); }
+      } catch { showToast("Actualizado en local; falló sincronización en la nube."); }
     }
-
     async function loadCloudQueue() {
-      if (!cloudId || !API_READY) return;
+      if (!cloudId || !API_READY || !cloudList) return;
       showToast("Cargando cola desde la nube...");
       try {
         const res = await fetch(`${API_BASE}/api/queue/${encodeURIComponent(cloudId)}`);
-        if (res.status === 404) return showToast("Esa cola no existe o expiró (30 días). Crea una nueva.");
+        if (res.status === 404) return showToast("Esa cola no existe o expiró (30 días).");
         if (!res.ok) throw new Error();
         const data = await res.json();
-        state = { urls: data.urls || [], done: data.done || [] };
-        doneSet = new Set(state.done);
-        saveLocal(); render(); showToast("Cola sincronizada desde la nube.");
-      } catch { showToast("No se pudo conectar al backend; mostrando última copia local."); }
+        cloudList.urls = extractUrls(data.urls || []);
+        setDoneSet(cloudList.id, new Set(Array.isArray(data.done) ? data.done : []));
+        render(); showToast("Cola sincronizada desde la nube.");
+      } catch { showToast("Sin conexión al backend; puedes seguir usando listas locales."); }
+    }
+
+    function activateNewCustomList(name, urls, scrollToFocus) {
+      const id = `c_${Date.now().toString(36)}`;
+      const cleanName = (name || `Lista ${customLists.length + 1}`).trim().slice(0, 40);
+      customLists.unshift({ id, name: cleanName, urls });
+      saveCustomLists();
+      activeListId = id;
+      activeFilter = "all";
+      const enc = encodeShare(cleanName, urls);
+      if (enc.length <= 2400 && !cloudId) history.replaceState(null, "", `${location.pathname}#lista=${enc}`);
+      render();
+      if (scrollToFocus) document.getElementById("focusCard").scrollIntoView({ behavior: "smooth", block: "start" });
+      return { id, name: cleanName, enc };
+    }
+
+    function renderListTabs(active) {
+      const el = document.getElementById("listTabs");
+      el.innerHTML = "";
+      getAllLists().forEach((lst) => {
+        const wrap = document.createElement("span"); wrap.className = "tab-wrap";
+        const b = document.createElement("button"); b.type = "button";
+        b.className = `tab${lst.id === active.id ? " active" : ""}`;
+        b.textContent = `${lst.name} (${lst.urls.length})`;
+        b.onclick = () => {
+          activeListId = lst.id; activeFilter = "all";
+          if (!lst.shared && !lst.cloud && location.hash.startsWith("#lista=")) history.replaceState(null, "", location.pathname);
+          render();
+          showToast(`Mostrando: ${lst.name} (${lst.urls.length} enlaces).`);
+        };
+        wrap.appendChild(b);
+        if (!lst.builtin && !lst.shared && !lst.cloud) {
+          const del = document.createElement("button"); del.type = "button"; del.className = "del-tab";
+          del.title = "Eliminar lista"; del.textContent = "×";
+          del.onclick = () => {
+            if (!confirm(`¿Eliminar la lista "${lst.name}"?`)) return;
+            customLists = customLists.filter((c) => c.id !== lst.id);
+            delete doneMap[lst.id];
+            saveCustomLists(); saveJSON(DONE_KEY, doneMap);
+            if (activeListId === lst.id) activeListId = "lote2";
+            render();
+          };
+          wrap.appendChild(del);
+        }
+        el.appendChild(wrap);
+      });
     }
 
     function renderMirrorDirectory() {
-      const tabsEl = document.getElementById("serverTabs");
-      tabsEl.innerHTML = "";
+      const tabsEl = document.getElementById("serverTabs"); tabsEl.innerHTML = "";
       Object.entries(PLATFORMS).forEach(([key, cfg]) => {
-        const b = document.createElement("button");
-        b.type = "button";
+        const b = document.createElement("button"); b.type = "button";
         b.className = `tab${activeServerTab === key ? " active" : ""}`;
         b.textContent = `${cfg.label} (${cfg.servers.length})`;
         b.onclick = () => { activeServerTab = key; renderMirrorDirectory(); };
         tabsEl.appendChild(b);
       });
-
-      const grid = document.getElementById("mirrorGrid");
-      grid.innerHTML = "";
+      const grid = document.getElementById("mirrorGrid"); grid.innerHTML = "";
       const { idx: selectedIdx, list } = getServer(activeServerTab);
       list.forEach((srv, i) => {
-        const card = document.createElement("div");
-        card.className = `mirror-card${i === selectedIdx ? " selected" : ""}`;
-        const name = document.createElement("div");
-        name.className = "mirror-name";
-        name.textContent = srv.name;
-        const note = document.createElement("div");
-        note.className = "mirror-note";
-        note.textContent = srv.note;
-        const acts = document.createElement("div");
-        acts.className = "actions";
-        const useBtn = document.createElement("button");
-        useBtn.type = "button";
+        const card = document.createElement("div"); card.className = `mirror-card${i === selectedIdx ? " selected" : ""}`;
+        const name = document.createElement("div"); name.className = "mirror-name"; name.textContent = srv.name;
+        const note = document.createElement("div"); note.className = "mirror-note"; note.textContent = srv.note;
+        const acts = document.createElement("div"); acts.className = "actions";
+        const useBtn = document.createElement("button"); useBtn.type = "button";
         useBtn.className = i === selectedIdx ? "sm ok" : "sm";
         useBtn.textContent = i === selectedIdx ? "Activo" : "Usar";
-        useBtn.onclick = () => {
-          serverPrefs[activeServerTab] = i;
-          saveServerPrefs();
-          render();
-          showToast(`Espejo activo para ${PLATFORMS[activeServerTab].label}: ${srv.name}.`);
-        };
-        const openA = document.createElement("a");
-        openA.className = "btn sm";
-        openA.href = srv.url;
-        openA.target = "_blank";
-        openA.rel = "noopener noreferrer";
-        openA.textContent = "Abrir";
-        acts.append(useBtn, openA);
-        card.append(name, note, acts);
-        grid.appendChild(card);
+        useBtn.onclick = () => { serverPrefs[activeServerTab] = i; saveServerPrefs(); render(); showToast(`Espejo activo para ${PLATFORMS[activeServerTab].label}: ${srv.name}.`); };
+        const openA = document.createElement("a"); openA.className = "btn sm"; openA.href = srv.url; openA.target = "_blank"; openA.rel = "noopener noreferrer"; openA.textContent = "Abrir";
+        acts.append(useBtn, openA); card.append(name, note, acts); grid.appendChild(card);
       });
     }
 
-    function renderFilterTabs() {
-      const el = document.getElementById("filterTabs");
-      el.innerHTML = "";
+    function renderFilterTabs(urls) {
+      const el = document.getElementById("filterTabs"); el.innerHTML = "";
       const opts = [["all", "Todas"], ...Object.entries(PLATFORMS).map(([k, v]) => [k, v.label])];
       opts.forEach(([key, label]) => {
-        const count = key === "all" ? state.urls.length : state.urls.filter((u) => detectPlatform(u) === key).length;
+        const count = key === "all" ? urls.length : urls.filter((u) => detectPlatform(u) === key).length;
         if (key !== "all" && count === 0) return;
-        const b = document.createElement("button");
-        b.type = "button";
+        const b = document.createElement("button"); b.type = "button";
         b.className = `tab${activeFilter === key ? " active" : ""}`;
         b.textContent = `${label} (${count})`;
         b.onclick = () => { activeFilter = key; render(); };
@@ -399,171 +508,266 @@
     }
 
     function render() {
-      updateModeUI();
-      renderMirrorDirectory();
-      renderFilterTabs();
+      const active = getActiveList();
+      const urls = active.urls || [];
+      const doneSet = getDoneSet(active.id);
 
-      const total = state.urls.length;
-      const doneCount = state.urls.filter((u) => doneSet.has(u)).length;
+      const pill = document.getElementById("modePill");
+      const saveBtn = document.getElementById("cloudSaveBtn");
+      const copyShareBtn = document.getElementById("copyShareBtn");
+      const saveSharedBtn = document.getElementById("saveSharedBtn");
+      const waBtn = document.getElementById("waBtn");
+      if (active.cloud) {
+        pill.textContent = `Nube · ${cloudId}`;
+        saveBtn.textContent = "Sincronizar nube";
+        copyShareBtn.hidden = false;
+        saveSharedBtn.hidden = true;
+        waBtn.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Cola multi-app (${urls.length}): ${getCloudShareUrl()}`)}`;
+      } else {
+        pill.textContent = active.shared ? `Lista compartida · ${active.name}` : `${active.name} · ${urls.length} enlace(s)`;
+        saveBtn.textContent = API_READY ? "Guardar en nube" : "Nube pendiente";
+        copyShareBtn.hidden = true;
+        saveSharedBtn.hidden = !active.shared;
+        waBtn.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Hola, quiero descargar de Threads")}`;
+      }
+      saveBtn.disabled = !API_READY;
+
+      renderListTabs(active);
+      renderMirrorDirectory();
+      renderFilterTabs(urls);
+
+      const total = urls.length;
+      const doneCount = urls.filter((u) => doneSet.has(u)).length;
       const pct = total ? Math.round((doneCount / total) * 100) : 0;
       document.getElementById("progressText").textContent = `${doneCount} / ${total} completados`;
       document.getElementById("percentText").textContent = `${pct}%`;
       document.getElementById("progressBar").style.width = `${pct}%`;
 
-      const nextIdx = getFirstPendingIndex();
-      const focusTitle = document.getElementById("focusTitle");
-      const currentUrlEl = document.getElementById("currentUrl");
-      const copyOpenBtn = document.getElementById("copyOpenBtn");
-      const markNextBtn = document.getElementById("markNextBtn");
-      const copyOnlyBtn = document.getElementById("copyOnlyBtn");
-      const badgeEl = document.getElementById("currentPlatBadge");
-      const selEl = document.getElementById("activeServerSelect");
-      const rotBtn = document.getElementById("rotateServerBtn");
-      const openLink = document.getElementById("openServerLink");
-
-      const curPlat = nextIdx !== -1 ? detectPlatform(state.urls[nextIdx]) : activeServerTab;
+      const nextIdx = getFirstPendingIndex(urls, doneSet);
+      const curPlat = nextIdx !== -1 ? detectPlatform(urls[nextIdx]) : activeServerTab;
       const { idx: srvIdx, list: srvList, server: curSrv } = getServer(curPlat);
-      badgeEl.textContent = PLATFORMS[curPlat].label.toUpperCase();
-      selEl.innerHTML = "";
+
+      document.getElementById("currentPlatBadge").textContent = PLATFORMS[curPlat].label.toUpperCase();
+      const selEl = document.getElementById("activeServerSelect"); selEl.innerHTML = "";
       srvList.forEach((s, i) => {
-        const opt = document.createElement("option");
-        opt.value = String(i);
+        const opt = document.createElement("option"); opt.value = String(i);
         opt.textContent = `${s.name} (${i + 1}/${srvList.length})`;
         if (i === srvIdx) opt.selected = true;
         selEl.appendChild(opt);
       });
-      selEl.onchange = () => {
-        serverPrefs[curPlat] = Number(selEl.value) || 0;
-        saveServerPrefs();
-        render();
+      selEl.onchange = () => { serverPrefs[curPlat] = Number(selEl.value) || 0; saveServerPrefs(); render(); };
+      const rotate = () => {
+        serverPrefs[curPlat] = (srvIdx + 1) % srvList.length; saveServerPrefs();
+        const ns = getServer(curPlat).server; render(); showToast(`Espejo activo: ${ns.name}.`);
       };
-      rotBtn.onclick = () => {
-        serverPrefs[curPlat] = (srvIdx + 1) % srvList.length;
-        saveServerPrefs();
-        const nextSrv = getServer(curPlat).server;
-        render();
-        showToast(`Cambiado a espejo: ${nextSrv.name}.`);
-      };
-      openLink.href = curSrv.url;
-      openLink.textContent = `Abrir ${curSrv.name}`;
-      copyOpenBtn.textContent = `1. Copiar y abrir ${curSrv.name}`;
+      document.getElementById("rotateServerBtn").onclick = rotate;
+      document.getElementById("dockRotBtn").onclick = rotate;
+
+      const openLink = document.getElementById("openServerLink");
+      openLink.href = curSrv.url; openLink.textContent = `Abrir ${curSrv.name}`;
+      document.getElementById("copyOpenBtn").textContent = `1. Copiar y abrir ${curSrv.name}`;
+
+      const hasPending = nextIdx !== -1;
+      document.getElementById("copyOpenBtn").disabled = !hasPending;
+      document.getElementById("markNextBtn").disabled = !hasPending;
+      document.getElementById("copyOnlyBtn").disabled = !hasPending;
+      document.getElementById("dockCopyBtn").disabled = !hasPending;
+      document.getElementById("dockOpenBtn").disabled = !hasPending;
+      document.getElementById("dockNextBtn").disabled = !hasPending;
 
       if (!total) {
-        focusTitle.textContent = "Cola vacía";
-        currentUrlEl.textContent = "Pega tus enlaces de Threads, TikTok, Instagram o Telegram en el cuadro de abajo.";
-        copyOpenBtn.disabled = markNextBtn.disabled = copyOnlyBtn.disabled = true;
-        document.getElementById("bulkDetails").open = true;
-      } else if (nextIdx === -1) {
-        focusTitle.textContent = activeFilter === "all" ? "Cola completada" : "Sin pendientes en este filtro";
-        currentUrlEl.textContent = activeFilter === "all" ? "Todos los enlaces están marcados como descargados." : "Cambia a 'Todas' para ver los demás enlaces.";
-        copyOpenBtn.disabled = markNextBtn.disabled = copyOnlyBtn.disabled = true;
+        document.getElementById("focusTitle").textContent = "Sin enlaces en esta lista";
+        document.getElementById("currentUrl").textContent = "Pega tus enlaces arriba y pulsa \"Crear botones y abrir\".";
+        document.getElementById("dockMeta").textContent = `${active.name} · vacía`;
+      } else if (!hasPending) {
+        document.getElementById("focusTitle").textContent = activeFilter === "all" ? "Cola completada" : "Sin pendientes en este filtro";
+        document.getElementById("currentUrl").textContent = activeFilter === "all" ? "Todos los enlaces están marcados como descargados." : "Cambia el filtro a 'Todas'.";
+        document.getElementById("dockMeta").textContent = `${active.name} · ${doneCount}/${total} listos`;
       } else {
-        focusTitle.textContent = `Siguiente pendiente (#${nextIdx + 1} de ${total})`;
-        currentUrlEl.textContent = state.urls[nextIdx];
-        copyOpenBtn.disabled = markNextBtn.disabled = copyOnlyBtn.disabled = false;
+        document.getElementById("focusTitle").textContent = `Siguiente pendiente (#${nextIdx + 1} de ${total})`;
+        document.getElementById("currentUrl").textContent = urls[nextIdx];
+        document.getElementById("dockMeta").textContent = `#${nextIdx + 1}/${total} · ${PLATFORMS[curPlat].label} → ${curSrv.name}`;
       }
 
-      const listEl = document.getElementById("urlList");
-      listEl.innerHTML = "";
-      state.urls.forEach((url, idx) => {
+      const listEl = document.getElementById("urlList"); listEl.innerHTML = "";
+      urls.forEach((url, idx) => {
         const plat = detectPlatform(url);
         if (activeFilter !== "all" && plat !== activeFilter) return;
         const isDone = doneSet.has(url);
         const srv = getServer(plat).server;
-        const item = document.createElement("div");
-        item.className = `item${isDone ? " done" : ""}${idx === nextIdx ? " active" : ""}`;
+        const item = document.createElement("div"); item.className = `item${isDone ? " done" : ""}${idx === nextIdx ? " active" : ""}`;
         const top = document.createElement("div"); top.className = "item-top";
         const badge = document.createElement("span"); badge.className = "badge"; badge.textContent = isDone ? `✓ #${idx + 1}` : `#${idx + 1}`;
         const platEl = document.createElement("span"); platEl.className = "plat"; platEl.textContent = PLATFORMS[plat].label;
         const label = document.createElement("span"); label.textContent = url;
         top.append(badge, platEl, label);
+
         const acts = document.createElement("div"); acts.className = "actions";
         const cBtn = document.createElement("button"); cBtn.className = "sm"; cBtn.type = "button"; cBtn.textContent = "Copiar";
         cBtn.onclick = () => { copyText(url); showToast(`Copiado enlace #${idx + 1}.`); };
-        const oBtn = document.createElement("button"); oBtn.className = "sm"; oBtn.type = "button"; oBtn.textContent = `Copiar + ${srv.name}`;
+        const oBtn = document.createElement("button"); oBtn.className = "sm primary"; oBtn.type = "button"; oBtn.textContent = `Copiar + ${srv.name}`;
         oBtn.onclick = () => { copyText(url); window.open(srv.url, "_blank", "noopener,noreferrer"); showToast(`Enlace #${idx + 1} copiado. Pégalo en ${srv.name}.`); };
         const tBtn = document.createElement("button"); tBtn.className = isDone ? "sm ghost" : "sm ok"; tBtn.type = "button"; tBtn.textContent = isDone ? "Desmarcar" : "Marcar hecho";
         tBtn.onclick = () => {
-          const nextState = !isDone;
-          if (nextState) doneSet.add(url); else doneSet.delete(url);
-          saveLocal(); render(); patchCloudItem(url, nextState);
+          const nextDone = !isDone;
+          if (nextDone) doneSet.add(url); else doneSet.delete(url);
+          setDoneSet(active.id, doneSet); render(); patchCloudItem(url, nextDone);
         };
-        acts.append(cBtn, oBtn, tBtn); item.append(top, acts); listEl.appendChild(item);
+        acts.append(cBtn, oBtn, tBtn);
+        if (!active.builtin && !active.shared) {
+          const rmBtn = document.createElement("button"); rmBtn.className = "sm danger"; rmBtn.type = "button"; rmBtn.textContent = "×"; rmBtn.title = "Quitar de la lista";
+          rmBtn.onclick = async () => {
+            const newUrls = urls.filter((u) => u !== url);
+            doneSet.delete(url);
+            setDoneSet(active.id, doneSet);
+            if (active.cloud) {
+              active.urls = newUrls; render();
+              await putCloudQueue(newUrls, "replace", [...doneSet]);
+            } else {
+              const target = customLists.find((c) => c.id === active.id);
+              if (target) { target.urls = newUrls; saveCustomLists(); }
+              render();
+            }
+          };
+          acts.appendChild(rmBtn);
+        }
+        item.append(top, acts); listEl.appendChild(item);
       });
     }
 
+    function doCopyCurrent(openMirror) {
+      const active = getActiveList(), doneSet = getDoneSet(active.id);
+      const idx = getFirstPendingIndex(active.urls, doneSet); if (idx === -1) return;
+      const target = active.urls[idx], srv = getServer(detectPlatform(target)).server;
+      copyText(target);
+      if (openMirror) {
+        window.open(srv.url, "_blank", "noopener,noreferrer");
+        showToast(`Enlace #${idx + 1} copiado y abierto ${srv.name}.`);
+      } else {
+        showToast(`Enlace #${idx + 1} copiado al portapapeles.`);
+      }
+    }
+    function doMarkNext() {
+      const active = getActiveList(), doneSet = getDoneSet(active.id);
+      const idx = getFirstPendingIndex(active.urls, doneSet); if (idx === -1) return;
+      const target = active.urls[idx];
+      doneSet.add(target); setDoneSet(active.id, doneSet); render(); patchCloudItem(target, true);
+      const next = getFirstPendingIndex(active.urls, doneSet);
+      showToast(next === -1 ? "Lista completada." : `Enlace #${idx + 1} listo. Sigue el #${next + 1}.`);
+    }
+
+    document.getElementById("bulkInput").addEventListener("input", updateDetectPreview);
+    document.getElementById("clearBoxBtn").onclick = () => { document.getElementById("bulkInput").value = ""; document.getElementById("listNameInput").value = ""; updateDetectPreview(); showBoxToast(""); };
+    document.getElementById("pasteClipBtn").onclick = async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (!text) return showBoxToast("El portapapeles está vacío.");
+        const box = document.getElementById("bulkInput");
+        box.value = box.value ? `${box.value}\n${text}` : text;
+        updateDetectPreview(); showBoxToast("Texto pegado desde el portapapeles.");
+      } catch { showBoxToast("Mantén pulsada la caja de texto y toca Pegar."); }
+    };
+    document.getElementById("createFromBoxBtn").onclick = () => {
+      const found = extractUrls(document.getElementById("bulkInput").value);
+      if (!found.length) return showBoxToast("No encontré links válidos de Threads, TikTok, Instagram o Telegram.");
+      const name = document.getElementById("listNameInput").value.trim();
+      const created = activateNewCustomList(name, found, true);
+      showBoxToast(`Página cambiada a "${created.name}" (${found.length} enlace(s) con botones anclados).`);
+    };
+    document.getElementById("appendFromBoxBtn").onclick = async () => {
+      const found = extractUrls(document.getElementById("bulkInput").value);
+      if (!found.length) return showBoxToast("Pega al menos un enlace válido primero.");
+      const active = getActiveList();
+      const merged = [...new Set([...active.urls, ...found])];
+      const added = merged.length - active.urls.length;
+      if (active.cloud) {
+        active.urls = merged; render();
+        await putCloudQueue(merged, "append");
+        showBoxToast(`Añadidos ${added} enlace(s) nuevo(s) a la cola en la nube.`);
+      } else if (!active.builtin && !active.shared && !active.empty) {
+        const target = customLists.find((c) => c.id === active.id);
+        if (target) { target.urls = merged; saveCustomLists(); }
+        render(); showBoxToast(`Añadidos ${added} enlace(s) nuevo(s) a "${active.name}".`);
+      } else {
+        const created = activateNewCustomList(`${active.name} + nuevos`, merged, true);
+        showBoxToast(`Creada "${created.name}" con ${merged.length} enlaces (${added} nuevos).`);
+      }
+    };
+    document.getElementById("shareHashBtn").onclick = () => {
+      const typed = extractUrls(document.getElementById("bulkInput").value);
+      const active = getActiveList();
+      const urls = typed.length ? typed : active.urls;
+      const name = (typed.length ? document.getElementById("listNameInput").value.trim() : active.name) || "Lista compartida";
+      if (!urls.length) return showBoxToast("No hay enlaces para generar el link.");
+      const enc = encodeShare(name, urls);
+      const shareUrl = `${location.origin}${location.pathname}#lista=${enc}`;
+      copyText(shareUrl);
+      showBoxToast(shareUrl.length > 2400
+        ? `Enlace copiado (muy largo: ${shareUrl.length} caracteres; si falla en WhatsApp usa la nube).`
+        : `Enlace directo copiado (${urls.length} enlaces). Al abrirlo carga los mismos botones.`);
+    };
+    document.getElementById("saveSharedBtn").onclick = () => {
+      if (!sharedList) return;
+      const created = activateNewCustomList(sharedList.name, sharedList.urls, false);
+      showToast(`Guardada permanentemente como "${created.name}".`);
+    };
+
+    document.getElementById("copyOpenBtn").onclick = () => doCopyCurrent(true);
+    document.getElementById("dockOpenBtn").onclick = () => doCopyCurrent(true);
+    document.getElementById("copyOnlyBtn").onclick = () => doCopyCurrent(false);
+    document.getElementById("dockCopyBtn").onclick = () => doCopyCurrent(false);
+    document.getElementById("markNextBtn").onclick = doMarkNext;
+    document.getElementById("dockNextBtn").onclick = doMarkNext;
+    document.getElementById("dockBoxBtn").onclick = () => {
+      document.getElementById("pasteBoxCard").scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(() => document.getElementById("bulkInput").focus(), 250);
+    };
+    document.getElementById("resetBtn").onclick = async () => {
+      const active = getActiveList();
+      if (!confirm(`¿Reiniciar progreso de "${active.name}"?`)) return;
+      setDoneSet(active.id, new Set()); render();
+      if (active.cloud && API_READY && active.urls.length) await putCloudQueue(active.urls, "replace", []);
+      showToast("Progreso reiniciado.");
+    };
+    document.getElementById("copyPendingBtn").onclick = () => {
+      const active = getActiveList(), doneSet = getDoneSet(active.id);
+      const pending = active.urls.filter((u) => !doneSet.has(u) && (activeFilter === "all" || detectPlatform(u) === activeFilter));
+      if (!pending.length) return showToast("No quedan enlaces pendientes.");
+      copyText(pending.join("\n")); showToast(`${pending.length} pendiente(s) copiado(s).`);
+    };
+    document.getElementById("exportTxtBtn").onclick = () => {
+      const active = getActiveList();
+      const blob = new Blob([active.urls.join("\n") + "\n"], { type: "text/plain;charset=utf-8" });
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = blobUrl; a.download = "lista_enlaces.txt"; a.click();
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+    };
     document.getElementById("cloudSaveBtn").onclick = async () => {
-      if (!API_READY) return showToast("Backend aún no configurado.");
-      if (cloudId) return loadCloudQueue();
-      if (!state.urls.length) return showToast("Pega al menos un enlace válido antes de guardar.");
-      showToast("Guardando tu cola en la nube...");
+      if (!API_READY) return showToast("Backend en la nube pendiente (Worker). Usa \"Copiar enlace (#)\" mientras tanto.");
+      const active = getActiveList(), doneSet = getDoneSet(active.id);
+      if (active.cloud) return loadCloudQueue();
+      if (!active.urls.length) return showToast("La lista está vacía.");
+      showToast("Guardando en la nube...");
       try {
         const res = await fetch(`${API_BASE}/api/queue`, {
-          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ urls: state.urls, done: [...doneSet] })
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ urls: active.urls, done: [...doneSet] })
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "Error al guardar");
         cloudId = data.id;
+        cloudList = { id: `cloud_${cloudId}`, name: `Nube (${cloudId.slice(0,6)})`, urls: active.urls, cloud: true };
+        setDoneSet(cloudList.id, new Set([...doneSet]));
+        activeListId = cloudList.id;
         history.replaceState(null, "", `?id=${encodeURIComponent(cloudId)}`);
-        saveLocal(); render(); copyText(getShareUrl());
-        showToast("Cola guardada y enlace personal copiado al portapapeles.");
+        render(); copyText(getCloudShareUrl());
+        showToast("Guardado y enlace nube copiado.");
       } catch (err) { showToast(err.message || "Error al conectar con el backend."); }
     };
-
-    document.getElementById("copyShareBtn").onclick = () => { copyText(getShareUrl()); showToast("Enlace personal copiado al portapapeles."); };
-    document.getElementById("copyOpenBtn").onclick = () => {
-      const idx = getFirstPendingIndex(); if (idx === -1) return;
-      const target = state.urls[idx], srv = getServer(detectPlatform(target)).server;
-      copyText(target); window.open(srv.url, "_blank", "noopener,noreferrer");
-      showToast(`Enlace #${idx + 1} copiado y abierto ${srv.name}.`);
-    };
-    document.getElementById("copyOnlyBtn").onclick = () => {
-      const idx = getFirstPendingIndex(); if (idx === -1) return;
-      copyText(state.urls[idx]); showToast(`Enlace #${idx + 1} copiado al portapapeles.`);
-    };
-    document.getElementById("markNextBtn").onclick = () => {
-      const idx = getFirstPendingIndex(); if (idx === -1) return;
-      const target = state.urls[idx];
-      doneSet.add(target); saveLocal(); render(); patchCloudItem(target, true);
-      const next = getFirstPendingIndex();
-      showToast(next === -1 ? "Pendientes completados." : `Enlace #${idx + 1} listo. Sigue el #${next + 1}.`);
-    };
-    document.getElementById("resetBtn").onclick = async () => {
-      if (!confirm("¿Reiniciar todo el progreso guardado?")) return;
-      doneSet.clear(); saveLocal(); render();
-      if (cloudId && API_READY && state.urls.length) await putCloudQueue("replace", []);
-      showToast("Progreso reiniciado.");
-    };
-    document.getElementById("copyPendingBtn").onclick = () => {
-      const pending = state.urls.filter((u) => !doneSet.has(u) && (activeFilter === "all" || detectPlatform(u) === activeFilter));
-      if (!pending.length) return showToast("No quedan enlaces pendientes.");
-      copyText(pending.join("\n")); showToast(`${pending.length} enlace(s) pendiente(s) copiado(s).`);
-    };
-    document.getElementById("exportTxtBtn").onclick = () => {
-      const blob = new Blob([state.urls.join("\n") + "\n"], { type: "text/plain;charset=utf-8" });
-      const blobUrl = URL.createObjectURL(blob);
-      const a = document.createElement("a"); a.href = blobUrl; a.download = "enlaces_multiapp.txt"; a.click();
-      setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
-    };
-    document.getElementById("replaceBtn").onclick = async () => {
-      const lines = normalizeLines(document.getElementById("bulkInput").value.split(/\r?\n/));
-      if (!lines.length) return showToast("No se encontraron enlaces válidos (Threads, TikTok, Instagram o Telegram).");
-      state.urls = lines; doneSet.clear(); activeFilter = "all"; saveLocal(); render();
-      await putCloudQueue("replace", []);
-      showToast(`Lista reemplazada con ${lines.length} enlace(s).`);
-    };
-    document.getElementById("appendBtn").onclick = async () => {
-      const extra = normalizeLines(document.getElementById("bulkInput").value.split(/\r?\n/));
-      const merged = normalizeLines([...state.urls, ...extra]);
-      const added = merged.length - state.urls.length;
-      state.urls = merged; saveLocal(); render();
-      await putCloudQueue("append");
-      showToast(`Se añadieron ${added} enlace(s) nuevo(s).`);
-    };
-    document.getElementById("newQueueBtn").onclick = () => { location.href = `${location.pathname}?nuevo=1`; };
+    document.getElementById("copyShareBtn").onclick = () => { copyText(getCloudShareUrl()); showToast("Enlace nube copiado."); };
 
     render();
     if (cloudId && API_READY) loadCloudQueue();
+    if (isNewMode) document.getElementById("bulkInput").focus();
   </script>
 </body>
 </html>
