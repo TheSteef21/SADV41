@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estudio Abierto Burunga — Checklist Oficial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #141615;
+      --surface: #2C352D;
+      --muted: #7A7467;
+      --text: #D8D5CE;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, rgba(216, 213, 206, 0.08), transparent 45%), var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+    .card {
+      width: 100%;
+      max-width: 640px;
+      background: rgba(44, 53, 45, 0.45);
+      border: 1px solid var(--muted);
+      border-radius: 12px;
+      padding: 2.25rem 1.75rem;
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      text-align: center;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.75rem;
+    }
+    .meta {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text);
+      opacity: 0.85;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(122, 116, 103, 0.45);
+    }
+    .checklist { list-style: none; display: grid; gap: 0.85rem; margin-bottom: 1.75rem; }
+    .item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      background: rgba(20, 22, 21, 0.65);
+      border: 1px solid rgba(122, 116, 103, 0.35);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .item input { margin-top: 0.25rem; accent-color: #7A7467; width: 1.1rem; height: 1.1rem; cursor: pointer; }
+    .item.done span { text-decoration: line-through; opacity: 0.55; }
+    .progress {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: right;
+      margin-bottom: 1.25rem;
+    }
+    .footer {
+      text-align: center;
+      font-size: 0.85rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(122, 116, 103, 0.45);
+    }
+    .cta {
+      display: inline-block;
+      margin-top: 0.75rem;
+      padding: 0.65rem 1.25rem;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--muted);
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">Checklist Oficial • Time make space!</p>
+    <h1>Estudio Abierto Burunga</h1>
+    <p class="meta">
+      En colaboración: <strong>@sadv41 × @StevenDiorOficial × @stevendiorai × @stevendiorf</strong><br />
+      A beneficio de <strong>Salomón Andión</strong> (Marketing Magic PMA)
+    </p>
+    <p class="progress" id="progress">0 / 6 completados</p>
+    <ul class="checklist" id="checklist">
+      <li class="item"><input type="checkbox" /><span>1. Fijar ángulo y luz del amanecer (8:10 a.m.) en Burunga</span></li>
+      <li class="item"><input type="checkbox" /><span>2. Configurar cámara fija con exposición manual y filtro ND</span></li>
+      <li class="item"><input type="checkbox" /><span>3. Integrar audio e instrumentales originales en 432 Hz</span></li>
+      <li class="item"><input type="checkbox" /><span>4. Definir primer invitado / talento joven local</span></li>
+      <li class="item"><input type="checkbox" /><span>5. Protocolo de consentimiento y documentación infantil</span></li>
+      <li class="item"><input type="checkbox" /><span>6. Despliegue HTML, stream 24/7 (OBS/ffmpeg) y redes</span></li>
+    </ul>
+    <div class="footer">
+      <p>Coordinación y alianzas: WhatsApp <strong>6936-2166</strong> (@Steven507oficial)</p>
+      <a class="cta" href="https://wa.me/50769362166" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </main>
+  <script>
+    const items = document.querySelectorAll('.item');
+    const progress = document.getElementById('progress');
+    function update() {
+      const done = document.querySelectorAll('.item input:checked').length;
+      progress.textContent = `${done} / ${items.length} completados`;
+    }
+    items.forEach((li) => {
+      const cb = li.querySelector('input');
+      li.addEventListener('click', (e) => {
+        if (e.target !== cb) cb.checked = !cb.checked;
+        li.classList.toggle('done', cb.checked);
+        update();
+      });
+    });
+  </script>
+</body>
+</html>
