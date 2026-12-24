@@ -902,7 +902,128 @@
       </div>
     </section>
 
-    <footer>
+    <!-- MÓDULO ACÚSTICO SADV41 · WEB AUDIO + FFT + ACH -->
+<section class="panel" id="sadv41-audio-lab">
+  <h2>Laboratorio Acústico · Pre-Triaje ACH (No Concluyente)</h2>
+  <p class="mono" style="margin-bottom:10px;">
+    Evidencia: F6 / Hipótesis inicial. Requiere Fase 1–5 (OBD-II, NOID, presión, CAN ~60 Ω) antes de condenar piezas.
+  </p>
+
+  <div class="actions" style="margin-bottom:12px;">
+    <button class="btn btn-cyan" type="button" id="btn-mic">Iniciar Micrófono</button>
+    <button class="btn btn-teal" type="button" id="btn-stop" disabled>Detener</button>
+    <label class="btn btn-violet" style="cursor:pointer;margin:0;">
+      Cargar Audio
+      <input type="file" id="audio-file" accept="audio/*" hidden />
+    </label>
+  </div>
+
+  <canvas id="audio-scope" width="920" height="220" style="width:100%;border-radius:10px;background:#06090d;border:1px solid rgba(106,217,230,.35);"></canvas>
+
+  <div id="audio-telemetry" class="mono" style="margin-top:10px;">
+    Pico Hz: -- | RMS: -- | Banda: -- | Hipótesis ACH: Sin captura
+  </div>
+</section>
+
+<script>
+(() => {
+  const canvas = document.getElementById('audio-scope');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const out = document.getElementById('audio-telemetry');
+  const btnMic = document.getElementById('btn-mic');
+  const btnStop = document.getElementById('btn-stop');
+  const fileInput = document.getElementById('audio-file');
+
+  let audioCtx, analyser, sourceNode, streamRef, rafId;
+  window.SADV41_AUDIO_STATE = { peakHz: null, rms: null, band: 'Sin captura', ach: 'Sin captura' };
+
+  function setupGraph(mediaSource) {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 2048;
+    analyser.smoothingTimeConstant = 0.82;
+    sourceNode = mediaSource;
+    sourceNode.connect(analyser);
+    btnStop.disabled = false;
+    loop();
+  }
+
+  function classifyBand(peakHz, lowE, midE, highE) {
+    if (peakHz < 180 && lowE > midE * 1.35) return 'Baja (<180 Hz: golpe/biela/compresión — verificar Fase 2/4)';
+    if (highE > lowE * 1.4 && peakHz > 1800) return 'Alta (>1.8 kHz: silbido/vacío/rodamiento — verificar humo/poleas)';
+    return 'Media/Mixta (correa/accesorios/inyección — verificar Fase 1/5)';
+  }
+
+  function loop() {
+    const freqData = new Uint8Array(analyser.frequencyBinCount);
+    const timeData = new Uint8Array(analyser.fftSize);
+    analyser.getByteFrequencyData(freqData);
+    analyser.getByteTimeDomainData(timeData);
+
+    const nyquist = audioCtx.sampleRate / 2;
+    let maxVal = 0, maxIdx = 0, sumSq = 0, low = 0, mid = 0, high = 0;
+
+    for (let i = 0; i < freqData.length; i++) {
+      const v = freqData[i];
+      if (v > maxVal) { maxVal = v; maxIdx = i; }
+      const hz = (i / freqData.length) * nyquist;
+      if (hz < 250) low += v;
+      else if (hz < 1800) mid += v;
+      else high += v;
+    }
+    for (let i = 0; i < timeData.length; i++) {
+      const n = (timeData[i] - 128) / 128;
+      sumSq += n * n;
+    }
+
+    const peakHz = Math.round((maxIdx / freqData.length) * nyquist);
+    const rms = Math.sqrt(sumSq / timeData.length).toFixed(3);
+    const band = classifyBand(peakHz, low, mid, high);
+
+    ctx.fillStyle = '#06090d';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    const barW = canvas.width / 128;
+    for (let i = 0; i < 128; i++) {
+      const h = (freqData[i] / 255) * (canvas.height - 24);
+      ctx.fillStyle = i < 20 ? '#DF4F43' : i < 70 ? '#D89A5B' : '#6AD9E6';
+      ctx.fillRect(i * barW, canvas.height - h, barW - 1, h);
+    }
+
+    window.SADV41_AUDIO_STATE = { peakHz, rms, band, ach: `F6-AUDIO: ${peakHz} Hz (RMS ${rms}) -> ${band}` };
+    out.textContent = `Pico Hz: ${peakHz} Hz | RMS: ${rms} | ${band}`;
+    rafId = requestAnimationFrame(loop);
+  }
+
+  btnMic.addEventListener('click', async () => {
+    streamRef = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false } });
+    setupGraph(audioCtx ? audioCtx.createMediaStreamSource(streamRef) : (audioCtx = new AudioContext(), audioCtx.createMediaStreamSource(streamRef)));
+  });
+
+  fileInput.addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const buf = await audioCtx.decodeAudioData(await file.arrayBuffer());
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf;
+    src.connect(audioCtx.destination);
+    setupGraph(src);
+    src.start();
+  });
+
+  btnStop.addEventListener('click', () => {
+    cancelAnimationFrame(rafId);
+    if (streamRef) streamRef.getTracks().forEach(t => t.stop());
+    if (sourceNode && sourceNode.stop) { try { sourceNode.stop(); } catch (_) {} }
+    btnStop.disabled = true;
+  });
+})();
+</script>
+
+
+  <footer>
       <div>© 2026 SADV41 ELECTROMECHANICS · CARBON v3.0 · Time make space!</div>
       <div class="mono-small">thesteef21.github.io/SADV41/ELECTRO/MECHANICS/ · @StevenDiorOficial</div>
     </footer>
