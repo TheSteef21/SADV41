@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="carbon">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0A0D10" />
+  <meta name="description" content="SADV41 ELECTROMECHANICS CARBON v3.0: Centro de mando de diagnóstico forense automotriz, redes CAN/OBD-II, OPSEC Verde y canales oficiales." />
+  <title>SADV41 ELECTROMECHANICS · CARBON v3.0</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0D10'/%3E%3Cpath d='M36 8L16 36h14l-2 20 20-28H34l2-20z' fill='%236AD9E6' stroke='%23C89B2B' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22SADV41%20ELECTROMECHANICS%22%2C%22short_name%22%3A%22SADV41%20EM%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230A0D10%22%2C%22theme_color%22%3A%22%230D2C31%22%7D" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Roboto+Mono:wght@400;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #090C0F;
+      --bg-weave: #10151A;
+      --surface-1: rgba(16, 22, 27, 0.92);
+      --surface-2: rgba(13, 44, 49, 0.72);
+      --surface-inset: rgba(4, 8, 12, 0.68);
+      --border: rgba(106, 217, 230, 0.24);
+      --border-strong: rgba(106, 217, 230, 0.45);
+      --border-amber: rgba(200, 155, 43, 0.48);
+      --text: #F2EFE9;
+      --muted: #AEBDC4;
+      --cyan: #6AD9E6;
+      --amber: #D89A5B;
+      --bronze: #C89B2B;
+      --violet: #B67DC4;
+      --blue: #468FCA;
+      --red: #DF4F43;
+      --green: #4CAF50;
+      --phase-bg: #F2EFE9;
+      --phase-ink: #11161B;
+      --shadow: 0 18px 42px rgba(0, 0, 0, 0.58);
+      --radius: 14px;
+    }
+
+    html[data-theme="light"] {
+      --bg-base: #E8ECEF;
+      --bg-weave: #DCE3E8;
+      --surface-1: #FFFFFF;
+      --surface-2: #F4F8F9;
+      --surface-inset: #E9EFF2;
+      --border: rgba(13, 44, 49, 0.2);
+      --border-strong: rgba(13, 44, 49, 0.45);
+      --border-amber: rgba(176, 122, 22, 0.5);
+      --text: #11161B;
+      --muted: #45565F;
+      --cyan: #0B6E7D;
+      --amber: #9E5E16;
+      --bronze: #8E6810;
+      --violet: #773E88;
+      --blue: #1D5E96;
+      --phase-bg: #FFFFFF;
+      --phase-ink: #11161B;
+      --shadow: 0 10px 26px rgba(13, 44, 49, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding: 16px 12px 72px;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 6%, rgba(106, 217, 230, 0.13), transparent 34%),
+        radial-gradient(circle at 88% 10%, rgba(182, 125, 196, 0.11), transparent 34%),
+        repeating-linear-gradient(45deg, transparent 0 10px, rgba(255, 255, 255, 0.015) 10px 11px),
+        repeating-linear-gradient(-45deg, transparent 0 10px, rgba(255, 255, 255, 0.015) 10px 11px);
+      overflow-x: hidden;
+    }
+
+    .container { max-width: 1060px; margin: 0 auto; }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-inset);
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+    }
+
+    .theme-btn {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text);
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--cyan); }
+
+    .hero {
+      background: linear-gradient(155deg, var(--surface-2), var(--surface-1));
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1.9rem, 5.5vw, 3.2rem);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.08;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.94rem;
+      max-width: 740px;
+      margin: 0 auto 16px;
+    }
+
+    .card-preview {
+      max-width: 400px;
+      margin: 0 auto 16px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-amber);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      background: #0A0D10;
+    }
+    .card-preview img { width: 100%; height: auto; display: block; }
+    .card-fallback {
+      display: none;
+      min-height: 160px;
+      padding: 20px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #F2EFE9;
+      text-align: center;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.78rem;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.94rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-cyan { background: #6AD9E6; color: #081216; }
+    .btn-amber { background: linear-gradient(135deg, #C89B2B, #D89A5B); color: #120E08; }
+    .btn-violet { background: rgba(182, 125, 196, 0.22); color: var(--text); border-color: var(--violet); }
+    .btn-teal { background: #0D2C31; color: #F2EFE9; border-color: rgba(106, 217, 230, 0.45); }
+    .btn-blue { background: rgba(70, 143, 202, 0.24); color: var(--text); border-color: var(--blue); }
+    .btn-ghost { background: transparent; color: var(--text); border-color: var(--border-strong); }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .tab-btn {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-1);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: #6AD9E6;
+      color: #081216;
+      border-color: #6AD9E6;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .panel {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .panel-teal { background: var(--surface-2); }
+    .panel-amber { border-color: var(--border-amber); }
+
+    .panel h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.24rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+    .panel-amber h2 { color: var(--amber); }
+
+    .note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .opsec-alert {
+      display: none;
+      margin: 10px 0 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border-left: 4px solid var(--red);
+      background: rgba(223, 79, 67, 0.14);
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+    .opsec-alert.show { display: block; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-family: 'Roboto Mono', monospace;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-inset);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.91rem;
+    }
+    textarea { min-height: 68px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--cyan);
+      outline-offset: 1px;
+    }
+
+    .checks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+      gap: 8px;
+      margin: 8px 0 12px;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--text);
+      margin: 0;
+      cursor: pointer;
+    }
+    .check-item input { width: auto; accent-color: #6AD9E6; }
+
+    .gauge-wrap { margin: 12px 0; }
+    .gauge-track {
+      position: relative;
+      height: 16px;
+      border-radius: 999px;
+      background: linear-gradient(
+        90deg,
+        #DF4F43 0%,
+        #D89A5B 18%,
+        #4CAF50 28%,
+        #4CAF50 72%,
+        #D89A5B 82%,
+        #DF4F43 100%
+      );
+      overflow: visible;
+    }
+    .gauge-marker {
+      position: absolute;
+      top: -4px;
+      width: 4px;
+      height: 24px;
+      background: #FFFFFF;
+      border: 1px solid #090C0F;
+      border-radius: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      transition: left 0.2s ease;
+    }
+    .gauge-labels {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .defcon-banner {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.05em;
+      text-align: center;
+      padding: 11px;
+      border-radius: 10px;
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    pre.report-out {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.81rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #06090C;
+      color: #F2EFE9;
+      border: 1px solid var(--border-amber);
+      border-radius: 10px;
+      padding: 14px;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .mono {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.84rem;
+      background: var(--surface-inset);
+      padding: 9px 10px;
+      border-radius: 8px;
+      border-left: 3px solid var(--cyan);
+      word-break: break-all;
+      margin: 8px 0 10px;
+    }
+    .panel-amber .mono { border-left-color: var(--bronze); }
+
+    .copy-btn {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.76rem;
+      background: transparent;
+      color: var(--cyan);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(106, 217, 230, 0.14); }
+
+    .status-pill {
+      display: inline-block;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-amber);
+      color: var(--amber);
+      margin-top: 4px;
+    }
+
+    .defcon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+      gap: 10px;
+    }
+    .defcon-card {
+      border-radius: 10px;
+      padding: 12px;
+      background: var(--surface-inset);
+      border-left: 4px solid var(--cyan);
+      font-size: 0.85rem;
+    }
+    .d4 { border-left-color: var(--green); }
+    .d3 { border-left-color: var(--bronze); }
+    .d2 { border-left-color: var(--amber); }
+    .d1 { border-left-color: var(--red); }
+    .defcon-card strong {
+      font-family: 'Oswald', sans-serif;
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 3px;
+    }
+
+    .phase-list { display: grid; gap: 10px; margin-top: 10px; }
+    .phase {
+      background: var(--phase-bg);
+      color: var(--phase-ink);
+      border-radius: 10px;
+      padding: 13px 14px;
+      border-left: 5px solid var(--blue);
+    }
+    .phase h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.04rem;
+      text-transform: uppercase;
+      color: #0D2C31;
+      margin-bottom: 4px;
+    }
+    .phase li, .phase p { font-size: 0.88rem; color: #1F2A32; }
+    .phase ul { padding-left: 18px; margin-top: 4px; }
+    .code-inline {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.8rem;
+      background: rgba(13, 44, 49, 0.12);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #0D2C31;
+      font-weight: 600;
+    }
+
+    .scope-box {
+      background: #06090C;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px;
+      margin: 10px 0;
+    }
+    .scope-box svg { width: 100%; height: auto; display: block; }
+
+    .result-box {
+      background: var(--surface-inset);
+      border-left: 4px solid var(--cyan);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      margin-top: 10px;
+    }
+
+    .log-list { display: grid; gap: 10px; margin-top: 10px; }
+    .log-item {
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.83rem;
+    }
+    .log-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+      font-family: 'Roboto Mono', monospace;
+    }
+
+    .brand-detail {
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.86rem;
+      margin-top: 10px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    footer .mono-small {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--cyan);
+      margin-top: 4px;
+      word-break: break-word;
+    }
+
+    .float-msg {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 99;
+      background: #0077E6;
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 10px 15px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      box-shadow: 0 8px 22px rgba(0, 119, 230, 0.45);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+
+    @media print {
+      body { background: #FFFFFF; color: #000000; padding: 0; }
+      .topbar, .tabs, .actions, .float-msg, .copy-btn, #card-section { display: none !important; }
+      .tab-panel { display: none !important; }
+      #tab-triaje { display: block !important; }
+      .panel { box-shadow: none; border: 1px solid #888; background: #FFF; }
+      pre.report-out { background: #FFF; color: #000; border: 1px solid #000; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="topbar">
+      <div class="badge"><span class="dot"></span> CARBON v3.0 · OPSEC VERDE · PANAMÁ</div>
+      <button class="theme-btn" type="button" id="themeToggle" onclick="toggleTheme()">Modo Taller (Claro)</button>
+    </div>
+
+    <section class="hero">
+      <h1>SADV41 ELECTROMECHANICS</h1>
+      <p class="subtitle">
+        Centro de Mando de Inteligencia Electromecánica, Diagnóstico Forense Automotriz, Auditoría CAN / OBD-II, Herramientas de Banco y Canales Oficiales.
+      </p>
+
+      <div class="card-preview" id="card-section">
+        <img src="img/1798081030805.jpg" alt="Tarjeta Oficial SADV41 ELECTROMECHANICS" loading="lazy"
+          onerror="this.style.display='none'; document.getElementById('card-fallback').style.display='flex';" />
+        <div class="card-fallback" id="card-fallback">
+          <strong style="color:#6AD9E6; font-family:'Oswald',sans-serif; font-size:1.1rem; letter-spacing:0.06em;">SADV41 ELECTROMECHANICS</strong>
+          <span>Tarjeta aún no copiada en <code>img/1798081030805.jpg</code></span>
+          <span style="color:#C89B2B;">WhatsApp / Yappy: 69362166 · @StevenDiorOficial</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-cyan" href="https://wa.me/50769362166?text=Hola%20SADV41%20ELECTROMECHANICS%2C%20necesito%20un%20diagn%C3%B3stico." target="_blank" rel="noopener">
+          WhatsApp / Yappy: 69362166
+        </a>
+        <a class="btn btn-amber" href="https://web3.binance.com/es-LA/activity/prediction-referral?ref=ORCZSDLK" target="_blank" rel="noopener">
+          Binance Web3 (Referido)
+        </a>
+        <a class="btn btn-violet" href="https://www.instagram.com/StevenDiorOficial/" target="_blank" rel="noopener">
+          Instagram @StevenDiorOficial
+        </a>
+        <a class="btn btn-teal" href="img/1798081030805.jpg" download="SADV41_ELECTROMECHANICS_CARD.jpg">
+          Descargar Tarjeta Oficial
+        </a>
+        <a class="btn btn-blue" href="https://www.messenger.com/channel/61554018924556" target="_blank" rel="noopener">
+          Canal SADV41 (Messenger)
+        </a>
+      </div>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Secciones SADV41">
+      <button class="tab-btn" role="tab" aria-selected="true" aria-controls="tab-triaje" id="btn-triaje" onclick="switchTab('triaje')">Triaje Forense</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-lab" id="btn-lab" onclick="switchTab('lab')">Banco CAN / Gases / Ondas</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-protocolo" id="btn-protocolo" onclick="switchTab('protocolo')">Protocolo 5 Fases + Marcas</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-canales" id="btn-canales" onclick="switchTab('canales')">Canales &amp; DEFCON</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-bitacora" id="btn-bitacora" onclick="switchTab('bitacora')">Bitácora Local</button>
+    </div>
+
+    <!-- TAB 1: TRIAJE FORENSE -->
+    <section id="tab-triaje" class="tab-panel active" role="tabpanel" aria-labelledby="btn-triaje">
+      <div class="panel panel-teal">
+        <h2>Triaje Forense Interactivo (Almirantazgo + ACH + OPSEC)</h2>
+        <p class="note">
+          <strong>OPSEC Rojo:</strong> no ingreses placa, VIN, dirección exacta ni datos personales del cliente. Esta herramienta genera únicamente salida anonimizada (<strong>Verde</strong>).
+        </p>
+
+        <div class="form-grid">
+          <div>
+            <label for="marca">Marca / Arquitectura</label>
+            <select id="marca" onchange="renderBrandNote()">
+              <option value="generic">Genérico OBD-II</option>
+              <option value="toyota">Toyota / Lexus (ETCS-i / IGT)</option>
+              <option value="ford">Ford / Mazda (PATS / SCP)</option>
+              <option value="vag">Grupo VAG (N205/N318 · G40/G163)</option>
+              <option value="other">Otra marca (confirmar manual OEM)</option>
+            </select>
+          </div>
+          <div>
+            <label for="almirantazgo">Evidencia (Almirantazgo)</label>
+            <select id="almirantazgo">
+              <option value="A1">A1 · Telemetría directa confirmada</option>
+              <option value="B2" selected>B2 · Medición parcial / escáner</option>
+              <option value="C3">C3 · Dato de tercero / por verificar</option>
+              <option value="F6">F6 · Rumor de taller / sin medición</option>
+            </select>
+          </div>
+          <div>
+            <label for="dtc">Código(s) DTC</label>
+            <input id="dtc" placeholder="Ej: P0172, P0301, U0100" />
+          </div>
+          <div>
+            <label for="mil">Luz MIL</label>
+            <select id="mil">
+              <option value="apagada">Apagada</option>
+              <option value="fija">Fija</option>
+              <option value="parpadeante">Parpadeante</option>
+            </select>
+          </div>
+          <div>
+            <label for="o2Type">Tipo Sensor Frontal</label>
+            <select id="o2Type">
+              <option value="narrow">O2 Estrecho (0.2–0.8 V)</option>
+              <option value="wideband">A/F Banda Ancha (NO oscila)</option>
+            </select>
+          </div>
+          <div>
+            <label for="o2">O2 / A/F Lectura (V o λ)</label>
+            <input id="o2" type="number" step="0.01" placeholder="Opcional" />
+          </div>
+          <div>
+            <label for="stft">STFT (%)</label>
+            <input id="stft" type="number" step="0.1" placeholder="Ej: 4.5" oninput="updateTrimGauge()" />
+          </div>
+          <div>
+            <label for="ltft">LTFT (%)</label>
+            <input id="ltft" type="number" step="0.1" placeholder="Ej: 8.2" oninput="updateTrimGauge()" />
+          </div>
+          <div>
+            <label for="ect">ECT Real (°C)</label>
+            <input id="ect" type="number" placeholder="Ej: 90" />
+          </div>
+          <div>
+            <label for="canOhm">Resistencia CAN 6–14 (Ω)</label>
+            <input id="canOhm" type="number" step="0.1" placeholder="Batería desc. (~60)" />
+          </div>
+        </div>
+
+        <div class="gauge-wrap" aria-label="Indicador combinado Fuel Trim">
+          <div style="display:flex; justify-content:space-between; font-size:0.76rem; font-family:'Roboto Mono',monospace; margin-bottom:4px;">
+            <span>Fuel Trim Combinado (STFT + LTFT)</span>
+            <span id="trimValue">Sin datos</span>
+          </div>
+          <div class="gauge-track"><div class="gauge-marker" id="trimMarker"></div></div>
+          <div class="gauge-labels"><span>-25%</span><span>-15%</span><span>-10%</span><span>0%</span><span>+10%</span><span>+15%</span><span>+25%</span></div>
+        </div>
+
+        <div class="brand-detail" id="brandQuickNote"></div>
+
+        <label style="margin-top:12px;">Síntomas y pruebas verificadas en taller</label>
+        <div class="checks-grid" id="checks">
+          <label class="check-item"><input type="checkbox" value="noenciende" /> No enciende</label>
+          <label class="check-item"><input type="checkbox" value="sinchispa" /> Sin chispa</label>
+          <label class="check-item"><input type="checkbox" value="conpulso" /> Con pulso NOID (inyector)</label>
+          <label class="check-item"><input type="checkbox" value="sinpulso" /> Sin pulso NOID (inyector)</label>
+          <label class="check-item"><input type="checkbox" value="presionbaja" /> Presión combustible baja</label>
+          <label class="check-item"><input type="checkbox" value="compresionbaja" /> Compresión baja/desigual</label>
+          <label class="check-item"><input type="checkbox" value="limp" /> Limp Mode / cuerpo aceleración</label>
+          <label class="check-item"><input type="checkbox" value="intermitente" /> Intermitente / código pendiente</label>
+          <label class="check-item"><input type="checkbox" value="can" /> Falla CAN / sin comunicación</label>
+          <label class="check-item"><input type="checkbox" value="mezcla" /> Mezcla rica o pobre</label>
+        </div>
+
+        <label for="caseNotes">Notas de taller (¿qué paso faltó o sobró en la prueba real?)</label>
+        <textarea id="caseNotes" placeholder="Anonimizado: ej. faltó pinout OEM de bobina 3 cables, o sobró paso de gases en no-arranque."></textarea>
+
+        <div class="opsec-alert" id="opsecAlert" role="alert"></div>
+
+        <div class="actions">
+          <button class="btn btn-cyan" type="button" onclick="diagnosticar()">Generar Diagnóstico</button>
+          <button class="btn btn-amber" type="button" onclick="copiarReporte(this)">Copiar Reporte Verde</button>
+          <button class="btn btn-teal" type="button" onclick="guardarBitacora()">Guardar en Bitácora</button>
+          <button class="btn btn-ghost" type="button" onclick="window.print()">Imprimir / PDF</button>
+        </div>
+      </div>
+
+      <div class="panel panel-amber">
+        <div id="defcon-box" class="defcon-banner" aria-live="polite">DEFCON —</div>
+        <pre id="out" class="report-out">Esperando telemetría real: DTC, Freeze Frame, multímetro u osciloscopio.</pre>
+      </div>
+    </section>
+
+    <!-- TAB 2: BANCO CAN / GASES / ONDAS -->
+    <section id="tab-lab" class="tab-panel" role="tabpanel" aria-labelledby="btn-lab">
+      <div class="grid-2">
+        <article class="panel">
+          <h2>Calculadora Rápida CAN Bus (Pines 6 y 14)</h2>
+          <p class="note">Medición obligatoria con <strong>batería desconectada</strong>. Prohibido lámpara de prueba en líneas de datos.</p>
+          <label for="calcCan">Resistencia medida (Ω)</label>
+          <input id="calcCan" type="number" step="0.1" placeholder="Ej: 60.2" oninput="evalCan()" />
+          <div class="result-box" id="canResult">Ingresa la lectura en ohmios entre pines 6 (CAN-H) y 14 (CAN-L).</div>
+        </article>
+
+        <article class="panel panel-amber">
+          <h2>Evaluador 4/5 Gases (Unidades Estrictas)</h2>
+          <p class="note"><strong>CO, CO₂ y O₂ en %</strong> · únicamente <strong>HC en ppm</strong>. Valores orientativos; validar según norma local y catalizador.</p>
+          <div class="form-grid">
+            <div><label for="gCO">CO (%)</label><input id="gCO" type="number" step="0.01" placeholder="%" oninput="evalGases()" /></div>
+            <div><label for="gCO2">CO₂ (%)</label><input id="gCO2" type="number" step="0.1" placeholder="%" oninput="evalGases()" /></div>
+            <div><label for="gO2">O₂ (%)</label><input id="gO2" type="number" step="0.01" placeholder="%" oninput="evalGases()" /></div>
+            <div><label for="gHC">HC (ppm)</label><input id="gHC" type="number" step="1" placeholder="ppm" oninput="evalGases()" /></div>
+          </div>
+          <div class="result-box" id="gasResult">Ingresa uno o más valores para orientación inicial.</div>
+        </article>
+      </div>
+
+      <section class="panel">
+        <h2>Osciloscopio Didáctico — Ondas de Referencia</h2>
+        <p class="note"><strong>Aviso:</strong> gráficas de referencia teórica. No representan telemetría en vivo del vehículo.</p>
+        <div class="tabs" style="margin:6px 0 8px;">
+          <button class="copy-btn" type="button" onclick="drawWave('o2nb')">O2 Estrecho (0.2–0.8 V)</button>
+          <button class="copy-btn" type="button" onclick="drawWave('afwb')">A/F Banda Ancha</button>
+          <button class="copy-btn" type="button" onclick="drawWave('can')">HS-CAN (6 y 14)</button>
+          <button class="copy-btn" type="button" onclick="drawWave('igt')">Disparo IGT (0–5 V)</button>
+          <button class="copy-btn" type="button" onclick="drawWave('ckp')">CKP Inductivo (VAC)</button>
+        </div>
+        <div class="scope-box">
+          <svg id="scopeSvg" viewBox="0 0 640 200" role="img" aria-label="Forma de onda automotriz de referencia"></svg>
+        </div>
+        <p class="note" id="scopeCaption" style="margin-bottom:0;"></p>
+      </section>
+    </section>
+
+    <!-- TAB 3: PROTOCOLO 5 FASES + MARCAS -->
+    <section id="tab-protocolo" class="tab-panel" role="tabpanel" aria-labelledby="btn-protocolo">
+      <div class="panel">
+        <h2>Protocolo de Diagnóstico en 5 Fases (Auditado)</h2>
+        <p class="note">
+          <strong>Regla anti-alucinación:</strong> confirmar siempre pines, colores y tolerancias en el manual OEM según marca, modelo y año. Si un dato no está verificado, se declara explícitamente.
+        </p>
+        <div class="phase-list">
+          <div class="phase">
+            <h3>Fase 1 · Triaje Inicial, OBD-II y Mezcla</h3>
+            <ul>
+              <li>Extracción de DTC maduros, pendientes e históricos + Freeze Frame (<span class="code-inline">J1962 16 pines</span>).</li>
+              <li><strong>Fuel Trim (STFT / LTFT):</strong> Normal dentro de <span class="code-inline">±10 %</span> (sobre ±15 % sostenido confirma desviación).</li>
+              <li><strong>O2 delantero estrecho (80–90 °C):</strong> Oscila <span class="code-inline">0.2–0.8 V</span> (~450 mV promedio, 8+ veces / 10 s). <strong>Sensores A/F banda ancha NO oscilan 0.2–0.8 V.</strong></li>
+              <li><strong>O2 posterior:</strong> Sano estable en <span class="code-inline">0.5–0.8 V</span> (<span class="code-inline">0.1–0.3 V</span> sostenido sugiere mezcla pobre o fuga antes del sensor).</li>
+              <li><strong>Térmico:</strong> Contrastar termostato vs. PID real de <span class="code-inline">ECT / CHT</span> (ej. P0125).</li>
+            </ul>
+          </div>
+          <div class="phase">
+            <h3>Fase 2 · Supervivencia de No-Encendido (Chispa + Pulso + Presión)</h3>
+            <ul>
+              <li><strong>Luz NOID (pulso de inyector):</strong> Sin chispa CON pulso = auditar encendido/bobina. Sin chispa y SIN pulso = CKP/CMP, alimentaciones/masas ECU o inmovilizador.</li>
+              <li><strong>Presión de combustible y compresión:</strong> Medir con manómetro/compresómetro y comparar con el manual del fabricante.</li>
+              <li><strong>Bobinas:</strong> Primario <span class="code-inline">0.4–1.5 Ω</span> · Secundario 2 pines <span class="code-inline">2–16 kΩ</span> · Disparo transistorizado <span class="code-inline">IGT 0–5 V</span> positivo (confirmar manual).</li>
+              <li><strong>Inspección interna ECU:</strong> Solo tras auditar +B, masas y arnés. Considerar filtraciones de agua (evaporador) o pistas quemadas.</li>
+            </ul>
+          </div>
+          <div class="phase">
+            <h3>Fase 3 · Redes Multiplexadas (CAN Bus)</h3>
+            <ul>
+              <li><strong>HS-CAN (500 kbit/s):</strong> Pines <span class="code-inline">6 y 14</span> del DLC. Con batería desconectada: <span class="code-inline">~60 Ω</span> (dos resistencias de 120 Ω en paralelo).</li>
+              <li><strong>Otras redes:</strong> MS-CAN / baja velocidad (<span class="code-inline">100 kbit/s</span> ref.), ISO 9141 (<span class="code-inline">10.4 kbps</span>), SCP (<span class="code-inline">41.7 kbps</span>), UBP-ACP (<span class="code-inline">9.6 kbps</span>).</li>
+              <li><strong>Seguridad:</strong> <strong>PROHIBIDO usar lámpara de prueba en líneas CAN.</strong> Solo multímetro u osciloscopio. Auditar módulos en serie (estado <em>Shut Down</em>).</li>
+            </ul>
+          </div>
+          <div class="phase">
+            <h3>Fase 4 · Instrumentación Avanzada</h3>
+            <ul>
+              <li><strong>Multímetro:</strong> VDC en paralelo llave ON; Ω desenergizado (TPS <span class="code-inline">~1.0–1.5 kΩ</span> inicial / <span class="code-inline">2.7–3.5 kΩ</span> final; CKP inductivo <span class="code-inline">600–1800 Ω</span>); Hz / VAC (<span class="code-inline">0.9–3.5 VAC</span>); Hall 5 V o 12–14 V.</li>
+              <li><strong>Osciloscopio:</strong> Modo Trigger, compresión relativa (Canal A amperaje arranque + Canal B sync cil. #1), corriente primaria bobina (<span class="code-inline">4–8 A</span>, sonda 100 mA = 1 mV), secundario 1000:1.</li>
+            </ul>
+          </div>
+          <div class="phase">
+            <h3>Fase 5 · Subsistemas y Gases</h3>
+            <ul>
+              <li><strong>Carga y arranque:</strong> Alternador <span class="code-inline">13.8–14.7 V</span> motor encendido (rotor, estator, diodos, regulador) · Arranque terminales <span class="code-inline">30 / 50</span>.</li>
+              <li><strong>A/C:</strong> Presostato trinario, termostato y electroembrague (entrehierro de referencia <span class="code-inline">0.2–0.3 mm</span> según fabricante).</li>
+              <li><strong>Gases:</strong> CO, CO₂ y O₂ en <span class="code-inline">%</span> · únicamente HC en <span class="code-inline">ppm</span>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel panel-teal">
+        <h2>Separación por Fabricante (Base v1.4 / CARBON)</h2>
+        <div class="grid-2" id="brandCards"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CANALES & DEFCON -->
+    <section id="tab-canales" class="tab-panel" role="tabpanel" aria-labelledby="btn-canales">
+      <section class="grid-3">
+        <article class="panel">
+          <h2>Canal de Pago — Clientes</h2>
+          <p class="note">Contacto directo, citas de diagnóstico y pagos locales por <strong>Yappy</strong> y <strong>WhatsApp</strong>:</p>
+          <div class="mono" id="yappy-num">69362166</div>
+          <button class="copy-btn" type="button" onclick="copyText('yappy-num', this)">Copiar 69362166</button>
+        </article>
+
+        <article class="panel panel-amber">
+          <h2>Billetera Web3 — StevenDior.BNB</h2>
+          <p class="note">Dirección pública declarada en <strong>BNB Chain / EVM</strong>. Verificar dominio <code>.bnb</code> y red antes de enviar fondos.</p>
+          <div class="mono" id="bnb-wallet">0x4cbf2db3838341becb185892c3af576dc04e2498</div>
+          <button class="copy-btn" type="button" onclick="copyText('bnb-wallet', this)">Copiar dirección BNB</button>
+          <div><span class="status-pill" id="bnbCheck">Validando formato…</span></div>
+        </article>
+
+        <article class="panel panel-amber">
+          <h2>Referido — Binance Web3</h2>
+          <p class="note">Enlace de <strong>referido</strong> a mercados de predicción de Binance Web3. No es un pago a SADV41 ni otorga acciones o participación.</p>
+          <div class="mono" id="binance-ref">https://web3.binance.com/es-LA/activity/prediction-referral?ref=ORCZSDLK</div>
+          <button class="copy-btn" type="button" onclick="copyText('binance-ref', this)">Copiar referido Binance</button>
+        </article>
+      </section>
+
+      <section class="panel">
+        <h2>Escala DEFCON Electromecánica</h2>
+        <div class="defcon-grid">
+          <div class="defcon-card d4">
+            <strong>DEFCON 4 · NORMAL</strong>
+            Parámetros en rango, MIL apagada, códigos históricos sin impacto activo.
+          </div>
+          <div class="defcon-card d3">
+            <strong>DEFCON 3 · ALERTA</strong>
+            Código pendiente (madurando), desvío leve (±10–15%) o falla intermitente.
+          </div>
+          <div class="defcon-card d2">
+            <strong>DEFCON 2 · DEGRADACIÓN</strong>
+            MIL fija, Limp Mode / lazo abierto o Fuel Trim fuera de ±15%.
+          </div>
+          <div class="defcon-card d1">
+            <strong>DEFCON 1 · CRÍTICO</strong>
+            MIL parpadeante, sin pulso/chispa, corto en red CAN o daño físico en ECU/ECM.
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- TAB 5: BITÁCORA LOCAL -->
+    <section id="tab-bitacora" class="tab-panel" role="tabpanel" aria-labelledby="btn-bitacora">
+      <div class="panel">
+        <h2>Bitácora OPSEC Verde (Solo Local en Navegador)</h2>
+        <p class="note">Guarda casos reales anonimizados en <code>localStorage</code> para probar qué pasos faltan o sobran antes de la siguiente versión. No se envía a ningún servidor.</p>
+        <div class="actions">
+          <button class="btn btn-cyan" type="button" onclick="exportLog('json')">Exportar JSON</button>
+          <button class="btn btn-amber" type="button" onclick="exportLog('csv')">Exportar CSV</button>
+          <button class="btn btn-ghost" type="button" onclick="clearLog()">Vaciar Bitácora</button>
+        </div>
+        <div class="log-list" id="logList"></div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 SADV41 ELECTROMECHANICS · CARBON v3.0 · Time make space!</div>
+      <div class="mono-small">thesteef21.github.io/SADV41/ELECTRO/MECHANICS/ · @StevenDiorOficial</div>
+    </footer>
+  </main>
+
+  <a class="float-msg" href="https://www.messenger.com/channel/61554018924556" target="_blank" rel="noopener">Canal SADV41</a>
+
+  <script type="application/json" id="sadv41-config">
+  {
+    "version": "3.0-CARBON",
+    "channels": {
+      "yappy": "69362166",
+      "bnbDomain": "StevenDior.BNB",
+      "bnbAddress": "0x4cbf2db3838341becb185892c3af576dc04e2498",
+      "instagram": "@StevenDiorOficial"
+    },
+    "brands": {
+      "generic": {
+        "title": "Genérico OBD-II",
+        "notes": "Conector J1962 de 16 pines. HS-CAN pines 6 y 14 (~60 Ω batería desconectada). Fuel Trim ±10 % normal. Confirmar siempre pinout OEM."
+      },
+      "toyota": {
+        "title": "Toyota / Lexus",
+        "notes": "Nomenclatura típica: +B / +B1 / BAT (alimentaciones), E1 / E2 / E21 / E01 / E02 (masas), ETCS-i (VC 5 V, VTA, E2, APP1/APP2, motor MC/MO) y disparo IGT 0–5 V positivo."
+      },
+      "ford": {
+        "title": "Ford / Mazda",
+        "notes": "Inmovilizador PATS (patrones de destello dependen de año/modelo; ref.: 1/s falla módulo o red; cada 3 s alimentación PCM/batería baja). Redes HS-CAN / SCP (41.7 kbps)."
+      },
+      "vag": {
+        "title": "Grupo VAG (VW / Audi / Seat / Skoda)",
+        "notes": "Distribución variable VVT: referencias de solenoides N205 / N318 y sensores Hall G40 / G163 (dependen estrictamente de motor y año; validar en esquema OEM)."
+      },
+      "other": {
+        "title": "Otras Marcas (Nissan, GM, Renault, Hyundai/Kia, Diesel)",
+        "notes": "Consultar manual OEM y diagramas de fábrica antes de pinchar arneses o fijar valores límite. No trasladar nomenclatura Toyota/VAG/Ford sin verificación."
+      }
+    }
+  }
+  </script>
+
+  <script>
+    (() => {
+      "use strict";
+      const CONFIG = JSON.parse(document.getElementById("sadv41-config").textContent);
+      const LOG_KEY = "sadv41_em_carbon_log_v3";
+      const THEME_KEY = "sadv41_em_theme";
+      let lastReportObj = null;
+
+      const escapeHtml = (str) => String(str).replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+      }[c]));
+
+      const numOrNull = (id) => {
+        const raw = document.getElementById(id).value.trim();
+        if (raw === "") return null;
+        const n = Number(raw);
+        return Number.isFinite(n) ? n : null;
+      };
+
+      const safeCopy = (text, btn, okLabel) => {
+        const finish = () => {
+          if (!btn) return;
+          const prev = btn.textContent;
+          btn.textContent = okLabel || "Copiado ✓";
+          setTimeout(() => { btn.textContent = prev; }, 1600);
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(finish).catch(() => fallbackCopy(text, finish));
+        } else {
+          fallbackCopy(text, finish);
+        }
+      };
+
+      const fallbackCopy = (text, cb) => {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (_) {}
+        ta.remove();
+        cb();
+      };
+
+      window.copyText = (id, btn) => {
+        const el = document.getElementById(id);
+        if (el) safeCopy(el.textContent.trim(), btn, "Copiado ✓");
+      };
+
+      window.toggleTheme = () => {
+        const root = document.documentElement;
+        const next = root.getAttribute("data-theme") === "light" ? "carbon" : "light";
+        root.setAttribute("data-theme", next);
+        document.getElementById("themeToggle").textContent = next === "light" ? "Modo Carbon (Oscuro)" : "Modo Taller (Claro)";
+        try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+      };
+
+      window.switchTab = (tabId) => {
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        document.querySelectorAll(".tab-btn").forEach((b) => b.setAttribute("aria-selected", "false"));
+        const panel = document.getElementById("tab-" + tabId);
+        const btn = document.getElementById("btn-" + tabId);
+        if (panel) panel.classList.add("active");
+        if (btn) btn.setAttribute("aria-selected", "true");
+      };
+
+      window.renderBrandNote = () => {
+        const key = document.getElementById("marca").value;
+        const b = CONFIG.brands[key] || CONFIG.brands.generic;
+        document.getElementById("brandQuickNote").innerHTML =
+          `<strong>${escapeHtml(b.title)}:</strong> ${escapeHtml(b.notes)}`;
+      };
+
+      const renderBrandCards = () => {
+        const host = document.getElementById("brandCards");
+        host.innerHTML = Object.values(CONFIG.brands).map((b) => `
+          <div class="brand-detail" style="margin-top:0;">
+            <strong style="color:var(--cyan); font-family:'Oswald',sans-serif; font-size:1rem; letter-spacing:0.03em;">${escapeHtml(b.title)}</strong>
+            <p style="margin-top:4px; color:var(--muted);">${escapeHtml(b.notes)}</p>
+          </div>
+        `).join("");
+      };
+
+      window.updateTrimGauge = () => {
+        const stft = numOrNull("stft");
+        const ltft = numOrNull("ltft");
+        const label = document.getElementById("trimValue");
+        const marker = document.getElementById("trimMarker");
+        if (stft === null && ltft === null) {
+          label.textContent = "Sin datos";
+          marker.style.left = "50%";
+          return;
+        }
+        const total = (stft || 0) + (ltft || 0);
+        const clamped = Math.max(-25, Math.min(25, total));
+        const pct = ((clamped + 25) / 50) * 100;
+        marker.style.left = pct.toFixed(1) + "%";
+        const tag = Math.abs(total) > 15 ? "DESVIACIÓN (>±15%)" : Math.abs(total) > 10 ? "ALERTA (±10–15%)" : "NORMAL (±10%)";
+        label.textContent = `${total >= 0 ? "+" : ""}${total.toFixed(1)}% · ${tag}`;
+      };
+
+      const detectOpsecRisk = (text) => {
+        const flags = [];
+        if (/\b[A-HJ-NPR-Z0-9]{17}\b/i.test(text)) flags.push("posible VIN (17 caracteres)");
+        if (/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(text)) flags.push("posible correo electrónico");
+        if (/\b(?:\+?507[\s-]?)?6\d{3}[\s-]?\d{4}\b/.test(text)) flags.push("posible teléfono personal");
+        return flags;
+      };
+
+      window.diagnosticar = () => {
+        const brandKey = document.getElementById("marca").value;
+        const brand = CONFIG.brands[brandKey] || CONFIG.brands.generic;
+        const adm = document.getElementById("almirantazgo").value;
+        const dtcRaw = document.getElementById("dtc").value.trim().toUpperCase();
+        const dtc = dtcRaw || "Sin DTC reportado";
+        const mil = document.getElementById("mil").value;
+        const o2Type = document.getElementById("o2Type").value;
+        const o2 = numOrNull("o2");
+        const stft = numOrNull("stft");
+        const ltft = numOrNull("ltft");
+        const ect = numOrNull("ect");
+        const canOhm = numOrNull("canOhm");
+        const notes = document.getElementById("caseNotes").value.trim();
+        const checked = [...document.querySelectorAll("#checks input:checked")].map((el) => el.value);
+        const has = (k) => checked.includes(k);
+
+        const opsecFlags = detectOpsecRisk(`${dtcRaw} ${notes}`);
+        const alertEl = document.getElementById("opsecAlert");
+        if (opsecFlags.length) {
+          alertEl.innerHTML = `<strong>Alerta OPSEC Rojo:</strong> se detectó ${escapeHtml(opsecFlags.join(", "))} en campos libres. Límpialo antes de compartir o publicar en salida Verde.`;
+          alertEl.classList.add("show");
+        } else {
+          alertEl.classList.remove("show");
+          alertEl.textContent = "";
+        }
+
+        const trimTotal = (stft !== null || ltft !== null) ? (stft || 0) + (ltft || 0) : null;
+        let def = 4;
+        const reasons = [];
+
+        if (has("intermitente") || (trimTotal !== null && Math.abs(trimTotal) > 10 && Math.abs(trimTotal) <= 15)) {
+          def = Math.min(def, 3);
+          reasons.push("código pendiente / falla intermitente o Trim ±10–15%");
+        }
+        if (mil === "fija" || has("limp") || has("mezcla") || has("presionbaja") || (trimTotal !== null && Math.abs(trimTotal) > 15)) {
+          def = Math.min(def, 2);
+          reasons.push("MIL fija, Limp Mode, presión baja o Fuel Trim > ±15%");
+        }
+        if (canOhm !== null && (canOhm < 40 || canOhm > 135)) {
+          def = Math.min(def, 1);
+          reasons.push(`CAN ${canOhm} Ω fuera de rango crítico`);
+        } else if (canOhm !== null && Math.abs(canOhm - 60) > 8) {
+          def = Math.min(def, 2);
+          reasons.push(`CAN ${canOhm} Ω anómalo (esperado ~60 Ω)`);
+        }
+        if (mil === "parpadeante" || (has("sinchispa") && has("sinpulso")) || has("can") || has("compresionbaja")) {
+          def = 1;
+          reasons.push("riesgo crítico (MIL parpadeante, sin chispa/pulso, falla CAN o compresión baja)");
+        }
+        if (!reasons.length) reasons.push("parámetros en rango sin falla activa confirmada");
+
+        const ach = [];
+        const addAch = (score, text) => ach.push({ score, text });
+
+        if (has("sinchispa") && has("conpulso")) addAch(95, "Auditar bobina (primario 0.4–1.5 Ω / secundario 2–16 kΩ), disparo IGT 0–5 V y masa. Hay pulso NOID de inyector (PCM/CKP vivos).");
+        if (has("sinchispa") && has("sinpulso")) addAch(96, "Auditar CKP/CMP, alimentaciones/masas ECU (+B / tierras) e inmovilizador antes de condenar la PCM.");
+        if (has("presionbaja")) addAch(90, "Auditar bomba, filtro, regulador y riel de combustible con manómetro contra valor OEM.");
+        if (has("compresionbaja")) addAch(92, "Confirmar con compresión relativa (osciloscopio) y prueba húmeda/fuga de cilindros antes de intervenir electrónica.");
+        if (has("can") || (canOhm !== null && Math.abs(canOhm - 60) > 8)) addAch(94, "Auditar red HS-CAN pines 6 y 14 (batería desconectada ~60 Ω). Prohibida lámpara de prueba. Buscar módulo en Shut Down.");
+        if (has("mezcla") || (trimTotal !== null && Math.abs(trimTotal) > 15)) addAch(88, "Auditar fugas de vacío, presión de combustible, MAF/MAP e inyectores antes de condenar O2/AF.");
+        if (has("limp")) addAch(86, "Auditar cuerpo de aceleración electrónico, pedal APP1/APP2, TPS y referencia 5 V.");
+        if (/\bU\d{4}\b/.test(dtcRaw)) addAch(84, "DTC serie U detectado: auditar comunicación de red CAN/Gateway y alimentaciones de módulos.");
+        if (/\bC\d{4}\b/.test(dtcRaw)) addAch(70, "DTC serie C detectado: revisar subsistema chasis/ABS/ESP y sensores de rueda.");
+        if (/\bB\d{4}\b/.test(dtcRaw)) addAch(68, "DTC serie B detectado: revisar carrocería, confort o módulo inmovilizador.");
+        if (adm === "F6" || adm === "C3") addAch(99, "Evidencia no verificada (Almirantazgo " + adm + "): ejecutar Fase 1 (OBD-II + Freeze Frame) antes de reemplazar piezas.");
+        if (o2 !== null && o2Type === "narrow" && o2 >= 0.1 && o2 <= 0.3) addAch(60, "Si la lectura O2 es del sensor posterior y se sostiene en 0.1–0.3 V, sospechar mezcla pobre o fuga de escape.");
+        if (o2 !== null && o2Type === "wideband") addAch(55, "Sensor A/F de banda ancha seleccionado: no evaluar con criterio de oscilación 0.2–0.8 V.");
+        if (ect !== null && ect < 70) addAch(62, `ECT en ${ect} °C: posible operación en lazo abierto o termostato trabado abierto (confirmar con PID y manual).`);
+
+        addAch(40, "Inspeccionar arnés, conectores, tierras y caída de voltaje bajo carga (Split-Brain UI vs Hardware).");
+        addAch(20, "Regla anti-alucinación: si falta dato exacto del fabricante, declararlo y no inventar pines ni tolerancias.");
+
+        ach.sort((a, b) => b.score - a.score);
+        const achLines = ach.map((item, idx) => `${idx + 1}. ${item.text}`).join("\n");
+
+        const reportText = [
+          `REPORTE VERDE · SADV41 ELECTROMECHANICS ${CONFIG.version}`,
+          `Fecha local: ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC`,
+          `Plataforma: ${brand.title} | Evidencia: ${adm}`,
+          `DEFCON ${def}: ${reasons.join("; ")}`,
+          `DTC: ${dtc} | MIL: ${mil} | STFT: ${stft ?? "N/A"}% | LTFT: ${ltft ?? "N/A"}% | Sum: ${trimTotal !== null ? trimTotal.toFixed(1) + "%" : "N/A"}`,
+          `Sensor frontal (${o2Type === "wideband" ? "A/F Banda Ancha" : "O2 Estrecho"}): ${o2 ?? "N/A"} | ECT: ${ect ?? "N/A"} °C | CAN 6-14: ${canOhm ?? "N/A"} Ω`,
+          "",
+          "MATRIZ ACH (ORDENADA POR PRIORIDAD):",
+          achLines,
+          notes ? `\nNOTAS DE TALLER (Qué faltó / sobró):\n${notes}` : "",
+          "",
+          `OPSEC: Reporte anonimizado.${opsecFlags.length ? " [ADVERTENCIA: revisar " + opsecFlags.join(", ") + "]" : " Sin placa, VIN ni PII detectados."}`
+        ].filter(Boolean).join("\n");
+
+        lastReportObj = {
+          ts: new Date().toISOString(),
+          brand: brand.title,
+          adm,
+          defcon: def,
+          dtc,
+          mil,
+          trim: trimTotal !== null ? Number(trimTotal.toFixed(1)) : null,
+          notes,
+          report: reportText
+        };
+
+        const box = document.getElementById("defcon-box");
+        box.textContent = `DEFCON ${def}`;
+        box.style.color = def === 1 ? "#DF4F43" : def === 2 ? "#D89A5B" : def === 3 ? "#C89B2B" : "#4CAF50";
+        document.getElementById("out").textContent = reportText;
+      };
+
+      window.copiarReporte = (btn) => {
+        if (!lastReportObj) return alert("Primero genera el diagnóstico.");
+        safeCopy(lastReportObj.report, btn, "Reporte copiado ✓");
+      };
+
+      window.evalCan = () => {
+        const r = numOrNull("calcCan");
+        const out = document.getElementById("canResult");
+        if (r === null) { out.textContent = "Ingresa la lectura en ohmios entre pines 6 (CAN-H) y 14 (CAN-L)."; return; }
+        if (r < 40) out.innerHTML = `<strong style="color:#DF4F43;">${r} Ω · Crítico:</strong> posible corto entre líneas CAN o módulo en falla severa.`;
+        else if (r >= 54 && r <= 66) out.innerHTML = `<strong style="color:#4CAF50;">${r} Ω · Nominal:</strong> dos resistencias de 120 Ω en paralelo detectadas (~60 Ω).`;
+        else if (r >= 108 && r <= 132) out.innerHTML = `<strong style="color:#D89A5B;">${r} Ω · Abierto parcial:</strong> solo se lee 1 resistencia de terminación (línea abierta o módulo desconectado).`;
+        else if (r > 132) out.innerHTML = `<strong style="color:#DF4F43;">${r} Ω · Circuito abierto:</strong> verificar continuidad hacia nodos terminadores y DLC.`;
+        else out.innerHTML = `<strong style="color:#C89B2B;">${r} Ω · Fuera de tolerancia típica:</strong> revisar empalmes, humedad en conectores y confirmación en esquema OEM.`;
+      };
+
+      window.evalGases = () => {
+        const co = numOrNull("gCO");
+        const co2 = numOrNull("gCO2");
+        const o2 = numOrNull("gO2");
+        const hc = numOrNull("gHC");
+        const msgs = [];
+        if (co !== null && co > 0.5) msgs.push(`CO ${co}% elevado: posible mezcla rica o catalizador ineficiente.`);
+        if (co2 !== null && co2 < 12) msgs.push(`CO₂ ${co2}% bajo: combustión incompleta, mezcla fuera de rango o fuga de escape.`);
+        if (o2 !== null && o2 > 1.5) msgs.push(`O₂ ${o2}% elevado: posible fuga de escape, mezcla muy pobre o fallo de encendido.`);
+        if (hc !== null && hc > 100) msgs.push(`HC ${hc} ppm elevado: combustible sin quemar (misfire, chispa débil o mezcla rica).`);
+        document.getElementById("gasResult").textContent = msgs.length
+          ? msgs.join(" ") + " (Referencia orientativa; validar contra norma local.)"
+          : (co === null && co2 === null && o2 === null && hc === null)
+            ? "Ingresa uno o más valores para orientación inicial."
+            : "Valores ingresados dentro de referencia general orientativa. Confirmar siempre con manual OEM.";
+      };
+
+      window.drawWave = (mode) => {
+        const svg = document.getElementById("scopeSvg");
+        const cap = document.getElementById("scopeCaption");
+        const grid = [];
+        for (let x = 0; x <= 640; x += 64) grid.push(`<line x1="${x}" y1="0" x2="${x}" y2="200" stroke="#1A2630" stroke-width="1"/>`);
+        for (let y = 0; y <= 200; y += 40) grid.push(`<line x1="0" y1="${y}" x2="640" y2="${y}" stroke="#1A2630" stroke-width="1"/>`);
+        let traces = "";
+        let label = "";
+
+        if (mode === "o2nb") {
+          let d = "";
+          for (let x = 0; x <= 640; x += 4) {
+            const y = 100 - Math.sin((x / 640) * Math.PI * 16) * 58;
+            d += (x === 0 ? "M" : "L") + `${x},${y.toFixed(1)} `;
+          }
+          traces = `<line x1="0" y1="100" x2="640" y2="100" stroke="#4CAF50" stroke-dasharray="5,5" stroke-width="1"/>
+                    <path d="${d}" fill="none" stroke="#6AD9E6" stroke-width="3"/>
+                    <text x="10" y="34" fill="#6AD9E6" font-family="monospace" font-size="12">0.8 V (Rico)</text>
+                    <text x="10" y="96" fill="#4CAF50" font-family="monospace" font-size="11">~0.45 V</text>
+                    <text x="10" y="172" fill="#D89A5B" font-family="monospace" font-size="12">0.2 V (Pobre)</text>`;
+          label = "O2 delantero de banda estrecha (80–90 °C): 8+ oscilaciones cada 10 s entre 0.2 y 0.8 V.";
+        } else if (mode === "afwb") {
+          traces = `<line x1="0" y1="100" x2="640" y2="100" stroke="#C89B2B" stroke-width="3"/>
+                    <text x="14" y="88" fill="#C89B2B" font-family="monospace" font-size="12">A/F Banda Ancha (estequiométrico estable λ ≈ 1.0)</text>`;
+          label = "Sensor A/F de banda ancha moderno: señal estable controlada por corriente; NO oscila 0.2–0.8 V.";
+        } else if (mode === "can") {
+          let dh = "M0,100 ", dl = "M0,100 ";
+          const bits = [0,1,0,1,1,0,0,1,0,1,1,1,0,0,1,0,1,0,1,1,0,1,0,0,1,0,1,0,0,1,1,0];
+          bits.forEach((b, i) => {
+            const x1 = i * 20, x2 = (i + 1) * 20;
+            const yh = b ? 58 : 100, yl = b ? 142 : 100;
+            dh += `L${x1},${yh} L${x2},${yh} `;
+            dl += `L${x1},${yl} L${x2},${yl} `;
+          });
+          traces = `<path d="${dh}" fill="none" stroke="#6AD9E6" stroke-width="2.5"/>
+                    <path d="${dl}" fill="none" stroke="#D89A5B" stroke-width="2.5"/>
+                    <text x="10" y="42" fill="#6AD9E6" font-family="monospace" font-size="12">CAN-H (~2.5 → 3.5 V)</text>
+                    <text x="10" y="168" fill="#D89A5B" font-family="monospace" font-size="12">CAN-L (~2.5 → 1.5 V)</text>`;
+          label = "HS-CAN diferencial (500 kbit/s, pines 6 y 14): tramas simétricas opuestas alrededor de 2.5 V.";
+        } else if (mode === "igt") {
+          const d = "M0,150 L90,150 L90,50 L130,50 L130,150 L270,150 L270,50 L310,50 L310,150 L450,150 L450,50 L490,50 L490,150 L640,150";
+          traces = `<path d="${d}" fill="none" stroke="#4CAF50" stroke-width="3"/>
+                    <text x="10" y="38" fill="#4CAF50" font-family="monospace" font-size="12">5 V (Pulso positivo IGT)</text>
+                    <text x="10" y="170" fill="#AEBDC4" font-family="monospace" font-size="12">0 V (Reposo)</text>`;
+          label = "Bobina transistorizada: disparo IGT típico de pulsos positivos 0–5 V (confirmar siempre en manual).";
+        } else {
+          let d = "";
+          for (let x = 0; x <= 640; x += 2) {
+            const gap = (x > 292 && x < 348);
+            const y = gap ? 100 : 100 - Math.sin((x / 28) * Math.PI * 2) * 52;
+            d += (x === 0 ? "M" : "L") + `${x},${y.toFixed(1)} `;
+          }
+          traces = `<path d="${d}" fill="none" stroke="#B67DC4" stroke-width="2.5"/>
+                    <text x="12" y="32" fill="#B67DC4" font-family="monospace" font-size="12">CKP Inductivo (VAC) — Hueco de diente sincronizador</text>`;
+          label = "CKP inductivo en marcha: ref. 0.9–3.5 VAC y 600–1800 Ω desenergizado (varía por fabricante).";
+        }
+
+        svg.innerHTML = grid.join("") + traces;
+        cap.textContent = label;
+      };
+
+      const readLog = () => {
+        try { return JSON.parse(localStorage.getItem(LOG_KEY) || "[]"); }
+        catch (_) { return []; }
+      };
+
+      const writeLog = (arr) => {
+        try { localStorage.setItem(LOG_KEY, JSON.stringify(arr)); }
+        catch (_) { alert("No se pudo guardar en localStorage (revisa modo privado)."); }
+      };
+
+      const renderLog = () => {
+        const list = readLog();
+        const host = document.getElementById("logList");
+        if (!list.length) {
+          host.innerHTML = `<p class="note" style="margin-top:8px;">Sin registros locales aún. Genera un diagnóstico y pulsa <strong>Guardar en Bitácora</strong>.</p>`;
+          return;
+        }
+        host.innerHTML = list.map((it, idx) => `
+          <div class="log-item">
+            <div class="log-head">
+              <strong>DEFCON ${it.defcon} · ${escapeHtml(it.brand)} · ${escapeHtml(it.dtc)}</strong>
+              <span style="color:var(--muted);">${escapeHtml(it.ts.slice(0, 16).replace("T", " "))}</span>
+            </div>
+            <div>Evidencia: ${escapeHtml(it.adm)} | MIL: ${escapeHtml(it.mil)} | Trim: ${it.trim ?? "N/A"}%</div>
+            ${it.notes ? `<div style="margin-top:4px; color:var(--amber);">Notas: ${escapeHtml(it.notes)}</div>` : ""}
+            <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="copy-btn" type="button" onclick="window._copyLog(${idx}, this)">Copiar</button>
+              <button class="copy-btn" type="button" style="border-color:var(--red); color:var(--red);" onclick="window._delLog(${idx})">Eliminar</button>
+            </div>
+          </div>
+        `).join("");
+      };
+
+      window._copyLog = (idx, btn) => {
+        const item = readLog()[idx];
+        if (item) safeCopy(item.report, btn, "Copiado ✓");
+      };
+
+      window._delLog = (idx) => {
+        const arr = readLog();
+        arr.splice(idx, 1);
+        writeLog(arr);
+        renderLog();
+      };
+
+      window.guardarBitacora = () => {
+        if (!lastReportObj) return alert("Primero genera el diagnóstico.");
+        const arr = readLog();
+        arr.unshift(lastReportObj);
+        writeLog(arr.slice(0, 100));
+        renderLog();
+        switchTab("bitacora");
+      };
+
+      window.clearLog = () => {
+        if (!confirm("¿Vaciar toda la bitácora local?")) return;
+        writeLog([]);
+        renderLog();
+      };
+
+      window.exportLog = (fmt) => {
+        const arr = readLog();
+        if (!arr.length) return alert("La bitácora está vacía.");
+        let content = "", mime = "application/json", ext = "json";
+        if (fmt === "json") {
+          content = JSON.stringify(arr, null, 2);
+        } else {
+          mime = "text/csv;charset=utf-8";
+          ext = "csv";
+          const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+          const header = ["fecha", "plataforma", "evidencia", "defcon", "dtc", "mil", "trim_pct", "notas"];
+          const rows = arr.map((r) => [r.ts, r.brand, r.adm, r.defcon, r.dtc, r.mil, r.trim, r.notes].map(q).join(","));
+          content = header.join(",") + "\n" + rows.join("\n");
+        }
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `sadv41-bitacora-verde.${ext}`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      };
+
+      const checkBnbFormat = () => {
+        const addr = CONFIG.channels.bnbAddress;
+        const ok = /^0x[0-9a-fA-F]{40}$/.test(addr);
+        const pill = document.getElementById("bnbCheck");
+        pill.textContent = ok
+          ? "Formato EVM válido (20 bytes hex) · No verificado on-chain"
+          : "Revisar formato de dirección";
+      };
+
+      document.querySelector(".tabs").addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        const btns = [...document.querySelectorAll(".tab-btn")];
+        const idx = btns.findIndex((b) => b.getAttribute("aria-selected") === "true");
+        const next = btns[(idx + (e.key === "ArrowRight" ? 1 : -1) + btns.length) % btns.length];
+        if (next) { next.focus(); next.click(); }
+      });
+
+      try {
+        if (localStorage.getItem(THEME_KEY) === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+          document.getElementById("themeToggle").textContent = "Modo Carbon (Oscuro)";
+        }
+      } catch (_) {}
+
+      renderBrandNote();
+      renderBrandCards();
+      checkBnbFormat();
+      drawWave("o2nb");
+      renderLog();
+    })();
+  </script>
+</body>
+</html>
