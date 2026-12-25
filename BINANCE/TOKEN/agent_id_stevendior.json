@@ -1,0 +1,28 @@
+{
+  "schema": "sadv41.binance.agent_id.v1",
+  "recorded_date": "2026-12-25",
+  "chain": "BNB Smart Chain",
+  "source_asset": "656054_2.gif",
+  "identity": {
+    "domain": "stevendior.bnb",
+    "agent_id": "stevendior",
+    "agent_handle": "stevendior.ai",
+    "agent_address": "0x8CE929Fc25D9aE5ce73fb5913a4211998555a6CB",
+    "share_url": "https://web3.binance.com/agent-id/stevendior?src=user_share",
+    "hub_url": "https://thesteef21.github.io/SADV41/BINANCE/TOKEN/"
+  },
+  "transaction": {
+    "tx_hash": "0xba785897a6468f3e0ea1f49ffd00d3f782202b3de3255abef41af7ae38cd47f6",
+    "status": "Success",
+    "block": 141419819,
+    "confirmations_at_capture": 57,
+    "protocol": "PancakeSwap V3: Nonfungible Position Manager",
+    "contract": "0x46A15B0b27311cedF172AB29E4f4766fbE7F4364",
+    "method": "Multicall",
+    "value_bnb": "0",
+    "fee_bnb": "0.00007585485",
+    "fee_usd_approx": "0.04",
+    "gas_price_gwei": "0.05",
+    "internal_transfers_wbnb": "0.0000006820"
+  }
+}

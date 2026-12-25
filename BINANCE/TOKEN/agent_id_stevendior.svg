@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 620" width="420" height="620">
+  <defs>
+    <linearGradient id="goldCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE64D"/>
+      <stop offset="45%" stop-color="#F3C614"/>
+      <stop offset="100%" stop-color="#C99600"/>
+    </linearGradient>
+  </defs>
+  <path d="M36,16 H384 L404,36 V584 L384,604 H36 L16,584 V36 Z" fill="url(#goldCard)" stroke="#FFF078" stroke-width="6"/>
+  <g fill="none" stroke="#C99806" stroke-width="2.2" opacity="0.85">
+    <circle cx="210" cy="310" r="142"/>
+    <circle cx="210" cy="310" r="88"/>
+    <line x1="122" y1="138" x2="122" y2="482"/>
+    <line x1="298" y1="138" x2="298" y2="482"/>
+  </g>
+  <text x="54" y="92" font-family="Arial, sans-serif" font-size="20" font-weight="800" fill="#181A20">AGENT ID</text>
+  <text x="366" y="92" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="800" fill="#181A20">ONE AND ONLY</text>
+  <text x="210" y="328" text-anchor="middle" font-family="Arial, sans-serif" font-size="52" font-weight="900" fill="#0B0E11">stevendior</text>
+  <text x="54" y="574" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#181A20">stevendior.ai</text>
+  <text x="366" y="574" text-anchor="end" font-family="Arial, sans-serif" font-size="19" font-weight="900" fill="#181A20">BINANCE</text>
+</svg>
