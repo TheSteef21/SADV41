@@ -1,0 +1,13 @@
+{
+  "schema": "sadv41.binance.tx_cake_usdt.v1",
+  "section": "cake_usdt",
+  "recorded_date": "2026-12-25",
+  "chain": "BNB Smart Chain",
+  "pair": "CAKE-USDT",
+  "identity": "stevendior.bnb",
+  "public_address": "0x8CE929Fc25D9aE5ce73fb5913a4211998555a6CB",
+  "tx_hash": "0x569c0dd5ddea33d980dd7c73b582a242c4a0e9d663e4b92e882f78497a5d57ec",
+  "tx_url": "https://bscscan.com/tx/0x569c0dd5ddea33d980dd7c73b582a242c4a0e9d663e4b92e882f78497a5d57ec",
+  "status": "verified_hash_pending_receipt",
+  "security_mode": "read_only_no_secrets"
+}

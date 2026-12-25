@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" width="640" height="210">
+  <rect x="4" y="4" width="632" height="202" rx="18" fill="#141821" stroke="#f0b90b" stroke-width="2.5"/>
+  <circle cx="76" cy="105" r="38" fill="#1fc7d4" fill-opacity="0.18" stroke="#1fc7d4" stroke-width="2"/>
+  <text x="76" y="113" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="900" fill="#1fc7d4">CAKE</text>
+  <text x="136" y="76" font-family="Arial,sans-serif" font-size="24" font-weight="900" fill="#f0b90b">CAKE · USDT</text>
+  <text x="136" y="108" font-family="Arial,sans-serif" font-size="14" fill="#cbd5e1">BNB Smart Chain · stevendior.bnb</text>
+  <text x="136" y="140" font-family="monospace" font-size="12" fill="#38d6ff">0x569c0dd5ddea33d980dd7c73b582a242c4a0e9d663e4b92e882f78497a5d57ec</text>
+</svg>
