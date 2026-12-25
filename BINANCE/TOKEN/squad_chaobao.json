@@ -1,0 +1,25 @@
+{
+  "schema": "sadv41.binance.nba_squad.v1",
+  "recorded_date": "2026-12-25",
+  "region": "PA",
+  "source_asset": "656062.jpg",
+  "squad": {
+    "name": "ChaoBao",
+    "slots_filled": 1,
+    "slots_total": 5,
+    "invite_code": "H9XCQB",
+    "max_reward_usd": 30000,
+    "positions": [
+      "PG",
+      "SG",
+      "SF",
+      "PF",
+      "CEN"
+    ],
+    "filled_position": "PG",
+    "owner_alias": "stevendior.bnb",
+    "contact_ref": "69362166",
+    "invite_url": "https://app.binance.com/uni-qr/web3-prediction-home?utm_medium=share&url=aHR0cHM6Ly93ZWIzLmJpbmFuY2UuY29tL2FjdGl2aXR5L25iYS1iYWxsZXItc3F1YWQ_aW52aXRlQ29kZT1IOVhDUUImZnJvbT1zaGFyZQ",
+    "hub_url": "https://thesteef21.github.io/SADV41/BINANCE/TOKEN/"
+  }
+}
