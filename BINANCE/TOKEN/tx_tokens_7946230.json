@@ -1,0 +1,39 @@
+{
+  "schema": "sadv41.binance.tx_tokens.v1",
+  "section": "tokens",
+  "recorded_date": "2026-12-25",
+  "chain": "BNB Smart Chain",
+  "identity": "stevendior.bnb",
+  "public_address": "0x8CE929Fc25D9aE5ce73fb5913a4211998555a6CB",
+  "tx_hash": "0x9a9bf20ea8d9abdff22e8a750dadf12efd6ff60ecf9f25aecec7a7b2dd210ed0",
+  "tx_url": "https://bscscan.com/tx/0x9a9bf20ea8d9abdff22e8a750dadf12efd6ff60ecf9f25aecec7a7b2dd210ed0",
+  "status": "Success",
+  "block": 141454595,
+  "interacted_with": "0x7c4A913537941Feb6c0c358E7b020BFf570F18e2",
+  "counterparty_pool_helper": "0x5a5ca75147550079411F6F543B729A4bEAb4dfEb",
+  "nft_mint": {
+    "standard": "BEP-721",
+    "collection": "Pancake V3 Positions NFT-V1",
+    "token_id": 7946230,
+    "pool": "xSolvBTC-SolvBTC 0.05%",
+    "price_range_solvbtc": "0.8985 - 1.0986"
+  },
+  "fee": {
+    "bnb": "0.000036024",
+    "usd_approx": "0.02",
+    "gas_price_gwei": "0.05"
+  },
+  "tokens": [
+    {
+      "symbol": "SolvBTC",
+      "role": "deposit_and_zap_leg",
+      "note": "Entrada inicial ~0.0₄23 ($1.13) en vista BscScan; remanente 0.0₈4233 devuelto a stevendior.bnb"
+    },
+    {
+      "symbol": "xSolvBTC",
+      "role": "liquidity_pair_leg",
+      "note": "Ruteo interno vía helper 0x5a5ca75147550079411F6F543B729A4bEAb4dfEb"
+    }
+  ],
+  "security_mode": "read_only_no_secrets"
+}
