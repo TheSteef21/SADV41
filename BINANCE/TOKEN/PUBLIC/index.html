@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SADV41 • Binance Web3 Hub (stevendior.bnb)</title>
+  <style>
+    :root {
+      --bg: #16181D;
+      --card: #1F232B;
+      --cyan: #38D6FF;
+      --gold: #D49B42;
+      --blue: #0E4B75;
+      --text: #F2F4F8;
+      --muted: #9BA3B4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1E2736 0%, var(--bg) 60%);
+      color: var(--text);
+      padding: 20px;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; display: grid; gap: 16px; }
+    header, .card {
+      background: var(--card);
+      border: 1px solid rgba(56, 214, 255, 0.25);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    header { border-color: rgba(212, 155, 66, 0.45); }
+    h1 { font-size: 1.4rem; color: var(--gold); letter-spacing: 0.04em; }
+    h2 { font-size: 1.05rem; color: var(--cyan); margin-bottom: 10px; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .btn {
+      background: var(--blue);
+      color: var(--text);
+      border: 1px solid var(--cyan);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn.gold { background: rgba(212, 155, 66, 0.16); border-color: var(--gold); color: var(--gold); }
+    code {
+      display: block;
+      background: #121419;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      overflow-x: auto;
+      color: var(--cyan);
+      margin-top: 8px;
+    }
+    pre {
+      background: #121419;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      overflow-x: auto;
+      color: #DCE3F0;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 214, 255, 0.14);
+      color: var(--cyan);
+      margin-left: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>SADV41 × Binance Web3 Hub <span class="badge">Solo Lectura</span></h1>
+      <p class="sub">Identidad pública: <strong>stevendior.bnb</strong> • BNB Smart Chain</p>
+      <code id="agentAddr">0x8CE929Fc25D9aE5ce73fb5913a4211998555a6CB</code>
+      <div class="row">
+        <button class="btn" id="copyBtn">Copiar dirección</button>
+        <a class="btn gold" target="_blank" rel="noopener"
+           href="https://web3.binance.com/agent-id/stevendior?src=user_share">Perfil Binance Web3</a>
+        <a class="btn" target="_blank" rel="noopener"
+           href="https://bscscan.com/address/0x8CE929Fc25D9aE5ce73fb5913a4211998555a6CB">Ver en BscScan</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Squad NBA • ChaoBao</h2>
+      <div id="squadSvgWrap" style="margin-bottom:10px;">
+        <img src="../squad_chaobao.svg" alt="Squad ChaoBao" style="max-width:100%;border-radius:10px;" />
+      </div>
+      <pre id="squadData">Cargando squad_chaobao.json...</pre>
+    </section>
+
+    <section class="card">
+      <h2>Manifiesto Puente (sin claves)</h2>
+      <pre id="bridgeData">Cargando ai_studio_web3_bridge.json...</pre>
+    </section>
+  </div>
+
+  <script>
+    const ASSET_PREFIX = "../";
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const addr = document.getElementById('agentAddr').textContent.trim();
+      await navigator.clipboard.writeText(addr);
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = '¡Copiada!';
+      setTimeout(() => (btn.textContent = 'Copiar dirección'), 1800);
+    });
+
+    async function loadJson(path, elId) {
+      const el = document.getElementById(elId);
+      try {
+        const res = await fetch(ASSET_PREFIX + path + '?v=' + Date.now());
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        el.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        el.textContent = 'No disponible: ' + err.message;
+      }
+    }
+
+    loadJson('squad_chaobao.json', 'squadData');
+    loadJson('ai_studio_web3_bridge.json', 'bridgeData');
+  </script>
+</body>
+</html>
