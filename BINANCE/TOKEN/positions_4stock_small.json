@@ -1,0 +1,17 @@
+{
+  "schema": "sadv41.bsc.positions.small.v1",
+  "recorded_date": "2026-12-25",
+  "chain": "BNB Smart Chain",
+  "protocol": "PancakeSwap V3",
+  "pair": "4Stock-USDT",
+  "fee_tier": "1.00%",
+  "pool_apr_approx": "76.31%",
+  "tvl_approx_usd": "12.2K",
+  "reference_tx_hash": "0x6d8a2b51ede7bee1fd414288e6562e4e8d75e35bdd47244b42c48bc71d14652e",
+  "reference_tx_url": "https://bscscan.com/tx/0x6d8a2b51ede7bee1fd414288e6562e4e8d75e35bdd47244b42c48bc71d14652e",
+  "positions": [
+    { "token_id": "7944215", "value_usd": "33.96", "earning_day": "~$0.50/Day" },
+    { "token_id": "7946303", "value_usd": "0.92", "earning_day": "<$0.01/Day" }
+  ],
+  "note": "Registro público de solo lectura para visualización de posiciones menores."
+}
