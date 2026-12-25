@@ -1,0 +1,13 @@
+{
+  "schema": "sadv41.bsc.tx_audit.v1",
+  "chain": "BNB Smart Chain",
+  "tx_hash": "0xd9bb5a1806b336130fd114b782c730e02317af979784e8fadffdf213caa8a126",
+  "pair_label": "UST-BUSD",
+  "explorer_url": "https://bscscan.com/tx/0xd9bb5a1806b336130fd114b782c730e02317af979784e8fadffdf213caa8a126",
+  "status_verification": "pending_rpc_or_explorer_check",
+  "opsec": {
+    "secrets_in_repo": false,
+    "assumes_active_peg_or_liquidity": false
+  },
+  "notes": "Completar blockNumber, status, from, to y logs solo tras confirmar el recibo en BSC."
+}
