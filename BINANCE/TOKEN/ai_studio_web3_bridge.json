@@ -1,0 +1,18 @@
+{
+  "schema": "sadv41.ai_studio.web3_bridge.v1",
+  "recorded_date": "2026-12-25",
+  "provider": "Google AI Studio / Gemini API",
+  "project_number": "808658403577",
+  "project_resource": "projects/808658403577",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "default_model": "gemini-4-hydrogen",
+  "web3": {
+    "chain": "BNB Smart Chain",
+    "domain": "stevendior.bnb",
+    "agent_id": "stevendior",
+    "agent_address": "0x8CE929Fc25D9aE5ce73fb5913a4211998555a6CB",
+    "share_url": "https://web3.binance.com/agent-id/stevendior?src=user_share",
+    "hub_url": "https://thesteef21.github.io/SADV41/BINANCE/TOKEN/"
+  },
+  "security_mode": "env_local_only"
+}
