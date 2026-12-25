@@ -71,3 +71,6 @@ para_publicar/
 preparar_sismos.py
 ver_sismos.py
 temp_sismo_10d.jpg
+.env
+*.env
+sadv41_secrets.env
