@@ -1,0 +1,24 @@
+{
+  "schema": "sadv41.bsc.tx_log.v1",
+  "recorded_date": "2026-12-25",
+  "chain": "BNB Smart Chain",
+  "identity_ref": {
+    "domain": "stevendior.bnb",
+    "agent_alias": "AKA Enigma",
+    "hub_url": "https://thesteef21.github.io/SADV41/BINANCE/TOKEN/"
+  },
+  "transactions": [
+    {
+      "label": "LISTA",
+      "tx_hash": "0x158d1145be702f7877bfeed2d1d690eb5cd50da40cabf7fe69cdcaef27326979",
+      "explorer_url": "https://bscscan.com/tx/0x158d1145be702f7877bfeed2d1d690eb5cd50da40cabf7fe69cdcaef27326979",
+      "verification_status": "pending_direct_rpc_or_explorer"
+    },
+    {
+      "label": "SATusd",
+      "tx_hash": "0x96c8904a9e4da86db0f530ba2d1e99d693d288a04c8bd1b98b5e6d2a5c8bbe2d",
+      "explorer_url": "https://bscscan.com/tx/0x96c8904a9e4da86db0f530ba2d1e99d693d288a04c8bd1b98b5e6d2a5c8bbe2d",
+      "verification_status": "pending_direct_rpc_or_explorer"
+    }
+  ]
+}
