@@ -1,0 +1,39 @@
+{
+  "schema": "sadv41.bsc.lp_position_mint.v1",
+  "source": "bscscan_paste_no_live_rpc",
+  "chain": "BNB Smart Chain",
+  "identity": {
+    "domain": "stevendior.bnb",
+    "hub_url": "https://thesteef21.github.io/SADV41/BINANCE/TOKEN/"
+  },
+  "transaction": {
+    "tx_hash": "0x6d8a2b51ede7bee1fd414288e6562e4e8d75e35bdd47244b42c48bc71d14652e",
+    "status": "Success",
+    "block": 141460658,
+    "confirmations_at_capture": 44,
+    "action": "Mint Pancake V3 Positions NFT-V1",
+    "from": "stevendior.bnb",
+    "router_or_manager": "0x7c4A913537941Feb6c0c358E7b020BFf570F18e2",
+    "native_value_bnb": "0",
+    "native_value_usd_approx": "0.00",
+    "fee_bnb": "0.0000390545",
+    "fee_usd_approx": "0.02",
+    "gas_price_gwei": "0.05"
+  },
+  "nft": {
+    "standard": "BEP-721",
+    "protocol": "Pancake V3 Positions NFT-V1",
+    "token_id": "7946303",
+    "from": "0x0000000000000000000000000000000000000000",
+    "to": "stevendior.bnb"
+  },
+  "transfers": [
+    { "asset": "4Stock", "standard": "BEP-20", "from": "stevendior.bnb", "to": "0x7c4A913537941Feb6c0c358E7b020BFf570F18e2", "amount": "1074.10" },
+    { "asset": "BSC-USD", "standard": "BEP-20", "from": "0x2Fe1...022D", "to": "0x7c4A913537941Feb6c0c358E7b020BFf570F18e2", "amount": "0.459497126", "usd_approx": "0.46" },
+    { "asset": "4Stock", "standard": "BEP-20", "from": "0x7c4A913537941Feb6c0c358E7b020BFf570F18e2", "to": "0x2Fe1...022D", "amount": "532.69" },
+    { "asset": "BSC-USD", "standard": "BEP-20", "from": "0x7c4A913537941Feb6c0c358E7b020BFf570F18e2", "to": "0x90c3...31Ae", "amount": "0.457246114", "usd_approx": "0.46" },
+    { "asset": "4Stock", "standard": "BEP-20", "from": "0x7c4A913537941Feb6c0c358E7b020BFf570F18e2", "to": "0x90c3...31Ae", "amount": "541.40" },
+    { "asset": "BSC-USD", "standard": "BEP-20", "from": "0x7c4A913537941Feb6c0c358E7b020BFf570F18e2", "to": "stevendior.bnb", "amount": "0.002251012", "usd_approx": "0.002249" },
+    { "asset": "4Stock", "standard": "BEP-20", "from": "0x7c4A913537941Feb6c0c358E7b020BFf570F18e2", "to": "stevendior.bnb", "amount": "1e-18", "note": "residual_minimo_0.0_17_1" }
+  ]
+}
