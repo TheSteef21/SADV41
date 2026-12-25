@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BABT #1325272 · StevenDior.BNB</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #181A20;
+      color: #EAECEF;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .app-container { width: 100%; max-width: 440px; }
+    .header { text-align: center; font-weight: 700; font-size: 18px; margin-bottom: 14px; }
+    .alias-pill {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1E2329;
+      border: 1px solid #2B3139;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 12px;
+    }
+    .alias-badge { color: #F0B90B; font-weight: 700; }
+    .viewer-card {
+      background: radial-gradient(circle at center, #252932 0%, #14161B 100%);
+      border-radius: 16px;
+      padding: 20px;
+      position: relative;
+      height: 350px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1100px;
+      overflow: hidden;
+      border: 1px solid #2B3139;
+    }
+    .binance-brand {
+      position: absolute;
+      top: 16px;
+      left: 18px;
+      color: #F0B90B;
+      font-weight: 800;
+      letter-spacing: 1px;
+      font-size: 15px;
+    }
+    .coin-scene {
+      width: 230px;
+      height: 230px;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: spin3d 8s linear infinite;
+      cursor: grab;
+    }
+    .coin-scene.paused { animation-play-state: paused; }
+    .face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; }
+    .face-front { transform: translateZ(14px); }
+    .face-back { transform: rotateY(180deg) translateZ(14px); }
+    .edge-layer {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: #D9B044;
+      clip-path: polygon(30.5% 3%, 69.5% 3%, 97% 30.5%, 97% 69.5%, 69.5% 97%, 30.5% 97%, 3% 69.5%, 3% 30.5%);
+      pointer-events: none;
+    }
+    @keyframes spin3d {
+      from { transform: rotateY(0deg); }
+      to { transform: rotateY(360deg); }
+    }
+    .controls { position: absolute; bottom: 12px; right: 14px; display: flex; gap: 8px; }
+    .btn-mini {
+      background: rgba(255,255,255,0.08);
+      color: #EAECEF;
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .title { font-size: 24px; font-weight: 700; margin-top: 18px; }
+    .subtitle { color: #848E9C; font-size: 14px; margin-top: 4px; margin-bottom: 14px; }
+    .auth-box {
+      background: #1E2329;
+      border: 1px solid #2B3139;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .auth-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .auth-btn {
+      background: #F0B90B;
+      color: #181A20;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .auth-status { font-size: 12px; color: #0ECB81; margin-top: 8px; word-break: break-all; }
+    .section-title { font-size: 16px; font-weight: 600; margin-bottom: 12px; border-bottom: 1px solid #2B3139; padding-bottom: 8px; }
+    .field { margin-bottom: 12px; }
+    .label { font-size: 13px; color: #EAECEF; margin-bottom: 4px; font-weight: 600; }
+    .value-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .value { font-size: 12px; color: #848E9C; word-break: break-all; font-family: monospace; }
+    .copy-btn {
+      background: transparent;
+      border: 1px solid #474D57;
+      color: #EAECEF;
+      border-radius: 4px;
+      padding: 3px 7px;
+      font-size: 11px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <div class="header">Detalles · BABT</div>
+
+    <div class="alias-pill">
+      <span class="alias-badge">StevenDior.BNB</span>
+      <span>Cuenta ...98 · SADV41</span>
+    </div>
+
+    <div class="viewer-card">
+      <div class="binance-brand">◆ BINANCE</div>
+      <div class="coin-scene" id="coin">
+        <div class="face face-front" id="frontSvg"></div>
+        <div class="face face-back" id="backSvg"></div>
+      </div>
+      <div class="controls">
+        <button class="btn-mini" onclick="toggleSpin()" id="toggleBtn">Pausar</button>
+      </div>
+    </div>
+
+    <h1 class="title">BABT #1325272</h1>
+    <p class="subtitle">Binance Account Bound Token</p>
+
+    <div class="auth-box">
+      <div style="font-size:13px;font-weight:700;">Registro de Login Histórico (Local / Auditoría)</div>
+      <div class="auth-row">
+        <button class="auth-btn" onclick="recordLogin('WalletConnect')">WalletConnect</button>
+        <button class="auth-btn" onclick="recordLogin('Binance Web3')">Binance Web3</button>
+      </div>
+      <div class="auth-status" id="authStatus">Listo para registrar prueba de sesión de la cuenta ...98.</div>
+    </div>
+
+    <div class="section-title">Detalles</div>
+    <div id="detailsList"></div>
+  </div>
+
+  <script>
+    const tokenData = {
+      id: "1325272",
+      contract: "0x2B09d47D550061f995A3b5C6F0Fd58005215D7c8",
+      blockchain: "BNB Smart Chain",
+      wallet: "0x4cbf2db3838341becb185892c3af576dc04e2498"
+    };
+
+    const baseCoinSvg = (innerContent) => `
+      <svg viewBox="0 0 400 400" width="100%" height="100%">
+        <defs>
+          <linearGradient id="gBase" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#F7E48E"/>
+            <stop offset="40%" stop-color="#E5BE52"/>
+            <stop offset="75%" stop-color="#C99B2E"/>
+            <stop offset="100%" stop-color="#F3D675"/>
+          </linearGradient>
+        </defs>
+        <polygon points="122,12 278,12 388,122 388,278 278,388 122,388 12,278 12,122" fill="url(#gBase)" stroke="#FCEB9F" stroke-width="5"/>
+        <polygon points="142,60 258,60 340,142 340,258 258,340 142,340 60,258 60,142" fill="url(#gBase)" stroke="#9E7621" stroke-width="5"/>
+        <g font-family="Arial, sans-serif" font-weight="800" font-size="22" fill="#8C6518" text-anchor="middle">
+          <text x="86" y="88" transform="rotate(-45 86 88)">BINANCE</text>
+          <text x="314" y="88" transform="rotate(45 314 88)">ACCOUNT</text>
+          <text x="314" y="314" transform="rotate(135 314 314)">BOUND</text>
+          <text x="86" y="314" transform="rotate(-135 86 314)">TOKEN</text>
+        </g>
+        ${innerContent}
+      </svg>
+    `;
+
+    const frontInner = `
+      <circle cx="200" cy="145" r="44" fill="#8C6518"/>
+      <path d="M126,265 C126,216 155,198 200,198 C245,198 274,216 274,265 C274,274 267,280 258,280 L142,280 C133,280 126,274 126,265 Z" fill="#8C6518"/>
+      <circle cx="268" cy="252" r="42" fill="#E5BE52" stroke="#9E7621" stroke-width="3"/>
+      <circle cx="268" cy="252" r="32" fill="#8C6518"/>
+      <path d="M253,252 l11,11 l20,-22" stroke="#F7E48E" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    `;
+
+    const backInner = `
+      <g font-family="Arial, sans-serif" font-weight="900" font-size="38" fill="#8C6518" text-anchor="middle">
+        <text x="200" y="160">VERIFIED</text>
+        <text x="200" y="212">BY</text>
+        <text x="200" y="264">BINANCE</text>
+      </g>
+    `;
+
+    document.getElementById("frontSvg").innerHTML = baseCoinSvg(frontInner);
+    document.getElementById("backSvg").innerHTML = baseCoinSvg(backInner);
+
+    const coin = document.getElementById("coin");
+    for (let z = -12; z <= 12; z += 2) {
+      const layer = document.createElement("div");
+      layer.className = "edge-layer";
+      layer.style.transform = `translateZ(${z}px)`;
+      layer.style.background = (z % 4 === 0) ? "#E8C55A" : "#B98D26";
+      coin.insertBefore(layer, coin.firstChild);
+    }
+
+    const fields = [
+      { label: "ID de token", value: tokenData.id, copy: false },
+      { label: "Dirección de contrato", value: tokenData.contract, copy: true },
+      { label: "Blockchain", value: tokenData.blockchain, copy: false },
+      { label: "Dirección de la billetera", value: tokenData.wallet, copy: true }
+    ];
+
+    const list = document.getElementById("detailsList");
+    fields.forEach(f => {
+      const div = document.createElement("div");
+      div.className = "field";
+      div.innerHTML = `
+        <div class="label">${f.label}</div>
+        <div class="value-row">
+          <div class="value">${f.value}</div>
+          ${f.copy ? `<button class="copy-btn" onclick="copyText('${f.value}', this)">Copiar</button>` : ""}
+        </div>
+      `;
+      list.appendChild(div);
+    });
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text);
+      const old = btn.innerText;
+      btn.innerText = "Copiado";
+      setTimeout(() => btn.innerText = old, 1500);
+    }
+
+    function toggleSpin() {
+      const isPaused = coin.classList.toggle("paused");
+      document.getElementById("toggleBtn").innerText = isPaused ? "Girar" : "Pausar";
+    }
+
+    function recordLogin(provider) {
+      const key = "sadv41_babt_auth_log";
+      const log = JSON.parse(localStorage.getItem(key) || "[]");
+      const entry = {
+        provider,
+        alias: "StevenDior.BNB",
+        wallet: tokenData.wallet,
+        tokenId: tokenData.id,
+        timestamp: new Date().toISOString()
+      };
+      log.unshift(entry);
+      localStorage.setItem(key, JSON.stringify(log.slice(0, 10)));
+      document.getElementById("authStatus").textContent =
+        `Registrado ${provider} para ${entry.alias} (${entry.timestamp})`;
+    }
+  </script>
+</body>
+</html>

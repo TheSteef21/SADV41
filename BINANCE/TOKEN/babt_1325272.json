@@ -1,0 +1,18 @@
+{
+  "name": "BABT #1325272",
+  "description": "Binance Account Bound Token",
+  "token_id": "1325272",
+  "contract_address": "0x2B09d47D550061f995A3b5C6F0Fd58005215D7c8",
+  "blockchain": "BNB Smart Chain",
+  "wallet_address": "0x4cbf2db3838341becb185892c3af576dc04e2498",
+  "domain_alias": "StevenDior.BNB",
+  "issuer": "Binance",
+  "soulbound": true,
+  "auth_context": {
+    "walletconnect_history": true,
+    "binance_web3_history": true,
+    "wallet_suffix": "98",
+    "public_endpoint": "https://thesteef21.github.io/SADV41/BINANCE/TOKEN/",
+    "contact_ref": "69362166"
+  }
+}
