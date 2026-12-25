@@ -20,7 +20,7 @@ def run_interaction(prompt: str, model_override: str | None = None) -> dict:
             model_override,
             os.environ.get("SADV41_AI_STUDIO_MODEL", "").strip(),
             bridge.get("default_model", "gemini-4-hydrogen"),
-            "gemini-2.5-flash",
+            "gemini-3.5-flash-lite",
         ]
         if m
     ]
@@ -36,7 +36,7 @@ def run_interaction(prompt: str, model_override: str | None = None) -> dict:
         payload = json.dumps({"model": model, "input": prompt}).encode("utf-8")
         req = urllib.request.Request(url, data=payload, headers=headers, method="POST")
         try:
-            with urllib.request.urlopen(req, timeout=30) as resp:
+            with urllib.request.urlopen(req, timeout=90) as resp:
                 body = json.loads(resp.read().decode("utf-8"))
                 return {"ok": True, "model_used": model, "response": body}
         except urllib.error.HTTPError as exc:
@@ -46,7 +46,7 @@ def run_interaction(prompt: str, model_override: str | None = None) -> dict:
                 break
         except Exception as exc:
             last_error = {"ok": False, "model": model, "error": str(exc)}
-            break
+            continue
 
     return {"ok": False, "project": bridge["project_resource"], "last_error": last_error}
 
