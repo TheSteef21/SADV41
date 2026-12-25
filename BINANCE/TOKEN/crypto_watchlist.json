@@ -1,0 +1,17 @@
+{
+  "schema": "sadv41.binance.crypto_watchlist.v1",
+  "section": "crypto",
+  "chain": "BNB Smart Chain",
+  "identity": "stevendior.bnb",
+  "security_mode": "read_only_no_secrets",
+  "entries": [
+    {
+      "address": "0x74836cc0e821a6be18e407e6388e430b689c66e9",
+      "label": "Jager",
+      "pool_status": "pending",
+      "bscscan_url": "https://bscscan.com/address/0x74836cc0e821a6be18e407e6388e430b689c66e9",
+      "recorded_date": "2026-12-25"
+    }
+  ],
+  "updated_date": "2026-12-25"
+}
