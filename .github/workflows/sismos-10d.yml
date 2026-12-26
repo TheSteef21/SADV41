@@ -21,10 +21,12 @@ jobs:
       - name: Instalar dependencias
         run: pip install instagrapi pillow requests
 
-      - name: Publicar sismos 10 días
+      - if: vars.IG_PUBLICAR == 'true'
+        name: Publicar sismos 10 días
         env:
           IG_USERNAME: ${{ secrets.IG_USERNAME }}
           IG_PASSWORD: ${{ secrets.IG_PASSWORD }}
+          IG_ACCESS_TOKEN: ${{ secrets.SYT_SECRET }}
         run: python post_10d_sismos.py
 
       - name: Guardar registro de publicados

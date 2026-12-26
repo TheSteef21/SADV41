@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+from sadv41_ig import usuario
 import os,json,math,io,re,time,sys,requests
 from datetime import datetime,timedelta,timezone
 from PIL import Image,ImageDraw,ImageFont
@@ -70,7 +71,7 @@ def caption(ev):
            f"#Panamá #Sismo #SADV41 #sismosyterremotos #AlertaSísmica")
 
 def ig_login():
-    u=os.environ.get("IG_USERNAME"); pw=os.environ.get("IG_PASSWORD")
+    u=usuario(); pw=os.environ.get("IG_PASSWORD")
     if not u or not pw: print("⚠️ Sin credenciales → modo seco"); return None
     bot=Client()
     bot.set_user_agent("Instagram 315.0.0.35.109 Android (31/12; 480dpi; 1080x2400; Xiaomi; M2101K6G; sweet; qcom; es_US; 354665256)")

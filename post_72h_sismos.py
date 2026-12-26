@@ -3,6 +3,7 @@
 SADV41 - Post Masivo de Sismos 72 Horas (M>=3.5)
 Consulta el USGS, genera afiches 1080x1080 y los publica en Instagram vía instagrapi.
 """
+from sadv41_ig import usuario
 import os
 import sys
 import json
@@ -179,7 +180,7 @@ def main():
 
     print(f"📊 Se encontraron {len(nuevos)} sismo(s) nuevos por publicar.")
 
-    user = os.getenv("IG_USERNAME")
+    user = usuario()
     pwd = os.getenv("IG_PASSWORD")
     
     bot = Client()

@@ -1,7 +1,8 @@
+from sadv41_ig import usuario
 import json, os
 from instagrapi import Client
 
-u, p = os.environ["IG_USERNAME"], os.environ["IG_PASSWORD"]
+u, p = usuario(), os.environ["IG_PASSWORD"]
 cl = Client()
 cl.delay_range = [2, 6]
 if os.path.exists("ig_session.json"):

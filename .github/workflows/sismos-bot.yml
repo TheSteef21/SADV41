@@ -1,4 +1,4 @@
-name: SADV41 Sismos Bot M鈮�2.5 Auto
+name: SADV41 Sismos Bot M2.5 Auto
 on:
   schedule:
     - cron: '*/5 * * * *'
@@ -16,29 +16,24 @@ jobs:
       - run: pip install requests pillow
       - name: Check sismos
         id: check
-        env:
-          IMAGE_PUBLIC_URL: https://thesteef21.github.io/SADV41/latest.jpg
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: |
-          python3 instagram_bot.py --check-panama --min-mag 2.5 || true
-          [ -f latest.jpg ] && echo "new_image=true" >> $GITHUB_OUTPUT || true
+          python3 instagram_bot.py --check-panama --min-mag 2.5
+          git diff --quiet -- last_event.json || echo "new_image=true" >> $GITHUB_OUTPUT
       - name: Commit
         if: steps.check.outputs.new_image == 'true'
         run: |
           git config user.name "SADV41-Bot"
           git config user.email "bot@sadv41.org"
-          git add latest.jpg last_event.json || true
-          git diff --cached --quiet || (git commit -m "auto: sismo M>=2.5 $(date -u)" && git push)
-      - name: Wait Pages
-        if: steps.check.outputs.new_image == 'true'
-        run: sleep 90
+          git add latest.jpg last_event.json
+          git commit -m "auto: sismo nuevo"
+          git pull --rebase
+          git push
       - name: Post IG
-        if: steps.check.outputs.new_image == 'true'
+        if: steps.check.outputs.new_image == 'true' && vars.IG_PUBLICAR == 'true'
         env:
-          IMAGE_PUBLIC_URL: https://thesteef21.github.io/SADV41/latest.jpg
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_USERNAME: ${{ secrets.IG_USERNAME }}
+          IG_PASSWORD: ${{ secrets.IG_PASSWORD }}
+          IG_ACCESS_TOKEN: ${{ secrets.SYT_SECRET }}
         run: |
-          [ -z "$IG_ACCESS_TOKEN" ] && exit 0
-          python3 instagram_bot.py --check-panama --min-mag 2.5 --force --post-ig
+          pip install instagrapi
+          python3 ig_publish.py
