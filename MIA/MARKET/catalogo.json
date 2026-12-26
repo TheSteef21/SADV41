@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "actualizado": "2026-12-26",
   "tokens": [
     {
@@ -23,7 +23,9 @@
       },
       "pool_estado": "indexado",
       "oportunidad_liquidez": false,
-      "pulso_ms": 1000
+      "pulso_ms": 2000,
+      "chain_id": "bsc",
+      "lp_url": "https://pancakeswap.finance/liquidity"
     },
     {
       "tipo": "token",
@@ -45,7 +47,9 @@
       },
       "pool_estado": "indexado",
       "oportunidad_liquidez": false,
-      "pulso_ms": 1000
+      "pulso_ms": 2000,
+      "chain_id": "bsc",
+      "lp_url": "https://pancakeswap.finance/liquidity"
     }
   ]
 }
