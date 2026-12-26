@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-26",
+  "tokens": [
+    {
+      "tipo": "token",
+      "nombre": "Pancake",
+      "simbolo": "CAKE",
+      "red": "BSC",
+      "contrato": "0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82",
+      "motivo": "Por confirmar",
+      "lo_tengo": false,
+      "estado": "sin auditar",
+      "compra_url": "https://pancakeswap.finance/swap?chain=bsc&outputCurrency=0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82",
+      "explorador_url": "https://bscscan.com/token/0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82",
+      "grafico_url": "https://www.geckoterminal.com/bsc/tokens/0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82?embed=1&info=0&swaps=0&light_chart=0&chart_type=price&resolution=1d&bg_color=050505",
+      "dexscreener_url": "https://dexscreener.com/bsc/0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82",
+      "redes": {
+        "web": "https://pancake.xyz",
+        "x": "https://x.com/PancakeFi",
+        "telegram": "https://t.me/Pancake_Fi",
+        "discord": "https://discord.gg/pancakefi"
+      }
+    },
+    {
+      "tipo": "token",
+      "nombre": "Jager Hunter",
+      "simbolo": "JAGER",
+      "red": "BSC",
+      "contrato": "0x74836cc0e821a6be18e407e6388e430b689c66e9",
+      "motivo": "Por confirmar",
+      "lo_tengo": true,
+      "estado": "sin auditar",
+      "compra_url": "https://pancakeswap.finance/swap?chain=bsc&outputCurrency=0x74836cc0e821a6be18e407e6388e430b689c66e9",
+      "explorador_url": "https://bscscan.com/token/0x74836cc0e821a6be18e407e6388e430b689c66e9",
+      "grafico_url": "https://www.geckoterminal.com/bsc/tokens/0x74836cc0e821a6be18e407e6388e430b689c66e9?embed=1&info=0&swaps=0&light_chart=0&chart_type=price&resolution=1d&bg_color=050505",
+      "dexscreener_url": "https://dexscreener.com/bsc/0x74836cc0e821a6be18e407e6388e430b689c66e9",
+      "redes": {
+        "web": "https://jager.meme",
+        "x": "https://x.com/jager_BSC",
+        "telegram": "https://t.me/Jager_BSC"
+      }
+    }
+  ]
+}
