@@ -271,12 +271,13 @@
 <!-- SADV41_CATALOGO -->
 <section id="sadv41-catalogo" style="font-family:system-ui,sans-serif;background:#050505;color:#e8f6ff;border:1px solid #00e5ff;border-radius:16px;padding:16px;margin:16px 0">
   <h2 style="margin:0 0 4px;font-size:20px">SADV41 · CATÁLOGO CRYPTO</h2>
-  <p style="margin:0 0 12px;font-size:12px;color:#a2acc0">Gráfico, compra, explorador y redes oficiales por token. Verifica el contrato antes de firmar.</p>
+  <p style="margin:0 0 12px;font-size:12px;color:#a2acc0">Pulso 1s (bajo demanda), gráfico diferido y detección de hueco LP. Sin gráfico = revisar liquidez antes de actuar.</p>
   <input id="sadv41-buscar" type="search" placeholder="Buscar por nombre, símbolo, red o contrato" style="width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #00e5ff;background:#0a0f16;color:#e8f6ff;margin-bottom:10px">
   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px">
     <button type="button" data-filtro="todos" style="padding:10px 12px;border-radius:10px;border:1px solid #00e5ff;background:#141a24;color:#00e5ff;font-weight:800;font-size:12px;cursor:pointer">TODOS</button>
     <button type="button" data-filtro="si" style="padding:10px 12px;border-radius:10px;border:1px solid #00e5ff;background:#141a24;color:#00e5ff;font-weight:800;font-size:12px;cursor:pointer">LOS QUE TENGO</button>
     <button type="button" data-filtro="no" style="padding:10px 12px;border-radius:10px;border:1px solid #00e5ff;background:#141a24;color:#00e5ff;font-weight:800;font-size:12px;cursor:pointer">SEGUIMIENTO</button>
+    <button type="button" data-filtro="lp" style="padding:10px 12px;border-radius:10px;border:1px solid #d4af37;background:#141a24;color:#d4af37;font-weight:800;font-size:12px;cursor:pointer">OPORTUNIDAD LP</button>
   </div>
   <div id="sadv41-lista">Cargando catálogo…</div>
   <p style="font-size:12px;color:#a2acc0;margin:12px 0 8px">Aviso: no es consejo financiero. Puedes perder tu dinero. El autor puede poseer estos tokens. Las redes enlazadas no garantizan legitimidad.</p>
@@ -287,6 +288,7 @@
   var rutas = ['./catalogo.json', '../../MIA/MARKET/catalogo.json', '/SADV41/MIA/MARKET/catalogo.json'];
   var lista = document.getElementById('sadv41-lista');
   var tokens = [], filtro = 'todos', texto = '';
+  var timers = {};
   var estilo = 'display:inline-block;padding:10px 12px;border-radius:10px;border:1px solid #00e5ff;text-decoration:none;font-weight:800;font-size:12px';
   function esc(s) {
     return String(s == null ? '' : s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -294,32 +296,48 @@
   function enlace(url, label, fondo, color) {
     return url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" style="' + estilo + ';background:' + fondo + ';color:' + color + '">' + label + '</a>' : '';
   }
+  function stopPulso(id) {
+    if (timers[id]) { clearInterval(timers[id]); delete timers[id]; }
+  }
   function render() {
+    Object.keys(timers).forEach(stopPulso);
     var visibles = tokens.filter(function (t) {
-      var pasaFiltro = filtro === 'todos' || (filtro === 'si') === !!t.lo_tengo;
+      var sinGraf = !t.grafico_url || t.oportunidad_liquidez === true;
+      var pasaFiltro = filtro === 'todos'
+        || (filtro === 'si' && !!t.lo_tengo)
+        || (filtro === 'no' && !t.lo_tengo)
+        || (filtro === 'lp' && sinGraf);
       var bolsa = (t.nombre + ' ' + t.simbolo + ' ' + t.red + ' ' + t.contrato).toLowerCase();
       return pasaFiltro && bolsa.indexOf(texto) !== -1;
     });
     lista.innerHTML = visibles.map(function (t, i) {
       var esWallet = t.tipo === 'wallet';
+      var sinGraf = !esWallet && (!t.grafico_url || t.oportunidad_liquidez === true);
       var redes = [['web','WEB'],['x','X'],['telegram','TELEGRAM'],['discord','DISCORD'],['instagram','INSTAGRAM'],['youtube','YOUTUBE'],['github','GITHUB'],['blog','BLOG']]
         .map(function (par) { return enlace(t.redes && t.redes[par[0]], par[1], '#0a0f16', '#a2acc0'); }).join('');
-      return '<article style="border:1px solid #00e5ff;border-radius:14px;padding:14px;margin:12px 0;background:#0a0f16">'
+      var lpBadge = sinGraf
+        ? '<span style="font-size:11px;color:#d4af37;font-weight:800"> · OPORTUNIDAD LP (SIN GRÁFICO)</span>'
+        : '';
+      return '<article style="border:1px solid ' + (sinGraf ? '#d4af37' : '#00e5ff') + ';border-radius:14px;padding:14px;margin:12px 0;background:#0a0f16">'
         + '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><strong>' + esc(t.simbolo) + ' · ' + esc(t.nombre) + '</strong>'
-        + '<span style="font-size:11px;color:#00e5a0;font-weight:800">' + esc(t.red) + ' · ' + (t.lo_tengo ? 'LO TENGO' : 'SEGUIMIENTO') + ' · ' + esc(t.estado) + '</span></div>'
+        + '<span style="font-size:11px;color:#00e5a0;font-weight:800">' + esc(t.red) + ' · ' + (t.lo_tengo ? 'LO TENGO' : 'SEGUIMIENTO') + ' · ' + esc(t.estado) + lpBadge + '</span></div>'
         + '<p style="margin:8px 0;font-size:13px;color:#c7d2e0">' + esc(t.motivo) + '</p>'
         + '<code style="display:block;word-break:break-all;font-size:11px;color:#a2acc0;margin-bottom:10px">' + esc(t.contrato) + '</code>'
         + '<div style="display:flex;flex-wrap:wrap;gap:8px">'
         + (esWallet ? '' : enlace(t.compra_url, '▲ COMPRAR', '#00e5a0', '#050505'))
+        + (sinGraf ? enlace('https://pancakeswap.finance/liquidity', '💧 CREAR / VER LP', '#141a24', '#d4af37') : '')
         + (esWallet || !t.grafico_url ? '' : '<button type="button" data-grafico="grafico-' + i + '" style="' + estilo + ';background:#141a24;color:#00e5ff;cursor:pointer">VER GRÁFICO</button>')
+        + (!esWallet ? '<button type="button" data-pulso="pulso-' + i + '" data-red="' + esc((t.red || 'bsc').toLowerCase()) + '" data-contrato="' + esc(t.contrato) + '" style="' + estilo + ';background:#141a24;color:#00ffcc;cursor:pointer">PULSO 1s</button>' : '')
         + enlace(t.dexscreener_url, 'DEXSCREENER', '#141a24', '#00e5ff')
         + enlace(t.explorador_url, 'EXPLORADOR', '#141a24', '#00e5ff')
         + '<button type="button" data-copiar="' + esc(t.contrato) + '" style="' + estilo + ';background:#141a24;color:#00e5ff;cursor:pointer">COPIAR CONTRATO</button>'
         + '</div>'
+        + '<div id="pulso-' + i + '" style="display:none;margin-top:10px;padding:10px;border:1px dashed #00ffcc;border-radius:10px;font-size:12px;color:#00ffcc">Iniciando muestreo…</div>'
         + (esWallet || !t.grafico_url ? '' : '<div id="grafico-' + i + '" style="display:none;margin-top:10px"><iframe data-src="' + esc(t.grafico_url) + '" title="Gráfico ' + esc(t.simbolo) + '" loading="lazy" allow="clipboard-write" allowfullscreen style="width:100%;height:420px;border:0;border-radius:12px;background:#050505"></iframe></div>')
         + (redes ? '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">' + redes + '</div>' : '')
         + '</article>';
     }).join('') || '<p style="color:#a2acc0">Sin resultados.</p>';
+
     lista.querySelectorAll('[data-grafico]').forEach(function (b) {
       b.onclick = function () {
         var caja = document.getElementById(b.dataset.grafico);
@@ -330,6 +348,39 @@
         b.textContent = abrir ? 'OCULTAR GRÁFICO' : 'VER GRÁFICO';
       };
     });
+
+    lista.querySelectorAll('[data-pulso]').forEach(function (b) {
+      b.onclick = function () {
+        var id = b.dataset.pulso;
+        var caja = document.getElementById(id);
+        if (timers[id]) {
+          stopPulso(id);
+          caja.style.display = 'none';
+          b.textContent = 'PULSO 1s';
+          return;
+        }
+        caja.style.display = 'block';
+        b.textContent = 'PAUSAR 1s';
+        var red = b.dataset.red;
+        var addr = b.dataset.contrato;
+        async function tick() {
+          var ts = new Date().toISOString().split('T')[1].replace('Z', '');
+          try {
+            var r = await fetch('https://api.geckoterminal.com/api/v2/networks/' + encodeURIComponent(red) + '/tokens/' + encodeURIComponent(addr), { cache: 'no-store' });
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            var j = await r.json();
+            var attr = (j.data && j.data.attributes) || {};
+            var usd = attr.price_usd ? ('$' + Number(attr.price_usd).toPrecision(6)) : 'sin pool/precio';
+            caja.textContent = '[' + ts + '] ' + red.toUpperCase() + ' · ' + usd + ' · ' + (attr.price_usd ? 'POOL ACTIVO' : 'OPORTUNIDAD LP (SIN PRECIO)');
+          } catch (e) {
+            caja.textContent = '[' + ts + '] Sin lectura directa (revisar LP / CORS)';
+          }
+        }
+        tick();
+        timers[id] = setInterval(tick, 1000);
+      };
+    });
+
     lista.querySelectorAll('[data-copiar]').forEach(function (b) {
       b.onclick = function () {
         if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copiar);

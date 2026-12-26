@@ -20,7 +20,10 @@
         "x": "https://x.com/PancakeFi",
         "telegram": "https://t.me/Pancake_Fi",
         "discord": "https://discord.gg/pancakefi"
-      }
+      },
+      "pool_estado": "indexado",
+      "oportunidad_liquidez": false,
+      "pulso_ms": 1000
     },
     {
       "tipo": "token",
@@ -39,7 +42,10 @@
         "web": "https://jager.meme",
         "x": "https://x.com/jager_BSC",
         "telegram": "https://t.me/Jager_BSC"
-      }
+      },
+      "pool_estado": "indexado",
+      "oportunidad_liquidez": false,
+      "pulso_ms": 1000
     }
   ]
 }
