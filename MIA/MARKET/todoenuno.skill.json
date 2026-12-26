@@ -1,0 +1,26 @@
+{
+  "skill": "@TodoEnUno",
+  "tier": "hyperultrasuperskill",
+  "mesa_compat": [
+    "@MIASADV41",
+    "@MIA",
+    "@MESA",
+    "@MercadoSADV41",
+    "@StevenDiorMerch",
+    "@sadv41_crypto"
+  ],
+  "hub_target": "https://thesteef21.github.io/SADV41/MIA/MARKET/",
+  "wallet_ref": "stevendior.bnb (0x8CE929Fc25D9aE5ce73fb5913a411998555a6CB)",
+  "secrets_policy": "never_in_repo; use ~/.sadv41_secrets.env (chmod 600)",
+  "pipeline": [
+    "1_veredicto_y_semaforo",
+    "2_evidencia_y_limites_onchain",
+    "3_payload_json_o_svg",
+    "4_bloque_termux_github_pages",
+    "5_cta_global_compra_venta"
+  ],
+  "guardrails": {
+    "deviation_block_pct": 20,
+    "on_deviation_exceeded": "LOCK_COMPRA_GLOBAL_REQUIRE_REVIEW_OR_VENTA"
+  }
+}

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>M.I.A. | @MercadoSADV41 x @StevenDiorMerch</title>
+  <title>M.I.A. | @TodoEnUno x @MercadoSADV41</title>
   <style>
     :root {
       --bg: #07090e;
@@ -16,12 +16,7 @@
       --muted: #94a3b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      padding: 16px;
-      padding-bottom: 100px;
-    }
+    body { background: var(--bg); color: var(--text); padding: 16px; padding-bottom: 120px; }
     header {
       border-bottom: 1px solid var(--border);
       padding-bottom: 12px;
@@ -41,13 +36,9 @@
       color: var(--gold);
       border: 1px solid rgba(245, 185, 66, 0.3);
       margin-right: 4px;
+      margin-bottom: 4px;
     }
-    .selector {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      overflow-x: auto;
-    }
+    .selector { display: flex; gap: 8px; margin-bottom: 16px; overflow-x: auto; padding-bottom: 4px; }
     .selector button {
       background: var(--card);
       color: var(--muted);
@@ -78,7 +69,7 @@
       flex-wrap: wrap;
       gap: 8px;
     }
-    .addr { font-family: monospace; font-size: 12px; color: var(--muted); word-break: break-all; }
+    .addr { font-family: monospace; font-size: 12px; color: var(--muted); word-break: break-all; margin-top: 4px; }
     .score {
       font-size: 13px;
       font-weight: 700;
@@ -87,6 +78,20 @@
       background: rgba(0, 230, 118, 0.15);
       color: var(--buy);
       border: 1px solid rgba(0, 230, 118, 0.4);
+    }
+    .score.crit {
+      background: rgba(255, 61, 113, 0.18);
+      color: var(--sell);
+      border-color: rgba(255, 61, 113, 0.5);
+    }
+    .guard-banner {
+      font-size: 12px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      background: #0a0e17;
+      color: var(--gold);
     }
     svg { width: 100%; height: 220px; background: #0a0e17; border-radius: 8px; border: 1px solid var(--border); }
     .log {
@@ -97,13 +102,12 @@
       padding: 10px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      min-height: 54px;
+      min-height: 60px;
     }
-    /* Dos Botones Globales Fijos */
     .global-actions {
       position: fixed;
       bottom: 0; left: 0; right: 0;
-      background: rgba(7, 9, 14, 0.94);
+      background: rgba(7, 9, 14, 0.96);
       backdrop-filter: blur(8px);
       border-top: 1px solid var(--border);
       padding: 12px 16px;
@@ -116,25 +120,30 @@
       border: none;
       border-radius: 10px;
       padding: 14px;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
-      letter-spacing: 0.5px;
       cursor: pointer;
       text-transform: uppercase;
     }
     .btn-buy { background: var(--buy); color: #041b0e; }
+    .btn-buy:disabled {
+      background: #1e293b;
+      color: #64748b;
+      cursor: not-allowed;
+      border: 1px solid #334155;
+    }
     .btn-sell { background: var(--sell); color: #ffffff; }
-    .btn-buy:active, .btn-sell:active { transform: scale(0.98); }
+    .btn-buy:active:not(:disabled), .btn-sell:active { transform: scale(0.98); }
   </style>
 </head>
 <body>
-
   <header>
     <div>
-      <h2>M.I.A. — Mesa SADV41</h2>
-      <div style="font-size: 12px; color: var(--muted);">Evidencia Dinámica de Seguridad Criptográfica</div>
+      <h2>M.I.A. — @TodoEnUno</h2>
+      <div style="font-size: 12px; color: var(--muted);">Evidencia Dinámica + Guardrail SADV41</div>
     </div>
     <div class="tags">
+      <span>@TodoEnUno</span>
       <span>@MIASADV41</span>
       <span>@MercadoSADV41</span>
       <span>@StevenDiorMerch</span>
@@ -151,54 +160,47 @@
       </div>
       <div class="score" id="pairScore">SEGURIDAD: 0%</div>
     </div>
-
+    <div class="guard-banner" id="guardBanner">Verificando guardrail...</div>
     <svg id="chart" viewBox="0 0 600 220" preserveAspectRatio="none"></svg>
   </div>
 
   <div class="panel">
     <div style="font-size: 12px; color: var(--gold); margin-bottom: 6px; font-weight: 700;">
-      REGISTRO DE ORDEN / EVIDENCIA @MESA
+      BITÁCORA @MESA / EVIDENCIA
     </div>
-    <div class="log" id="actionLog">
-      Selecciona una dirección o par y pulsa los botones globales inferiores.
-    </div>
+    <div class="log" id="actionLog">Listo. Selecciona una posición.</div>
   </div>
 
-  <!-- DOS BOTONES GLOBALES DE MERCADO SADV41 -->
   <div class="global-actions">
-    <button class="btn-buy" onclick="ejecutarOrden('COMPRA')">▲ Compra Global SADV41</button>
-    <button class="btn-sell" onclick="ejecutarOrden('VENTA')">▼ Venta Global SADV41</button>
+    <button class="btn-buy" id="btnBuy" onclick="ejecutarOrden('COMPRA')">▲ Compra Global SADV41</button>
+    <button class="btn-sell" id="btnSell" onclick="ejecutarOrden('VENTA')">▼ Venta Global SADV41</button>
   </div>
 
-  <script>
-    const POSICIONES = [
-      {
-        id: 'bnb-sadv41',
-        nombre: 'stevendior.bnb (BSC)',
-        direccion: '0x8CE929Fc25D9aE5ce73fb5913a411998555a6CB',
-        seguridad: 96,
-        serie: [42, 48, 45, 58, 63, 60, 74, 79, 86, 92, 90, 96]
-      },
-      {
-        id: 'babt-1325272',
-        nombre: 'BABT #1325272 / Identidad',
-        direccion: '0xba785897a6468f3e0ea1f49ffd00d3f782202b3de3255abef41af7ae38cd47f6',
-        seguridad: 99,
-        serie: [88, 90, 91, 93, 95, 94, 96, 97, 98, 98, 99, 99]
-      },
-      {
-        id: 'merch-pair',
-        nombre: 'SADV41 / StevenDiorMerch',
-        direccion: 'https://stevendior-shop.fourthwall.com',
-        seguridad: 92,
-        serie: [30, 35, 50, 44, 62, 68, 65, 72, 81, 85, 89, 92]
-      }
-    ];
+  <script type="module">
+    import { TODO_EN_UNO_STYLE } from './todoenuno.mjs';
 
-    let activa = POSICIONES[0];
+    let DATA = { posiciones: [] };
+    try {
+      const res = await fetch('./posiciones.json', { cache: 'no-store' });
+      DATA = await res.json();
+    } catch {
+      DATA = {
+        posiciones: [{
+          id: 'fallback-157',
+          nombre: 'ADD_LIQUIDITY_WARNING (157%)',
+          direccion: '0xbe374e5a0a169e2a9bb453d7a28af3d6f1f24578d7d07defa12b7791b4801645',
+          estado: 'BLOCKED_REVIEW',
+          desviacion_pct: 157,
+          seguridad: 18,
+          serie: [80, 60, 40, 25, 18]
+        }]
+      };
+    }
 
+    let activa = DATA.posiciones[0];
     const selector = document.getElementById('pairSelector');
-    POSICIONES.forEach((p, idx) => {
+
+    DATA.posiciones.forEach((p, idx) => {
       const btn = document.createElement('button');
       btn.textContent = p.nombre;
       if (idx === 0) btn.classList.add('active');
@@ -212,44 +214,56 @@
     });
 
     function render() {
+      const g = TODO_EN_UNO_STYLE.guardrail(activa);
       document.getElementById('pairTitle').textContent = activa.nombre;
       document.getElementById('pairAddr').textContent = activa.direccion;
-      document.getElementById('pairScore').textContent = `SEGURIDAD: ${activa.seguridad}%`;
+
+      const scoreEl = document.getElementById('pairScore');
+      scoreEl.textContent = `SEGURIDAD: ${activa.seguridad}%`;
+      scoreEl.className = g.compraHabilitada ? 'score' : 'score crit';
+
+      const banner = document.getElementById('guardBanner');
+      banner.textContent = `[${g.nivel}] ${g.motivo}`;
+
+      const btnBuy = document.getElementById('btnBuy');
+      btnBuy.disabled = !g.compraHabilitada;
+      btnBuy.textContent = g.compraHabilitada ? '▲ Compra Global SADV41' : '🔒 Compra Bloqueada';
 
       const svg = document.getElementById('chart');
+      const serie = activa.serie || [50, 50];
       const w = 600, h = 220, pad = 20;
-      const step = (w - pad * 2) / (activa.serie.length - 1);
+      const step = (w - pad * 2) / Math.max(serie.length - 1, 1);
+      const stroke = g.compraHabilitada ? TODO_EN_UNO_STYLE.palette.gold : TODO_EN_UNO_STYLE.palette.sell;
 
-      const puntos = activa.serie.map((val, i) => {
+      const puntos = serie.map((val, i) => {
         const x = pad + i * step;
         const y = h - pad - ((val / 100) * (h - pad * 2));
         return `${x},${y}`;
       }).join(' ');
-
       const area = `${pad},${h - pad} ${puntos} ${w - pad},${h - pad}`;
 
       svg.innerHTML = `
         <defs>
           <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#f5b942" stop-opacity="0.45"/>
-            <stop offset="100%" stop-color="#f5b942" stop-opacity="0.0"/>
+            <stop offset="0%" stop-color="${stroke}" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="${stroke}" stop-opacity="0.0"/>
           </linearGradient>
         </defs>
         <polygon points="${area}" fill="url(#g)" />
-        <polyline points="${puntos}" fill="none" stroke="#f5b942" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-        ${activa.serie.map((val, i) => {
-          const x = pad + i * step;
-          const y = h - pad - ((val / 100) * (h - pad * 2));
-          return `<circle cx="${x}" cy="${y}" r="4" fill="#00e676" />`;
-        }).join('')}
+        <polyline points="${puntos}" fill="none" stroke="${stroke}" stroke-width="3" />
       `;
     }
 
-    function ejecutarOrden(tipo) {
-      const ts = new Date().toISOString();
-      const log = document.getElementById('actionLog');
-      log.innerHTML = `[${ts}]<br><strong>${tipo} GLOBAL SADV41</strong> ejecutada sobre <em>${activa.nombre}</em><br>Evidencia: Seguridad ${activa.seguridad}% | Ref: ${activa.direccion}`;
-    }
+    window.ejecutarOrden = (tipo) => {
+      const g = TODO_EN_UNO_STYLE.guardrail(activa);
+      if (tipo === 'COMPRA' && !g.compraHabilitada) {
+        document.getElementById('actionLog').innerHTML =
+          `[${new Date().toISOString()}] <strong>COMPRA DENEGADA</strong> en <em>${activa.nombre}</em> — ${g.motivo}`;
+        return;
+      }
+      document.getElementById('actionLog').innerHTML =
+        `[${new Date().toISOString()}] <strong>${tipo} GLOBAL SADV41</strong> -> <em>${activa.nombre}</em> | Seguridad ${activa.seguridad}%`;
+    };
 
     render();
   </script>

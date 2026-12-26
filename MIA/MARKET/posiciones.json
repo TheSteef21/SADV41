@@ -1,0 +1,70 @@
+{
+  "hub": "https://thesteef21.github.io/SADV41/MIA/MARKET/",
+  "skills": ["@TodoEnUno", "@MIASADV41", "@MIA", "@MESA", "@MercadoSADV41", "@StevenDiorMerch", "@sadv41_crypto"],
+  "tx_ref": "0xbe374e5a0a169e2a9bb453d7a28af3d6f1f24578d7d07defa12b7791b4801645",
+  "wallet": "0x8CE929Fc25D9aE5ce73fb5913a411998555a6CB",
+  "posiciones": [
+    {
+      "id": "gstock-usdt-v3",
+      "nombre": "GSTOCK-USDT (V3 1.00%)",
+      "direccion": "0xbe374e5a0a169e2a9bb453d7a28af3d6f1f24578d7d07defa12b7791b4801645",
+      "estado": "IN_RANGE",
+      "valor_usd": 43.49,
+      "yield_est": "+$2.22/day",
+      "desviacion_pct": 0,
+      "seguridad": 84,
+      "serie": [62, 66, 65, 70, 74, 72, 76, 79, 81, 83, 82, 84]
+    },
+    {
+      "id": "4stock-usdt-v3",
+      "nombre": "4Stock-USDT (V3 1.00%)",
+      "direccion": "0x6d8a2b51ede7bee1fd414288e6562e4e8d75e35bdd47244b42c48bc71d14652e",
+      "estado": "IN_RANGE",
+      "valor_usd": 39.42,
+      "yield_est": "+$1.75/day",
+      "desviacion_pct": 4,
+      "seguridad": 78,
+      "serie": [55, 58, 61, 59, 64, 67, 70, 72, 75, 74, 77, 78]
+    },
+    {
+      "id": "add-liq-deviation-157",
+      "nombre": "ADD_LIQUIDITY_WARNING (157%)",
+      "direccion": "https://bscscan.com/tx/0xbe374e5a0a169e2a9bb453d7a28af3d6f1f24578d7d07defa12b7791b4801645",
+      "estado": "BLOCKED_REVIEW",
+      "desviacion_pct": 157,
+      "seguridad": 18,
+      "serie": [80, 76, 70, 62, 55, 48, 40, 34, 28, 22, 20, 18]
+    },
+    {
+      "id": "xsolvbtc-solvbtc-v3",
+      "nombre": "xSolvBTC-SolvBTC (0.05%)",
+      "direccion": "0x9a9bf20ea8d9abdff22e8a750dadf12efd6ff60ecf9f25aecec7a7b2dd210ed0",
+      "estado": "ADJUSTING_3_TX",
+      "rango": "0.9802-1.0090",
+      "apr_est": "0.16%",
+      "desviacion_pct": 1,
+      "seguridad": 91,
+      "serie": [84, 85, 86, 87, 88, 88, 89, 90, 90, 91, 91, 91]
+    },
+    {
+      "id": "cake-usdt-v3",
+      "nombre": "CAKE-USDT (0.25%)",
+      "direccion": "0x569c0dd5ddea33d980dd7c73b582a242c4a0e9d663e4b92e882f78497a5d57ec",
+      "estado": "ADJUSTING_4_TX",
+      "rango": "1.47-1.51",
+      "apr_est": "245.12%",
+      "desviacion_pct": 9,
+      "seguridad": 66,
+      "serie": [74, 72, 70, 68, 71, 69, 67, 68, 65, 66, 65, 66]
+    },
+    {
+      "id": "jager-crypto",
+      "nombre": "Jager (BSC Crypto)",
+      "direccion": "0x74836cc0e821a6be18e407e6388e430b689c66e9",
+      "estado": "WATCH",
+      "desviacion_pct": 12,
+      "seguridad": 72,
+      "serie": [60, 62, 65, 64, 68, 67, 70, 69, 71, 72, 71, 72]
+    }
+  ]
+}
