@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M.I.A. | @MercadoSADV41 x @StevenDiorMerch</title>
+  <style>
+    :root {
+      --bg: #07090e;
+      --card: #0f141e;
+      --border: #1e293b;
+      --gold: #f5b942;
+      --buy: #00e676;
+      --sell: #ff3d71;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      padding-bottom: 100px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tags span {
+      display: inline-block;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: #172033;
+      color: var(--gold);
+      border: 1px solid rgba(245, 185, 66, 0.3);
+      margin-right: 4px;
+    }
+    .selector {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+    .selector button {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    .selector button.active {
+      background: rgba(245, 185, 66, 0.12);
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .addr { font-family: monospace; font-size: 12px; color: var(--muted); word-break: break-all; }
+    .score {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 230, 118, 0.15);
+      color: var(--buy);
+      border: 1px solid rgba(0, 230, 118, 0.4);
+    }
+    svg { width: 100%; height: 220px; background: #0a0e17; border-radius: 8px; border: 1px solid var(--border); }
+    .log {
+      font-family: monospace;
+      font-size: 12px;
+      color: var(--muted);
+      background: #0a0e17;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      min-height: 54px;
+    }
+    /* Dos Botones Globales Fijos */
+    .global-actions {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(7, 9, 14, 0.94);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      z-index: 999;
+    }
+    .btn-buy, .btn-sell {
+      border: none;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+    .btn-buy { background: var(--buy); color: #041b0e; }
+    .btn-sell { background: var(--sell); color: #ffffff; }
+    .btn-buy:active, .btn-sell:active { transform: scale(0.98); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h2>M.I.A. — Mesa SADV41</h2>
+      <div style="font-size: 12px; color: var(--muted);">Evidencia Dinámica de Seguridad Criptográfica</div>
+    </div>
+    <div class="tags">
+      <span>@MIASADV41</span>
+      <span>@MercadoSADV41</span>
+      <span>@StevenDiorMerch</span>
+    </div>
+  </header>
+
+  <div class="selector" id="pairSelector"></div>
+
+  <div class="panel">
+    <div class="meta">
+      <div>
+        <h3 id="pairTitle">Cargando...</h3>
+        <div class="addr" id="pairAddr"></div>
+      </div>
+      <div class="score" id="pairScore">SEGURIDAD: 0%</div>
+    </div>
+
+    <svg id="chart" viewBox="0 0 600 220" preserveAspectRatio="none"></svg>
+  </div>
+
+  <div class="panel">
+    <div style="font-size: 12px; color: var(--gold); margin-bottom: 6px; font-weight: 700;">
+      REGISTRO DE ORDEN / EVIDENCIA @MESA
+    </div>
+    <div class="log" id="actionLog">
+      Selecciona una dirección o par y pulsa los botones globales inferiores.
+    </div>
+  </div>
+
+  <!-- DOS BOTONES GLOBALES DE MERCADO SADV41 -->
+  <div class="global-actions">
+    <button class="btn-buy" onclick="ejecutarOrden('COMPRA')">▲ Compra Global SADV41</button>
+    <button class="btn-sell" onclick="ejecutarOrden('VENTA')">▼ Venta Global SADV41</button>
+  </div>
+
+  <script>
+    const POSICIONES = [
+      {
+        id: 'bnb-sadv41',
+        nombre: 'stevendior.bnb (BSC)',
+        direccion: '0x8CE929Fc25D9aE5ce73fb5913a411998555a6CB',
+        seguridad: 96,
+        serie: [42, 48, 45, 58, 63, 60, 74, 79, 86, 92, 90, 96]
+      },
+      {
+        id: 'babt-1325272',
+        nombre: 'BABT #1325272 / Identidad',
+        direccion: '0xba785897a6468f3e0ea1f49ffd00d3f782202b3de3255abef41af7ae38cd47f6',
+        seguridad: 99,
+        serie: [88, 90, 91, 93, 95, 94, 96, 97, 98, 98, 99, 99]
+      },
+      {
+        id: 'merch-pair',
+        nombre: 'SADV41 / StevenDiorMerch',
+        direccion: 'https://stevendior-shop.fourthwall.com',
+        seguridad: 92,
+        serie: [30, 35, 50, 44, 62, 68, 65, 72, 81, 85, 89, 92]
+      }
+    ];
+
+    let activa = POSICIONES[0];
+
+    const selector = document.getElementById('pairSelector');
+    POSICIONES.forEach((p, idx) => {
+      const btn = document.createElement('button');
+      btn.textContent = p.nombre;
+      if (idx === 0) btn.classList.add('active');
+      btn.onclick = () => {
+        document.querySelectorAll('.selector button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activa = p;
+        render();
+      };
+      selector.appendChild(btn);
+    });
+
+    function render() {
+      document.getElementById('pairTitle').textContent = activa.nombre;
+      document.getElementById('pairAddr').textContent = activa.direccion;
+      document.getElementById('pairScore').textContent = `SEGURIDAD: ${activa.seguridad}%`;
+
+      const svg = document.getElementById('chart');
+      const w = 600, h = 220, pad = 20;
+      const step = (w - pad * 2) / (activa.serie.length - 1);
+
+      const puntos = activa.serie.map((val, i) => {
+        const x = pad + i * step;
+        const y = h - pad - ((val / 100) * (h - pad * 2));
+        return `${x},${y}`;
+      }).join(' ');
+
+      const area = `${pad},${h - pad} ${puntos} ${w - pad},${h - pad}`;
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f5b942" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#f5b942" stop-opacity="0.0"/>
+          </linearGradient>
+        </defs>
+        <polygon points="${area}" fill="url(#g)" />
+        <polyline points="${puntos}" fill="none" stroke="#f5b942" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        ${activa.serie.map((val, i) => {
+          const x = pad + i * step;
+          const y = h - pad - ((val / 100) * (h - pad * 2));
+          return `<circle cx="${x}" cy="${y}" r="4" fill="#00e676" />`;
+        }).join('')}
+      `;
+    }
+
+    function ejecutarOrden(tipo) {
+      const ts = new Date().toISOString();
+      const log = document.getElementById('actionLog');
+      log.innerHTML = `[${ts}]<br><strong>${tipo} GLOBAL SADV41</strong> ejecutada sobre <em>${activa.nombre}</em><br>Evidencia: Seguridad ${activa.seguridad}% | Ref: ${activa.direccion}`;
+    }
+
+    render();
+  </script>
+</body>
+</html>
