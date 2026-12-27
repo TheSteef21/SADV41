@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SADV41 POOLS | SATV41 / BNB</title>
+<meta name="description" content="SADV41 POOLS. SATV41 BEP-20 en BSC. Informativa y aportes de liquidez con advertencia de riesgo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Permanent+Marker&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:#f4f7ff;font-family:Rajdhani,system-ui,sans-serif;background:
+radial-gradient(circle at 15% 0,rgba(255,42,109,.28),transparent 34rem),
+radial-gradient(circle at 90% 12%,rgba(5,217,232,.22),transparent 32rem),
+repeating-linear-gradient(45deg,#0a0a12 0 8px,#11111c 8px 16px),
+repeating-linear-gradient(-45deg,#090910 0 8px,#141422 8px 16px),#07070d}
+a{color:#05d9e8}.wrap{max-width:1080px;margin:auto;padding:22px 16px 110px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-family:Orbitron;font-size:12px;letter-spacing:.14em}
+.badge{border:1px solid #05d9e8;color:#05d9e8;padding:7px 10px;border-radius:999px;box-shadow:0 0 18px rgba(5,217,232,.35)}
+h1{font-family:"Permanent Marker",cursive;font-size:clamp(52px,11vw,118px);line-height:.9;margin:34px 0 4px;color:#fff;text-shadow:4px 4px 0 #ff2a6d,-3px -3px 0 #05d9e8,0 0 34px rgba(255,42,109,.65);transform:rotate(-2deg)}
+.sub{font-family:Orbitron;font-size:clamp(17px,3.4vw,30px);letter-spacing:.12em;color:#ffe95a;text-shadow:0 0 18px rgba(255,233,90,.55)}
+.card{margin:20px 0;padding:20px;border:1px solid rgba(5,217,232,.55);border-radius:20px;background:rgba(8,8,18,.86);box-shadow:0 0 0 1px rgba(255,42,109,.25),0 18px 50px rgba(0,0,0,.5);backdrop-filter:blur(8px)}
+.card h2{font-family:Orbitron;margin:0 0 12px;letter-spacing:.08em}
+.alert{border-color:#ff2a6d;background:linear-gradient(135deg,rgba(255,42,109,.24),rgba(20,0,18,.92));box-shadow:0 0 28px rgba(255,42,109,.35)}
+.alert strong{color:#ffe95a}.mono{font-family:ui-monospace,Menlo,monospace;word-break:break-all;background:#05050b;border:1px solid #2b2b44;border-radius:12px;padding:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.btn{display:inline-block;text-align:center;text-decoration:none;font-family:Orbitron;font-weight:800;letter-spacing:.06em;padding:15px 16px;border-radius:14px;border:1px solid #05d9e8;color:#031018;background:linear-gradient(90deg,#05d9e8,#7CFFCB);box-shadow:0 0 22px rgba(5,217,232,.35);cursor:pointer;width:100%}
+.btn.pink{background:linear-gradient(90deg,#ff2a6d,#ff9a3d);border-color:#ff2a6d;color:#fff;box-shadow:0 0 22px rgba(255,42,109,.45)}
+.btn.ghost{background:transparent;color:#05d9e8}
+.btn.locked{opacity:.32;pointer-events:none;filter:grayscale(.7)}
+button.btn{font-size:15px}label{font-weight:700}
+input[type=number]{width:100%;padding:14px;border-radius:12px;border:1px solid #343452;background:#05050b;color:#fff;font-size:18px;margin:6px 0 14px}
+.check{display:flex;gap:12px;align-items:flex-start;background:#05050b;border:1px dashed #ffe95a;border-radius:14px;padding:15px;margin:16px 0}
+.check input{width:24px;height:24px;accent-color:#ff2a6d;flex:0 0 auto}
+table{width:100%;border-collapse:collapse;overflow:hidden}th,td{padding:11px;border-bottom:1px solid #26263e;text-align:left;vertical-align:top}th{font-family:Orbitron;color:#05d9e8;font-size:13px}
+.small{opacity:.86}.ok{color:#7CFFCB;font-weight:700}.warn{color:#ffe95a;font-weight:700}.bad{color:#ff6b9a;font-weight:700}
+.messenger{position:fixed;right:16px;bottom:16px;z-index:99;text-decoration:none;font-family:Orbitron;font-weight:900;color:#fff;background:linear-gradient(135deg,#0084ff,#ff2a6d);padding:15px 18px;border-radius:999px;box-shadow:0 10px 34px rgba(0,132,255,.55);border:1px solid rgba(255,255,255,.5)}
+footer{text-align:center;opacity:.8;padding:26px 0;font-family:Orbitron;letter-spacing:.1em}
+@media(max-width:640px){th:nth-child(2),td:nth-child(2){font-size:13px}.card{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <span class="badge">SADV41 // BSC</span>
+      <span class="badge">CHAIN 56</span>
+      <span class="badge">BEP-20</span>
+    </div>
+    <a href="../">← VOLVER A SADV41</a>
+  </div>
+  <h1>SADV41<br>POOLS</h1>
+  <div class="sub">SATV41 / BNB</div>
+  <p class="small">Servicio Avanzado, Descentralizado y Vital de 4 a 1. Wallet = Identity.</p>
+
+  <section class="card alert">
+    <h2>⚠️ ALERTA ANTES DE APORTAR</h2>
+    <p><strong>Solo el 5% figura como liquidez inicial.</strong> Eso significa precio muy frágil: una compra o venta pequeña puede moverlo muchísimo.</p>
+    <p>Quien aporta liquidez puede perder dinero por volatilidad y por <strong>impermanent loss</strong>. Esto no es asesoría financiera ni promesa de ganancia.</p>
+    <p class="warn">Verifica el contrato en BscScan, carácter por carácter, antes de mover fondos. Si la dirección no coincide, no firmes nada.</p>
+  </section>
+
+  <section class="card" id="informativa">
+    <h2>1. INFORMATIVA</h2>
+    <p><strong>Token del pool:</strong> SATV41</p>
+    <div class="mono" id="token">0x90036065b99A1026c07a0322d3C6269c8e33fFFf</div>
+    <p id="copyMsg" class="ok"></p>
+    <div class="grid">
+      <button class="btn" type="button" onclick="copyText('0x90036065b99A1026c07a0322d3C6269c8e33fFFf')">COPIAR CONTRATO</button>
+      <a class="btn ghost" target="_blank" rel="noopener noreferrer" href="https://bscscan.com/token/0x90036065b99A1026c07a0322d3C6269c8e33fFFf">VER EN BSCSCAN</a>
+      <a class="btn ghost" target="_blank" rel="noopener noreferrer" href="https://pancakeswap.finance/swap?chain=bsc&outputCurrency=0x90036065b99A1026c07a0322d3C6269c8e33fFFf">SWAP EN PANCAKESWAP</a>
+      <a class="btn ghost" target="_blank" rel="noopener noreferrer" href="https://dexscreener.com/bsc/0x90036065b99A1026c07a0322d3C6269c8e33fFFf">BUSCAR PAR / CHART</a>
+    </div>
+    <p class="small">Si PancakeSwap o DexScreener no muestran par activo, el pool todavía no existe o no tiene liquidez suficiente. No asumas precio.</p>
+  </section>
+
+  <section class="card" id="aportes">
+    <h2>2. CON APORTES</h2>
+    <p>Para un token nuevo, <strong>V2</strong> suele ser el camino simple. <strong>V3</strong> exige rango y fee, en este enlace 0.25%.</p>
+    <p class="warn">Si el par no existe, la primera persona que aporta crea el precio inicial. Eso es responsabilidad seria, no un clic a lo loco.</p>
+    <p class="warn">Si SATV41 se lanzó en four.meme y aún no completó su curva de venta (bonding curve), no añadas liquidez en PancakeSwap: primero debe migrar.</p>
+    <div class="check">
+      <input type="checkbox" id="risk">
+      <label for="risk">Entiendo que solo figura 5% de liquidez inicial, que el precio puede moverse muchísimo, que puedo perder dinero y que debo verificar el contrato en BscScan antes de firmar.</label>
+    </div>
+    <div class="grid">
+      <a id="addV2" class="btn pink locked" target="_blank" rel="noopener noreferrer" href="https://pancakeswap.finance/v2/add/BNB/0x90036065b99A1026c07a0322d3C6269c8e33fFFf?chain=bsc">AÑADIR LIQUIDEZ V2</a>
+      <a id="addV3" class="btn locked" target="_blank" rel="noopener noreferrer" href="https://pancakeswap.finance/add/BNB/0x90036065b99A1026c07a0322d3C6269c8e33fFFf/2500?chain=bsc">AÑADIR LIQUIDEZ V3 0.25%</a>
+    </div>
+    <h3>Checklist de firma</h3>
+    <ul>
+      <li>Red: BNB Smart Chain, Chain ID 56.</li>
+      <li>Contrato SATV41 idéntico al de esta página y al de BscScan.</li>
+      <li>Revisa aprobación de gasto: evita aprobación ilimitada si tu wallet permite limitarla.</li>
+      <li>Empieza con monto de prueba que puedas perder.</li>
+      <li>Guarda el hash de la transacción.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>3. CALCULADORA GOD MODE</h2>
+    <p class="small">Simula tu precio implícito e impermanent loss. No consulta precio en vivo.</p>
+    <div class="grid">
+      <div><label for="bnb">BNB que aportarías</label><input type="number" id="bnb" value="0.10" min="0" step="0.01"></div>
+      <div><label for="sat">SATV41 que aportarías</label><input type="number" id="sat" value="100000" min="0" step="any"></div>
+    </div>
+    <button class="btn" type="button" onclick="calc()">CALCULAR ESCENARIOS</button>
+    <div id="out" style="margin-top:16px"></div>
+  </section>
+
+  <section class="card">
+    <h2>DIRECCIONES QUE NO SON EL POOL</h2>
+    <p class="small">No metas estas direcciones como token en PancakeSwap. Están aquí solo para auditoría.</p>
+    <div style="overflow-x:auto">
+    <table>
+      <tr><th>Qué es</th><th>Dirección</th><th>Acción</th></tr>
+      <tr><td>Wallet creador / agente</td><td class="mono">0x8CE929Fc25D9aE5ce73fb5913a4211998555a6CB</td><td><a target="_blank" rel="noopener noreferrer" href="https://bscscan.com/address/0x8CE929Fc25D9aE5ce73fb5913a4211998555a6CB">BscScan</a></td></tr>
+      <tr><td>Contrato de emisión</td><td class="mono">0xF7Ab04d14823A016f284190de4B20CB299B89C5c</td><td><a target="_blank" rel="noopener noreferrer" href="https://bscscan.com/address/0xF7Ab04d14823A016f284190de4B20CB299B89C5c">BscScan</a></td></tr>
+      <tr><td>NFT NAND</td><td class="mono">0x23A978e6851D7f83F0036E7037281De6AFbCC127</td><td><a target="_blank" rel="noopener noreferrer" href="https://bscscan.com/address/0x23A978e6851D7f83F0036E7037281De6AFbCC127">BscScan</a></td></tr>
+      <tr><td>NFT Minero</td><td class="mono">0x7faE809357bfBd166D7dAC378D330c85C3C727bc</td><td><a target="_blank" rel="noopener noreferrer" href="https://bscscan.com/address/0x7faE809357bfBd166D7dAC378D330c85C3C727bc">BscScan</a></td></tr>
+    </table>
+    </div>
+  </section>
+
+  <footer>SADV41 POOLS // EXCELLENTIA PRODUCTI ET SERVITII</footer>
+</div>
+
+<a class="messenger" target="_blank" rel="noopener noreferrer" href="https://www.messenger.com/channel/61554018924556">💬 CANAL SADV41</a>
+
+<script>
+const risk=document.getElementById('risk');
+risk.addEventListener('change',()=>{
+  document.querySelectorAll('#addV2,#addV3').forEach(a=>a.classList.toggle('locked',!risk.checked));
+});
+async function copyText(t){
+  const m=document.getElementById('copyMsg');
+  try{await navigator.clipboard.writeText(t);m.textContent='Contrato copiado. Compáralo en BscScan antes de firmar.';}
+  catch(e){m.textContent=t;}
+}
+function il(r){return (2*Math.sqrt(r)/(1+r)-1)*100;}
+function calc(){
+  const bnb=parseFloat(document.getElementById('bnb').value)||0;
+  const sat=parseFloat(document.getElementById('sat').value)||0;
+  const out=document.getElementById('out');
+  if(bnb<=0||sat<=0){out.innerHTML='<p class="bad">Mete BNB y SATV41 mayores que cero.</p>';return;}
+  const price=bnb/sat;
+  const rows=[[0.1,'Cae 90%'],[0.5,'Cae 50%'],[2,'Sube 100%'],[5,'Sube 400%']]
+    .map(([r,label])=>`<tr><td>${label}</td><td>${il(r).toFixed(2)}%</td><td>${(price*r).toExponential(4)} BNB</td></tr>`).join('');
+  out.innerHTML=`<p>Precio implícito de tu aporte: <strong>${price.toExponential(6)} BNB por SATV41</strong></p>
+  <p class="small">Equivalente: <strong>${(sat/bnb).toLocaleString('es-PA')} SATV41 por 1 BNB</strong>. Impermanent loss es contra simplemente guardar ambos activos, sin contar fees.</p>
+  <table><tr><th>Escenario SATV41</th><th>Impermanent loss</th><th>Nuevo precio</th></tr>${rows}</table>`;
+}
+calc();
+</script>
+</body>
+</html>
