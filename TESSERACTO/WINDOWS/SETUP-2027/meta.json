@@ -1,0 +1,11 @@
+{
+  "id": "windows-setup-2027",
+  "status": "vivo",
+  "niche": "Windows",
+  "subniche": "Setup 2027",
+  "title": "Windows Setup 2027: Rufus, UEFI y Legacy BIOS",
+  "path": "TESSERACTO/WINDOWS/SETUP-2027/",
+  "source": "https://www.threads.com/share/FhIvixEqb",
+  "tags": ["windows11", "rufus", "ventoy", "labconfig", "flyoobe", "dism", "uefi", "legacy-bios", "tpm"],
+  "next_review": "2027-01 Insider builds UEFI-only"
+}

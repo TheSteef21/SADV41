@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TESSERACTO VIVO | Windows Setup 2027</title>
+<meta name="description" content="Nicho Windows Setup 2027: Rufus, Ventoy, LabConfig, FlyOOBE, DISM, Legacy BIOS, UEFI y rutas post 2027.">
+<style>
+:root{
+  --pink:#ff2e88; --cyan:#00e5ff; --violet:#7c4dff; --lime:#b6ff00;
+  --bg:#07070d; --card:rgba(16,16,28,.88); --line:rgba(0,229,255,.35);
+  --text:#f4f6ff; --muted:#aab3d6;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; color:var(--text); font-family:Arial,Helvetica,sans-serif;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(255,46,136,.28), transparent 34%),
+    radial-gradient(circle at 90% 10%, rgba(0,229,255,.24), transparent 32%),
+    repeating-linear-gradient(45deg,#0a0a12 0 8px,#11111c 8px 16px),
+    var(--bg);
+}
+.wrap{max-width:1120px;margin:auto;padding:20px 14px 90px}
+.badge{display:inline-block;padding:6px 10px;border:1px solid var(--cyan);border-radius:999px;color:var(--cyan);font-size:12px;letter-spacing:2px}
+h1{
+  font-family:Impact,Arial Black,sans-serif;font-size:clamp(42px,9vw,92px);
+  line-height:.92;margin:14px 0 8px;text-transform:uppercase;
+  text-shadow:3px 3px 0 var(--pink), -2px -2px 0 var(--cyan);
+}
+h2{font-family:Impact,Arial Black,sans-serif;letter-spacing:1px;text-transform:uppercase;margin:34px 0 12px}
+.sub{color:var(--muted);font-size:18px;max-width:820px}
+.verdict{
+  margin:22px 0;padding:18px;border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(135deg,rgba(255,46,136,.18),rgba(0,229,255,.12)),var(--card);
+  font-size:19px;
+}
+.verdict b{color:var(--lime)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;
+  box-shadow:0 0 24px rgba(0,229,255,.08);
+}
+.card h3{margin:4px 0 8px;font-size:21px}
+.tag{font-size:11px;letter-spacing:2px;color:var(--pink);text-transform:uppercase}
+.card p,.card li{color:var(--muted);line-height:1.45}
+pre{
+  white-space:pre-wrap;word-break:break-word;background:#05050a;border:1px solid #263;
+  border-radius:12px;padding:12px;color:#c8ffd8;font-size:13px;
+}
+button,.btn{
+  cursor:pointer;border:0;border-radius:999px;padding:10px 14px;font-weight:700;
+  background:linear-gradient(90deg,var(--pink),var(--violet));color:white;text-decoration:none;display:inline-block;
+}
+button.alt{background:#151528;border:1px solid var(--cyan);color:var(--cyan)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.filters button.active{background:linear-gradient(90deg,var(--cyan),var(--lime));color:#061018}
+select,input[type="search"]{
+  width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);
+  background:#0d0d1a;color:var(--text);margin:6px 0 12px;
+}
+label{font-size:13px;letter-spacing:1px;color:var(--cyan);text-transform:uppercase}
+#result{margin-top:14px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.check input{width:20px;height:20px;accent-color:var(--pink)}
+a{color:var(--cyan)}
+.messenger{
+  position:fixed;right:16px;bottom:16px;z-index:20;padding:13px 16px;border-radius:999px;
+  background:linear-gradient(90deg,#0084ff,var(--pink));color:white;font-weight:800;text-decoration:none;
+  box-shadow:0 8px 30px rgba(0,132,255,.45);
+}
+.small{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="badge">TESSERACTO VIVO · NICHO WINDOWS · SETUP 2027</span>
+  <h1>Windows<br>Setup 2027</h1>
+  <p class="sub">Rufus no muere completo. Lo que muere es el arranque Legacy BIOS. Este nodo separa el humo del titular y deja todas las rutas vivas en un solo lugar.</p>
+
+  <section class="verdict">
+    <b>Veredicto:</b> con UEFI, el bypass de TPM, Secure Boot y CPU sigue teniendo rutas. Con Legacy BIOS sin UEFI, la próxima versión no trae los archivos para arrancar así.
+  </section>
+
+  <h2>Diagnóstico rápido</h2>
+  <section class="card">
+    <div class="grid">
+      <div>
+        <label for="firmware">Firmware</label>
+        <select id="firmware">
+          <option value="uefi">UEFI confirmado</option>
+          <option value="csm">Placa UEFI pero Windows en Legacy/CSM</option>
+          <option value="legacy">Legacy BIOS sin UEFI</option>
+          <option value="unknown">No sé todavía</option>
+        </select>
+      </div>
+      <div>
+        <label for="cpu">CPU</label>
+        <select id="cpu">
+          <option value="ok">Tiene SSE4.2 y POPCNT</option>
+          <option value="unknown">No sé</option>
+          <option value="old">No tiene SSE4.2/POPCNT</option>
+        </select>
+      </div>
+      <div>
+        <label for="goal">Objetivo</label>
+        <select id="goal">
+          <option value="clean">Instalación limpia</option>
+          <option value="upgrade">Actualizar conservando archivos</option>
+          <option value="stay">Quedarme estable</option>
+          <option value="experiment">Experimentar al límite</option>
+        </select>
+      </div>
+    </div>
+    <button type="button" onclick="diagnose()">Calcular mi ruta</button>
+    <button type="button" class="alt" onclick="copyText('msinfo32')">Copiar msinfo32</button>
+    <div id="result"></div>
+    <p class="small">Revisión manual: Win + R, escribe msinfo32 y mira BIOS Mode.</p>
+  </section>
+
+  <h2>Rutas vivas</h2>
+  <input type="search" id="search" placeholder="Buscar: Rufus, Ventoy, DISM, Legacy, TPM...">
+  <div class="filters" id="filters"></div>
+  <section class="grid" id="cards"></section>
+
+  <h2>Kit antes de 2027</h2>
+  <section class="card" id="kit"></section>
+
+  <h2>Fuentes del nodo</h2>
+  <section class="card">
+    <p><a target="_blank" rel="noopener noreferrer" href="https://www.threads.com/share/FhIvixEqb">Publicación Threads que originó el nodo</a></p>
+    <p><a target="_blank" rel="noopener noreferrer" href="https://support.microsoft.com/en-us/servicing/os/windows/docs/2026/12/kb5143468-legacy-bios-boot-support-removal-from-future-windows-releases">Microsoft: Legacy BIOS boot support removal</a></p>
+    <p><a target="_blank" rel="noopener noreferrer" href="https://github.com/pbatard/rufus/issues/3108">Rufus issue 3108: propuesta DUET/Clover para 27H2</a></p>
+    <p class="small">Estado: VIVO · Entrada: 2026-12-28 · Revisar cuando salgan Insider builds UEFI-only en enero 2027.</p>
+  </section>
+</main>
+
+<a class="messenger" target="_blank" rel="noopener noreferrer" href="https://www.messenger.com/channel/61554018924556">Messenger SADV41</a>
+
+<script>
+const routes = [
+  {
+    cat:"UEFI", title:"Rufus GPT / UEFI",
+    text:"Primera ruta si hay UEFI. USB en GPT, UEFI non-CSM, marcar quitar RAM, Secure Boot y TPM 2.0. Su bypass va por autounattend.xml y registro, no por Legacy BIOS.",
+    cmd:"Rufus: GPT + UEFI (non-CSM) + Remove RAM / Secure Boot / TPM 2.0"
+  },
+  {
+    cat:"UEFI", title:"Ventoy permanente",
+    text:"Ventoy inyecta LabConfig antes de Setup. Ideal como USB multi ISO de rescate.",
+    cmd:'{\n  "control": [\n    { "VTOY_WIN11_BYPASS_CHECK": "1" },\n    { "VTOY_WIN11_BYPASS_NRO": "1" }\n  ]\n}'
+  },
+  {
+    cat:"UEFI", title:"LabConfig manual",
+    text:"Sin depender de ninguna app. En el instalador oficial pulsa Shift + F10 y mete las claves.",
+    cmd:"reg add HKLM\\SYSTEM\\Setup\\LabConfig /v BypassTPMCheck /t REG_DWORD /d 1 /f\nreg add HKLM\\SYSTEM\\Setup\\LabConfig /v BypassSecureBootCheck /t REG_DWORD /d 1 /f\nreg add HKLM\\SYSTEM\\Setup\\LabConfig /v BypassCPUCheck /t REG_DWORD /d 1 /f\nreg add HKLM\\SYSTEM\\Setup\\LabConfig /v BypassRAMCheck /t REG_DWORD /d 1 /f"
+  },
+  {
+    cat:"UEFI", title:"autounattend.xml propio",
+    text:"El método madre. Windows Setup lee autounattend.xml desde la raíz del USB. Sirve para instalaciones repetibles y cuenta local.",
+    cmd:"USB:\\autounattend.xml"
+  },
+  {
+    cat:"Upgrade", title:"FlyOOBE / Flyby11",
+    text:"Para actualizar conservando archivos en PC no compatible. Automatiza la ruta Server del instalador.",
+    cmd:"FlyOOBE: Upgrade this PC / Flyby11 compatibility path"
+  },
+  {
+    cat:"Upgrade", title:"Setup /product server",
+    text:"Monta la ISO oficial y lanza el instalador por la ruta Server. Instala Windows 11 normal, no Server.",
+    cmd:"E:\\setup.exe /product server"
+  },
+  {
+    cat:"Nuclear", title:"DISM Apply-Image",
+    text:"Ruta nuclear de instalación limpia. Aplicas install.wim directo y Setup no opina sobre TPM/CPU. Exige particionar bien: Windows más EFI FAT32.",
+    cmd:"dism /Get-WimInfo /WimFile:D:\\sources\\install.wim\ndism /Apply-Image /ImageFile:D:\\sources\\install.wim /Index:6 /ApplyDir:W:\\\nbcdboot W:\\Windows /s S: /f UEFI"
+  },
+  {
+    cat:"Legacy", title:"Convertir CSM a UEFI",
+    text:"Si la placa tiene UEFI escondido y Windows quedó en Legacy, convierte el disco y apaga CSM. Respaldo primero.",
+    cmd:"mbr2gpt /validate /disk:0 /allowFullOS\nmbr2gpt /convert /disk:0 /allowFullOS"
+  },
+  {
+    cat:"Legacy", title:"Congelar en 26H2",
+    text:"Última parada oficial Legacy. Home/Pro con soporte hasta 2028-10-10. Guarda ISO, drivers y USB de rescate desde ya.",
+    cmd:"Guardar: ISO 26H2 x64 + drivers red/chipset + USB rescate"
+  },
+  {
+    cat:"Legacy", title:"DUET / Clover / OpenCore",
+    text:"Experimento vivo: BIOS arranca un UEFI en RAM y ese entorno lanza bootmgfw.efi. Propuesto para Rufus, no garantizado. Puede fallar video, NVMe, USB y updates.",
+    cmd:"BIOS -> DUET/Clover -> EFI\\Microsoft\\Boot\\bootmgfw.efi -> Windows"
+  },
+  {
+    cat:"Legacy", title:"IoT Enterprise LTSC",
+    text:"Requisitos opcionales más bajos en la LTSC actual, con licencia de canal especializado. Sirve para quedarse estable, no para resucitar Legacy en la próxima versión.",
+    cmd:"Verificar licencia IoT Enterprise LTSC antes de desplegar"
+  },
+  {
+    cat:"Nuclear", title:"VM Gen2 / Linux host",
+    text:"Si el metal ya no da, la versión nueva vive en VM UEFI Gen2 o Linux queda nativo y Windows solo para lo obligatorio.",
+    cmd:"Hyper-V Generation 2 / QEMU OVMF UEFI"
+  }
+];
+
+const kit = [
+  "ISO Windows 11 26H2 x64 guardada offline",
+  "Rufus portable guardado",
+  "Ventoy creado y probado",
+  "autounattend.xml propio respaldado",
+  "FlyOOBE guardado",
+  "Drivers de red, chipset, video y almacenamiento",
+  "USB GPT/UEFI de rescate probado",
+  "USB Legacy de rescate para equipos viejos",
+  "Foto o nota de msinfo32: BIOS Mode",
+  "Modelo exacto de CPU y revisión SSE4.2/POPCNT"
+];
+
+let active = "Todos";
+const cats = ["Todos", ...new Set(routes.map(r => r.cat))];
+
+function renderFilters(){
+  document.getElementById("filters").innerHTML = cats.map(c =>
+    `<button type="button" class="${c===active?'active':''}" onclick="setCat('${c}')">${c}</button>`
+  ).join("");
+}
+function setCat(c){ active=c; renderFilters(); renderCards(); }
+
+function renderCards(){
+  const q = document.getElementById("search").value.toLowerCase();
+  const list = routes.filter(r =>
+    (active==="Todos" || r.cat===active) &&
+    (r.title+" "+r.text+" "+r.cat).toLowerCase().includes(q)
+  );
+  document.getElementById("cards").innerHTML = list.map((r)=>`
+    <article class="card">
+      <div class="tag">${r.cat}</div>
+      <h3>${r.title}</h3>
+      <p>${r.text}</p>
+      <pre>${escapeHtml(r.cmd)}</pre>
+      <button type="button" onclick="copyRoute(${routes.indexOf(r)})">Copiar comando</button>
+    </article>
+  `).join("") || "<p>Sin rutas para ese filtro.</p>";
+}
+
+function escapeHtml(s){
+  return s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+}
+async function copyText(t){
+  try {
+    await navigator.clipboard.writeText(t);
+    alert("Copiado");
+  } catch {
+    prompt("Copia manualmente:", t);
+  }
+}
+function copyRoute(i){ copyText(routes[i].cmd); }
+
+function diagnose(){
+  const f = document.getElementById("firmware").value;
+  const cpu = document.getElementById("cpu").value;
+  const goal = document.getElementById("goal").value;
+  let title="", body="", cmd="";
+
+  if(cpu==="old"){
+    title="Ruta: no fuerces la próxima versión";
+    body="Sin SSE4.2/POPCNT no hay bypass válido desde 24H2. Quédate en una versión que el CPU sí ejecute, Linux nativo o cambia plataforma.";
+    cmd="Coreinfo: coreinfo64 -f";
+  } else if(f==="unknown"){
+    title="Ruta: primero identifica el firmware";
+    body="Sin BIOS Mode todo es adivinanza. Revisa msinfo32 y vuelve a calcular.";
+    cmd="msinfo32";
+  } else if(f==="legacy" && goal==="experiment"){
+    title="Ruta: experimento DUET/Clover";
+    body="Solo como laboratorio. BIOS carga UEFI en RAM y luego bootmgfw.efi. Ten respaldo y USB de rescate antes.";
+    cmd="BIOS -> Clover/DUET -> bootmgfw.efi";
+  } else if(f==="legacy"){
+    title="Ruta: congela 26H2";
+    body="Legacy sin UEFI no arranca la próxima versión. Guarda ISO 26H2, drivers y rescate. Soporte Home/Pro hasta 2028-10-10.";
+    cmd="Guardar ISO 26H2 + drivers + USB rescate";
+  } else if(f==="csm"){
+    title="Ruta: convierte a UEFI";
+    body="Tu placa probablemente sí puede. Respalda, valida MBR2GPT, convierte, apaga CSM y luego usa Rufus GPT.";
+    cmd="mbr2gpt /validate /disk:0 /allowFullOS\nmbr2gpt /convert /disk:0 /allowFullOS";
+  } else if(goal==="upgrade"){
+    title="Ruta: FlyOOBE o /product server";
+    body="Con UEFI confirmado y objetivo conservar archivos, usa FlyOOBE o monta la ISO y lanza Setup por ruta Server.";
+    cmd="E:\\setup.exe /product server";
+  } else if(goal==="stay"){
+    title="Ruta: estabilidad primero";
+    body="Quédate en 26H2 mientras pruebas la próxima versión en VM Gen2 o disco secundario.";
+    cmd="VM Generation 2 / disco secundario de prueba";
+  } else {
+    title="Ruta: Rufus GPT primero";
+    body="UEFI confirmado. Rufus GPT como principal, Ventoy de respaldo y LabConfig manual en la manga.";
+    cmd="Rufus: GPT + UEFI (non-CSM) + bypass TPM/Secure Boot/RAM";
+  }
+
+  const encoded = encodeURIComponent(cmd);
+  document.getElementById("result").innerHTML = `
+    <div class="verdict"><b>${title}</b><p>${body}</p><pre>${escapeHtml(cmd)}</pre>
+    <button type="button" data-cmd="${encoded}" onclick="copyText(decodeURIComponent(this.dataset.cmd))">Copiar ruta</button></div>`;
+}
+
+function renderKit(){
+  const saved = JSON.parse(localStorage.getItem("winsetup2027kit") || "[]");
+  document.getElementById("kit").innerHTML = kit.map((item,i)=>`
+    <label class="check" style="text-transform:none;letter-spacing:0;color:var(--text)">
+      <input type="checkbox" ${saved.includes(i)?"checked":""} onchange="toggleKit(${i},this.checked)">
+      <span>${item}</span>
+    </label>
+  `).join("");
+}
+function toggleKit(i,on){
+  let saved = JSON.parse(localStorage.getItem("winsetup2027kit") || "[]");
+  saved = on ? [...new Set([...saved,i])] : saved.filter(x=>x!==i);
+  localStorage.setItem("winsetup2027kit", JSON.stringify(saved));
+}
+
+document.getElementById("search").addEventListener("input", renderCards);
+renderFilters(); renderCards(); renderKit();
+</script>
+</body>
+</html>
