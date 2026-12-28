@@ -1,55 +1,46 @@
 {
   "version": 2,
-  "actualizado": "2026-12-26",
+  "updated_at": "2026-12-26T18:45:38Z",
+  "endpoints": {
+    "market": "https://thesteef21.github.io/SADV41/MIA/MARKET/",
+    "token": "https://thesteef21.github.io/SADV41/BINANCE/TOKEN/",
+    "dexscreener_batch": "https://api.dexscreener.com/tokens/v1/bsc/"
+  },
+  "guardrails": {
+    "max_deviation_pct": 20,
+    "hueco_lp_min_usd": 10000,
+    "block_statuses": [
+      "BLOCKED_REVIEW"
+    ]
+  },
   "tokens": [
     {
-      "tipo": "token",
-      "nombre": "Pancake",
-      "simbolo": "CAKE",
-      "red": "BSC",
-      "contrato": "0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82",
-      "motivo": "Por confirmar",
-      "lo_tengo": false,
-      "estado": "sin auditar",
-      "compra_url": "https://pancakeswap.finance/swap?chain=bsc&outputCurrency=0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82",
-      "explorador_url": "https://bscscan.com/token/0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82",
-      "grafico_url": "https://www.geckoterminal.com/bsc/tokens/0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82?embed=1&info=0&swaps=0&light_chart=0&chart_type=price&resolution=1d&bg_color=050505",
-      "dexscreener_url": "https://dexscreener.com/bsc/0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82",
-      "redes": {
-        "web": "https://pancake.xyz",
-        "x": "https://x.com/PancakeFi",
-        "telegram": "https://t.me/Pancake_Fi",
-        "discord": "https://discord.gg/pancakefi"
-      },
-      "pool_estado": "indexado",
-      "oportunidad_liquidez": false,
-      "pulso_ms": 2000,
+      "symbol": "USDC",
+      "name": "USD Coin (Binance-Peg)",
       "chain_id": "bsc",
-      "lp_url": "https://pancakeswap.finance/liquidity"
+      "contract": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+      "decimals": 18,
+      "category": "stablecoin",
+      "lp_url": "https://dexscreener.com/bsc/0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+      "market_url": "https://thesteef21.github.io/SADV41/MIA/MARKET/",
+      "token_url": "https://thesteef21.github.io/SADV41/BINANCE/TOKEN/",
+      "pool_estado": "PENDIENTE_SYNC",
+      "oportunidad_liquidez": false,
+      "pulso_ms": 2000
     },
     {
-      "tipo": "token",
-      "nombre": "Jager Hunter",
-      "simbolo": "JAGER",
-      "red": "BSC",
-      "contrato": "0x74836cc0e821a6be18e407e6388e430b689c66e9",
-      "motivo": "Por confirmar",
-      "lo_tengo": true,
-      "estado": "sin auditar",
-      "compra_url": "https://pancakeswap.finance/swap?chain=bsc&outputCurrency=0x74836cc0e821a6be18e407e6388e430b689c66e9",
-      "explorador_url": "https://bscscan.com/token/0x74836cc0e821a6be18e407e6388e430b689c66e9",
-      "grafico_url": "https://www.geckoterminal.com/bsc/tokens/0x74836cc0e821a6be18e407e6388e430b689c66e9?embed=1&info=0&swaps=0&light_chart=0&chart_type=price&resolution=1d&bg_color=050505",
-      "dexscreener_url": "https://dexscreener.com/bsc/0x74836cc0e821a6be18e407e6388e430b689c66e9",
-      "redes": {
-        "web": "https://jager.meme",
-        "x": "https://x.com/jager_BSC",
-        "telegram": "https://t.me/Jager_BSC"
-      },
-      "pool_estado": "indexado",
-      "oportunidad_liquidez": false,
-      "pulso_ms": 2000,
+      "symbol": "USDT",
+      "name": "Tether USD (BSC-USD)",
       "chain_id": "bsc",
-      "lp_url": "https://pancakeswap.finance/liquidity"
+      "contract": "0x55d398326f99059ff775485246999027b3197955",
+      "decimals": 18,
+      "category": "stablecoin",
+      "lp_url": "https://dexscreener.com/bsc/0x55d398326f99059ff775485246999027b3197955",
+      "market_url": "https://thesteef21.github.io/SADV41/MIA/MARKET/",
+      "token_url": "https://thesteef21.github.io/SADV41/BINANCE/TOKEN/",
+      "pool_estado": "PENDIENTE_SYNC",
+      "oportunidad_liquidez": false,
+      "pulso_ms": 2000
     }
   ]
 }
