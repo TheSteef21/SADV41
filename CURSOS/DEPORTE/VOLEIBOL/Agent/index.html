@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agente de Voleibol · SADV41</title>
+<style>
+body{margin:0;padding:16px;background:#050a14;color:#eef;font:16px/1.5 system-ui,sans-serif}
+main{max-width:560px;margin:auto}h1{color:#00e5ff;font-size:1.4rem}
+button{margin:4px;padding:10px 14px;border-radius:12px;border:1px solid #00e5ff;background:transparent;color:#00e5ff;font-weight:700}
+button.on{background:#00e5ff;color:#000}li{margin:10px 0}a{color:#00e5ff}
+</style></head><body><main>
+<h1>Agente de Voleibol 🤖🏐</h1>
+<p>¿Qué quieres mejorar hoy?</p>
+<div id="b"></div><div id="r" aria-live="polite"></div>
+<p><small>Calienta siempre, toma agua y, si algo duele, para y avisa a tu entrenador.</small></p>
+<a href="../MOTIVACIONAL.html">← Volver</a>
+</main>
+<script>
+const P={
+"Saque":["10 lanzamientos de balón sin golpear","3 series de 10 saques por abajo o por arriba","10 saques apuntando a zonas"],
+"Recepción":["2 min de posición base y desplazamientos","3 series de 15 antebrazos contra la pared","Recibir 20 balones de un compañero"],
+"Armado":["3 series de 20 toques de dedos sobre la cabeza","30 toques contra la pared","Armar 20 balones hacia un punto fijo"],
+"Remate":["3 series de 8 pasos de aproximación sin balón","20 golpes de muñeca contra el piso","15 remates con balón lanzado"],
+"Defensa":["3 series de desplazamientos laterales de 30 s","15 balones bajos a cada lado","Juego: que el balón no toque el piso"]
+};
+const W="Calentamiento: 8 min de trote suave y movilidad de hombros, rodillas y tobillos";
+const C="Cierre: 5 min de estiramiento";
+for(const k in P){const x=document.createElement("button");x.textContent=k;
+x.onclick=()=>{document.querySelectorAll("button").forEach(y=>y.classList.toggle("on",y===x));
+document.getElementById("r").innerHTML="<h2>"+k+"</h2><ol>"+[W,...P[k],C].map(t=>"<li><label><input type=checkbox> "+t+"</label></li>").join("")+"</ol>"};
+document.getElementById("b").appendChild(x)}
+</script></body></html>
