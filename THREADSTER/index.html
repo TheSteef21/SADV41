@@ -68,7 +68,7 @@
 <body>
   <div class="wrap">
     <h1>Cola Multi-App · Botones Anclados</h1>
-    <p class="sub">Pega cualquier lista de enlaces (Threads, TikTok, Instagram o Telegram) para convertir toda la página en botones anclados al instante.</p>
+    <p class="sub">Pega cualquier lista de enlaces (Threads, TikTok, Instagram, Telegram o Pinterest) para convertir toda la página en botones anclados al instante.</p>
     <div class="pill" id="modePill">Modo local</div>
 
     <div class="card highlight" id="pasteBoxCard">
@@ -77,7 +77,7 @@
         <button class="sm ghost" id="clearBoxBtn" type="button">Limpiar caja</button>
       </div>
       <input type="text" id="listNameInput" maxlength="40" placeholder="Nombre de la lista (opcional, ej: Nuevos Threads)" />
-      <textarea id="bulkInput" placeholder="Pega aquí links (uno por línea o incluso mensajes de WhatsApp completos con enlaces de threads.com, tiktok.com, instagram.com o t.me)..."></textarea>
+      <textarea id="bulkInput" placeholder="Pega aquí links (uno por línea o incluso mensajes de WhatsApp completos con enlaces de threads.com, tiktok.com, instagram.com, t.me o pinterest.com)..."></textarea>
       <div class="detect-line" id="detectLine">Detectados: 0 enlaces válidos.</div>
       <div class="actions">
         <button class="primary" id="createFromBoxBtn" type="button">Crear botones y abrir</button>
@@ -203,6 +203,9 @@
         { name: "SaveFrom", url: "https://en1.savefrom.net/", note: "Reels/fotos (dominio base)" },
         { name: "Squidlr", url: "https://www.squidlr.com/", note: "Sugerencia en Reddit" }
       ]},
+      pinterest: { label: "Pinterest", servers: [
+        { name: "PinDown", url: "https://pindown.io/", note: "Videos, imágenes y GIF de Pinterest" }
+      ]},
       telegram: { label: "Telegram", servers: [
         { name: "TG Video Downloader", url: "https://tgvideodownloader.org/", note: "Canales públicos · sin cuenta" },
         { name: "TelegramDownloadMedia", url: "https://telegramdownloadmedia.com/", note: "Extensión Chrome/Edge (privados)" },
@@ -215,9 +218,10 @@
       "threads.com","www.threads.com","threads.net","www.threads.net",
       "tiktok.com","www.tiktok.com","vm.tiktok.com","vt.tiktok.com","m.tiktok.com",
       "instagram.com","www.instagram.com","instagr.am",
-      "t.me","www.t.me","telegram.me","web.telegram.org"
+      "t.me","www.t.me","telegram.me","web.telegram.org",
+      "pinterest.com","www.pinterest.com","es.pinterest.com","pin.it"
     ]);
-    const URL_RE = /https?:\/\/(?:(?:www\.)?threads\.(?:com|net)|(?:(?:www|vm|vt|m)\.)?tiktok\.com|(?:www\.)?instagram\.com|instagr\.am|(?:www\.)?(?:t|telegram)\.me|web\.telegram\.org)\/[^\s<>"'()[\]{}]+/gi;
+    const URL_RE = /https?:\/\/(?:(?:www\.)?threads\.(?:com|net)|(?:(?:www|vm|vt|m)\.)?tiktok\.com|(?:www\.)?instagram\.com|instagr\.am|(?:www\.)?(?:t|telegram)\.me|web\.telegram\.org|(?:(?:www|es)\.)?pinterest\.com|pin\.it)\/[^\s<>"'()[\]{}]+/gi;
 
     const BATCH_2 = [
       "https://www.threads.com/share/Bs76SSUpB9",
@@ -284,6 +288,7 @@
         if (h.endsWith("tiktok.com")) return "tiktok";
         if (h.endsWith("instagram.com") || h === "instagr.am") return "instagram";
         if (h === "t.me" || h.endsWith(".t.me") || h === "telegram.me" || h === "web.telegram.org") return "telegram";
+        if (h.endsWith("pinterest.com") || h === "pin.it") return "pinterest";
       } catch (_) {}
       return "threads";
     }
@@ -317,7 +322,7 @@
       const legacy = loadJSON("threadster_queue_v1", null);
       if (legacy && Array.isArray(legacy.done)) doneMap.lote1 = legacy.done;
     }
-    let serverPrefs = { threads: 0, tiktok: 0, instagram: 0, telegram: 0, ...(loadJSON(SERVER_PREF_KEY, {}) || {}) };
+    let serverPrefs = { threads: 0, tiktok: 0, instagram: 0, telegram: 0, pinterest: 0, ...(loadJSON(SERVER_PREF_KEY, {}) || {}) };
 
     const params = new URLSearchParams(location.search);
     let cloudId = params.get("id") || "";
@@ -669,7 +674,7 @@
     };
     document.getElementById("createFromBoxBtn").onclick = () => {
       const found = extractUrls(document.getElementById("bulkInput").value);
-      if (!found.length) return showBoxToast("No encontré links válidos de Threads, TikTok, Instagram o Telegram.");
+      if (!found.length) return showBoxToast("No encontré links válidos de Threads, TikTok, Instagram, Telegram o Pinterest.");
       const name = document.getElementById("listNameInput").value.trim();
       const created = activateNewCustomList(name, found, true);
       showBoxToast(`Página cambiada a "${created.name}" (${found.length} enlace(s) con botones anclados).`);
