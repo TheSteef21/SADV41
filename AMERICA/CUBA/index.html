@@ -1,19 +1,17 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SADV41 · Cuba</title>
-<style>body{margin:0;background:#000;color:#fff;font-family:sans-serif;text-align:center}video{width:100%;height:72vh;object-fit:contain}button,a{background:#111;color:#00e5ff;border:1px solid #00e5ff;border-radius:8px;padding:10px 14px;margin:4px;font-size:16px;text-decoration:none;display:inline-block}</style>
-<h2>Cuba 🇨🇺</h2>
-<video id="v" muted autoplay playsinline controls></video>
-<p id="t">Cargando...</p>
-<button id="p">◀</button><button id="s">🔊 Sonido</button><button id="n">▶</button>
-<p><a href="../../THREADSTER/?lista=cuba">Ver lista en THREADSTER</a></p>
+<title>SADV41 · Cuba · Pegar y abrir</title>
+<style>body{margin:0 auto;max-width:600px;padding:12px;background:#000;color:#fff;font-family:sans-serif;text-align:center}button,input{background:#111;color:#00e5ff;border:1px solid #00e5ff;border-radius:8px;padding:12px;margin:4px;font-size:16px}input{width:90%}#u{word-break:break-all}#a{width:90%;font-size:20px}</style>
+<h2>Cuba 🇨🇺</h2><h3 id="c">Cargando...</h3><p id="u"></p>
+<button id="a">▶ Abrir en Threads</button><br><button id="p">◀ Anterior</button><button id="n">Siguiente ▶</button>
+<hr><input id="i" placeholder="O pega aquí cualquier enlace"><br><button id="g">Pegar y abrir</button>
 <script>
-const v=document.getElementById("v"),t=document.getElementById("t");let L=[],i=0,fallos=0;
-function ver(k){if(!L.length)return;i=(k+L.length)%L.length;const x=L[i];v.src=x.f;t.textContent=`${i+1}/${L.length} ${x.c||""}`;v.play().catch(()=>{})}
-v.onended=()=>ver(i+1);
-v.onplaying=()=>fallos=0;
-v.onerror=()=>{if(++fallos<L.length)ver(i+1);else t.textContent="No se pudo reproducir ningún video."};
-document.getElementById("p").onclick=()=>ver(i-1);
-document.getElementById("n").onclick=()=>ver(i+1);
-document.getElementById("s").onclick=()=>{v.muted=!v.muted;v.play()};
-fetch("videos.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{L=d;L.length?ver(0):t.textContent="Aún no hay videos."}).catch(()=>t.textContent="Aún no hay videos.");
+const $=id=>document.getElementById(id),K="sadv41_cuba_pos";let L=[],k=0;
+try{k=+localStorage.getItem(K)||0}catch(e){}
+function ver(x){if(!L.length)return;k=(x+L.length)%L.length;try{localStorage.setItem(K,k)}catch(e){}$("c").textContent=`Video ${k+1} de ${L.length}`;$("u").textContent=L[k]}
+function abrir(u){if(!/^https:\/\/(www\.)?threads\.(com|net)\//.test(u))return alert("No es un enlace de Threads");window.open(u,"_blank","noopener")}
+$("a").onclick=()=>L[k]&&abrir(L[k]);
+$("p").onclick=()=>ver(k-1);
+$("n").onclick=()=>ver(k+1);
+$("g").onclick=async()=>{let t=$("i").value.trim();if(!t){try{t=(await navigator.clipboard.readText()).trim();$("i").value=t}catch(e){return alert("Pega el enlace en el cuadro")}}abrir(t)};
+fetch("../../THREADSTER/listas/cuba.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{L=d.u;ver(k)}).catch(()=>$("c").textContent="No se pudo cargar la lista");
 </script></html>
