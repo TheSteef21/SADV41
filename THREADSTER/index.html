@@ -336,6 +336,15 @@
     }
 
     let activeListId = cloudList ? cloudList.id : sharedList ? sharedList.id : isNewMode ? "__empty__" : "lote2";
+    // SADV41-LISTA-JSON
+    const lj = params.get("lista") || "";
+    if (/^[a-z0-9-]+$/.test(lj) && !cloudId) {
+      fetch(`listas/${lj}.json`, { cache: "no-store" }).then((r) => r.json()).then((d) => {
+        sharedList = { id: `json_${lj}`, name: String(d.n || lj).slice(0, 40), urls: extractUrls(d.u || []), shared: true };
+        activeListId = sharedList.id;
+        render();
+      }).catch(() => showToast("No se pudo cargar la lista."));
+    }
     let activeServerTab = "threads";
     let activeFilter = "all";
 
