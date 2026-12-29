@@ -15,3 +15,8 @@ $("n").onclick=()=>ver(k+1);
 $("g").onclick=async()=>{let t=$("i").value.trim();if(!t){try{t=(await navigator.clipboard.readText()).trim();$("i").value=t}catch(e){return alert("Pega el enlace en el cuadro")}}abrir(t)};
 fetch("../../THREADSTER/listas/cuba.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{L=d.u;ver(k)}).catch(()=>$("c").textContent="No se pudo cargar la lista");
 </script></html>
+<script>
+const b=document.createElement("button");b.textContent="⬇ Copiar y abrir Threadster";b.style.cssText="width:90%;font-size:20px";
+document.getElementById("a").before(b);
+b.onclick=()=>{if(!L[k])return;navigator.clipboard.writeText(L[k]).catch(()=>alert("No se pudo copiar"));window.open("https://threadster.app/","_blank","noopener");ver(k+1)};
+</script>
