@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REFERIDOS | SADV41 · DOGELATAM · Binance Web3</title>
+  <style>
+    :root {
+      --bg: #070709;
+      --card: #0e0e13;
+      --border: rgba(212, 175, 55, 0.28);
+      --gold: #d4af37;
+      --gold-bright: #ffd700;
+      --cyan: #00e5ff;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(0, 229, 255, 0.12), transparent 40%),
+        radial-gradient(circle at bottom left, rgba(212, 175, 55, 0.12), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(5, 5, 5, 0.75);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-size: 0.95rem;
+    }
+
+    .badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.25), #070709);
+      font-size: 1rem;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--cyan);
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+    }
+
+    .hero {
+      padding: 22px 20px 14px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 1.5rem;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 span {
+      color: var(--gold-bright);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    .poster-wrap {
+      margin: 12px 20px 18px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: #050505;
+    }
+
+    .poster-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .code-box {
+      margin: 0 20px 18px;
+      padding: 16px;
+      border-radius: 14px;
+      background: #070709;
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      text-align: center;
+    }
+
+    .code-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .code-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--gold-bright);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      margin-bottom: 12px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      flex: 1;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      text-decoration: none;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #070709;
+    }
+
+    .btn-secondary {
+      background: rgba(0, 229, 255, 0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 229, 255, 0.4);
+    }
+
+    .toast {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: #34d399;
+      min-height: 18px;
+      font-weight: 600;
+    }
+
+    .steps {
+      margin: 0 20px 20px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .steps strong {
+      color: var(--text);
+    }
+
+    .footer {
+      padding: 14px 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .footer a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="badge">🗿</div>
+        <span>DOGELATAM · SADV41</span>
+      </div>
+      <span class="tag">0.12% REINTEGRO</span>
+    </header>
+
+    <section class="hero">
+      <h1>Gacha Billetera Binance <span>+0.12%</span></h1>
+      <p>Abre paquetes en Gacha de la Billetera de Binance y obtén un 0.12% de reintegro usando el código o escaneando el QR.</p>
+    </section>
+
+    <div class="poster-wrap">
+      <!-- Guarda la captura en la misma carpeta como 663939.jpg -->
+      <img src="663939.jpg" alt="DOGELATAM - Gacha de la Billetera de Binance - ID de Referido ORCZSDLK" />
+    </div>
+
+    <section class="code-box">
+      <div class="code-label">ID de Referido</div>
+      <div class="code-value" id="refCode">ORCZSDLK</div>
+      <div class="btn-row">
+        <button class="btn btn-primary" type="button" onclick="copiarCodigo()">📋 Copiar código</button>
+        <a class="btn btn-secondary" href="https://wa.me/50769362166?text=Hola%20StevenDior%2C%20quiero%20info%20del%20referido%20Binance%20ORCZSDLK" target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
+      <div class="toast" id="toastMsg"></div>
+    </section>
+
+    <section class="steps">
+      <strong>Cómo unirte:</strong><br />
+      1. Escanea el código QR de la imagen o abre la <strong>Billetera de Binance</strong>.<br />
+      2. Ingresa el ID de referido <strong>ORCZSDLK</strong>.<br />
+      3. Abre paquetes en Gacha y recibe tu <strong>0.12% de reintegro</strong>.
+    </section>
+
+    <footer class="footer">
+      <span>@StevenDiorOficial 🇵🇦</span>
+      <a href="https://thesteef21.github.io/SADV41/" target="_blank" rel="noopener">SADV41 ⚡</a>
+    </footer>
+  </main>
+
+  <script>
+    function copiarCodigo() {
+      const code = document.getElementById("refCode").innerText.trim();
+      const toast = document.getElementById("toastMsg");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => {
+          toast.textContent = "Código ORCZSDLK copiado al portapapeles ✅";
+          setTimeout(() => (toast.textContent = ""), 3000);
+        });
+      } else {
+        const temp = document.createElement("textarea");
+        temp.value = code;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        toast.textContent = "Código ORCZSDLK copiado ✅";
+        setTimeout(() => (toast.textContent = ""), 3000);
+      }
+    }
+  </script>
+</body>
+</html>
