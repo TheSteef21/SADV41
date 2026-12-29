@@ -20,3 +20,19 @@ const b=document.createElement("button");b.textContent="⬇ Copiar y abrir Threa
 document.getElementById("a").before(b);
 b.onclick=()=>{if(!L[k])return;navigator.clipboard.writeText(L[k]).catch(()=>alert("No se pudo copiar"));window.open("https://threadster.app/","_blank","noopener");ver(k+1)};
 </script>
+<hr><h3>🎬 Carrusel (cada link dura 1 hora)</h3>
+<input id="dl" placeholder="Pega aquí el link de descarga"><button id="dadd">➕ Añadir al carrusel</button>
+<video id="dv" muted autoplay playsinline controls style="width:100%;max-height:70vh"></video>
+<p id="dt"></p><button id="dp">◀</button><button id="ds">🔊</button><button id="dn">▶</button>
+<script>
+(()=>{const v=$("dv");let j=0,V=[];
+try{V=JSON.parse(localStorage.getItem("cuba_dl"))||[]}catch(e){}
+const exp=u=>{try{return JSON.parse(atob(u.split("token=")[1].split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).exp*1000}catch(e){return 0}};
+const ok=u=>u.startsWith("https://downloads.acxcdn.com/threadster/video?token=")&&exp(u)>Date.now();
+function play(n){V=V.filter(ok);try{localStorage.setItem("cuba_dl",JSON.stringify(V))}catch(e){}
+if(!V.length){v.removeAttribute("src");v.load();$("dt").textContent="Sin videos vigentes.";return}
+j=(n+V.length)%V.length;v.src=V[j];$("dt").textContent=`${j+1}/${V.length} · quedan ${Math.round((exp(V[j])-Date.now())/60000)} min`;v.play().catch(()=>{})}
+$("dadd").onclick=()=>{const u=$("dl").value.trim();if(!ok(u))return alert("Link no válido o vencido");if(!V.includes(u))V.push(u);$("dl").value="";play(V.indexOf(u))};
+v.onended=()=>play(j+1);$("dp").onclick=()=>play(j-1);$("dn").onclick=()=>play(j+1);$("ds").onclick=()=>{v.muted=!v.muted};
+play(0)})();
+</script>
