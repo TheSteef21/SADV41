@@ -1,19 +1,17 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SADV41 · Cuba · Vista previa</title>
-<style>body{margin:0 auto;max-width:600px;padding:10px;background:#000;color:#fff;font-family:sans-serif;text-align:center}a{color:#00e5ff;display:inline-block;padding:8px}</style>
-<h2>Cuba 🇨🇺</h2><div id="e"></div><p id="nav"></p><h3>Lista completa</h3><div id="l"></div>
+<title>SADV41 · Cuba · Pegar y abrir</title>
+<style>body{margin:0 auto;max-width:600px;padding:12px;background:#000;color:#fff;font-family:sans-serif;text-align:center}button,input{background:#111;color:#00e5ff;border:1px solid #00e5ff;border-radius:8px;padding:12px;margin:4px;font-size:16px}input{width:90%}#u{word-break:break-all}#a{width:90%;font-size:20px}</style>
+<h2>Cuba 🇨🇺</h2><h3 id="c">Cargando...</h3><p id="u"></p>
+<button id="a">▶ Abrir en Threads</button><br><button id="p">◀ Anterior</button><button id="n">Siguiente ▶</button>
+<hr><input id="i" placeholder="O pega aquí cualquier enlace"><br><button id="g">Pegar y abrir</button>
 <script>
-const $=id=>document.getElementById(id),N=5;
-const leer=u=>fetch(u,{cache:"no-store"}).then(r=>r.json()).catch(()=>null);
-function enlace(u,txt){const a=document.createElement("a");a.href=u;a.textContent=txt;a.target="_blank";a.rel="noopener";return a}
-leer("posts.json").then(P=>{
- P=P||[];const total=Math.max(1,Math.ceil(P.length/N));
- const p=Math.min(total,Math.max(1,parseInt(new URLSearchParams(location.search).get("p"))||1));
- if(!P.length)$("e").textContent="Aún no hay publicaciones con vista previa.";
- P.slice((p-1)*N,p*N).forEach(u=>{const q=document.createElement("blockquote");q.className="text-post-media";q.dataset.textPostPermalink=u;q.dataset.textPostVersion="0";q.appendChild(enlace(u,"Ver en Threads"));$("e").appendChild(q)});
- if(p>1)$("nav").appendChild(Object.assign(enlace("?p="+(p-1),"◀ Anterior"),{target:""}));
- if(p<total)$("nav").appendChild(Object.assign(enlace("?p="+(p+1),"Siguiente ▶"),{target:""}));
- const s=document.createElement("script");s.src="https://www.threads.com/embed.js";document.body.appendChild(s);
-});
-leer("../../THREADSTER/listas/cuba.json").then(d=>(d?d.u:[]).forEach((u,i)=>$("l").appendChild(enlace(u,"▶ "+(i+1)))));
+const $=id=>document.getElementById(id),K="sadv41_cuba_pos";let L=[],k=0;
+try{k=+localStorage.getItem(K)||0}catch(e){}
+function ver(x){if(!L.length)return;k=(x+L.length)%L.length;try{localStorage.setItem(K,k)}catch(e){}$("c").textContent=`Video ${k+1} de ${L.length}`;$("u").textContent=L[k]}
+function abrir(u){if(!/^https:\/\/(www\.)?threads\.(com|net)\//.test(u))return alert("No es un enlace de Threads");window.open(u,"_blank","noopener")}
+$("a").onclick=()=>L[k]&&abrir(L[k]);
+$("p").onclick=()=>ver(k-1);
+$("n").onclick=()=>ver(k+1);
+$("g").onclick=async()=>{let t=$("i").value.trim();if(!t){try{t=(await navigator.clipboard.readText()).trim();$("i").value=t}catch(e){return alert("Pega el enlace en el cuadro")}}abrir(t)};
+fetch("../../THREADSTER/listas/cuba.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{L=d.u;ver(k)}).catch(()=>$("c").textContent="No se pudo cargar la lista");
 </script></html>
