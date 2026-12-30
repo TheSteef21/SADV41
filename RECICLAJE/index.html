@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reciclaje de Llantas & Eco-Construcción | SADV41</title>
+  <style>
+    :root {
+      --bg: #eef4ee;
+      --card: #ffffff;
+      --dark: #163022;
+      --green: #2e7d32;
+      --accent: #689f38;
+      --text: #1f2923;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 16px; }
+    .wrap { max-width: 920px; margin: 0 auto; background: var(--card); border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+    header { background: linear-gradient(135deg, var(--dark), var(--green)); color: #fff; padding: 28px 20px; text-align: center; }
+    header h1 { font-size: clamp(1.6rem, 4vw, 2.5rem); letter-spacing: .5px; }
+    header p { margin-top: 8px; opacity: .92; }
+    .poster { width: 100%; max-height: 460px; object-fit: cover; display: block; background: #dce7dc; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; padding: 20px; }
+    .item { border: 1px solid #d7e4d7; border-radius: 12px; padding: 16px; background: #f9fcf9; }
+    .item h2 { font-size: 1rem; color: var(--dark); margin-bottom: 6px; }
+    .item p { font-size: .9rem; color: #47554d; }
+    .cotizador { padding: 0 20px 24px; display: grid; gap: 12px; }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    select, input, button { padding: 12px 14px; border-radius: 10px; border: 1px solid #c5d4c5; font-size: 1rem; }
+    button { background: var(--green); color: #fff; border: none; font-weight: 700; cursor: pointer; }
+    button:hover { background: var(--dark); }
+    footer { background: var(--dark); color: #d9eadb; text-align: center; padding: 14px; font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>RECICLAJE DE LLANTAS &amp; ECO-CONSTRUCCIÓN</h1>
+      <p>Transformamos llantas en soluciones duraderas y ecológicas</p>
+    </header>
+
+    <img class="poster" src="./assets/afiche.jpg" alt="Reciclaje de llantas y eco-construcción" onerror="this.style.display='none'" />
+
+    <section class="grid">
+      <div class="item">
+        <h2>Muros de Contención</h2>
+        <p>Estabilización de taludes y terrenos inclinados con llantas compactadas.</p>
+      </div>
+      <div class="item">
+        <h2>Fundaciones y Cimientos</h2>
+        <p>Bases reforzadas y estructuras de bajo impacto ambiental.</p>
+      </div>
+      <div class="item">
+        <h2>Tanques Sépticos Ecológicos</h2>
+        <p>Sistemas modulares de saneamiento y filtración.</p>
+      </div>
+      <div class="item">
+        <h2>Reciclaje y Recolección</h2>
+        <p>Acopio, clasificación y retiro responsable de llantas usadas.</p>
+      </div>
+    </section>
+
+    <form class="cotizador" id="waForm">
+      <div class="row">
+        <select id="servicio" required>
+          <option value="Muros de Contención">Muros de Contención</option>
+          <option value="Fundaciones y Cimientos">Fundaciones y Cimientos</option>
+          <option value="Tanques Sépticos Ecológicos">Tanques Sépticos Ecológicos</option>
+          <option value="Reciclaje y Recolección de Llantas">Reciclaje y Recolección de Llantas</option>
+        </select>
+        <input id="ubicacion" type="text" placeholder="Ubicación / Sector (ej. Burunga)" required />
+        <input id="cantidad" type="number" min="1" placeholder="Cantidad aprox. de llantas" required />
+      </div>
+      <button type="submit">Cotizar por WhatsApp</button>
+    </form>
+
+    <footer>thesteef21.github.io/SADV41/RECICLAJE</footer>
+  </div>
+
+  <script>
+    const WA_NUMBER = "50760000000";
+    document.getElementById("waForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const servicio = document.getElementById("servicio").value;
+      const ubicacion = document.getElementById("ubicacion").value.trim();
+      const cantidad = document.getElementById("cantidad").value.trim();
+      const msg = encodeURIComponent(
+        `Hola, quiero cotizar *${servicio}*.\nUbicación: ${ubicacion}\nCantidad aprox.: ${cantidad} llantas.`
+      );
+      window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
