@@ -1,0 +1,23 @@
+{
+  "fuente": "Etiquetas IMA (base 100 g, porcion 15 g)",
+  "fecha_corte": "2027-01-02",
+  "oms_sodio_diario_adulto_mg": 2000,
+  "productos": {
+    "aderezo_derby": {
+      "porcion_g": 15,
+      "kcal": 30.7,
+      "grasa_g": 2.4,
+      "sodio_mg": 111.8,
+      "grasas_trans_100g": "0.00 g",
+      "alergenos": ["huevo"]
+    },
+    "mostaza_derby": {
+      "porcion_g": 15,
+      "kcal": 18.9,
+      "grasa_g": 0.2,
+      "sodio_mg": 116.8,
+      "grasas_trans_100g": "no_legible_en_captura",
+      "colorantes": ["SIN 102", "SIN 110"]
+    }
+  }
+}
