@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SADV41 · SALUD 2027 · SALMO 148</title>
+  <style>
+    :root {
+      --bg: #050505;
+      --panel: #0f172a;
+      --gold: #d4af37;
+      --cyan: #38bdf8;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: rgba(212, 175, 55, 0.28);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px 14px 48px;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.5rem;
+      color: #fff;
+    }
+    p {
+      margin: 0 0 12px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+    ul { margin: 8px 0 0; padding-left: 18px; }
+    li { margin-bottom: 8px; line-height: 1.5; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    a.btn, button.btn {
+      appearance: none;
+      border: 1px solid var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    button.gold {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold);
+    }
+    pre {
+      white-space: pre-wrap;
+      background: #030305;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.9rem;
+      color: #f8fafc;
+      margin: 10px 0 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <span class="tag">SADV41 · SALUD · 2027</span>
+      <h1>Salmo 148 · Reavivados por Su Palabra (#RPSP)</h1>
+      <p class="muted">Ruta objetivo: /SADV41/SALUD/2027/SALMO148/ · Registro depurado sin datos sensibles.</p>
+      <p>Llamado universal a la alabanza —de los cielos a la tierra— como eje de salud espiritual, memoria de servicio y continuidad familiar.</p>
+      <ul>
+        <li><strong>Cielos y creación:</strong> ángeles, astros y elementos naturales reconocen la soberanía del Creador.</li>
+        <li><strong>Decisión presente:</strong> la adoración comunitaria empieza con una respuesta personal hoy.</li>
+        <li><strong>Criterio de canal:</strong> mantener separado el reenvío devocional de cualquier respuesta automatizada o agenda.</li>
+      </ul>
+      <div class="actions">
+        <a class="btn" href="https://youtu.be/KF2kSM_OX0w?si=zj70wu-NGxBNaqZJ" target="_blank" rel="noopener">Ver Salmo 148 (#RPSP)</a>
+        <button class="btn gold" type="button" onclick="copiarBloque()">Copiar nota para WhatsApp Agent</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="tag">Salida limpia · Agent</span>
+      <pre id="notaAgent">SADV41 · Servicio Adventista (SALMO 148 · 2027):
+- Eje devocional: lectura compartida de Salmo 148 (#RPSP) como ancla de alabanza y memoria de servicio.
+- Canal: separar el reenvío litúrgico de flujos automatizados o citas.
+- Enlace de referencia: https://youtu.be/KF2kSM_OX0w?si=zj70wu-NGxBNaqZJ</pre>
+    </section>
+  </main>
+
+  <script>
+    function copiarBloque() {
+      const texto = document.getElementById("notaAgent").innerText;
+      navigator.clipboard?.writeText(texto);
+    }
+  </script>
+</body>
+</html>
