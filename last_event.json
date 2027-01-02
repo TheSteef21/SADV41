@@ -1,5 +1,1 @@
-{
-  "id": "us7000u9ue",
-  "caption": "\u26a0\ufe0f Sismo M4.6 - 203 km S de Burica, Panam\u00e1\n02/01/2027 12:03 AM (hora Panam\u00e1)\nProfundidad: 10 km\n\nFuente: USGS (datos preliminares)\n#Panama #Sismo #SADV41",
-  "time": 1798866233849
-}
+{"type":"Feature","properties":{"mag":4.6,"place":"203 km S of Burica, Panama","time":1798866233849,"updated":1798874612040,"tz":null,"url":"https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9ue","detail":"https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/us7000u9ue.geojson","felt":null,"cdi":null,"mmi":null,"alert":null,"status":"reviewed","tsunami":0,"sig":326,"net":"us","code":"7000u9ue","ids":",us7000u9ue,","sources":",us,","types":",origin,phase-data,","nst":40,"dmin":3.092,"rms":1.02,"gap":155,"magType":"mb","type":"earthquake","title":"M 4.6 - 203 km S of Burica, Panama"},"geometry":{"type":"Point","coordinates":[-82.7056,6.1973,10]},"id":"us7000u9ue"}

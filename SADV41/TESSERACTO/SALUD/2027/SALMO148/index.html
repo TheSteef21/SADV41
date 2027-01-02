@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none';" />
+  <meta name="referrer" content="no-referrer" />
+  <title>SSADV41 · Teseracto · Salmo 148</title>
+  <style>
+    :root {
+      --bg: #030305;
+      --panel: #070a12;
+      --gold: #d4af37;
+      --cyan: #38bdf8;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --halo: #38bdf8;
+      --glow: rgba(56, 189, 248, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px 14px 48px;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .card {
+      background: var(--panel);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 0 24px var(--glow);
+    }
+    .stage {
+      position: relative;
+      height: 280px;
+      display: grid;
+      place-items: center;
+      perspective: 900px;
+      overflow: hidden;
+      border-radius: 14px;
+      background: radial-gradient(circle at center, rgba(56,189,248,0.12), transparent 70%);
+      border: 1px solid rgba(56,189,248,0.22);
+    }
+    .tesseract {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out;
+    }
+    .cube {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+    }
+    .cube.inner { transform: scale(0.56); }
+    .face {
+      position: absolute;
+      inset: 0;
+      border: 1.5px solid var(--halo);
+      background: rgba(15, 23, 42, 0.42);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 8px;
+      font-size: 0.78rem;
+      color: #fff;
+      backface-visibility: visible;
+    }
+    .front  { transform: translateZ(70px); }
+    .back   { transform: rotateY(180deg) translateZ(70px); }
+    .right  { transform: rotateY(90deg) translateZ(70px); }
+    .left   { transform: rotateY(-90deg) translateZ(70px); }
+    .top    { transform: rotateX(90deg) translateZ(70px); }
+    .bottom { transform: rotateX(-90deg) translateZ(70px); }
+    .controls, .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    button, a.btn {
+      appearance: none;
+      border: 1px solid var(--cyan);
+      background: rgba(56, 189, 248, 0.14);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    button.gold { border-color: var(--gold); color: var(--gold); background: rgba(212,175,55,0.14); }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    ul { margin: 10px 0 0; padding-left: 18px; line-height: 1.55; }
+  </style>
+</head>
+<body>
+<!-- SALMO46-INJECT -->
+<a href="https://www.bible.com/es/bible/149/PSA.46.1-11.RVR1960" target="_blank" rel="noopener"
+ style="position:fixed;top:8px;left:8px;z-index:2147483647;background:#0a0a0acc;color:#00e5ff;
+ border:1px solid #00e5ff;border-radius:20px;padding:4px 10px;font:600 11px/1.3 system-ui,sans-serif;
+ text-decoration:none;letter-spacing:.04em">📖 Salmos 46 · Dios es nuestro amparo</a>
+<!-- /SALMO46-INJECT -->
+  <main class="wrap">
+    <section class="card">
+      <p class="muted">SSADV41 · 4D TESSERACTO · SALMO 148</p>
+      <div class="stage">
+        <div class="tesseract" id="tesseract">
+          <div class="cube outer">
+            <div class="face front">Sal 148:1–2<br/>Cielos</div>
+            <div class="face back">Sal 148:3–6<br/>Astros</div>
+            <div class="face right">Sal 148:7–9<br/>Tierra</div>
+            <div class="face left">Sal 148:10<br/>Vida</div>
+            <div class="face top">Gn 22:18<br/>Promesa</div>
+            <div class="face bottom">Sal 148:11–14<br/>Sábado</div>
+          </div>
+          <div class="cube inner">
+            <div class="face front">Job 38:7</div>
+            <div class="face back">Jer 31:35</div>
+            <div class="face right">Is 55:12</div>
+            <div class="face left">Sal 150:6</div>
+            <div class="face top">Gá 3:29</div>
+            <div class="face bottom">Ex 20:11</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pills">
+        <button type="button" data-code="PA" data-halo="#00A86B">🇵🇦 MESA · PA</button>
+        <button type="button" data-code="IN" data-halo="#FF9933">🇮🇳 MESA · IN</button>
+        <button type="button" data-code="UN" data-halo="#38D6FF">🇺🇳 MESA · UN</button>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="gold" id="toggleSpin">Pausar / Girar 4D</button>
+        <a class="btn" href="../../../../BIBLIA/salmos/148.html">Abrir BIBLIA/salmos/148.html</a>
+      </div>
+
+      <ul>
+        <li><strong>Eje 1 (148:1–2):</strong> alturas y ejércitos ↔ Job 38:7 · Apocalipsis 5:11.</li>
+        <li><strong>Eje 2 (148:3–6):</strong> astros y ley eterna ↔ Génesis 1:16 · Jeremías 31:35.</li>
+        <li><strong>Eje 3 (148:7–10):</strong> abismos, montes y criaturas ↔ Isaías 55:12 · Salmos 150:6.</li>
+        <li><strong>Eje 4 (148:11–14):</strong> naciones, simiente y sábado ↔ Génesis 22:18 · Gálatas 3:29 · Éxodo 20:11.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    const HEX_RE = /^#[0-9a-fA-F]{6}$/;
+    const ALLOWED = new Set(["PA", "IN", "UN"]);
+    const tesseract = document.getElementById("tesseract");
+    let angle = 28;
+    let running = true;
+
+    function hexToRgba(hex, alpha) {
+      const n = parseInt(hex.slice(1), 16);
+      return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+    }
+
+    document.querySelectorAll("button[data-code]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const code = btn.dataset.code;
+        const halo = btn.dataset.halo;
+        if (!ALLOWED.has(code) || !HEX_RE.test(halo)) return;
+        document.documentElement.style.setProperty("--halo", halo);
+        document.documentElement.style.setProperty("--glow", hexToRgba(halo, 0.38));
+      });
+    });
+
+    document.getElementById("toggleSpin").addEventListener("click", () => {
+      running = !running;
+    });
+
+    setInterval(() => {
+      if (!running) return;
+      angle = (angle + 1.2) % 360;
+      tesseract.style.transform = `rotateX(${24 + Math.sin(angle * 0.03) * 18}deg) rotateY(${angle}deg)`;
+    }, 40);
+  </script>
+</body>
+</html>
